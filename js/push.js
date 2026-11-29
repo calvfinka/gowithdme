@@ -88,7 +88,17 @@ function mount(el,o){
     asked.then(function(perm){
       if(perm!=="granted"){st.busy=false;if(perm==="denied"){st.phase="blocked";st.reason="denied"}else{st.phase="off";toast(tr("pf_push_dismissed"))}render();return}
       return getSub().then(function(x){
-        return x.sub||x.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:P.keyBytes(C.VAPID_PUBLIC_KEY)});
+        var key=P.keyBytes(C.VAPID_PUBLIC_KEY);
+        function subscribeNew(){return x.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}
+        if(!x.sub)return subscribeNew();
+        /* langganan lama dibuat dengan kunci VAPID lain -> buang, buat baru (kalau tidak, server menolak dengan 403) */
+        var cur=x.sub.options&&x.sub.options.applicationServerKey;
+        if(cur){
+          var a=new Uint8Array(cur),same=a.length===key.length;
+          for(var i=0;same&&i<a.length;i++)if(a[i]!==key[i])same=false;
+          if(!same)return x.sub.unsubscribe().then(subscribeNew);
+        }
+        return x.sub;
       }).then(function(sub){
         var p=P.payload(sub.toJSON(),{city:st.city,radius:st.radius,categories:st.cats},GEO,LANG);
         if(!p)throw new Error("payload");
