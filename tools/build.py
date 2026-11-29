@@ -389,3 +389,5 @@ sw=open(ROOT+"/src/sw.js",encoding="utf-8").read().replace("__VER__",VER)
 sw,n=re.subn(r"var PRE = .*?; /\*PRE\*/",lambda m:"var PRE = "+PRE+"; /*PRE*/",sw); assert n==1
 open(ROOT+"/sw.js","w",encoding="utf-8").write(sw)
 print("selesai ->",BASE,"|",len(EV),"event statis,",len(POSTS),"tulisan blog")
+
+import runpy; runpy.run_path(f"{ROOT}/tools/canon_event.py")
