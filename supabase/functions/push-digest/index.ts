@@ -7,6 +7,9 @@
 // SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY sudah tersedia otomatis.
 // Setelan: Verify JWT = OFF (fungsi memeriksa rahasianya sendiri): `supabase functions deploy push-digest --no-verify-jwt`.
 //
+// MODE TES (dari panel admin): POST {"test":true} + header Authorization: Bearer <token login Pemilik>.
+//   Hanya Pemilik (admin_push_is_owner), dan HANYA dikirim ke langganan milik akun itu sendiri. Tidak mengubah last_sent_at dan tidak menyentuh pengguna lain.
+//
 // POST body (opsional): {"dry": true} -> hanya hitung siapa yang akan dikabari, tanpa mengirim.
 // Query ?sync=1 -> tunggu sampai selesai dan balas ringkasan (untuk uji manual); tanpa itu langsung dibalas 202 dan kerja berlanjut.
 
@@ -79,14 +82,58 @@ async function run(dry: boolean) {
   return { due: due.length, sent: ok.length, dead: dead.length, failed: failed.length };
 }
 
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+// Tes kirim ke perangkat milik pemanggil saja (Pemilik). Tidak memakai push_digest_due dan tidak mengubah last_sent_at.
+async function runTest(token: string) {
+  const { data: u, error: ue } = await db.auth.getUser(token);
+  if (ue || !u?.user) return { status: 401, body: { error: "login tidak valid" } };
+  const { data: owner } = await db.rpc("admin_push_is_owner", { p_uid: u.user.id });
+  if (owner !== true) return { status: 403, body: { error: "hanya pemilik" } };
+
+  const { data: subs, error } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth").eq("user_id", u.user.id);
+  if (error) return { status: 500, body: { error: error.message } };
+  if (!subs?.length) return { status: 200, body: { subs: 0, sent: 0, dead: 0, failed: 0 } };
+
+  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
+  const jam = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }).format(new Date());
+  const payload = JSON.stringify({ title: "[TEST] GoWithDME", body: "Uji notifikasi dari panel admin · " + jam + " WIB", url: SITE + "/id/event", tag: "gwm-test" });
+  let sent = 0, dead = 0, failed = 0;
+  const codes: number[] = [];
+  for (const s of subs) {
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 300, urgency: "high" });
+      sent++;
+    } catch (e) {
+      const code = (e as { statusCode?: number }).statusCode ?? 0;
+      codes.push(code);
+      if (code === 404 || code === 410) { dead++; await db.from("push_subscriptions").delete().eq("id", s.id); } else failed++;
+    }
+  }
+  return { status: 200, body: { subs: subs.length, sent, dead, failed, codes } };
+}
+
 Deno.serve(async (req) => {
-  const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json" } });
+  const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json", ...CORS } });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
-  if (!sameSecret(req.headers.get("x-cron-secret") ?? "", CRON_SECRET)) return json({ error: "unauthorized" }, 401);
+  const cronOk = sameSecret(req.headers.get("x-cron-secret") ?? "", CRON_SECRET);
+  const bearer = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!cronOk && !bearer) return json({ error: "unauthorized" }, 401);
   if (!VAPID_PUBLIC || !VAPID_PRIVATE) return json({ error: "VAPID belum diatur" }, 500);
 
-  let body: { dry?: boolean } = {};
+  let body: { dry?: boolean; test?: boolean } = {};
   try { body = await req.json(); } catch { /* body kosong */ }
+  if (!cronOk) {   // tanpa rahasia jadwal: hanya mode tes milik Pemilik yang boleh
+    if (body.test !== true) return json({ error: "unauthorized" }, 401);
+    const r = await runTest(bearer);
+    return json(r.body, r.status);
+  }
   const dry = body.dry === true;
 
   if (new URL(req.url).searchParams.get("sync") === "1" || dry) {
