@@ -166,6 +166,9 @@ self.addEventListener("fetch", function (ev) {
 function safeTarget(u) { // hanya alamat satu domain; selain itu jatuh ke beranda
   try { var t = new URL(u || "./", SCOPE); return t.origin === self.location.origin ? t.href : SCOPE; } catch (e) { return SCOPE; }
 }
+function safeImg(u) { // poster hanya dari https
+  try { return new URL(u).protocol === "https:"; } catch (e) { return false; }
+}
 self.addEventListener("push", function (ev) {
   var d = {};
   try { d = ev.data ? ev.data.json() : {}; } catch (e) { d = {}; }
@@ -174,7 +177,8 @@ self.addEventListener("push", function (ev) {
   var opts = {
     body: typeof d.body === "string" ? d.body.slice(0, 240) : "",
     icon: new URL("assets/icon-192.png", SCOPE).href,
-    badge: new URL("assets/favicon-32.png", SCOPE).href,
+    badge: new URL("assets/badge-96.png", SCOPE).href,
+    image: (typeof d.image === "string" && safeImg(d.image)) ? d.image : undefined,
     tag: typeof d.tag === "string" ? d.tag.slice(0, 60) : "gwm-digest",
     data: { url: safeTarget(d.url) }
   };
