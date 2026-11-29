@@ -4,6 +4,7 @@ window.IB_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_WEpourxfk4IKga2XyxKucQ_hkmxuJnY",
   EVENTS_SOURCE: "live",
   DEFAULT_CITY: "Bandung",
+  VAPID_PUBLIC_KEY: "",                         // kunci publik Web Push (lihat supabase/PUSH.md). Kosong = kartu "Notifikasi konser" di Profil disembunyikan
   CONTACT_EMAIL: "halo@gowithdme.com",          // umum: bantuan, tentang, order promosi, syarat
   CONTACT_EMAIL_ADMIN: "admin@gowithdme.com",   // administrasi: hak cipta / DMCA
   CONTACT_EMAIL_PERSONAL: "personal@gowithdme.com", // data pribadi: permintaan hak subjek data (privasi)

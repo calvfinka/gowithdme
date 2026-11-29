@@ -8,16 +8,17 @@
    - Font Google: salinan dulu (tanpa ini teks offline jatuh ke font sistem).
    - Selain itu (Supabase API, cuaca, login, admin, POST) TIDAK disentuh.
    Siap-offline sejak kunjungan pertama: saat dipasang, "cangkang aplikasi" (halaman utama + CSS/JS-nya + data event) diunduh di belakang layar.
-   Daftarnya dibuat tools/build.py (PRE di bawah), disimpan di CORE (tidak ikut dipangkas), dan dipakai sebagai salinan cadangan navigasi. */
+   Daftarnya dibuat tools/build.py (PRE di bawah), disimpan di CORE (tidak ikut dipangkas), dan dipakai sebagai salinan cadangan navigasi.
+   Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan. */
 "use strict";
-var VER = "202611291433";
+var VER = "202611291521";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
 var KEEP = [CORE, PAGES, STATIC, DATA, CDN];
 var LIMIT = {}; LIMIT[PAGES] = 40; LIMIT[STATIC] = 160; LIMIT[DATA] = 16;
 var SCOPE = self.registration.scope;
 var OFFLINE_KEY = SCOPE + "__offline";
 var OFFLINE_SRC = ["offline", "offline.html"];
-var PRE = {"pages":["id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202611291433","css/adaptive.css?v=202611291433","css/naver.css?v=202611291433","css/dsk.css?v=202611291433","css/balance.css?v=202611291433","css/dsk-b.css?v=202611291433","css/polish.css?v=202611291433","css/portal-pro.css?v=202611291433","css/glass.css?v=202611291433","js/theme.js?v=202611291433","js/pwa.js?v=202611291433","js/adaptive.js?v=202611291433","css/ads.css?v=202611291433","css/teman.css?v=202611291433","js/i18n.js?v=202611291433","js/config.js?v=202611291433","js/word-filter.js?v=202611291433","js/next-core.js?v=202611291433","js/lineup-core.js?v=202611291433","js/events-src.js?v=202611291433","js/supa.js?v=202611291433","js/probation-core.js?v=202611291433","js/regions.js?v=202611291433","js/geo-core.js?v=202611291433","js/ads-core.js?v=202611291433","js/ads.js?v=202611291433","js/share.js?v=202611291433","js/safety-core.js?v=202611291433","js/ajakan.js?v=202611291433","js/empty-core.js?v=202611291433","js/since-core.js?v=202611291433","js/city-core.js?v=202611291433","js/teman.js?v=202611291433","js/forum-event.js?v=202611291433","js/now.js?v=202611291433","js/gwm-bot.js?v=202611291433","js/home.js?v=202611291433","js/app.js?v=202611291433","js/ipgeo-core.js?v=202611291433","js/ipgeo.js?v=202611291433","js/portal-core.js?v=202611291433","js/monetize-core.js?v=202611291433","js/blogtab-core.js?v=202611291433","js/gunung-data.js?v=202611291433","js/search-index.js?v=202611291433","js/search.js?v=202611291433","js/navauth.js?v=202611291433","js/naver.js?v=202611291433","js/portal-pro.js?v=202611291433","js/track.js?v=202611291433","js/tools.js?v=202611291433","css/panel.css?v=202611291433","js/bantuan.js?v=202611291433","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
+var PRE = {"pages":["id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202611291521","css/adaptive.css?v=202611291521","css/naver.css?v=202611291521","css/dsk.css?v=202611291521","css/balance.css?v=202611291521","css/dsk-b.css?v=202611291521","css/polish.css?v=202611291521","css/portal-pro.css?v=202611291521","css/glass.css?v=202611291521","js/theme.js?v=202611291521","js/pwa.js?v=202611291521","js/adaptive.js?v=202611291521","css/ads.css?v=202611291521","css/teman.css?v=202611291521","js/i18n.js?v=202611291521","js/config.js?v=202611291521","js/word-filter.js?v=202611291521","js/next-core.js?v=202611291521","js/lineup-core.js?v=202611291521","js/events-src.js?v=202611291521","js/supa.js?v=202611291521","js/probation-core.js?v=202611291521","js/regions.js?v=202611291521","js/geo-core.js?v=202611291521","js/ads-core.js?v=202611291521","js/ads.js?v=202611291521","js/share.js?v=202611291521","js/safety-core.js?v=202611291521","js/ajakan.js?v=202611291521","js/empty-core.js?v=202611291521","js/since-core.js?v=202611291521","js/city-core.js?v=202611291521","js/teman.js?v=202611291521","js/forum-event.js?v=202611291521","js/now.js?v=202611291521","js/gwm-bot.js?v=202611291521","js/home.js?v=202611291521","js/app.js?v=202611291521","js/ipgeo-core.js?v=202611291521","js/ipgeo.js?v=202611291521","js/portal-core.js?v=202611291521","js/monetize-core.js?v=202611291521","js/blogtab-core.js?v=202611291521","js/gunung-data.js?v=202611291521","js/search-index.js?v=202611291521","js/search.js?v=202611291521","js/navauth.js?v=202611291521","js/naver.js?v=202611291521","js/portal-pro.js?v=202611291521","js/track.js?v=202611291521","js/tools.js?v=202611291521","css/panel.css?v=202611291521","js/bantuan.js?v=202611291521","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
 var LIB = /^https:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/@supabase\/supabase-js@\d+\.\d+\.\d+\//;
 var SKIP = /\/(?:admin|login)(?:\.html)?\/?$/;
 var ASSET = /\.(?:css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?)$/i;
@@ -159,4 +160,36 @@ self.addEventListener("fetch", function (ev) {
     return;
   }
   if (ASSET.test(url.pathname)) ev.respondWith(swr(ev, STATIC));
+});
+
+/* ---- Notifikasi konser (Web Push) ---- */
+function safeTarget(u) { // hanya alamat satu domain; selain itu jatuh ke beranda
+  try { var t = new URL(u || "./", SCOPE); return t.origin === self.location.origin ? t.href : SCOPE; } catch (e) { return SCOPE; }
+}
+self.addEventListener("push", function (ev) {
+  var d = {};
+  try { d = ev.data ? ev.data.json() : {}; } catch (e) { d = {}; }
+  if (!d || typeof d !== "object") d = {};
+  // peramban mewajibkan setiap push menampilkan notifikasi, jadi isi cadangan tetap ditampilkan bila muatan kosong/rusak
+  var opts = {
+    body: typeof d.body === "string" ? d.body.slice(0, 240) : "",
+    icon: new URL("assets/icon-192.png", SCOPE).href,
+    badge: new URL("assets/favicon-32.png", SCOPE).href,
+    tag: typeof d.tag === "string" ? d.tag.slice(0, 60) : "gwm-digest",
+    data: { url: safeTarget(d.url) }
+  };
+  ev.waitUntil(self.registration.showNotification(typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME", opts));
+});
+self.addEventListener("notificationclick", function (ev) {
+  ev.notification.close();
+  var target = safeTarget(ev.notification.data && ev.notification.data.url);
+  ev.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (c.url && new URL(c.url).origin === self.location.origin && c.navigate && c.focus) {
+        return c.navigate(target).then(function (w) { return (w || c).focus(); }, function () { return self.clients.openWindow(target); });
+      }
+    }
+    return self.clients.openWindow(target);
+  }));
 });

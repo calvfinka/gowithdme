@@ -1,0 +1,74 @@
+# Notifikasi konser di kota pengguna (Web Push)
+
+Pengguna yang login bisa mengaktifkan sendiri di **Profil → Notifikasi konser**: pilih kota, jangkauan (hanya kota itu, atau +10/25/50 km), dan jenis acara (konser, festival). Izin notifikasi baru diminta setelah tombol ditekan. Maksimal **satu ringkasan per hari** (10.00 WIB), hanya bila ada event baru yang cocok.
+
+Koordinat tidak dikirim ke server. Peramban menghitung kota mana saja yang masuk jangkauan (dari `IB_GEO`), lalu hanya daftar nama kota itu yang disimpan.
+
+## Pasang sekali (urut)
+
+Semua perintah dijalankan di Codespace, kecuali langkah SQL.
+
+**1. Buat kunci VAPID**
+```bash
+npx web-push generate-vapid-keys
+```
+Salin *Public Key* dan *Private Key*. Private key jangan masuk repo.
+
+**2. Isi kunci publik di situs** — `js/config.js`:
+```js
+VAPID_PUBLIC_KEY: "BEl6...",
+```
+Selama kosong, kartu notifikasi di Profil tersembunyi.
+
+**3. SQL (Supabase > SQL Editor)**
+Buat rahasia jadwal dulu (ganti dengan teks acak panjang, simpan salinannya untuk langkah 4):
+```sql
+select vault.create_secret('RAHASIA_ACAK_PANJANG', 'push_cron_secret');
+```
+Lalu jalankan seluruh isi `supabase/schema_push.sql`. Pastikan ekstensi `pg_cron` dan `pg_net` aktif (Database > Extensions).
+
+**4. Pasang secret dan deploy Edge Function**
+```bash
+npm i -g supabase            # sekali saja, bila belum ada
+supabase login
+supabase link --project-ref jhqkylnqvhrljpaknjcg
+supabase secrets set \
+  VAPID_PUBLIC_KEY="BEl6..." \
+  VAPID_PRIVATE_KEY="PRIVATE_KEY_DARI_LANGKAH_1" \
+  VAPID_SUBJECT="mailto:halo@gowithdme.com" \
+  PUSH_CRON_SECRET="RAHASIA_ACAK_PANJANG"
+supabase functions deploy push-digest --no-verify-jwt
+```
+`PUSH_CRON_SECRET` harus sama persis dengan yang dibuat di langkah 3. Bila memakai dashboard, buat fungsi `push-digest` dengan Verify JWT **OFF** dan unggah dua berkas: `index.ts` dan `digest.js`.
+
+**5. Bangun ulang situs dan push**
+```bash
+python3 tools/build.py
+git add -A && git commit -m "Notifikasi konser" && git push
+```
+
+## Uji
+
+1. Buka `/id/profil` (Android Chrome, atau desktop), pilih kota, tekan **Aktifkan notifikasi**, izinkan.
+2. Cek langganan masuk: `select city, radius_km, cities, categories from push_subscriptions;`
+3. Langganan baru hanya menerima event yang terbit **sesudah** diaktifkan. Untuk uji cepat, tandai langganan seolah aktif kemarin:
+   ```sql
+   update push_subscriptions set last_sent_at = now() - interval '2 days';
+   select * from push_digest_due();     -- harus menampilkan event yang cocok (tidak mengirim)
+   ```
+4. Kirim sekarang: `select push_digest_kick();`, atau panggil langsung dengan `?sync=1` untuk melihat ringkasan hasil:
+   ```bash
+   curl -X POST "https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/push-digest?sync=1" \
+     -H "x-cron-secret: RAHASIA_ACAK_PANJANG" -d '{}'
+   # tambahkan "dry": true di body untuk hanya menghitung, tanpa mengirim
+   ```
+5. Log fungsi: Supabase > Edge Functions > push-digest > Logs. Respons pg_net: `select * from net._http_response order by id desc limit 5;`
+
+## Catatan
+
+- **Android (Chrome, Samsung Internet):** langsung bisa. **iPhone/iPad:** hanya bila situs ditambahkan ke Layar Utama dan iOS 16.4+. Kartu di Profil menjelaskan ini.
+- Tidak ada jaminan sampai (izin dimatikan, data situs dihapus, hemat baterai agresif). Langganan mati (HTTP 404/410) dibuang otomatis; yang gagal 5 kali berturut-turut juga.
+- Event dianggap baru dari kolom `events.published_at`, yang diisi otomatis saat event terbit (draf yang baru dipublikasikan juga terhitung baru).
+- Mematikan: tombol **Matikan** di Profil menghapus langganan di peramban dan di tabel. Akun dihapus = langganan ikut terhapus.
+- Jadwal: ubah `'0 3 * * *'` (UTC) di akhir `schema_push.sql` lalu jalankan ulang blok `cron.schedule`.
+- Bila peramban memutar kunci langganan sendiri, langganan lama mati dan dibuang; pengguna cukup menekan Aktifkan lagi di Profil.

@@ -15,7 +15,7 @@ function mk(body, o = {}) {
 const strip = (u, ig) => { const x = new URL(u); if (ig) x.search = ""; return x.href; };
 
 function setup(net) {
-  const store = new Map(), handlers = {}, state = { skipped: false, claimed: false, calls: [] };
+  const store = new Map(), handlers = {}, state = { skipped: false, claimed: false, calls: [], notes: [], opened: [], wins: [] };
   const cache = (name) => {
     if (!store.has(name)) store.set(name, new Map());
     const m = store.get(name);
@@ -37,10 +37,14 @@ function setup(net) {
   };
   const self = {
     addEventListener: (t, f) => { handlers[t] = f; },
-    registration: { scope: O + "/" },
+    registration: { scope: O + "/", showNotification: async (t, o) => { state.notes.push({ t, o }); } },
     location: new URL(O + "/sw.js"),
     skipWaiting: async () => { state.skipped = true; },
-    clients: { claim: async () => { state.claimed = true; } },
+    clients: {
+      claim: async () => { state.claimed = true; },
+      matchAll: async () => state.wins,
+      openWindow: async (u) => { state.opened.push(u); return {}; },
+    },
   };
   const ctx = vm.createContext({
     self, caches, Response, Request, URL, Promise, Headers,
@@ -255,4 +259,53 @@ test("font Google: salinan dulu, jalan offline", async () => {
   on = false;
   assert.equal(await (await fire(e, "https://fonts.gstatic.com/s/x.woff2")).res.text(), "FONT");
   assert.equal(await (await fire(e, "https://fonts.googleapis.com/css2?family=X")).res.text(), "FONT");
+});
+
+const pushEv = (data) => {
+  const waits = [];
+  return { data: data === undefined ? null : { json: () => (typeof data === "string" ? JSON.parse(data) : data) }, waitUntil: (x) => waits.push(Promise.resolve(x)), waits };
+};
+test("push: tampilkan notifikasi dari muatan JSON", async () => {
+  const e = setup(() => mk("x"));
+  const ev = pushEv({ title: "3 event baru di Bandung", body: "A · B", url: O + "/id/event", tag: "gwm-digest" });
+  e.handlers.push(ev); await Promise.all(ev.waits);
+  assert.equal(e.state.notes.length, 1);
+  assert.equal(e.state.notes[0].t, "3 event baru di Bandung");
+  assert.equal(e.state.notes[0].o.body, "A · B");
+  assert.equal(e.state.notes[0].o.data.url, O + "/id/event");
+  assert.equal(e.state.notes[0].o.tag, "gwm-digest");
+});
+test("push: muatan kosong atau rusak tetap menampilkan notifikasi cadangan", async () => {
+  for (const bad of [undefined, "{rusak"]) {
+    const e = setup(() => mk("x"));
+    const ev = pushEv(bad);
+    if (bad === "{rusak") ev.data = { json: () => { throw new SyntaxError("bad"); } };
+    e.handlers.push(ev); await Promise.all(ev.waits);
+    assert.equal(e.state.notes.length, 1);
+    assert.equal(e.state.notes[0].t, "GoWithDME");
+    assert.equal(e.state.notes[0].o.data.url, O + "/");
+  }
+});
+test("push: alamat tujuan lintas-domain diganti ke beranda", async () => {
+  const e = setup(() => mk("x"));
+  const ev = pushEv({ title: "x", url: "https://evil.example/phish" });
+  e.handlers.push(ev); await Promise.all(ev.waits);
+  assert.equal(e.state.notes[0].o.data.url, O + "/");
+});
+test("klik notifikasi: tutup, lalu buka jendela baru bila belum ada tab situs", async () => {
+  const e = setup(() => mk("x")); let closed = false;
+  const waits = [];
+  e.handlers.notificationclick({ notification: { close: () => { closed = true; }, data: { url: O + "/id/e/abc" } }, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.ok(closed);
+  assert.deepEqual(e.state.opened, [O + "/id/e/abc"]);
+});
+test("klik notifikasi: pakai tab situs yang sudah terbuka", async () => {
+  const e = setup(() => mk("x")); const nav = [];
+  e.state.wins.push({ url: O + "/id/", navigate: async (u) => { nav.push(u); return { focus: async () => nav.push("focus") }; }, focus: async () => {} });
+  const waits = [];
+  e.handlers.notificationclick({ notification: { close() {}, data: { url: O + "/id/event" } }, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.deepEqual(nav, [O + "/id/event", "focus"]);
+  assert.deepEqual(e.state.opened, []);
 });

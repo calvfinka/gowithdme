@@ -1,0 +1,47 @@
+// Teks ringkasan notifikasi (id/en). Murni, tanpa jaringan, diuji di tests/push-digest.test.mjs.
+// events: [{title, title_en, slug, city, date: "YYYY-MM-DD"}] urut tanggal. Hasil: {title, body, url, tag}.
+
+const MON = {
+  id: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+};
+
+const cut = (s, n) => {
+  s = String(s ?? "").replace(/\s+/g, " ").trim();
+  return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
+};
+
+export function shortDate(lang, iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? ""));
+  if (!m) return "";
+  const mon = MON[lang === "en" ? "en" : "id"][Number(m[2]) - 1];
+  return mon ? `${Number(m[3])} ${mon}` : "";
+}
+
+const titleOf = (lang, e) => cut(lang === "en" ? (e.title_en || e.title) : e.title, 70);
+
+export function buildPayload({ lang, city, events }) {
+  const l = lang === "en" ? "en" : "id";
+  const list = (Array.isArray(events) ? events : []).filter((e) => e && e.title && e.slug);
+  const n = list.length;
+  if (!n) return null;
+
+  if (n === 1) {
+    const e = list[0];
+    const meta = [e.city, shortDate(l, e.date)].filter(Boolean).join(" · ");
+    return {
+      title: titleOf(l, e),
+      body: meta,
+      url: `/${l}/e/${encodeURIComponent(e.slug)}`,
+      tag: "gwm-digest",
+    };
+  }
+
+  const inCity = list.every((e) => String(e.city || "").toLowerCase() === String(city || "").toLowerCase());
+  const where = inCity ? city : l === "en" ? `${city} and nearby` : `${city} dan sekitarnya`;
+  const title = l === "en" ? `${n} new events in ${where}` : `${n} event baru di ${where}`;
+  const shown = list.slice(0, 3).map((e) => titleOf(l, e));
+  const more = n - shown.length;
+  const body = shown.join(" · ") + (more > 0 ? (l === "en" ? ` +${more} more` : ` +${more} lainnya`) : "");
+  return { title: cut(title, 90), body: cut(body, 230), url: `/${l}/event`, tag: "gwm-digest" };
+}

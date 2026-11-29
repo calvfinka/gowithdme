@@ -8,7 +8,8 @@
    - Font Google: salinan dulu (tanpa ini teks offline jatuh ke font sistem).
    - Selain itu (Supabase API, cuaca, login, admin, POST) TIDAK disentuh.
    Siap-offline sejak kunjungan pertama: saat dipasang, "cangkang aplikasi" (halaman utama + CSS/JS-nya + data event) diunduh di belakang layar.
-   Daftarnya dibuat tools/build.py (PRE di bawah), disimpan di CORE (tidak ikut dipangkas), dan dipakai sebagai salinan cadangan navigasi. */
+   Daftarnya dibuat tools/build.py (PRE di bawah), disimpan di CORE (tidak ikut dipangkas), dan dipakai sebagai salinan cadangan navigasi.
+   Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan. */
 "use strict";
 var VER = "__VER__";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
@@ -159,4 +160,36 @@ self.addEventListener("fetch", function (ev) {
     return;
   }
   if (ASSET.test(url.pathname)) ev.respondWith(swr(ev, STATIC));
+});
+
+/* ---- Notifikasi konser (Web Push) ---- */
+function safeTarget(u) { // hanya alamat satu domain; selain itu jatuh ke beranda
+  try { var t = new URL(u || "./", SCOPE); return t.origin === self.location.origin ? t.href : SCOPE; } catch (e) { return SCOPE; }
+}
+self.addEventListener("push", function (ev) {
+  var d = {};
+  try { d = ev.data ? ev.data.json() : {}; } catch (e) { d = {}; }
+  if (!d || typeof d !== "object") d = {};
+  // peramban mewajibkan setiap push menampilkan notifikasi, jadi isi cadangan tetap ditampilkan bila muatan kosong/rusak
+  var opts = {
+    body: typeof d.body === "string" ? d.body.slice(0, 240) : "",
+    icon: new URL("assets/icon-192.png", SCOPE).href,
+    badge: new URL("assets/favicon-32.png", SCOPE).href,
+    tag: typeof d.tag === "string" ? d.tag.slice(0, 60) : "gwm-digest",
+    data: { url: safeTarget(d.url) }
+  };
+  ev.waitUntil(self.registration.showNotification(typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME", opts));
+});
+self.addEventListener("notificationclick", function (ev) {
+  ev.notification.close();
+  var target = safeTarget(ev.notification.data && ev.notification.data.url);
+  ev.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (c.url && new URL(c.url).origin === self.location.origin && c.navigate && c.focus) {
+        return c.navigate(target).then(function (w) { return (w || c).focus(); }, function () { return self.clients.openWindow(target); });
+      }
+    }
+    return self.clients.openWindow(target);
+  }));
 });

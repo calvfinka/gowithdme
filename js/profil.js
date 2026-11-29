@@ -243,6 +243,7 @@ function draw(){
       +'<div class="pf-safe-foot"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>'+esc(tr("pf_safe_note"))+'</span></div>'
       +'</section>';
     h+='<section class="card pf-rail-card">'+drawVisitors(d,V,logOn)+'</section>';
+    if(d.mine)h+='<section class="card pf-rail-card pf-push" id="pfPush" hidden></section>';
     h+='</aside>';
 
     /* Right Dashboard Workspace */
@@ -272,6 +273,7 @@ function draw(){
 
   box.innerHTML=h;
   if(d.mine||d.is_public)updateMainSections();
+  if(d.mine&&window.IB_Push)IB_Push.mount($("pfPush"),{profile:d});
 
   function askConfirm(title,text){
     return new Promise(function(res){

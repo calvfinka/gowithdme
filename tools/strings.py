@@ -1219,3 +1219,31 @@ TK = {
 }
 TK["tk_k_kuasa_d"] = TK["tkj_kd_kuasa"]
 S.update(TK); J.update(TK)
+
+# --- Notifikasi konser (Web Push) di Profil ---
+J.update({
+"pf_push_h": ("Notifikasi konser", "Concert alerts"),
+"pf_push_sub": ("Kabari saya saat ada konser baru di kotaku.", "Tell me when new concerts are announced near me."),
+"pf_push_city": ("Kotamu", "Your city"),
+"pf_push_pick": ("Pilih kota", "Choose a city"),
+"pf_push_radius": ("Jangkauan", "Range"),
+"pf_push_r0": ("Hanya kota ini", "This city only"),
+"pf_push_rn": ("Kota ini + sekitar {n} km", "This city + about {n} km around"),
+"pf_push_cats": ("Jenis acara", "Event types"),
+"pf_push_nocat": ("Pilih minimal satu jenis acara.", "Choose at least one event type."),
+"pf_push_on": ("Aktifkan notifikasi", "Turn on alerts"),
+"pf_push_save": ("Simpan perubahan", "Save changes"),
+"pf_push_off": ("Matikan", "Turn off"),
+"pf_push_note": ("Maksimal satu ringkasan per hari, hanya bila ada event baru. Bisa dimatikan kapan saja.", "At most one digest per day, only when there are new events. Turn it off anytime."),
+"pf_push_active": ("Aktif untuk {city}.", "Active for {city}."),
+"pf_push_active_r": ("Aktif untuk {city} dan sekitarnya ({n} kota).", "Active for {city} and nearby ({n} cities)."),
+"pf_push_ok": ("Notifikasi aktif.", "Alerts are on."),
+"pf_push_saved": ("Perubahan disimpan.", "Changes saved."),
+"pf_push_done": ("Notifikasi dimatikan.", "Alerts turned off."),
+"pf_push_err": ("Gagal mengatur notifikasi. Coba lagi.", "Could not set up alerts. Try again."),
+"pf_push_dismissed": ("Izin notifikasi tidak diberikan, jadi notifikasi belum aktif.", "Notification permission was not granted, so alerts are still off."),
+"pf_push_denied": ("Notifikasi diblokir di peramban ini. Buka pengaturan situs, izinkan notifikasi untuk gowithdme.com, lalu muat ulang halaman.", "Notifications are blocked in this browser. Open site settings, allow notifications for gowithdme.com, then reload the page."),
+"pf_push_ios_install": ("Di iPhone atau iPad, notifikasi hanya bisa dipakai bila GoWithDME ditambahkan ke Layar Utama (Bagikan, lalu Tambah ke Layar Utama) dan iOS 16.4 ke atas. Buka dari ikon di Layar Utama, lalu kembali ke sini.", "On iPhone or iPad, alerts only work when GoWithDME is added to the Home Screen (Share, then Add to Home Screen) on iOS 16.4 or later. Open it from the Home Screen icon, then come back here."),
+"pf_push_unsupported": ("Peramban ini belum mendukung notifikasi web. Coba Chrome atau Samsung Internet di Android.", "This browser does not support web notifications yet. Try Chrome or Samsung Internet on Android."),
+"pf_push_insecure": ("Notifikasi hanya tersedia lewat sambungan aman (https).", "Alerts are only available over a secure (https) connection."),
+})

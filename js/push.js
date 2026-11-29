@@ -1,0 +1,143 @@
+/* Kartu "Notifikasi konser" di Profil (hanya profil sendiri). Pengguna memilih kota, jangkauan, dan jenis acara, lalu menekan tombol.
+   Izin notifikasi baru diminta SETELAH tombol ditekan. Langganan disimpan lewat RPC push_save (supabase/schema_push.sql).
+   Koordinat tidak dikirim: hanya nama kota dalam jangkauan. Butuh VAPID_PUBLIC_KEY di js/config.js; kosong = kartu disembunyikan. */
+(function(){
+var tr=window.IB_T||function(k){return k},P=window.IB_PushCore,C=window.IB_CONFIG||{};
+var GEO=window.IB_GEO||{},REG=window.IB_REGIONS||{},LANG=document.documentElement.lang==="en"?"en":"id";
+
+function env(){
+  var n=navigator;
+  return{
+    secure:window.isSecureContext===true,
+    hasSW:"serviceWorker" in n,
+    hasPush:"PushManager" in window,
+    hasNotif:"Notification" in window,
+    ua:n.userAgent,platform:n.platform,maxTouchPoints:n.maxTouchPoints,
+    standalone:(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||n.standalone===true,
+    permission:"Notification" in window?Notification.permission:"default"
+  };
+}
+function catLabel(c){var v=tr("cat_"+c);return v&&v!=="cat_"+c?v.replace(/^[^\w\s]+\s*/,""):c}
+function timeout(ms){return new Promise(function(res){setTimeout(function(){res(null)},ms)})}
+
+function cityOptions(sel){
+  var h='<option value=""'+(sel?"":" selected")+' disabled>'+esc(tr("pf_push_pick"))+'</option>';
+  Object.keys(REG).forEach(function(p){
+    var cs=(REG[p]||[]).filter(function(c){return GEO[c]});
+    if(!cs.length)return;
+    h+='<optgroup label="'+esc(window.IB_PROV?IB_PROV(p):p)+'">'+cs.map(function(c){
+      return'<option value="'+esc(c)+'"'+(c===sel?" selected":"")+'>'+esc(c)+'</option>';
+    }).join("")+'</optgroup>';
+  });
+  return h;
+}
+
+function mount(el,o){
+  if(!el)return;
+  var profile=(o&&o.profile)||{};
+  if(!P||!window.sb||!P.keyBytes(C.VAPID_PUBLIC_KEY)){el.hidden=true;return}
+  var st={phase:"loading",reason:"",saved:null,busy:false,city:P.canonCity(profile.city,GEO),radius:P.DEFAULT_RADIUS,cats:P.DEFAULT_CATS.slice()};
+
+  function head(){return'<div class="pf-card-hd"><h2>'+esc(tr("pf_push_h"))+'</h2></div><p class="meta">'+esc(tr("pf_push_sub"))+'</p>'}
+
+  function form(on){
+    var h='<div class="pf-push-form">';
+    h+='<label class="pf-push-f"><span>'+esc(tr("pf_push_city"))+'</span><select id="pfPushCity">'+cityOptions(st.city)+'</select></label>';
+    h+='<label class="pf-push-f"><span>'+esc(tr("pf_push_radius"))+'</span><select id="pfPushRad">'+P.RADII.map(function(r){
+      return'<option value="'+r+'"'+(r===st.radius?" selected":"")+'>'+esc(r?tr("pf_push_rn",{n:r}):tr("pf_push_r0"))+'</option>';
+    }).join("")+'</select></label>';
+    h+='<fieldset class="pf-push-f pf-push-cats"><legend>'+esc(tr("pf_push_cats"))+'</legend>'+P.CATS.map(function(c){
+      return'<label class="pf-push-cat"><input type="checkbox" data-cat="'+c+'"'+(st.cats.indexOf(c)>=0?" checked":"")+'><span>'+esc(catLabel(c))+'</span></label>';
+    }).join("")+'</fieldset>';
+    h+='</div>';
+    if(on){
+      var n=(st.saved&&st.saved.cities||[]).length;
+      h+='<p class="pf-push-state" role="status">'+esc(tr(st.saved&&st.saved.radius_km?"pf_push_active_r":"pf_push_active",{city:st.saved&&st.saved.city||st.city,n:n}))+'</p>';
+      h+='<div class="row"><button class="btn pri sm" type="button" data-p="save"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_save"))+'</button>'
+        +'<button class="btn ghost sm" type="button" data-p="off"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_off"))+'</button></div>';
+    }else{
+      h+='<div class="row"><button class="btn pri sm" type="button" data-p="on"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_on"))+'</button></div>';
+    }
+    return h+'<p class="meta pf-push-note">'+esc(tr("pf_push_note"))+'</p>';
+  }
+
+  function render(){
+    var h=head();
+    if(st.phase==="loading")h+='<div class="sk" style="height:96px;margin-top:10px"></div>';
+    else if(st.phase==="blocked")h+='<p class="pf-push-state warn" role="status">'+esc(tr("pf_push_"+st.reason))+'</p>';
+    else h+=form(st.phase==="on");
+    el.hidden=false;el.innerHTML=h;
+  }
+
+  function read(){
+    var c=el.querySelector("#pfPushCity"),r=el.querySelector("#pfPushRad");
+    if(c)st.city=c.value;if(r)st.radius=P.radius(r.value);
+    st.cats=[].map.call(el.querySelectorAll("[data-cat]:checked"),function(x){return x.dataset.cat});
+  }
+
+  function getSub(){
+    return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return{reg:reg,sub:s}})});
+  }
+
+  function save(){
+    read();
+    if(!st.city){toast(tr("pf_push_pick"));return}
+    if(!st.cats.length){toast(tr("pf_push_nocat"));return}
+    st.busy=true;render();
+    var asked=Notification.permission==="granted"?Promise.resolve("granted"):Notification.requestPermission();
+    asked.then(function(perm){
+      if(perm!=="granted"){st.busy=false;if(perm==="denied"){st.phase="blocked";st.reason="denied"}else{st.phase="off";toast(tr("pf_push_dismissed"))}render();return}
+      return getSub().then(function(x){
+        return x.sub||x.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:P.keyBytes(C.VAPID_PUBLIC_KEY)});
+      }).then(function(sub){
+        var p=P.payload(sub.toJSON(),{city:st.city,radius:st.radius,categories:st.cats},GEO,LANG);
+        if(!p)throw new Error("payload");
+        return sb.rpc("push_save",p).then(function(r){
+          if(r.error)throw r.error;
+          var was=st.phase==="on";
+          st.saved={city:p.p_city,radius_km:p.p_radius,categories:p.p_categories,cities:p.p_cities};
+          st.phase="on";st.busy=false;render();
+          toast(tr(was?"pf_push_saved":"pf_push_ok"));
+        });
+      });
+    }).catch(function(e){
+      st.busy=false;render();
+      toast(e&&e.message&&/row-level|permission|policy/i.test(e.message)?tr("pf_push_err"):(window.friendlyErr?friendlyErr(e):tr("pf_push_err")));
+    });
+  }
+
+  function off(){
+    st.busy=true;render();
+    getSub().then(function(x){
+      var ep=x.sub&&x.sub.endpoint;
+      return(x.sub?x.sub.unsubscribe():Promise.resolve()).then(function(){
+        return ep?sb.rpc("push_remove",{p_endpoint:ep}):null;   /* gagal di sini tidak fatal: server membuang langganan mati sendiri */
+      });
+    }).catch(function(){}).then(function(){
+      st.saved=null;st.phase="off";st.busy=false;render();toast(tr("pf_push_done"));
+    });
+  }
+
+  el.onclick=function(ev){
+    var b=ev.target.closest("[data-p]");if(!b||st.busy)return;
+    if(b.dataset.p==="off")off();else save();
+  };
+
+  var sup=P.support(env());
+  if(!sup.ok){st.phase="blocked";st.reason=sup.reason;render();return}
+  render();
+  Promise.race([getSub(),timeout(4000)]).then(function(x){
+    if(!x||!x.sub||Notification.permission!=="granted")return null;
+    return sb.from("push_subscriptions").select("city,radius_km,categories,cities").eq("endpoint",x.sub.endpoint).maybeSingle()
+      .then(function(r){return r&&!r.error?r.data:null},function(){return null});
+  }).catch(function(){return null}).then(function(row){
+    if(row){
+      st.saved=row;st.phase="on";
+      st.city=P.canonCity(row.city,GEO)||st.city;st.radius=P.radius(row.radius_km);st.cats=P.categories(row.categories);
+    }else st.phase="off";
+    render();
+  });
+}
+
+window.IB_Push={mount:mount};
+})();

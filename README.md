@@ -123,3 +123,7 @@ Catatan: `@phone.jurkon.my.id` di `js/auth.js` bukan email kontak, melainkan ala
 - Cache dinamai dengan `VER` build; saat versi berganti, cache lama dibuang otomatis.
 - Tombol "Pasang aplikasi" ada di menu dan hanya muncul bila browser mengizinkan. Penanda "offline" muncul di bawah layar saat sinyal hilang.
 - Tes: `npm test` (`tests/sw.test.mjs`). Bila `sw.js` bermasalah di produksi: hapus `js/pwa.js` dari `src/_head.html` dan `tools/blog.py`, bangun ulang, lalu sebarkan versi `sw.js` yang memanggil `self.registration.unregister()`.
+
+## Notifikasi konser (Web Push)
+
+Pengguna login bisa mengaktifkan notifikasi konser di kotanya (plus radius) lewat Profil. Satu ringkasan per hari. Pemasangan: lihat `supabase/PUSH.md` (kunci VAPID, `supabase/schema_push.sql`, Edge Function `push-digest`).
