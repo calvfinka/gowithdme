@@ -52,7 +52,7 @@ async function run(dry: boolean) {
 
   for (let i = 0; i < due.length; i += BATCH) {
     await Promise.all(due.slice(i, i + BATCH).map(async (s) => {
-      const p = buildPayload({ lang: s.lang, city: s.city, events: s.events as never });
+      const p = buildPayload({ lang: s.lang, city: s.city, events: s.events as never, site: SITE });
       if (!p) { ok.push(s.sub_id); return; }
       p.url = SITE + p.url;
       try {
@@ -102,7 +102,7 @@ async function runTest(token: string) {
 
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
   const jam = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }).format(new Date());
-  const payload = JSON.stringify({ title: "[TEST] GoWithDME", body: "Uji notifikasi dari panel admin · " + jam + " WIB", url: SITE + "/id/event", tag: "gwm-test" });
+  const payload = JSON.stringify({ title: "[TEST] GoWithDME", body: "Uji notifikasi dari panel admin · " + jam + " WIB", url: SITE + "/id/event", tag: "gwm-test", image: SITE + "/assets/posters/5sos-jakarta-2026.jpg" });
   let sent = 0, dead = 0, failed = 0;
   const codes: number[] = [];
   for (const s of subs) {

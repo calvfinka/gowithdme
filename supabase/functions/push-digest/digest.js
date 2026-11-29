@@ -1,5 +1,6 @@
 // Teks ringkasan notifikasi (id/en). Murni, tanpa jaringan, diuji di tests/push-digest.test.mjs.
-// events: [{title, title_en, slug, city, date: "YYYY-MM-DD"}] urut tanggal. Hasil: {title, body, url, tag}.
+// events: [{title, title_en, slug, city, date: "YYYY-MM-DD", poster?}] urut tanggal. Hasil: {title, body, url, tag, image?}.
+// image (poster besar) hanya untuk notifikasi SATU event; alamat relatif diubah jadi https memakai site.
 
 const MON = {
   id: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
@@ -20,7 +21,16 @@ export function shortDate(lang, iso) {
 
 const titleOf = (lang, e) => cut(lang === "en" ? (e.title_en || e.title) : e.title, 70);
 
-export function buildPayload({ lang, city, events }) {
+export function posterUrl(poster, site) {
+  const p = String(poster ?? "").trim();
+  if (!p || p.length > 600) return undefined;
+  if (/^https:\/\//i.test(p)) return p;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.startsWith("//")) return undefined;   // http:, data:, dll tidak dipakai
+  const base = String(site ?? "").replace(/\/+$/, "");
+  return /^https:\/\//i.test(base) ? base + "/" + p.replace(/^\/+/, "") : undefined;
+}
+
+export function buildPayload({ lang, city, events, site }) {
   const l = lang === "en" ? "en" : "id";
   const list = (Array.isArray(events) ? events : []).filter((e) => e && e.title && e.slug);
   const n = list.length;
@@ -29,12 +39,15 @@ export function buildPayload({ lang, city, events }) {
   if (n === 1) {
     const e = list[0];
     const meta = [e.city, shortDate(l, e.date)].filter(Boolean).join(" · ");
-    return {
+    const out = {
       title: titleOf(l, e),
       body: meta,
       url: `/${l}/e/${encodeURIComponent(e.slug)}`,
       tag: "gwm-digest",
     };
+    const image = posterUrl(e.poster, site);
+    if (image) out.image = image;
+    return out;
   }
 
   const inCity = list.every((e) => String(e.city || "").toLowerCase() === String(city || "").toLowerCase());
