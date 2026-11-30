@@ -6,6 +6,10 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "portrait",
   "background_color": "#FAFAF7",
   "theme_color": "#0E5A46",
   "lang": "id",
@@ -68,5 +72,6 @@
         }
       ]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }

@@ -95,3 +95,17 @@ html.gwm-app .pw-pgsearch{margin:4px 0 14px}
 /* Deals / Pasang Iklan: tampilkan panelnya saja */
 html.gwm-app.gwm-app-pane :is(.nv-hero,.nv-apps,.nv-ban,.nv-rail,.tm-home,#portalTabs,.since,.infow){display:none!important}
 html.gwm-app .pav{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+
+/* ===== Penstabil tampilan aplikasi: tidak bergeser, tidak menciut, tidak memicu gestur browser ===== */
+html.gwm-app{overflow-x:hidden;max-width:100%;overscroll-behavior-y:contain;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;-webkit-touch-callout:none}
+html.gwm-app body{position:relative;width:100%;overscroll-behavior-y:contain}
+html.gwm-app :where(img,svg,video,canvas,iframe,table){max-width:100%}
+/* baris panel profil tidak boleh melebihi kartu */
+html.gwm-app :is(.pf-dash-grid,.pf-main,.pf-up-list,.pf-act-list,.pf-fav-grid,.pf-sec-head)>*{min-width:0}
+html.gwm-app .pf-dash-grid{grid-template-columns:minmax(0,1fr)}
+html.gwm-app :is(.pf-up-row,.pf-act-row,.pf-fav-card){min-width:0;max-width:100%}
+html.gwm-app .pf-up-body b,html.gwm-app .pf-up-sub,html.gwm-app .pf-meta-sep,html.gwm-app .pf-fav-ttl{white-space:normal;overflow-wrap:anywhere}
+html.gwm-app .pf-row-cta{flex:none}
+/* koreksi saat Chrome memaksa mode Situs desktop: layout dikembalikan ke lebar layar */
+html.gwm-app.gwm-zoomed{zoom:var(--pw-z,1)}
+html.gwm-app.gwm-zoomed body{min-height:calc(100dvh / var(--pw-z,1))}
