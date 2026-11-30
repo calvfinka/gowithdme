@@ -16,6 +16,7 @@
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildPayload } from "./digest.js";
+import { mark } from "./mark.js";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -70,16 +71,10 @@ async function run(dry: boolean) {
     }));
   }
 
-  if (ok.length) await db.from("push_subscriptions").update({ last_sent_at: startedAt, fail_count: 0 }).in("id", ok);
-  if (dead.length) await db.from("push_subscriptions").delete().in("id", dead);
-  for (const id of failed) {
-    // naikkan penghitung gagal; buang bila sudah berulang kali gagal
-    const { data: row } = await db.from("push_subscriptions").select("fail_count").eq("id", id).maybeSingle();
-    const n = (row?.fail_count ?? 0) + 1;
-    if (n >= MAX_FAILS) await db.from("push_subscriptions").delete().eq("id", id);
-    else await db.from("push_subscriptions").update({ fail_count: n }).eq("id", id);
-  }
-  return { due: due.length, sent: ok.length, dead: dead.length, failed: failed.length };
+  // satu panggilan push_mark (atau pembaruan massal bila SQL-nya belum dipasang), bukan satu query per langganan
+  const m = await mark(db, { ok, dead, failed, startedAt, maxFails: MAX_FAILS });
+  console.log("push-digest mark via", m.via);
+  return { due: due.length, sent: ok.length, dead: dead.length, failed: failed.length, mark: m.via };
 }
 
 

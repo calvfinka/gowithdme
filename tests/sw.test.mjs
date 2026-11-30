@@ -15,7 +15,7 @@ function mk(body, o = {}) {
 const strip = (u, ig) => { const x = new URL(u); if (ig) x.search = ""; return x.href; };
 
 function setup(net) {
-  const store = new Map(), handlers = {}, state = { skipped: false, claimed: false, calls: [], notes: [], opened: [], wins: [] };
+  const store = new Map(), handlers = {}, state = { skipped: false, claimed: false, calls: [], notes: [], opened: [], wins: [], subs: [] };
   const cache = (name) => {
     if (!store.has(name)) store.set(name, new Map());
     const m = store.get(name);
@@ -37,7 +37,7 @@ function setup(net) {
   };
   const self = {
     addEventListener: (t, f) => { handlers[t] = f; },
-    registration: { scope: O + "/", showNotification: async (t, o) => { state.notes.push({ t, o }); } },
+    registration: { scope: O + "/", showNotification: async (t, o) => { state.notes.push({ t, o }); }, pushManager: { subscribe: async (o) => { if (state.subFail) throw new Error("denied"); state.subs.push(o); return { endpoint: "https://push.example/new" }; } } },
     location: new URL(O + "/sw.js"),
     skipWaiting: async () => { state.skipped = true; },
     clients: {
@@ -308,4 +308,39 @@ test("klik notifikasi: pakai tab situs yang sudah terbuka", async () => {
   await Promise.all(waits);
   assert.deepEqual(nav, [O + "/id/event", "focus"]);
   assert.deepEqual(e.state.opened, []);
+});
+
+const KEYB = new Uint8Array([4, 1, 2, 3]).buffer;
+const win = (log) => ({ url: O + "/id/", postMessage: (m) => log.push(m) });
+test("pushsubscriptionchange: buat ulang dengan kunci lama, lalu beri tahu halaman terbuka", async () => {
+  const e = setup(() => mk("x")); const log = [];
+  e.state.wins.push(win(log));
+  const waits = [];
+  e.handlers.pushsubscriptionchange({ oldSubscription: { options: { applicationServerKey: KEYB } }, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.equal(e.state.subs.length, 1);
+  assert.equal(e.state.subs[0].userVisibleOnly, true);
+  assert.equal(e.state.subs[0].applicationServerKey, KEYB);
+  assert.equal(JSON.stringify(log), JSON.stringify([{ type: "gwm-push-changed" }]));
+});
+test("pushsubscriptionchange: peramban sudah membuat langganan baru -> tidak membuat lagi, tetap memberi tahu", async () => {
+  const e = setup(() => mk("x")); const log = [];
+  e.state.wins.push(win(log));
+  const waits = [];
+  e.handlers.pushsubscriptionchange({ oldSubscription: null, newSubscription: { endpoint: "https://push.example/x" }, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.equal(e.state.subs.length, 0);
+  assert.equal(log.length, 1);
+});
+test("pushsubscriptionchange: tanpa kunci lama / gagal berlangganan -> tidak melempar galat, tetap memberi tahu", async () => {
+  const e = setup(() => mk("x")); const log = [];
+  e.state.wins.push(win(log));
+  let waits = [];
+  e.handlers.pushsubscriptionchange({ waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.equal(e.state.subs.length, 0);
+  e.state.subFail = true; waits = [];
+  e.handlers.pushsubscriptionchange({ oldSubscription: { options: { applicationServerKey: KEYB } }, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.equal(log.length, 2);
 });

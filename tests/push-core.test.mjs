@@ -71,3 +71,61 @@ test("payload: bentuk argumen push_save, tanpa koordinat", () => {
   assert.ok(!JSON.stringify(p).match(/-6\.\d|107\.\d/));
   assert.equal(P.payload(sub, { city: "Atlantis" }, GEO, "id"), null);
 });
+
+/* ---- sinkron ulang langganan ---- */
+const WANT = P.keyBytes(KEY);
+test("sameKey: cocok, beda, kosong", () => {
+  assert.ok(P.sameKey(WANT.buffer.slice(0), WANT));
+  assert.ok(P.sameKey(new Uint8Array(WANT), WANT));
+  const other = new Uint8Array(WANT); other[10] ^= 1;
+  assert.ok(!P.sameKey(other, WANT));
+  assert.ok(!P.sameKey(new Uint8Array(3), WANT));
+  assert.ok(!P.sameKey(null, WANT) && !P.sameKey(WANT, null));
+});
+test("parseStore: valid, kota dirapikan, rusak / tanpa uid / kota asing -> null", () => {
+  const ok = P.parseStore(JSON.stringify({ uid: "u1", endpoint: "https://e/1", city: "bandung", radius: 99, categories: ["x", "festival"], ts: 5 }), GEO);
+  assert.equal(ok.city, "Bandung");
+  assert.equal(ok.radius, P.DEFAULT_RADIUS);
+  assert.deepEqual(ok.categories, ["festival"]);
+  assert.equal(ok.endpoint, "https://e/1");
+  assert.equal(P.parseStore("{rusak", GEO), null);
+  assert.equal(P.parseStore(null, GEO), null);
+  assert.equal(P.parseStore({ city: "Bandung" }, GEO), null);
+  assert.equal(P.parseStore({ uid: "u1", city: "Atlantis" }, GEO), null);
+});
+test("checkDue: belum pernah, lewat 6 jam, belum 6 jam, jam mundur", () => {
+  const now = 1e12;
+  assert.ok(P.checkDue(undefined, now));
+  assert.ok(P.checkDue(now - P.CHECK_GAP, now));
+  assert.ok(!P.checkDue(now - 1000, now));
+  assert.ok(P.checkDue(now + 5000, now));
+});
+const prefs = (o = {}) => ({ uid: "u1", endpoint: "https://e/1", city: "Bandung", radius: 25, categories: ["konser"], ts: 0, ...o });
+const S = (o = {}) => ({ uid: "u1", perm: "granted", prefs: prefs(), sub: { endpoint: "https://e/1", keyOk: true }, serverRow: true, ...o });
+test("plan: semuanya sehat -> tidak berbuat apa-apa", () => {
+  assert.deepEqual(P.plan(S()), { act: "none", removeOld: "" });
+  assert.equal(P.plan(S({ serverRow: null })).act, "none");
+});
+test("plan: tanpa login / izin / pilihan, atau pilihan akun lain -> tidak berbuat apa-apa", () => {
+  assert.equal(P.plan(S({ uid: "" })).act, "none");
+  assert.equal(P.plan(S({ perm: "default" })).act, "none");
+  assert.equal(P.plan(S({ perm: "denied" })).act, "none");
+  assert.equal(P.plan(S({ prefs: null })).act, "none");
+  assert.equal(P.plan(S({ prefs: prefs({ uid: "u2" }) })).act, "none");
+  assert.equal(P.plan(S({ prefs: null, sub: null })).act, "none");
+  assert.deepEqual(P.plan(), { act: "none", removeOld: "" });
+});
+test("plan: langganan hilang -> buat baru dan buang alamat lama", () => {
+  assert.deepEqual(P.plan(S({ sub: null })), { act: "subscribe", removeOld: "https://e/1" });
+  assert.deepEqual(P.plan(S({ sub: null, prefs: prefs({ endpoint: "" }) })), { act: "subscribe", removeOld: "" });
+});
+test("plan: kunci VAPID berganti -> buang dan buat baru", () => {
+  assert.deepEqual(P.plan(S({ sub: { endpoint: "https://e/1", keyOk: false } })), { act: "resubscribe", removeOld: "https://e/1" });
+});
+test("plan: alamat berganti -> simpan ulang, buang yang lama", () => {
+  assert.deepEqual(P.plan(S({ sub: { endpoint: "https://e/2", keyOk: true } })), { act: "save", removeOld: "https://e/1" });
+});
+test("plan: baris di server hilang -> simpan ulang; serverRow tak diketahui -> jangan menebak", () => {
+  assert.deepEqual(P.plan(S({ serverRow: false })), { act: "save", removeOld: "" });
+  assert.equal(P.plan(S({ serverRow: null })).act, "none");
+});

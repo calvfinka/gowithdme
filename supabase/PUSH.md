@@ -39,7 +39,9 @@ supabase secrets set \
   PUSH_CRON_SECRET="RAHASIA_ACAK_PANJANG"
 supabase functions deploy push-digest --no-verify-jwt
 ```
-`PUSH_CRON_SECRET` harus sama persis dengan yang dibuat di langkah 3. Bila memakai dashboard, buat fungsi `push-digest` dengan Verify JWT **OFF** dan unggah dua berkas: `index.ts` dan `digest.js`.
+`PUSH_CRON_SECRET` harus sama persis dengan yang dibuat di langkah 3. Bila memakai dashboard, buat fungsi `push-digest` dengan Verify JWT **OFF** dan unggah tiga berkas: `index.ts`, `digest.js`, dan `mark.js`.
+
+**4b. SQL keandalan (disarankan)** — jalankan `supabase/push_keandalan.sql` di SQL Editor. Isinya fungsi `push_mark`: hasil kirim (berhasil / mati / gagal) dicatat dalam SATU panggilan, bukan satu query per langganan. Bila belum dijalankan, Edge Function tetap jalan dengan pembaruan massal per 200 id (ringkasan hasil `?sync=1` memuat `"mark":"rpc"` atau `"mark":"fallback"` supaya kelihatan yang mana).
 
 **5. Bangun ulang situs dan push**
 ```bash
@@ -71,4 +73,6 @@ git add -A && git commit -m "Notifikasi konser" && git push
 - Event dianggap baru dari kolom `events.published_at`, yang diisi otomatis saat event terbit (draf yang baru dipublikasikan juga terhitung baru).
 - Mematikan: tombol **Matikan** di Profil menghapus langganan di peramban dan di tabel. Akun dihapus = langganan ikut terhapus.
 - Jadwal: ubah `'0 3 * * *'` (UTC) di akhir `schema_push.sql` lalu jalankan ulang blok `cron.schedule`.
-- Bila peramban memutar kunci langganan sendiri, langganan lama mati dan dibuang; pengguna cukup menekan Aktifkan lagi di Profil.
+- **Pemulihan otomatis (Sesi 1):** `js/push-sync.js` dimuat di semua halaman. Bila pengguna login dan izin notifikasi masih diberikan, ia memeriksa langganan di peramban (paling sering tiap 6 jam; langsung bila service worker memberi tahu). Langganan hilang, alamat berganti, kunci VAPID situs berganti, atau barisnya hilang di server: dibuat/disimpan ulang lewat `push_save`, alamat lama dibuang lewat `push_remove`. Pilihan (kota, jangkauan, jenis) diingat di `localStorage` perangkat itu, per akun; pengguna lama diambil dari barisnya di server saat pertama kali halaman dibuka. Tidak pernah meminta izin baru dan tidak mengirim koordinat.
+- Service worker punya handler `pushsubscriptionchange`: membuat langganan ulang dengan kunci yang sama lalu memberi tahu halaman yang terbuka. Menyimpan ke server butuh sesi login, jadi dilakukan halaman; bila tidak ada halaman terbuka, dilakukan pada kunjungan berikutnya. Selama jeda itu digest harian ke alamat lama gagal (404/410) dan barisnya dibuang; langganan baru memulai dari saat disimpan, jadi event yang terbit di antaranya tidak ikut dikirim.
+- Mematikan di Profil juga menghapus pilihan yang diingat, supaya tidak dihidupkan lagi diam-diam. Pengguna yang mencabut izin di pengaturan peramban tidak disentuh.

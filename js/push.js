@@ -106,6 +106,7 @@ function mount(el,o){
           if(r.error)throw r.error;
           var was=st.phase==="on";
           st.saved={city:p.p_city,radius_km:p.p_radius,categories:p.p_categories,cities:p.p_cities};
+          if(window.IB_PushSync)IB_PushSync.remember({city:p.p_city,radius:p.p_radius,categories:p.p_categories},p.p_endpoint);
           st.phase="on";st.busy=false;render();
           toast(tr(was?"pf_push_saved":"pf_push_ok"));
         });
@@ -124,6 +125,7 @@ function mount(el,o){
         return ep?sb.rpc("push_remove",{p_endpoint:ep}):null;   /* gagal di sini tidak fatal: server membuang langganan mati sendiri */
       });
     }).catch(function(){}).then(function(){
+      if(window.IB_PushSync)IB_PushSync.forget();
       st.saved=null;st.phase="off";st.busy=false;render();toast(tr("pf_push_done"));
     });
   }

@@ -117,7 +117,58 @@
     };
   }
 
+  /* ---- Sinkron ulang langganan (dipakai js/push-sync.js) ---- */
+  var STORE_KEY = "gwm_push_v1";
+  var CHECK_GAP = 6 * 60 * 60 * 1000;      /* cek ke server paling sering tiap 6 jam */
+
+  /* Kunci langganan peramban (ArrayBuffer/Uint8Array) sama dengan kunci VAPID situs (Uint8Array)? */
+  function sameKey(cur, want){
+    if (!cur || !want) return false;
+    var a;
+    try { a = new Uint8Array(cur); } catch (e) { return false; }
+    if (a.length !== want.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== want[i]) return false;
+    return true;
+  }
+
+  /* Pilihan tersimpan di perangkat (JSON) -> {uid, endpoint, city, radius, categories, ts} atau null bila rusak. */
+  function parseStore(raw, geo){
+    var o;
+    try { o = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (e) { return null; }
+    if (!o || typeof o !== "object" || typeof o.uid !== "string" || !o.uid) return null;
+    var city = canonCity(o.city, geo);
+    if (!city) return null;
+    return {
+      uid: o.uid, endpoint: typeof o.endpoint === "string" ? o.endpoint : "",
+      city: city, radius: radius(o.radius), categories: categories(o.categories), ts: num(o.ts) ? o.ts : 0
+    };
+  }
+
+  function checkDue(lastTs, now){
+    return !num(lastTs) || !num(now) || now - lastTs >= CHECK_GAP || now < lastTs;
+  }
+
+  /* Putuskan apa yang perlu dilakukan agar langganan tetap hidup.
+     in: {uid, perm, prefs (hasil parseStore untuk uid ini, atau null), sub: {endpoint, keyOk} atau null, serverRow: true|false|null}
+     out: {act: "none" | "subscribe" | "resubscribe" | "save", removeOld: endpoint lama atau ""}
+     - Tanpa login, tanpa izin, atau tanpa pilihan tersimpan milik akun ini: tidak berbuat apa-apa (pengguna belum pernah mengaktifkan di akun ini).
+     - Langganan hilang (peramban membuangnya): buat baru. Kunci VAPID berganti: buang dan buat baru.
+     - Alamat langganan berubah dari yang tersimpan, atau barisnya hilang di server: simpan ulang.
+     - serverRow null = belum dicek/gagal dicek: jangan menebak. */
+  function plan(s){
+    s = s || {};
+    var none = { act: "none", removeOld: "" };
+    if (!s.uid || s.perm !== "granted" || !s.prefs || s.prefs.uid !== s.uid) return none;
+    var last = s.prefs.endpoint || "";
+    if (!s.sub) return { act: "subscribe", removeOld: last };
+    if (!s.sub.keyOk) return { act: "resubscribe", removeOld: s.sub.endpoint || last };
+    if (last && s.sub.endpoint !== last) return { act: "save", removeOld: last };
+    if (s.serverRow === false) return { act: "save", removeOld: "" };
+    return none;
+  }
+
   return {
+    STORE_KEY: STORE_KEY, CHECK_GAP: CHECK_GAP, sameKey: sameKey, parseStore: parseStore, checkDue: checkDue, plan: plan,
     RADII: RADII, DEFAULT_RADIUS: DEFAULT_RADIUS, CATS: CATS, DEFAULT_CATS: DEFAULT_CATS,
     km: km, canonCity: canonCity, radius: radius, categories: categories, nearby: nearby,
     support: support, keyBytes: keyBytes, subRow: subRow, payload: payload

@@ -9,16 +9,17 @@
    - Selain itu (Supabase API, cuaca, login, admin, POST) TIDAK disentuh.
    Siap-offline sejak kunjungan pertama: saat dipasang, "cangkang aplikasi" (halaman utama + CSS/JS-nya + data event) diunduh di belakang layar.
    Daftarnya dibuat tools/build.py (PRE di bawah), disimpan di CORE (tidak ikut dipangkas), dan dipakai sebagai salinan cadangan navigasi.
-   Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan. */
+   Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan.
+   pushsubscriptionchange: peramban mengganti langganan -> buat ulang di sini, lalu minta halaman yang terbuka menyimpannya (js/push-sync.js; service worker tak punya sesi login). */
 "use strict";
-var VER = "202611292306";
+var VER = "202611300434";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
 var KEEP = [CORE, PAGES, STATIC, DATA, CDN];
 var LIMIT = {}; LIMIT[PAGES] = 40; LIMIT[STATIC] = 160; LIMIT[DATA] = 16;
 var SCOPE = self.registration.scope;
 var OFFLINE_KEY = SCOPE + "__offline";
 var OFFLINE_SRC = ["offline", "offline.html"];
-var PRE = {"pages":["id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202611292306","css/adaptive.css?v=202611292306","css/naver.css?v=202611292306","css/dsk.css?v=202611292306","css/balance.css?v=202611292306","css/dsk-b.css?v=202611292306","css/polish.css?v=202611292306","css/portal-pro.css?v=202611292306","css/glass.css?v=202611292306","js/theme.js?v=202611292306","js/pwa.js?v=202611292306","js/adaptive.js?v=202611292306","css/ads.css?v=202611292306","css/teman.css?v=202611292306","js/i18n.js?v=202611292306","js/config.js?v=202611292306","js/word-filter.js?v=202611292306","js/next-core.js?v=202611292306","js/lineup-core.js?v=202611292306","js/events-src.js?v=202611292306","js/supa.js?v=202611292306","js/probation-core.js?v=202611292306","js/regions.js?v=202611292306","js/geo-core.js?v=202611292306","js/ads-core.js?v=202611292306","js/ads.js?v=202611292306","js/share.js?v=202611292306","js/safety-core.js?v=202611292306","js/ajakan.js?v=202611292306","js/empty-core.js?v=202611292306","js/since-core.js?v=202611292306","js/city-core.js?v=202611292306","js/teman.js?v=202611292306","js/forum-event.js?v=202611292306","js/now.js?v=202611292306","js/gwm-bot.js?v=202611292306","js/home.js?v=202611292306","js/app.js?v=202611292306","js/ipgeo-core.js?v=202611292306","js/ipgeo.js?v=202611292306","js/portal-core.js?v=202611292306","js/monetize-core.js?v=202611292306","js/blogtab-core.js?v=202611292306","js/gunung-data.js?v=202611292306","js/search-index.js?v=202611292306","js/search.js?v=202611292306","js/navauth.js?v=202611292306","js/naver.js?v=202611292306","js/portal-pro.js?v=202611292306","js/track.js?v=202611292306","js/tools.js?v=202611292306","css/panel.css?v=202611292306","js/bantuan.js?v=202611292306","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
+var PRE = {"pages":["id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202611300434","css/adaptive.css?v=202611300434","css/naver.css?v=202611300434","css/dsk.css?v=202611300434","css/balance.css?v=202611300434","css/dsk-b.css?v=202611300434","css/polish.css?v=202611300434","css/portal-pro.css?v=202611300434","css/glass.css?v=202611300434","js/theme.js?v=202611300434","js/pwa.js?v=202611300434","js/adaptive.js?v=202611300434","css/ads.css?v=202611300434","css/teman.css?v=202611300434","js/i18n.js?v=202611300434","js/config.js?v=202611300434","js/word-filter.js?v=202611300434","js/next-core.js?v=202611300434","js/lineup-core.js?v=202611300434","js/events-src.js?v=202611300434","js/supa.js?v=202611300434","js/probation-core.js?v=202611300434","js/regions.js?v=202611300434","js/geo-core.js?v=202611300434","js/ads-core.js?v=202611300434","js/ads.js?v=202611300434","js/share.js?v=202611300434","js/safety-core.js?v=202611300434","js/ajakan.js?v=202611300434","js/empty-core.js?v=202611300434","js/since-core.js?v=202611300434","js/city-core.js?v=202611300434","js/teman.js?v=202611300434","js/forum-event.js?v=202611300434","js/now.js?v=202611300434","js/gwm-bot.js?v=202611300434","js/home.js?v=202611300434","js/app.js?v=202611300434","js/ipgeo-core.js?v=202611300434","js/ipgeo.js?v=202611300434","js/portal-core.js?v=202611300434","js/monetize-core.js?v=202611300434","js/blogtab-core.js?v=202611300434","js/gunung-data.js?v=202611300434","js/search-index.js?v=202611300434","js/search.js?v=202611300434","js/navauth.js?v=202611300434","js/naver.js?v=202611300434","js/portal-pro.js?v=202611300434","js/track.js?v=202611300434","js/push-core.js?v=202611300434","js/push-sync.js?v=202611300434","js/tools.js?v=202611300434","css/panel.css?v=202611300434","js/bantuan.js?v=202611300434","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
 var LIB = /^https:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/@supabase\/supabase-js@\d+\.\d+\.\d+\//;
 var SKIP = /\/(?:admin|login)(?:\.html)?\/?$/;
 var ASSET = /\.(?:css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?)$/i;
@@ -183,6 +184,18 @@ self.addEventListener("push", function (ev) {
     data: { url: safeTarget(d.url) }
   };
   ev.waitUntil(self.registration.showNotification(typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME", opts));
+});
+self.addEventListener("pushsubscriptionchange", function (ev) {
+  // Langganan diganti/dibuang peramban. Buat ulang dengan kunci yang sama (bila peramban tak melakukannya sendiri), lalu beri tahu halaman terbuka.
+  // Menyimpan ke server dilakukan push-sync.js di halaman (butuh sesi login); bila tak ada halaman terbuka, dilakukan pada kunjungan berikutnya.
+  ev.waitUntil((function () {
+    var old = ev.oldSubscription, key = old && old.options && old.options.applicationServerKey;
+    var fresh = ev.newSubscription ? Promise.resolve(ev.newSubscription)
+      : (key ? self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }).catch(function () { return null; }) : Promise.resolve(null));
+    return fresh.then(function () { return self.clients.matchAll({ type: "window", includeUncontrolled: true }); })
+      .then(function (list) { list.forEach(function (c) { try { c.postMessage({ type: "gwm-push-changed" }); } catch (e) {} }); })
+      .catch(function () {});
+  })());
 });
 self.addEventListener("notificationclick", function (ev) {
   ev.notification.close();

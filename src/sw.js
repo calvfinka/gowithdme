@@ -9,7 +9,8 @@
    - Selain itu (Supabase API, cuaca, login, admin, POST) TIDAK disentuh.
    Siap-offline sejak kunjungan pertama: saat dipasang, "cangkang aplikasi" (halaman utama + CSS/JS-nya + data event) diunduh di belakang layar.
    Daftarnya dibuat tools/build.py (PRE di bawah), disimpan di CORE (tidak ikut dipangkas), dan dipakai sebagai salinan cadangan navigasi.
-   Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan. */
+   Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan.
+   pushsubscriptionchange: peramban mengganti langganan -> buat ulang di sini, lalu minta halaman yang terbuka menyimpannya (js/push-sync.js; service worker tak punya sesi login). */
 "use strict";
 var VER = "__VER__";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
@@ -183,6 +184,18 @@ self.addEventListener("push", function (ev) {
     data: { url: safeTarget(d.url) }
   };
   ev.waitUntil(self.registration.showNotification(typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME", opts));
+});
+self.addEventListener("pushsubscriptionchange", function (ev) {
+  // Langganan diganti/dibuang peramban. Buat ulang dengan kunci yang sama (bila peramban tak melakukannya sendiri), lalu beri tahu halaman terbuka.
+  // Menyimpan ke server dilakukan push-sync.js di halaman (butuh sesi login); bila tak ada halaman terbuka, dilakukan pada kunjungan berikutnya.
+  ev.waitUntil((function () {
+    var old = ev.oldSubscription, key = old && old.options && old.options.applicationServerKey;
+    var fresh = ev.newSubscription ? Promise.resolve(ev.newSubscription)
+      : (key ? self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }).catch(function () { return null; }) : Promise.resolve(null));
+    return fresh.then(function () { return self.clients.matchAll({ type: "window", includeUncontrolled: true }); })
+      .then(function (list) { list.forEach(function (c) { try { c.postMessage({ type: "gwm-push-changed" }); } catch (e) {} }); })
+      .catch(function () {});
+  })());
 });
 self.addEventListener("notificationclick", function (ev) {
   ev.notification.close();
