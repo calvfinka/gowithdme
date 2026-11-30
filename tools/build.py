@@ -105,7 +105,8 @@ for l in LANGS:
         assert "{{" not in h,(l,p)
         need=[x for x in ("i18n","config","word-filter","portal-core","monetize-core","next-core","lineup-core","events-src","regions","geo-core","blogtab-core","gunung-data","search-index","search","navauth","naver","portal-pro","track","push-core","push-sync") if f"../js/{x}.js" not in h]
         h=h.replace("</body>","".join(f'<script src="../js/{x}.js"></script>' for x in need)+"\n</body>",1)
-        h=re.sub(r'(\.\./(?:js|css)/[\w.-]+\.(?:js|css))"',r'\1?v='+VER+'"',h)
+        h=h.replace("</body>",'<script src="../js/pwa-ui/shell.js"></script>\n</body>',1)  # tampilan aplikasi (PWA)
+        h=re.sub(r'(\.\./(?:js|css)/(?:pwa-ui/)?[\w.-]+\.(?:js|css))"',r'\1?v='+VER+'"',h)
         open(f"{ROOT}/{l}/{p}.html","w",encoding="utf-8").write(h)
 # ---- pengalih di root (tautan lama /event, /gunung, /login tetap jalan) ----
 # Pengalih memakai JavaScript, padahal perayap pratinjau (WhatsApp, Telegram, X, Facebook) dan sebagian bot TIDAK menjalankan JS.

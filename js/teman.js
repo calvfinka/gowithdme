@@ -232,6 +232,8 @@ function init(){
   if(!$("tmList"))return;
   if(!sb){var m=$("msg");if(m){m.textContent=tr("aj_off");m.hidden=false}return}
   bind();
-  Promise.all([session(),load()]).then(function(){var cs=$("tmCity");if(cs&&cs.value!==st.city)cs.value=st.city;draw()})}
+  Promise.all([session(),load()]).then(function(){var cs=$("tmCity");if(cs&&cs.value!==st.city)cs.value=st.city;draw();
+    /* teman?new=1: dari tombol "Buat Plan" di aplikasi */
+    if(QS.get("new")==="1"&&!st.nosql)openForm()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

@@ -140,5 +140,12 @@ function setupBadge(){
   sb.auth.onAuthStateChange(function(){window.IB_AjakanBadge()});window.IB_AjakanBadge()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupBadge);else setupBadge();
 
-window.IB_Ajakan={mount:mount,mine:mine};
+/* Gabung satu ajakan dari luar halaman rincian (Home aplikasi): alur sama dengan tombol "Gabung" di atas. */
+function join(inv,me,after){
+  if(!me){needLogin();return Promise.resolve()}
+  return gate().then(function(go){if(!go)return;return ask({title:tr("aj_msg_h"),input:{ph:tr("aj_msg_ph"),max:200},ok:tr("aj_send")}).then(function(v){if(v===null)return;
+    if(window.IB_WordFilter&&v){var wf=IB_WordFilter.enforce(v,{userId:me.id,userLabel:(me.user_metadata&&me.user_metadata.full_name||me.email)||"Anggota",context:"invitation_join"});if(!wf.ok)return toast(wf.message)}
+    return run(sb.rpc("request_join",{p_inv:inv,p_msg:v}),tr("aj_sent"),function(){refresh();if(after)after()})})})}
+
+window.IB_Ajakan={mount:mount,mine:mine,join:join};
 })();
