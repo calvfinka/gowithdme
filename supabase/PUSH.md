@@ -76,3 +76,22 @@ git add -A && git commit -m "Notifikasi konser" && git push
 - **Pemulihan otomatis (Sesi 1):** `js/push-sync.js` dimuat di semua halaman. Bila pengguna login dan izin notifikasi masih diberikan, ia memeriksa langganan di peramban (paling sering tiap 6 jam; langsung bila service worker memberi tahu). Langganan hilang, alamat berganti, kunci VAPID situs berganti, atau barisnya hilang di server: dibuat/disimpan ulang lewat `push_save`, alamat lama dibuang lewat `push_remove`. Pilihan (kota, jangkauan, jenis) diingat di `localStorage` perangkat itu, per akun; pengguna lama diambil dari barisnya di server saat pertama kali halaman dibuka. Tidak pernah meminta izin baru dan tidak mengirim koordinat.
 - Service worker punya handler `pushsubscriptionchange`: membuat langganan ulang dengan kunci yang sama lalu memberi tahu halaman yang terbuka. Menyimpan ke server butuh sesi login, jadi dilakukan halaman; bila tidak ada halaman terbuka, dilakukan pada kunjungan berikutnya. Selama jeda itu digest harian ke alamat lama gagal (404/410) dan barisnya dibuang; langganan baru memulai dari saat disimpan, jadi event yang terbit di antaranya tidak ikut dikirim.
 - Mematikan di Profil juga menghapus pilihan yang diingat, supaya tidak dihidupkan lagi diam-diam. Pengguna yang mencabut izin di pengaturan peramban tidak disentuh.
+
+## Pengukuran (Sesi 2)
+
+Supaya kelihatan berapa notifikasi yang sampai dan berapa yang diketuk. Tidak menyimpan isi notifikasi, alamat perangkat, atau lokasi.
+
+**Pasang (urutan penting):**
+1. Situs utama, Supabase > SQL Editor: jalankan `supabase/push_pengukuran.sql` (tabel `push_log`, `push_tap_seen`, fungsi `push_log_add`, `push_track_tap`).
+2. Repo admin, SQL Editor: jalankan `supabase/admin_push_stats.sql`.
+3. Deploy ulang Edge Function: `supabase functions deploy push-digest --no-verify-jwt`.
+4. Push kode situs utama dan admin ke GitHub seperti biasa.
+
+**Cara kerja:**
+- Setiap putaran kirim terjadwal menulis satu baris ringkasan ke `push_log` (dituju, terkirim, mati, gagal). Bila SQL belum dipasang, pengiriman tetap jalan; hasil `?sync=1` memuat `"logged":false`.
+- Alamat tujuan notifikasi sekarang berakhiran `?src=push`. Saat pengguna login membuka situs lewat ketukan itu, `js/push-sync.js` memanggil `push_track_tap` lalu menghapus penanda dari alamat. Server menyimpan satu baris per pengguna per hari, jadi angkanya tidak bisa digelembungkan dengan memuat ulang.
+- Tes dari Panel Admin tidak memakai `?src=push`, jadi tidak ikut dihitung.
+- Panel Admin > Notifikasi menampilkan kartu "Pengukuran 14 hari": terkirim, diketuk, rasio ketuk, gagal/mati, dan rincian per hari (WIB).
+
+**Cara membaca:** rasio ketuk adalah perkiraan. Ketukan dari pengguna yang tidak sedang login tidak terhitung, satu pengguna dengan dua perangkat dihitung satu ketukan, dan ketukan sehari setelah kiriman masuk ke hari ketuknya. Gunakan untuk melihat tren naik atau turun, bukan angka pasti. Data lebih dari 180 hari dibuang otomatis.
+

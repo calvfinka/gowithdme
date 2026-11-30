@@ -42,3 +42,14 @@ export async function mark(db, { ok = [], dead = [], failed = [], startedAt, max
   }
   return { via: "fallback", reason: error.message };
 }
+
+// Catat ringkasan satu putaran ke push_log (supabase/push_pengukuran.sql). Pengukuran tidak boleh menggagalkan pengiriman:
+// bila SQL-nya belum dipasang atau error, kembalikan {logged:false} tanpa melempar.
+export async function logRun(db, { due = 0, sent = 0, dead = 0, failed = 0, via = "" } = {}) {
+  try {
+    const { error } = await db.rpc("push_log_add", { p_due: due, p_sent: sent, p_dead: dead, p_failed: failed, p_via: String(via || "") });
+    return error ? { logged: false, reason: error.message } : { logged: true };
+  } catch (e) {
+    return { logged: false, reason: String(e && e.message || e) };
+  }
+}

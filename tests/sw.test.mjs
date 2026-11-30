@@ -310,6 +310,13 @@ test("klik notifikasi: pakai tab situs yang sudah terbuka", async () => {
   assert.deepEqual(e.state.opened, []);
 });
 
+test("klik notifikasi: penanda ?src=push terbawa ke tujuan (dipakai untuk menghitung ketukan)", async () => {
+  const e = setup(() => mk("x")); const waits = [];
+  e.handlers.notificationclick({ notification: { close() {}, data: { url: O + "/id/e/abc?src=push" } }, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.deepEqual(e.state.opened, [O + "/id/e/abc?src=push"]);
+});
+
 const KEYB = new Uint8Array([4, 1, 2, 3]).buffer;
 const win = (log) => ({ url: O + "/id/", postMessage: (m) => log.push(m) });
 test("pushsubscriptionchange: buat ulang dengan kunci lama, lalu beri tahu halaman terbuka", async () => {

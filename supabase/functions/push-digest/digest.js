@@ -7,6 +7,9 @@ const MON = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 };
 
+// penanda sumber: halaman menghitung ketukan notifikasi dari sini (js/push-sync.js), lalu menghapusnya dari alamat
+export const SRC = "?src=push";
+
 const cut = (s, n) => {
   s = String(s ?? "").replace(/\s+/g, " ").trim();
   return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
@@ -42,7 +45,7 @@ export function buildPayload({ lang, city, events, site }) {
     const out = {
       title: titleOf(l, e),
       body: meta,
-      url: `/${l}/e/${encodeURIComponent(e.slug)}`,
+      url: `/${l}/e/${encodeURIComponent(e.slug)}${SRC}`,
       tag: "gwm-digest",
     };
     const image = posterUrl(e.poster, site);
@@ -56,5 +59,5 @@ export function buildPayload({ lang, city, events, site }) {
   const shown = list.slice(0, 3).map((e) => titleOf(l, e));
   const more = n - shown.length;
   const body = shown.join(" · ") + (more > 0 ? (l === "en" ? ` +${more} more` : ` +${more} lainnya`) : "");
-  return { title: cut(title, 90), body: cut(body, 230), url: `/${l}/event`, tag: "gwm-digest" };
+  return { title: cut(title, 90), body: cut(body, 230), url: `/${l}/event${SRC}`, tag: "gwm-digest" };
 }

@@ -16,7 +16,7 @@
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildPayload } from "./digest.js";
-import { mark } from "./mark.js";
+import { mark, logRun } from "./mark.js";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -74,7 +74,9 @@ async function run(dry: boolean) {
   // satu panggilan push_mark (atau pembaruan massal bila SQL-nya belum dipasang), bukan satu query per langganan
   const m = await mark(db, { ok, dead, failed, startedAt, maxFails: MAX_FAILS });
   console.log("push-digest mark via", m.via);
-  return { due: due.length, sent: ok.length, dead: dead.length, failed: failed.length, mark: m.via };
+  // pengukuran (Sesi 2): satu baris ringkasan per putaran; gagal mencatat tidak mempengaruhi hasil kirim
+  const lg = await logRun(db, { due: due.length, sent: ok.length, dead: dead.length, failed: failed.length, via: m.via });
+  return { due: due.length, sent: ok.length, dead: dead.length, failed: failed.length, mark: m.via, logged: lg.logged };
 }
 
 

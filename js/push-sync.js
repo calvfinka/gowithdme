@@ -103,10 +103,28 @@ function apply(d,x,sub,prefs,key,uid,P,GEO,LANG){
   }).catch(function(){return false});
 }
 
-W.IB_PushSync={run:run,remember:remember,forget:forget};
+/* Pengukuran: pengguna tiba lewat ketukan notifikasi (alamat berisi ?src=push). Catat satu kali (server membatasi satu per pengguna per hari),
+   lalu hapus penanda dari alamat supaya tidak ikut tersalin/dibagikan. Tanpa login: hanya penandanya dibuang. Tidak pernah melempar galat. */
+function tap(){
+  var L=W.location,H=W.history;
+  if(!L||!/[?&]src=push(&|$)/.test(L.search||""))return Promise.resolve("no");
+  try{
+    if(H&&H.replaceState){
+      var q=L.search.replace(/([?&])src=push(&|$)/,function(m,a,b){return b?a:""});
+      H.replaceState(null,"",L.pathname+(q==="?"?"":q)+(L.hash||""));
+    }
+  }catch(e){}
+  if(!W.sb)return Promise.resolve("skip");
+  return userId().then(function(uid){
+    if(!uid)return "anon";
+    return W.sb.rpc("push_track_tap").then(function(r){return r&&r.error?"error":"ok"},function(){return "error"});
+  }).catch(function(){return "error"});
+}
+
+W.IB_PushSync={run:run,tap:tap,remember:remember,forget:forget};
 
 /* Jalan otomatis: sesaat setelah halaman siap (tidak mengganggu pemuatan), dan saat service worker memberi tahu langganan berubah. */
-function start(){after(3000).then(function(){return run()})}
+function start(){tap();after(3000).then(function(){return run()})}
 if(W.document&&W.document.readyState==="complete")start();
 else if(W.addEventListener)W.addEventListener("load",start);
 if(W.navigator&&W.navigator.serviceWorker&&W.navigator.serviceWorker.addEventListener){

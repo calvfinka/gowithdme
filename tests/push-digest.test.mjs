@@ -13,17 +13,17 @@ test("satu event: judul = judul event, tujuan = halaman event sesuai bahasa", ()
   const p = buildPayload({ lang: "id", city: "Bandung", events: [ev("Boomfest Bandung", "boomfest-bandung")] });
   assert.equal(p.title, "Boomfest Bandung");
   assert.equal(p.body, "Bandung · 12 Des");
-  assert.equal(p.url, "/id/e/boomfest-bandung");
+  assert.equal(p.url, "/id/e/boomfest-bandung?src=push");
   const en = buildPayload({ lang: "en", city: "Bandung", events: [ev("Konser A", "a", "Cimahi", "2026-12-12", "Concert A")] });
   assert.equal(en.title, "Concert A");
-  assert.equal(en.url, "/en/e/a");
+  assert.equal(en.url, "/en/e/a?src=push");
 });
 test("beberapa event: satu ringkasan, maksimal 3 judul + sisanya dihitung", () => {
   const evs = [1, 2, 3, 4, 5].map((i) => ev("Konser " + i, "k" + i));
   const p = buildPayload({ lang: "id", city: "Bandung", events: evs });
   assert.equal(p.title, "5 event baru di Bandung");
   assert.equal(p.body, "Konser 1 · Konser 2 · Konser 3 +2 lainnya");
-  assert.equal(p.url, "/id/event");
+  assert.equal(p.url, "/id/event?src=push");
 });
 test("event dari kota sekitar: judul menyebut 'dan sekitarnya' / 'and nearby'", () => {
   const evs = [ev("A", "a", "Bandung"), ev("B", "b", "Cimahi")];

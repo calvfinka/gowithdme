@@ -25,7 +25,7 @@ function world(o = {}) {
   const sb = {
     auth: { getSession: async () => ({ data: { session: o.uid ? { user: { id: o.uid } } : null } }) },
     from: () => ({ select: () => ({ eq: (_c, ep) => ({ maybeSingle: async () => { log.push(["select", ep]); return { data: o.row ?? null, error: o.selectError ? { message: "x" } : null }; } }) }) }),
-    rpc: async (name, args) => { log.push(["rpc", name, args]); return { error: name === "push_save" && o.pushSaveError ? { message: "boom" } : null }; },
+    rpc: async (name, args) => { log.push(["rpc", name, args]); return { error: (name === "push_save" && o.pushSaveError) || (name === "push_track_tap" && o.tapError) ? { message: "boom" } : null }; },
   };
   const handlers = {};
   const win = {
@@ -42,6 +42,8 @@ function world(o = {}) {
         } }),
       },
     },
+    location: { search: o.search ?? "", pathname: "/id/event", hash: o.hash ?? "" },
+    history: { replaceState: (_a, _b, u) => log.push(["replaceState", u]) },
     localStorage: { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, v), removeItem: (k) => ls.delete(k) },
     atob: globalThis.atob, Date, JSON, Promise, setTimeout: (f) => setTimeout(f, 0), addEventListener() {}, matchMedia: () => ({ matches: false }),
   };
@@ -151,4 +153,41 @@ test("galat tak terduga (select melempar) tidak keluar sebagai pengecualian", as
   w.win.sb.from = () => { throw new Error("kaboom"); };
   const r = await w.run();
   assert.equal(r.act, "error");
+});
+
+/* ---- pengukuran: ketukan notifikasi ---- */
+const tapped = (w) => w.log.filter((l) => l[0] === "rpc" && l[1] === "push_track_tap").length;
+const urlOf = (w) => (w.log.find((l) => l[0] === "replaceState") || [])[1];
+
+test("ketukan notifikasi (login): dicatat satu kali dan ?src=push dihapus dari alamat", async () => {
+  const w = world({ uid: "u1", search: "?src=push" });
+  assert.equal(await w.win.IB_PushSync.tap(), "ok");
+  assert.equal(tapped(w), 1);
+  assert.equal(urlOf(w), "/id/event");
+});
+test("ketukan notifikasi: parameter lain dan hash dipertahankan", async () => {
+  for (const [search, want] of [["?src=push&a=1", "/id/event?a=1"], ["?a=1&src=push", "/id/event?a=1"], ["?a=1&src=push&b=2", "/id/event?a=1&b=2"]]) {
+    const w = world({ uid: "u1", search, hash: "#x" });
+    await w.win.IB_PushSync.tap();
+    assert.equal(urlOf(w), want + "#x", search);
+  }
+});
+test("tanpa penanda src=push: tidak ada pencatatan dan alamat tidak diubah", async () => {
+  for (const search of ["", "?a=1", "?src=pushy", "?xsrc=push"]) {
+    const w = world({ uid: "u1", search });
+    assert.equal(await w.win.IB_PushSync.tap(), "no", search);
+    assert.equal(tapped(w), 0);
+    assert.equal(urlOf(w), undefined);
+  }
+});
+test("ketukan tanpa login: penanda dibuang, tidak memanggil server", async () => {
+  const w = world({ uid: "", search: "?src=push" });
+  assert.equal(await w.win.IB_PushSync.tap(), "anon");
+  assert.equal(tapped(w), 0);
+  assert.equal(urlOf(w), "/id/event");
+});
+test("ketukan: SQL belum dipasang / error -> tidak melempar, penanda tetap dibuang", async () => {
+  const w = world({ uid: "u1", search: "?src=push", tapError: true });
+  assert.equal(await w.win.IB_PushSync.tap(), "error");
+  assert.equal(urlOf(w), "/id/event");
 });

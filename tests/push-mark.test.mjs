@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mark, CHUNK } from "../supabase/functions/push-digest/mark.js";
+import { mark, logRun, CHUNK } from "../supabase/functions/push-digest/mark.js";
 
 /* Klien Supabase palsu: mencatat setiap panggilan. rpc: hasil yang diatur; tabel: baris fail_count. */
 function fake({ rpc = { data: { ok: 1 }, error: null }, rows = {} } = {}) {
@@ -56,4 +56,21 @@ test("cadangan: yang mati dihapus; gagal dinaikkan, dan dibuang saat mencapai ba
   assert.equal(upd.length, 2);                                   // dikelompokkan per nilai baru, bukan per langganan
   assert.deepEqual(upd.find((l) => l[2].fail_count === 1)[3], [10]);
   assert.deepEqual(upd.find((l) => l[2].fail_count === 2)[3], [11, 13]);
+});
+
+test("logRun: satu panggilan push_log_add dengan angka putaran", async () => {
+  const { db, log } = fake({ rpc: { data: null, error: null } });
+  const r = await logRun(db, { due: 5, sent: 3, dead: 1, failed: 1, via: "rpc" });
+  assert.deepEqual(r, { logged: true });
+  assert.deepEqual(log, [["rpc", "push_log_add", { p_due: 5, p_sent: 3, p_dead: 1, p_failed: 1, p_via: "rpc" }]]);
+});
+test("logRun: SQL belum dipasang (error) -> tidak melempar, logged false", async () => {
+  const { db } = fake({ rpc: { data: null, error: { message: "Could not find the function push_log_add" } } });
+  const r = await logRun(db, { due: 1, sent: 1 });
+  assert.equal(r.logged, false);
+  assert.match(r.reason, /push_log_add/);
+});
+test("logRun: klien melempar -> tetap tidak melempar", async () => {
+  const db = { rpc: async () => { throw new Error("jaringan putus"); } };
+  assert.deepEqual(await logRun(db, {}), { logged: false, reason: "jaringan putus" });
 });
