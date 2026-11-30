@@ -156,5 +156,8 @@ addEventListener("beforeinstallprompt",function(){ib.hidden=false});if(mm&&!mm.h
 /* poster gagal dimuat: buang gambarnya, jangan tampilkan ikon rusak */
 box.addEventListener("error",function(e){var im=e.target;if(im.tagName!=="IMG")return;
   if(im.parentNode.classList.contains("pw-row"))im.replaceWith(d.createElement("i"));else im.remove()},true);
+/* nomor build diambil otomatis dari ?v= skrip ini */
+var ver=(/[?&]v=(\d+)/.exec(d.currentScript&&d.currentScript.src||"")||[])[1];
+if(ver)box.insertAdjacentHTML("beforeend",'<p class="pw-note pw-ver" style="margin-top:16px;text-align:center">Build '+ver+'</p>');
 load();
 })();
