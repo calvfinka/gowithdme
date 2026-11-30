@@ -8,7 +8,7 @@
 // Setelan: Verify JWT = OFF (fungsi memeriksa rahasianya sendiri): `supabase functions deploy push-digest --no-verify-jwt`.
 //
 // MODE TES (dari panel admin): POST {"test":true} + header Authorization: Bearer <token login Pemilik>.
-//   Hanya Pemilik (admin_push_is_owner), dan HANYA dikirim ke langganan milik akun itu sendiri. Tidak mengubah last_sent_at dan tidak menyentuh pengguna lain.
+//   Hanya Pemilik atau staf berizin push.test (admin_push_can), dan HANYA dikirim ke langganan milik akun itu sendiri. Tidak mengubah last_sent_at dan tidak menyentuh pengguna lain.
 //
 // POST body (opsional): {"dry": true} -> hanya hitung siapa yang akan dikabari, tanpa mengirim.
 // Query ?sync=1 -> tunggu sampai selesai dan balas ringkasan (untuk uji manual); tanpa itu langsung dibalas 202 dan kerja berlanjut.
@@ -86,12 +86,12 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-// Tes kirim ke perangkat milik pemanggil saja (Pemilik). Tidak memakai push_digest_due dan tidak mengubah last_sent_at.
+// Tes kirim ke perangkat milik pemanggil saja (Pemilik / staf berizin push.test). Tidak memakai push_digest_due dan tidak mengubah last_sent_at.
 async function runTest(token: string) {
   const { data: u, error: ue } = await db.auth.getUser(token);
   if (ue || !u?.user) return { status: 401, body: { error: "login tidak valid" } };
-  const { data: owner } = await db.rpc("admin_push_is_owner", { p_uid: u.user.id });
-  if (owner !== true) return { status: 403, body: { error: "hanya pemilik" } };
+  const { data: allowed } = await db.rpc("admin_push_can", { p_uid: u.user.id, p_perm: "push.test" });
+  if (allowed !== true) return { status: 403, body: { error: "tidak punya izin push.test" } };
 
   const { data: subs, error } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth").eq("user_id", u.user.id);
   if (error) return { status: 500, body: { error: error.message } };
