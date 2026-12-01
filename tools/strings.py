@@ -1039,6 +1039,7 @@ S.update(_TPL); J.update(_TPL)
 # ---- Footer mini (kunci ft_* terpisah supaya menu samping tidak ikut berubah) ----
 _FOOT = {"f_docs": ("Docs", "Docs"), "f_sitemap": ("Sitemap", "Sitemap"),
 "ft_terms": ("Syarat", "Terms &amp; Conditions"), "ft_privacy": ("Privasi", "Privacy Policy")}
+_FOOT["f_by"]=("Dibuat oleh","Made by")
 S.update(_FOOT)
 
 # ---- Daftar ajakan kosong: selalu ada jalan berikutnya (js/empty-core.js + js/teman.js) ----
