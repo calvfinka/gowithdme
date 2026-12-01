@@ -109,3 +109,18 @@ html.gwm-app .pf-row-cta{flex:none}
 /* koreksi saat Chrome memaksa mode Situs desktop: layout dikembalikan ke lebar layar */
 html.gwm-app.gwm-zoomed{zoom:var(--pw-z,1)}
 html.gwm-app.gwm-zoomed body{min-height:calc(100dvh / var(--pw-z,1))}
+
+/* Pengaturan akun: di aplikasi selalu pakai satu kolom (badan dibatasi 430px, tapi @media membaca lebar layar). */
+html.gwm-app .acct-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+html.gwm-app .acct-side{display:contents;position:static}
+html.gwm-app .acct-id{order:1}
+html.gwm-app .acct-nav{order:2;position:sticky;top:calc(var(--pw-top) + 6px);flex-direction:row;overflow-x:auto;padding:6px;gap:6px;background:color-mix(in srgb,var(--pw-bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 18px -12px rgba(0,0,0,.28)}
+html.gwm-app .acct-nav button{height:40px;width:auto;padding:0 14px}
+html.gwm-app .acct-main{order:3}
+html.gwm-app .acct-links{order:4}
+html.gwm-app .acct-sec{padding:20px 18px;scroll-margin-top:calc(var(--pw-top) + 70px)}
+html.gwm-app .acct .g2,html.gwm-app .acct-loc{grid-template-columns:1fr}
+html.gwm-app .acct-loc .btn{grid-column:1;grid-row:auto;justify-self:start}
+html.gwm-app .acct-bar{bottom:calc(var(--pw-bot) + 10px);padding:8px 8px 8px 12px;border-radius:14px}
+html.gwm-app .acct-bar .btn{padding:0 16px}
+html.gwm-app .acct-stat{font-size:12px}
