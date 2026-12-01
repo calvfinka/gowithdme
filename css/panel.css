@@ -634,3 +634,20 @@ body:has(.acct-bar) .totop{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .pf-push-state.warn{background:var(--side);border-color:var(--line)}
 .pf-push-note{font-size:12px}
 .pf-push button:disabled{opacity:.6;cursor:progress}
+
+/* Ganti foto/header (profil sendiri). Gambar header menutupi seni bawaan; tombol kamera kecil di pojok. */
+.pf-cover.has-img{background-size:cover;background-position:center}
+.pf-cover.has-img .pf-cover-art{display:none}
+.pf-media-btn{position:absolute;z-index:2;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.pf-media-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-media-btn:hover,.pf-media-btn:focus-visible{background:rgba(0,0,0,.78)}
+.pf-cover-edit{right:12px;bottom:12px}
+.pf-av-edit{right:-2px;bottom:-2px;width:30px;height:30px;border:2px solid var(--bg)}
+.pfm-dlg{width:min(420px,calc(94*var(--vw)));padding:18px;border-radius:16px}
+.pfm-dlg h3{margin:0 0 6px;font-size:18px}
+.pfm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pfm-acts .btn{flex:1 1 120px;justify-content:center}
+.pfm-hint{margin:0 0 10px;color:var(--mute);font-size:13.5px}
+.pfm-stage{position:relative;width:100%;max-width:380px;margin:0 auto;border-radius:12px;overflow:hidden;touch-action:none;background:#ddd;cursor:grab;outline:none}
+.pfm-stage.round{border-radius:50%;max-width:260px}
+.pfm-stage canvas{display:block;width:100%;height:100%}
+.pfm-zoom{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mute)}.pfm-zoom input{flex:1}

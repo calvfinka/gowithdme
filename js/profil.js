@@ -192,17 +192,26 @@ function updateMainSections(){
   });
 }
 
+/* Tombol kamera untuk ganti foto/header (hanya profil sendiri). Perilakunya ada di profil-media.js: di aplikasi terpasang membuka pemilih, di browser menampilkan petunjuk. */
+var PM=window.IB_ProfilMediaCore,PLANG=(document.documentElement.lang||"id").slice(0,2);
+function mediaBtn(kind,has){
+  var lbl=PM?PM.t(PLANG,kind==="cover"?"cover_edit":"av_edit"):"";
+  return'<button class="pf-media-btn pf-'+(kind==="cover"?"cover":"av")+'-edit" type="button" data-media="'+kind+'" data-has="'+(has?1:0)+'" aria-label="'+esc(lbl)+'" title="'+esc(lbl)+'">'
+   +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.6l1.2-1.6A1 1 0 0 1 9.6 4h4.8a1 1 0 0 1 .8.4L16.4 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg></button>';
+}
+window.addEventListener("pf-media",function(e){if(state.d&&state.d.mine&&e.detail){for(var k in e.detail)state.d[k]=e.detail[k];draw()}});
+
 function draw(){
   var d=state.d,V=state.visitors,logOn=state.logOn,unread=state.unread;
   var st=d.stats||{},uid=shortId(d.id),joinedStr=new Intl.DateTimeFormat(LOC,{month:"long",year:"numeric"}).format(new Date(d.joined||Date.now()));
   var inboxLabel=esc(tr("pf_inbox"))+(unread>0?' <span class="pf-mbadge" aria-label="'+esc(tr("pf_msg_unread",{n:unread}))+'">'+(unread>99?"99+":unread)+'</span>':"");
   var h='<article class="card pf-hero-card">';
-  h+='<div class="pf-cover" aria-hidden="true"><svg class="pf-cover-art" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#ridge"/></svg>';
-  if(d.mine)h+='<span class="pf-cover-tag">'+esc(tr("pf_you"))+'</span>';
+  h+='<div class="pf-cover'+(d.cover_url?' has-img':'')+'"'+(d.cover_url?' style="background-image:url(\''+esc(d.cover_url).replace(/\'/g,"%27")+'\')"':'')+'><svg class="pf-cover-art" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#ridge"/></svg>';
+  if(d.mine)h+='<span class="pf-cover-tag">'+esc(tr("pf_you"))+'</span>'+mediaBtn("cover",!!d.cover_url);
   h+='</div>';
   h+='<div class="pf-head-wrap">';
   h+='<div class="pf-top-row">';
-  h+='<div class="pf-av-ring">'+avatar(d,"pavb pf-av")+(d.verified?'<span class="pf-vdot" title="'+esc(tr("pf_b_verified"))+'">✓</span>':"")+'</div>';
+  h+='<div class="pf-av-ring">'+avatar(d,"pavb pf-av")+(d.mine?mediaBtn("avatar",!!d.avatar_url):"")+(d.verified?'<span class="pf-vdot" title="'+esc(tr("pf_b_verified"))+'">✓</span>':"")+'</div>';
   h+='<div class="pf-actions">';
   if(d.mine){
     h+='<a class="btn pri sm" href="login?next=profil">'+esc(tr("pf_edit"))+'</a>';

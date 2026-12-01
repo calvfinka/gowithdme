@@ -7,6 +7,8 @@
 --  * Setiap pengguna bisa mematikan pencatatan kunjungannya sendiri; riwayat kunjungannya di profil orang lain ikut dihapus.
 --  * Tidak ada jam terakhir online, lokasi, atau jumlah kunjungan per orang.
 
+alter table profiles add column if not exists cover_url text;  -- header profil (lihat patch_foto_header.sql)
+
 -- Data tambahan profil. Dibaca pemiliknya langsung; pihak lain hanya lewat profile_view (menghormati pengaturan privasi).
 create table if not exists profile_extra(
   user_id uuid primary key references profiles(id) on delete cascade,
@@ -72,7 +74,7 @@ begin
     end if;
     if random()<0.02 then delete from profile_visits where visited_at<now()-interval '90 days'; end if;
   end if;
-  res:=jsonb_build_object('id',pr.id,'nickname',pr.nickname,'avatar_url',pr.avatar_url,'verified',coalesce(pr.verified,false),'role',pr.role,'joined',pr.created_at,'mine',mine,'is_public',pub);
+  res:=jsonb_build_object('id',pr.id,'nickname',pr.nickname,'avatar_url',pr.avatar_url,'cover_url',pr.cover_url,'verified',coalesce(pr.verified,false),'role',pr.role,'joined',pr.created_at,'mine',mine,'is_public',pub);
   if mine or pub then
     res:=res||jsonb_build_object(
       'city',(select c.name from cities c where c.id=pr.city_id),'bio',ex.bio,'interests',to_jsonb(coalesce(ex.interests,'{}'::text[])),'level',ex.hike_level,
