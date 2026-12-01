@@ -107,7 +107,7 @@
     if(qs)qs.addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(b)window.GWM_PERF.set(b.getAttribute("data-q"))});
     // warna bilah browser mengikuti tema
     var meta=d.querySelector('meta[name="theme-color"]');
-    function theme(){if(!meta)return;var c=getComputedStyle(r).getPropertyValue("--bg").trim();if(c)meta.setAttribute("content",c)}
+    function theme(){if(!meta)return;var c=getComputedStyle(r).getPropertyValue(r.classList.contains("gwm-app")?"--pw-bg":"--bg").trim();if(c)meta.setAttribute("content",c)}
     theme();try{new MutationObserver(theme).observe(r,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
     // kilau mengikuti kursor pada kartu event (hanya PC tingkat tinggi)
     var raf=0,ex=0,ey=0,et=null;

@@ -27,7 +27,17 @@ function filter(list,f,today,provOf){
     var na=f.city&&a.city===f.city?0:1,nb=f.city&&b.city===f.city?0:1;
     var sa=a.start&&a.start<today?today:a.start,sb=b.start&&b.start<today?today:b.start;
     return na-nb||String(sa||"9999").localeCompare(String(sb||"9999"))})}
+/* Harga singkat untuk lencana: "Mulai Dari Rp50.000-Rp100.000" -> "Dari Rp50rb", "Rp180.000" -> "Rp180rb", "Gratis" -> "Gratis". */
+function shortPrice(raw,en){var s=String(raw==null?"":raw).trim();if(!s)return"";
+  var nums=[],re=/Rp\.?\s*([\d.,]+)/gi,m;
+  while((m=re.exec(s))){var n=parseInt(m[1].replace(/[.,]/g,""),10);if(isFinite(n))nums.push(n)}
+  if(!nums.length)return/gratis|free/i.test(s)?(en?"Free":"Gratis"):s.length>18?s.slice(0,17)+"\u2026":s;
+  var lo=Math.min.apply(null,nums),hi=Math.max.apply(null,nums);
+  if(!hi)return en?"Free":"Gratis";
+  function f(n){if(n>=1e6){var j=Math.round(n/1e5)/10;return"Rp"+String(j).replace(".",en?".":",")+(en?"M":"jt")}
+    if(n>=1000)return"Rp"+Math.round(n/1000)+(en?"K":"rb");return"Rp"+n}
+  return lo===hi?f(lo):(en?"From ":"Dari ")+f(lo)}
 function slotsLeft(i){return i.status==="full"?0:Math.max(0,(+i.capacity||0)-(+i.filled||0))}
 function firstName(list){for(var i=0;i<list.length;i++){var n=String(list[i]||"").trim().split(/\s+/)[0];if(n)return n.slice(0,24)}return""}
-root.IB_PwaCore={firstName:firstName,filter:filter,inCat:inCat,inWhen:inWhen,isFree:isFree,isNear:isNear,slotsLeft:slotsLeft,plus:plus};
+root.IB_PwaCore={firstName:firstName,filter:filter,inCat:inCat,inWhen:inWhen,isFree:isFree,isNear:isNear,slotsLeft:slotsLeft,shortPrice:shortPrice,plus:plus};
 })(typeof window!=="undefined"?window:globalThis);

@@ -28,3 +28,13 @@ test("sapaan memakai nama depan dari data akun, kosong untuk tamu", () => {
   assert.equal(C.firstName([null, "", "Siti Rahma"]), "Siti");
   assert.equal(C.firstName([undefined, "  "]), "");
 });
+test("harga singkat untuk lencana event", () => {
+  assert.equal(C.shortPrice("Mulai Dari Rp50.000-Rp100.000"), "Dari Rp50rb");
+  assert.equal(C.shortPrice("Mulai Rp180.000"), "Rp180rb");
+  assert.equal(C.shortPrice("Rp1.500.000"), "Rp1,5jt");
+  assert.equal(C.shortPrice("Rp1.500.000", true), "Rp1.5M");
+  assert.equal(C.shortPrice("Gratis"), "Gratis");
+  assert.equal(C.shortPrice("Rp0"), "Gratis");
+  assert.equal(C.shortPrice(""), "");
+  assert.equal(C.shortPrice(null), "");
+});
