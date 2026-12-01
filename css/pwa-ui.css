@@ -176,3 +176,16 @@ html.gwm-app .pw-list span{flex:1;min-width:0}
 html.gwm-app .pw-list small{flex:none;font-size:12px;font-weight:500;color:var(--mute)}
 html.gwm-app .pw-list .pw-chev{flex:none;width:16px;height:16px;color:var(--mute)}
 html.gwm-app .pw-list .out{color:#C0392B}.pw-list .out i{background:rgba(192,57,43,.12);color:#C0392B}
+
+/* Pratinjau event di aplikasi: selalu satu kolom (bottom sheet). Aturan @media (min-width:900px) di balance.css membaca lebar layar,
+   padahal di aplikasi layar bisa terbaca >900px (mode "Situs desktop" / koreksi zoom viewport.js), sehingga poster dan info jadi dua kolom
+   dan kolom info terjepit. Selektor html.gwm-app lebih spesifik, jadi menang tanpa menyentuh tampilan di browser desktop. */
+html.gwm-app dialog{width:100%!important;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:calc(92*var(--vh));border-bottom:0}
+html.gwm-app dialog.shr,html.gwm-app dialog.aqd{width:calc(100% - 32px)!important;max-width:380px;margin:auto;border-radius:16px;border-bottom:1px solid var(--line);max-height:calc(88*var(--vh))}
+html.gwm-app dialog#dlg:has(#dBody>.dp){width:100%!important;max-height:calc(92*var(--vh))}
+html.gwm-app #dBody:has(>.dp){display:block}
+html.gwm-app #dBody:has(>.dp)>.dp{position:relative;top:auto;height:min(calc(46*var(--vh)),300px);border-radius:0}
+html.gwm-app #dBody:has(>.dp)>.dp.pf{height:clamp(210px,calc(48*var(--vh)),360px)}
+html.gwm-app #dBody:has(>.dp)>.db{padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+html.gwm-app #dBody:has(>.dp)>.db h2{font-size:21px}
+html.gwm-app .db .pact .btn{flex:1 1 140px;min-width:0}
