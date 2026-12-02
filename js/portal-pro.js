@@ -12,6 +12,7 @@
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   /* teks cadangan bila kamus (js/i18n.js) belum dibangun ulang: tr() mengembalikan kuncinya */
   function trf(k,id,en,p){var t=tr(k,p);if(t&&t!==k)return t;var x=L==="en"?en:id;return p&&p.n!=null?x.replace("{n}",p.n):x}
+  function cnt(n,idw,enOne,enMany){return n+" "+(L==="en"?(n===1?enOne:enMany):idw)}
   function pv(p){return window.IB_PROV?window.IB_PROV(p):p}
   function activeEvents(){return window.IB_Api?IB_Api.events().filter(IB_Api.isActive):[]}
 
@@ -561,11 +562,10 @@
       anchor.parentNode.insertBefore(box,anchor);
     }
     box.hidden=false;
-    var evW=trf("rail_ta_ev","event","events"),ctW=trf("rail_ta_city","kota","cities");
     box.innerHTML='<h3><span>'+esc(trf("rail_ta_h","Paling sering manggung","Most on stage"))+'</span></h3>'+
       '<p class="meta" style="margin:0 0 8px">'+esc(trf("rail_ta_p","Artis di line-up event aktif terbanyak.","Artists in the most active line-ups."))+'</p>'+
       '<ol class="ta-list">'+top.map(function(a,i){
-        return'<li><a href="event?artis='+encodeURIComponent(F.slug(a.label))+'"><span class="ta-n">'+(i+1)+'</span><b>'+esc(a.label)+'</b><small>'+a.events+' '+esc(evW)+' \u00b7 '+a.cities+' '+esc(ctW)+'</small></a></li>';
+        return'<li><a href="event?artis='+encodeURIComponent(F.slug(a.label))+'"><span class="ta-n">'+(i+1)+'</span><b>'+esc(a.label)+'</b><small>'+esc(cnt(a.events,"event","event","events"))+' \u00b7 '+esc(cnt(a.cities,"kota","city","cities"))+'</small></a></li>';
       }).join("")+'</ol>'+
       '<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat semua artis","See all artists"))+'</a>';
   }
@@ -599,7 +599,7 @@
         nearBox.hidden=false;
         var hint=isSet?"":' <button type="button" class="near-set" id="railNearSet">'+esc(trf("rail_near_set","lokasi belum diatur \u2013 atur","location not set \u2013 set it"))+'</button>';
         nearBox.innerHTML='<h4>'+esc(tr("rail_near_h",{c:ref}))+hint+'</h4><div class="near-chips">'+near.map(function(n){
-          var has=n.events>0,ev=has?n.events+" "+trf("rail_near_ev","event","events"):trf("rail_near_none","belum ada event","no events yet");
+          var has=n.events>0,ev=has?cnt(n.events,"event","event","events"):trf("rail_near_none","belum ada event","no events yet");
           return'<button type="button"'+(has?"":' class="none"')+' data-ncity="'+esc(n.city)+'">'+esc(n.city)+' <small>'+n.distanceKm+' km \u00b7 '+esc(ev)+'</small></button>';
         }).join("")+'</div>';
         var setBtn=$("railNearSet");if(setBtn)setBtn.onclick=function(){var o=$("railLocOpen");if(o)o.click()};
