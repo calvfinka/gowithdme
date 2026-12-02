@@ -67,3 +67,9 @@ html[data-theme="dark"] .au-warn b:first-child{color:#f5b416}
 .au-mail li{padding:11px 14px;border:1px solid var(--line);border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
 .au-mail small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
 @media(max-width:420px){.au-proj .au-btn{display:block;text-align:center}.au-btn2{margin:8px 0 0}}
+/* urutan Tentang: Apa itu di atas, pendiri di bawah */
+.au-top{padding:2px 0 0}
+.au-top h1{margin:0;font-size:clamp(1.9rem,6.5vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.au-top+.au-sec{margin-top:18px}
+.au-id h2{margin:0;font-size:clamp(1.5rem,5.5vw,2.1rem);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.about-pro .au-hero.au-founder{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
