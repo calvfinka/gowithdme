@@ -407,7 +407,7 @@ S.update({
 "home_chips_aria": ("Komunitas per kota", "Communities by city"),
 })
 J.update({
-"st_day1": ("{n} hari", "{n} day"),
+"st_day1": ("{n} hari", "{n} day"), "st_soft_inv": ("Buat ajakan", "Start an invite"), "st_soft_inv_p": ("belum ada ajakan terbuka", "no open invites yet"), "st_soft_int": ("Ajak teman", "Find company"), "st_soft_int_p": ("belum ada yang cari teman, jadi yang pertama", "no one is looking yet, be the first"),
 "home_allcities": ("Semua kota →", "All cities →"),
 })
 J.update({

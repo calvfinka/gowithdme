@@ -207,6 +207,13 @@ function chip(){var parts=[];if(state.q)parts.push(tr("sx_filter_chip",{q:state.
   fchip.hidden=!parts.length;if(!parts.length)return;
   fchip.innerHTML='<span>'+esc(parts.join(" · "))+'</span><button type="button" id="fchipX">'+esc(tr("sx_filter_clear"))+'</button>';
   $("fchipX").onclick=function(){state.q="";state.prov="";state.artist="";state.genre="";clearFilterUrl();render()}}
+function trs(k,id,en){var t=tr(k);return t&&t!==k?t:(document.documentElement.lang==="en"?en:id)}
+function softStat(c,on,h,p){var b=c.querySelector("b"),s=c.querySelector("span");if(!b||!s)return;
+  if(!c.dataset.lbl)c.dataset.lbl=s.textContent;
+  c.classList.toggle("soft",on);
+  if(on){b.textContent=h;s.textContent=p;c.setAttribute("role","link");c.tabIndex=0;
+    c.onclick=function(){location.href="event"};c.onkeydown=function(e){if(e.key==="Enter")location.href="event"}}
+  else{s.textContent=c.dataset.lbl;c.removeAttribute("role");c.removeAttribute("tabindex");c.onclick=null;c.onkeydown=null}}
 function render(){
   var l=list(),total=l.length,act=state.events.filter(isActive),pv=prov(state.city);
   if(MODE==="home")l=l.slice(0,state.limit);
@@ -217,9 +224,12 @@ function render(){
   /* Belum ada ajakan: jangan pamerkan angka 0, ganti dengan ajakan menjadi yang pertama */
   if($("sInv")!==DUM){var cI=$("sInv").parentNode,cT=$("sInt").parentNode,bx=cI.parentNode,cta=bx.querySelector(".stat.cta"),zero=!vInv&&!vInt;
     cI.hidden=cT.hidden=zero;
+    /* Satu sisi nol (mis. 5 ajakan tapi 0 orang cari teman): jangan pamerkan angka 0, ganti sel itu dengan ajakan kecil */
+    softStat(cI,!zero&&!vInv,trs("st_soft_inv","Buat ajakan","Start an invite"),trs("st_soft_inv_p","belum ada ajakan terbuka","no open invites yet"));
+    softStat(cT,!zero&&!vInt,trs("st_soft_int","Ajak teman","Find company"),trs("st_soft_int_p","belum ada yang cari teman, jadi yang pertama","no one is looking yet, be the first"));
     if(zero&&!cta){cta=document.createElement("a");cta.className="stat cta";cta.href="event";cta.innerHTML="<b></b><span></span>";bx.appendChild(cta)}
     if(cta){cta.hidden=!zero;cta.firstChild.textContent=tr("st_cta_h");cta.lastChild.textContent=tr("st_cta_p")}}
-  $("sNext").textContent=live.length?tr("st_now"):up.length?(function(n){return tr(n===1?"st_day1":"st_days",{n:n})})(Math.min.apply(null,up.map(function(e){return status(e).n}))):"-";
+  $("sNext").textContent=live.length?live.length:up.length?(function(n){return tr(n===1?"st_day1":"st_days",{n:n})})(Math.min.apply(null,up.map(function(e){return status(e).n}))):"-";
   var sLb=$("sNext").nextElementSibling;if(sLb)sLb.textContent=tr(live.length?"st_livenow":"st_until");
   nav();$("city").value=state.city;$("cnt").textContent=tr("found",{n:l.length});
   $("vGrid").setAttribute("aria-pressed",state.view==="grid");$("vList").setAttribute("aria-pressed",state.view==="list");
