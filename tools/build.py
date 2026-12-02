@@ -459,6 +459,14 @@ for l in LANGS:
     _f=f"{ROOT}/{l}/sitemap.html"; _h_=open(_f,encoding="utf-8").read()
     assert "<!--SM_EVENTS-->" in _h_
     open(_f,"w",encoding="utf-8").write(_h_.replace("<!--SM_EVENTS-->",sitemap_events(l),1))
+# ---- Tentang: tulisan terbaru dari blog (data/posts.json) ke penanda <!--AU_POSTS--> ----
+_AP=[]
+if os.path.exists(ROOT+"/data/posts.json"):
+    _AP=sorted([x for x in json.load(open(ROOT+"/data/posts.json",encoding="utf-8")) if x.get("slug") and x.get("category") and x.get("title")],key=lambda x:x.get("published_at") or "",reverse=True)[:3]
+for l in LANGS:
+    _f=f"{ROOT}/{l}/about.html"; _s=open(_f,encoding="utf-8").read(); assert "<!--AU_POSTS-->" in _s
+    _li="".join(f'<a class="au-post" href="https://blog.gowithdme.com/{esc(x["category"])}/{esc(x["slug"])}"><small>{esc(fdate(l,(x.get("published_at") or _NOW)[:10]))} · {esc(x["category"].replace("-"," ").title())}</small><b>{esc(x["title"])}</b></a>' for x in _AP)
+    open(_f,"w",encoding="utf-8").write(_s.replace("<!--AU_POSTS-->",_li,1))
 # ---- lapisan SEO (tools/seo.py): JSON-LD + meta robots + OG untuk halaman publik (NOINDEX tetap polos) ----
 # Dijalankan setelah EV dimuat, karena ItemList event mendatang butuh daftar event. Membaca file yang baru ditulis loop halaman di atas.
 SEO_EMAIL="halo@gowithdme.com"; SEO_SAME=["https://instagram.com/gowithdme"]
