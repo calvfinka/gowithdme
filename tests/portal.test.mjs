@@ -191,3 +191,41 @@ test('regions.js covers all 38 Indonesian provinces in IB_MACRO and 120+ cities 
   assert.ok(totalCities >= 120, `expected >= 120 cities, got ${totalCities}`);
 });
 
+
+test('estimatePromoCampaign memberi rentang, biaya per hari, dan CPM', () => {
+  const e = monetizeCore.estimatePromoCampaign({ tierId: 'city_spotlight', weeks: 2, city: 'Bandung' });
+  assert.ok(e.impressionsLow < e.estImpressions && e.estImpressions < e.impressionsHigh);
+  assert.ok(e.clicksLow < e.estClicks && e.estClicks < e.clicksHigh);
+  assert.equal(e.costPerDayIdr, Math.round(e.totalCostIdr / 14));
+  assert.ok(e.cpmIdr > 0);
+  const free = monetizeCore.estimatePromoCampaign({ tierId: 'free', weeks: 1, city: 'Bandung' });
+  assert.equal(free.cpmIdr, 0);
+  assert.equal(free.estCpcIdr, 0);
+});
+
+test('recommendPromoTier: anggaran kecil tetap gratis, lokal vs nasional, batas 12 minggu', () => {
+  const r = monetizeCore.recommendPromoTier;
+  assert.deepEqual(r(0, 'local'), { tierId: 'free', weeks: 1 });
+  assert.deepEqual(r(100000, 'national'), { tierId: 'free', weeks: 1 });
+  assert.deepEqual(r(500000, 'local'), { tierId: 'city_spotlight', weeks: 3 });
+  assert.deepEqual(r(500000, 'national'), { tierId: 'national_portal', weeks: 1 });
+  assert.equal(r(999999999, 'local').weeks, 12);
+  assert.equal(r('abc', 'local').tierId, 'free');
+});
+
+test('buildHousePitch memakai harga paket kota dan menandai kota', () => {
+  const p = monetizeCore.buildHousePitch('Bandung');
+  assert.equal(p.city, 'Bandung');
+  assert.equal(p.priceFromIdr, 149000);
+  assert.ok(p.impressionsHigh > p.impressionsLow && p.impressionsLow > 0);
+  assert.equal(monetizeCore.buildHousePitch('semua').city, '');
+});
+
+test('buildPromoMessage: catatan opsional dan penanda belum tercatat', () => {
+  const base = { code: 'GWM-X', org: ' Acme ', title: 'Konser', tierId: 'city_spotlight', weeks: 2, city: 'Bandung', totalCostIdr: 274160, wa: '62812345678' };
+  const a = monetizeCore.buildPromoMessage({ ...base, synced: true });
+  assert.ok(a.includes('Order Promosi GWM-X\n') && !a.includes('belum tercatat') && !a.includes('Catatan'));
+  assert.ok(a.includes('Brand/EO: Acme') && a.includes('Rp274.160'));
+  const b = monetizeCore.buildPromoMessage({ ...base, synced: false, note: 'https://x.id' });
+  assert.ok(b.includes('(belum tercatat di server)') && b.endsWith('Catatan: https://x.id'));
+});

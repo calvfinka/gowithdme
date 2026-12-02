@@ -469,12 +469,36 @@
         '<small>'+esc(meta.perks)+'</small>'+
       '</button>';
     }).join("");
+    if(!weeksSel.querySelector('option[value="12"]')){var o12=d.createElement("option");o12.value="12";o12.textContent="12";weeksSel.appendChild(o12)}
     var est=MC.estimatePromoCampaign({tierId:selTier,weeks:+weeksSel.value||1,city:citySel.value||"Bandung"});
+    var nl=tr("numloc"),rp=MC.formatRupiah,free=!est.totalCostIdr;
+    function rng(a,b){return a.toLocaleString(nl)+"\u2013"+b.toLocaleString(nl)}
+    var extra="";
+    if(!free){
+      extra='<ul class="est-more">'+
+        '<li><span>'+esc(trf("promo_cpc","Biaya per klik","Cost per click"))+'</span><b class="mono">\u2248 '+esc(rp(est.estCpcIdr))+'</b></li>'+
+        '<li><span>'+esc(trf("promo_perday","Biaya per hari","Cost per day"))+'</span><b class="mono">'+esc(rp(est.costPerDayIdr))+'</b></li>'+
+        '<li><span>'+esc(trf("promo_cpm","Per 1.000 tayangan","Per 1,000 impressions"))+'</span><b class="mono">'+esc(rp(est.cpmIdr))+'</b></li>'+
+      '</ul>';
+    }
+    var presets=[150000,500000,1000000,2000000].map(function(b){
+      return'<button type="button" class="bud-chip" data-budget="'+b+'">'+esc(rp(b))+'</button>';
+    }).join("");
+    var nat=selTier==="national_portal";
     estBox.innerHTML='<div class="est-grid">'+
-      '<div><span>'+esc(tr("promo_reach"))+'</span><b class="mono">'+est.estImpressions.toLocaleString(tr("numloc"))+'</b></div>'+
-      '<div><span>'+esc(tr("promo_clicks"))+'</span><b class="mono">'+est.estClicks.toLocaleString(tr("numloc"))+'</b></div>'+
-      '<div><span>'+esc(tr("promo_total"))+'</span><b class="mono">'+esc(MC.formatRupiah(est.totalCostIdr))+'</b></div>'+
-    '</div>'+(est.discountPct?'<p class="est-disc">'+esc(tr("promo_disc",{p:est.discountPct}))+'</p>':"");
+      '<div><span>'+esc(tr("promo_reach"))+'</span><b class="mono">'+esc(rng(est.impressionsLow,est.impressionsHigh))+'</b></div>'+
+      '<div><span>'+esc(tr("promo_clicks"))+'</span><b class="mono">'+esc(rng(est.clicksLow,est.clicksHigh))+'</b></div>'+
+      '<div><span>'+esc(tr("promo_total"))+'</span><b class="mono">'+esc(rp(est.totalCostIdr))+'</b></div>'+
+    '</div>'+extra+(est.discountPct?'<p class="est-disc">'+esc(tr("promo_disc",{p:est.discountPct}))+'</p>':"")+
+    '<div class="est-bud"><small>'+esc(trf("promo_budget_h","Punya anggaran? Pilih, kami sarankan paketnya:","Got a budget? Pick one and we suggest a plan:"))+'</small><div class="bud-chips" data-nat="'+(nat?1:0)+'">'+presets+'</div></div>';
+    estBox.onclick=function(e){
+      var b=e.target.closest("[data-budget]");if(!b)return;
+      var rec=MC.recommendPromoTier(+b.dataset.budget,selTier==="national_portal"?"national":"local");
+      selTier=rec.tierId;
+      var w=[12,8,4,2,1].filter(function(n){return n<=rec.weeks})[0]||1;
+      weeksSel.value=String(w);
+      renderPromo();
+    };
   }
   var promoBusy=false;
   var PROMO_PKG_ID={free:"Listing Komunitas (Gratis)",city_spotlight:"City Spotlight",national_portal:"Banner Nasional (Portal Hero)"};
@@ -514,7 +538,7 @@
       }
       var synced=!err&&r&&r.data&&r.data.code;
       var code=synced?String(r.data.code):MC.buildPromoOrderCode(city,selTier);
-      var msgTxt="Halo GoWithDME! Order Promosi "+code+(synced?"":" (belum tercatat di server)")+"\nBrand/EO: "+f.org.trim()+"\nEvent: "+f.title.trim()+"\nPaket: "+(PROMO_PKG_ID[selTier]||selTier)+" ("+weeks+" minggu · "+city+")\nEstimasi Investasi: "+MC.formatRupiah(est.totalCostIdr)+"\nWA: "+v.wa+(f.note.trim()?"\nCatatan: "+f.note.trim():"");
+      var msgTxt=MC.buildPromoMessage({code:code,synced:!!synced,org:f.org,title:f.title,pkgName:PROMO_PKG_ID[selTier],tierId:selTier,weeks:weeks,city:city,totalCostIdr:est.totalCostIdr,wa:v.wa,note:f.note});
       try{
         var prev=JSON.parse(localStorage.getItem("gwm_promo_orders")||"[]");
         prev.unshift({code:code,org:f.org.trim(),title:f.title.trim(),wa:v.wa,note:f.note.trim(),tier:selTier,city:city,weeks:weeks,totalIdr:est.totalCostIdr,synced:!!synced,createdAt:new Date().toISOString()});
@@ -560,7 +584,7 @@
         };
       }else nearBox.hidden=true;
     }
-    if(spBox&&C.MONETIZE&&C.MONETIZE.NATIVE_SPONSOR){
+    if(spBox&&spBox.getAttribute("data-ad-state")!=="ad"&&C.MONETIZE&&C.MONETIZE.NATIVE_SPONSOR){
       var sp=C.MONETIZE.NATIVE_SPONSOR;
       spBox.innerHTML='<h3><span>'+esc(tr("rail_sponsor_h"))+'</span><span class="sp-tier-hint">'+esc(L==="en"?sp.tier_hint_en:sp.tier_hint_id)+'</span></h3>'+
         '<b>'+esc(L==="en"?sp.title_en:sp.title_id)+'</b>'+

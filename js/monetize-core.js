@@ -31,6 +31,9 @@
     }
   };
 
+  var RANGE_LOW = 0.7;   // batas bawah rentang estimasi
+  var RANGE_HIGH = 1.3;  // batas atas rentang estimasi
+
   var TIER1_CITIES = {
     Jakarta: true,
     Bandung: true,
@@ -116,6 +119,9 @@
     var estImpressions = Math.round(tier.baseDailyImpressions * days * mult);
     var estClicks = Math.round(estImpressions * tier.ctr);
     var estCpcIdr = estClicks > 0 && totalCostIdr > 0 ? Math.round(totalCostIdr / estClicks) : 0;
+    // Asumsi tetap bukan data historis: tampilkan rentang (konservatif - optimis), bukan satu angka yang terkesan pasti.
+    var impLow = Math.round(estImpressions * RANGE_LOW);
+    var impHigh = Math.round(estImpressions * RANGE_HIGH);
     return {
       tierId: tier.id,
       weeks: weeks,
@@ -124,8 +130,55 @@
       totalCostIdr: totalCostIdr,
       estImpressions: estImpressions,
       estClicks: estClicks,
-      estCpcIdr: estCpcIdr
+      estCpcIdr: estCpcIdr,
+      impressionsLow: impLow,
+      impressionsHigh: impHigh,
+      clicksLow: Math.round(estClicks * RANGE_LOW),
+      clicksHigh: Math.round(estClicks * RANGE_HIGH),
+      costPerDayIdr: Math.round(totalCostIdr / days),
+      cpmIdr: estImpressions > 0 && totalCostIdr > 0 ? Math.round(totalCostIdr / estImpressions * 1000) : 0,
+      cityMultiplier: mult
     };
+  }
+
+  // Saran paket dari anggaran total + cakupan. goal: 'local' (kota/radius) atau 'national' (seluruh portal).
+  // Mengembalikan {tierId, weeks}; anggaran kecil -> paket gratis, tanpa memaksa naik paket.
+  function recommendPromoTier(budgetIdr, goal) {
+    var b = Math.max(0, Number(budgetIdr) || 0);
+    var nat = PROMO_TIERS.national_portal.pricePerWeekIdr;
+    var cty = PROMO_TIERS.city_spotlight.pricePerWeekIdr;
+    if (b < cty) return { tierId: 'free', weeks: 1 };
+    if (goal === 'national' && b >= nat) {
+      return { tierId: 'national_portal', weeks: Math.max(1, Math.min(12, Math.floor(b / nat))) };
+    }
+    return { tierId: 'city_spotlight', weeks: Math.max(1, Math.min(12, Math.floor(b / cty))) };
+  }
+
+  // Bahan kartu ajakan di Beranda: harga mulai + perkiraan tayangan 1 minggu di kota pengunjung.
+  function buildHousePitch(city) {
+    var e = estimatePromoCampaign({ tierId: 'city_spotlight', weeks: 1, city: city });
+    return {
+      city: city && city !== 'semua' ? String(city) : '',
+      priceFromIdr: e.totalCostIdr,
+      impressionsLow: e.impressionsLow,
+      impressionsHigh: e.impressionsHigh
+    };
+  }
+
+  // Pesan WhatsApp/email ke tim, dipusatkan di sini agar bisa diuji (sebelumnya string inline di portal-pro.js).
+  function buildPromoMessage(o) {
+    var x = o || {};
+    var lines = [
+      'Halo GoWithDME! Order Promosi ' + x.code + (x.synced ? '' : ' (belum tercatat di server)'),
+      'Brand/EO: ' + String(x.org || '').trim(),
+      'Event: ' + String(x.title || '').trim(),
+      'Paket: ' + (x.pkgName || x.tierId) + ' (' + x.weeks + ' minggu \u00b7 ' + x.city + ')',
+      'Estimasi Investasi: ' + formatRupiah(x.totalCostIdr),
+      'WA: ' + x.wa
+    ];
+    var note = String(x.note || '').trim();
+    if (note) lines.push('Catatan: ' + note);
+    return lines.join('\n');
   }
 
   function calculateTripSplitWithFee(totalCost, people, bufferPct, hostFeePct) {
@@ -236,6 +289,9 @@
     normalizeIdWhatsapp: normalizeIdWhatsapp,
     isValidEmail: isValidEmail,
     validatePromoLead: validatePromoLead,
-    buildSponsorLeadArgs: buildSponsorLeadArgs
+    buildSponsorLeadArgs: buildSponsorLeadArgs,
+    recommendPromoTier: recommendPromoTier,
+    buildHousePitch: buildHousePitch,
+    buildPromoMessage: buildPromoMessage
   };
 });

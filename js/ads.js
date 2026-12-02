@@ -41,12 +41,29 @@
     } catch (e) { return ""; }
   }
 
-  /* Kartu ajakan di Beranda saat belum ada iklan: mengarah ke tab "Pasang Iklan" yang sudah ada. */
+  /* Kartu ajakan di Beranda saat belum ada iklan: mengarah ke tab "Pasang Iklan" yang sudah ada.
+     Bila inti monetisasi tersedia, kartu memuat angka nyata untuk kota pengunjung (harga mulai + perkiraan tayangan 1 minggu)
+     dan jalan pintas WhatsApp; bila tidak, kembali ke teks umum. Angka = asumsi tetap (rentang), bukan jaminan. */
+  function L2(id, en) { return LANG === "en" ? en : id; }
   function house(el) {
-    el.innerHTML = '<h3><span>' + esc(T("rail_sponsor_h", "Partners")) + '</span></h3>' +
-      '<b>' + esc(T("nv_promo", "Advertise")) + '</b>' +
-      '<p>' + esc(T("promo_p", "")) + '</p>' +
-      '<a class="btn pri block js-tab-link" data-ptab="promo" href="./#promo">' + esc(T("nv_a_promo", "Promote")) + '</a>';
+    var MC = window.IB_MonetizeCore, head = '<h3><span>' + esc(T("rail_sponsor_h", "Partners")) + '</span></h3>';
+    var cta = '<a class="btn pri block js-tab-link" data-ptab="promo" href="./#promo">' + esc(T("nv_a_promo", "Promote")) + '</a>';
+    if (MC && MC.buildHousePitch) {
+      var city = myCity() || C.DEFAULT_CITY || "Bandung";
+      var p = MC.buildHousePitch(city), nl = LANG === "en" ? "en-US" : "id-ID";
+      var wa = "https://wa.me/" + (C.CONTACT_WA || "6282243562960") + "?text=" +
+        encodeURIComponent(L2("Halo GoWithDME, saya ingin pasang iklan/sponsor di " + city + ".", "Hi GoWithDME, I'd like to advertise/sponsor in " + city + "."));
+      el.innerHTML = head +
+        '<b>' + esc(L2("Jangkau penonton event di " + city, "Reach event-goers in " + city)) + '</b>' +
+        '<p>' + esc(L2("Sorotan Kota mulai ", "City Spotlight from ")) + '<strong>' + esc(MC.formatRupiah(p.priceFromIdr)) + esc(L2("/minggu", "/week")) + '</strong>' +
+        esc(L2(", perkiraan ", ", est. ")) + '<strong>' + p.impressionsLow.toLocaleString(nl) + '\u2013' + p.impressionsHigh.toLocaleString(nl) + '</strong>' +
+        esc(L2(" tayangan per minggu.", " impressions per week.")) + '</p>' +
+        '<p class="sp-fine">' + esc(L2("Perkiraan, bukan jaminan hasil. Ada paket gratis untuk komunitas.", "Estimate, not a guarantee. A free community listing is available.")) + '</p>' +
+        cta +
+        '<a class="sp-wa" target="_blank" rel="noopener noreferrer" href="' + esc(wa) + '">' + esc(L2("Tanya dulu via WhatsApp", "Ask on WhatsApp first")) + '</a>';
+    } else {
+      el.innerHTML = head + '<b>' + esc(T("nv_promo", "Advertise")) + '</b><p>' + esc(T("promo_p", "")) + '</p>' + cta;
+    }
     el.setAttribute("data-ad-state", "house");
     el.hidden = false;
   }

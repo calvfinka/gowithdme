@@ -148,6 +148,14 @@ dialog.postd{width:min(720px,calc(94*var(--vw)))}
 .est-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .est-grid span{display:block;font-size:11.5px;color:var(--mute)}
 .est-grid b{font-size:16px;color:var(--brand)}
+.est-more{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line);display:grid;gap:6px}
+.est-more li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.est-more span{color:var(--mute)}
+.est-bud{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.est-bud small{display:block;margin-bottom:6px;font-size:11.5px;color:var(--mute)}
+.bud-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bud-chip{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.bud-chip:hover{border-color:var(--brand);color:var(--brand)}
 .est-disc{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--accent)}
 .promo-res{margin-top:12px;padding:12px;border-radius:10px;font-size:13px}
 .promo-res.ok{background:var(--sel);color:var(--ink)}
@@ -177,6 +185,10 @@ dialog.postd{width:min(720px,calc(94*var(--vw)))}
 .nvc-sponsor b{display:block;font-size:15px;line-height:1.3;margin-bottom:6px}
 .nvc-sponsor p{margin:0 0 12px;font-size:12.5px;color:var(--mute);line-height:1.5}
 .sp-tier-hint{font-size:11.5px;font-weight:700;color:var(--accent)}
+.nvc-sponsor p strong{color:var(--ink);font-weight:700}
+.nvc-sponsor p.sp-fine{margin:-4px 0 12px;font-size:11.5px;color:var(--faint)}
+.nvc-sponsor .sp-wa{display:block;margin-top:8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--brand);padding:6px 0}
+.nvc-sponsor .sp-wa:hover{text-decoration:underline}
 
 /* ---- Location Explorer Modal (#locDlg) ---- */
 dialog.locd{width:min(860px,calc(95*var(--vw)));padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
