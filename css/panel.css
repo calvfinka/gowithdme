@@ -651,3 +651,26 @@ body:has(.acct-bar) .totop{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .pfm-stage.round{border-radius:50%;max-width:260px}
 .pfm-stage canvas{display:block;width:100%;height:100%}
 .pfm-zoom{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mute)}.pfm-zoom input{flex:1}
+
+/* ---- Pusat Bantuan v2 ---- */
+.hph{margin-bottom:6px}
+.hpsb{position:relative;margin:14px 0 12px}
+.hpsb>.i{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute);pointer-events:none}
+.hpsb input{height:48px;border-radius:14px;padding:0 44px 0 42px;font-size:15px;background:var(--s1);border:1px solid var(--line)}
+.hpsb input::-webkit-search-cancel-button{display:none}
+.hpx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.hpx:hover{background:var(--hover)}.hpx .i{width:16px;height:16px}
+.hpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 18px}
+.hpkc{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--s1);color:var(--ink);text-decoration:none}
+.hpkc:hover{border-color:var(--brand)}
+.hpkc .i{flex:0 0 22px;width:22px;height:22px;color:var(--brand)}
+.hpkc b{display:block;font-size:14px}.hpkc small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.hpt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin:4px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hpt::-webkit-scrollbar{display:none}.hpt .chip{flex:0 0 auto;white-space:nowrap}
+.hpn{margin:2px 0 4px}
+.hpgrp[hidden],details.fq[hidden],.hpnone[hidden]{display:none}
+.hpnone{margin-top:14px}
+#kontak{margin-top:30px;scroll-margin-top:72px}#faq{scroll-margin-top:72px}
+details.fq[open]{background:transparent}
+details.fq:target summary{color:var(--brand)}
+@media(max-width:560px){.hpsb input{height:46px}.hpk{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-bottom:12px}.hpk::-webkit-scrollbar{display:none}.hpkc{flex:0 0 auto;padding:10px 12px;border-radius:999px}.hpkc small{display:none}.hpkc .i{flex-basis:18px;width:18px;height:18px}}

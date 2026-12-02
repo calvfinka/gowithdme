@@ -56,6 +56,7 @@ open(ROOT+"/js/i18n.js","w",encoding="utf-8").write(js)
 # ---- js/search-index.js: indeks statis untuk pencarian (halaman, kategori, FAQ). Dua bahasa dicari sekaligus. ----
 def plain(t): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>","",t).replace("&amp;","&").replace("&nbsp;"," ")).strip()
 # (kunci, tujuan, kunci judul di J, jenis, kata kunci tambahan ID+EN)
+FAQN=max(int(k[2:-2]) for k in S if re.fullmatch(r"fq\d+_q",k))   # jumlah FAQ otomatis dari strings.py
 SX_PAGES=[
  ("home","./","sx_p_home","page","beranda home utama awal sedang berlangsung live"),
  ("events","event","sx_p_events","page","semua event acara kalender daftar all events calendar"),
@@ -83,7 +84,7 @@ SX_PAGES=[
 ]
 if STAT_ON: SX_PAGES.append(("stats","statistik","sx_p_stats","page","statistik ranking kota artis penyelenggara promotor konser stats ranking cities artists organizers"))
 sx={"pages":[{"k":k,"h":h,"t":[J[tk][0],J[tk][1]],"type":ty,"kw":kw} for k,h,tk,ty,kw in SX_PAGES],
-    "faq":[{"n":n,"q":[plain(S[f"fq{n}_q"][0]),plain(S[f"fq{n}_q"][1])],"a":[plain(S[f"fq{n}_a"][0]),plain(S[f"fq{n}_a"][1])]} for n in range(1,14)]}
+    "faq":[{"n":n,"q":[plain(S[f"fq{n}_q"][0]),plain(S[f"fq{n}_q"][1])],"a":[plain(S[f"fq{n}_a"][0]),plain(S[f"fq{n}_a"][1])]} for n in range(1,FAQN+1)]}
 sx["prov"]=PROV_EN
 open(ROOT+"/js/search-index.js","w",encoding="utf-8").write("/* Dibuat oleh tools/build.py dari tools/strings.py. Jangan edit tangan. */\nwindow.IB_SX="+json.dumps(sx,ensure_ascii=False)+";\n")
 # ---- halaman per bahasa ----
@@ -489,7 +490,7 @@ for l in LANGS:
         if p in ("index","about","copyright"): g+=seo.entity(BASE,l,OWNER_NAME,OWNER_SOCIAL,SEO_EMAIL,SEO_SAME)
         main=None
         if p=="bantuan":
-            g.append(seo.faq_node(pu,[(plain(S[f"fq{n}_q"][IDX[l]]),plain(S[f"fq{n}_a"][IDX[l]])) for n in range(1,14)])); main={"@id":pu+"#faq"}
+            g.append(seo.faq_node(pu,[(plain(S[f"fq{n}_q"][IDX[l]]),plain(S[f"fq{n}_a"][IDX[l]])) for n in range(1,FAQN+1)])); main={"@id":pu+"#faq"}
         g=seo.webpage(BASE,l,p,pu,title,desc,"AboutPage" if p=="about" else "WebPage",main)+g
         if p=="event": g.append(seo.event_itemlist(BASE,l,pu,UPCOMING,lambda e:(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])))
         blk=seo.ldj({"@context":"https://schema.org","@graph":g})+seo.ROBOTS_META

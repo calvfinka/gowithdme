@@ -527,6 +527,66 @@ J.update({
 "hp_wa_msg": ("Halo GoWithDME, saya butuh bantuan soal: ", "Hi GoWithDME, I need help with: "),
 })
 
+# --- Pusat Bantuan v2: pencarian di atas, filter topik, FAQ diperluas (14-26), kontak di bawah ---
+_HP2 = {
+"hp_desc": ("Pusat Bantuan GoWithDME: jawaban soal akun, event dan tiket, naik gunung, ajakan, komunitas, pesan, dan keamanan, plus cara menghubungi kami.", "GoWithDME Help Center: answers about accounts, events and tickets, hiking, invites, community, messages, and safety, plus how to contact us."),
+"hp_h2": ("Pusat Bantuan", "Help Center"),
+"hp_p": ("Tanya apa saja soal GoWithDME. Ketik kata kunci, pilih topik, atau langsung hubungi kami.", "Ask anything about GoWithDME. Type a keyword, pick a topic, or contact us directly."),
+"hp_search_ph": ("Cari: daftar, tiket, notifikasi…", "Search: sign up, tickets, alerts…"),
+"hp_search_aria": ("Cari di Pusat Bantuan", "Search the Help Center"),
+"hp_qk_h": ("Jalan pintas", "Quick links"),
+"hp_qk1_h": ("Pindah tiket", "Ticket transfer"), "hp_qk1_p": ("Buat surat kuasa atau pengalihan tiket", "Create a power of attorney or transfer letter"),
+"hp_qk2_h": ("Tips aman bertemu teman baru", "Safe meet-up tips"), "hp_qk2_p": ("Sebelum janjian nonton atau mendaki", "Before you plan a show or a hike"),
+"hp_qk3_h": ("Laporkan masalah", "Report a problem"), "hp_qk3_p": ("Pengguna, kiriman, atau info event yang keliru", "A user, a post, or wrong event info"),
+"hp_faq_h": ("Pertanyaan umum", "Frequently asked questions"),
+"hp_topics_aria": ("Filter topik", "Filter by topic"),
+"hp_t_all": ("Semua", "All"),
+"hp_none": ("Belum ada jawaban yang cocok. Coba kata lain, atau tanya langsung kepada kami.", "No matching answers yet. Try other words, or ask us directly."),
+"hp_none_btn": ("Hubungi kami", "Contact us"),
+"hp_contact_h": ("Belum ketemu jawabannya?", "Didn't find your answer?"),
+"hp_contact_p": ("Pilih jalur yang paling nyaman. Sebutkan nama panggilanmu dan, kalau soal event, nama eventnya.", "Pick whichever is easiest. Mention your nickname and, for event questions, the event name."),
+"hp_inc": ("Supaya cepat dibantu, sertakan: nama panggilan, tautan halaman, tangkapan layar, dan apa yang terjadi.", "To get help faster, include: your nickname, the page link, a screenshot, and what happened."),
+"hp_g_acc": ("Akun dan masuk", "Account and login"),
+"hp_g_evt": ("Event, tiket, dan gunung", "Events, tickets, and hiking"),
+"hp_g_soc": ("Ajakan, komunitas, dan pesan", "Invites, community, and messages"),
+"hp_g_sec": ("Keamanan dan privasi", "Safety and privacy"),
+"hp_g_org": ("Untuk penyelenggara", "For organizers"),
+"hp_g_misc": ("Aplikasi dan lainnya", "App and other"),
+"fq14_q": ("Bagaimana cara membuat surat pindah tiket?", "How do I create a ticket transfer letter?"),
+"fq14_a": ("Buka Pindah tiket (perlu masuk), pilih event, pilih surat kuasa atau pernyataan pengalihan, isi data pemilik dan penerima, lalu unduh sebagai PDF, Word, atau teks. Foto KTP dibaca di browser-mu dan tidak diunggah ke server kami. Ini template umum, bukan nasihat hukum. Kalau penyelenggara punya jalur pemindahan resmi, ikuti jalur itu dan siapkan tanda tangan basah di atas meterai.", "Open Ticket transfer (login required), pick the event, choose a power of attorney or a transfer statement, fill in the owner and recipient details, then download it as PDF, Word, or text. ID photos are read in your browser and are not uploaded to our server. This is a general template, not legal advice. If the organizer has an official transfer route, use it and prepare a wet signature over a stamp duty."),
+"fq15_q": ("Apakah GoWithDME menjual tiket?", "Does GoWithDME sell tickets?"),
+"fq15_a": ("Tidak. Kami hanya menampilkan info dan tautan ke penjual resmi. Beli tiket lewat tautan resmi penyelenggara, hindari calo, dan jangan transfer uang ke orang yang baru dikenal. Jual-beli tiket juga dilarang di kolom komunitas.", "No. We only show info and links to official sellers. Buy through the organizer's official link, avoid scalpers, and never transfer money to someone you just met. Ticket trading is also banned in community posts."),
+"fq16_q": ("Info event salah, berubah, atau dibatalkan. Bagaimana melaporkannya?", "An event's info is wrong, changed, or cancelled. How do I report it?"),
+"fq16_a": ("Tulis ke email atau WhatsApp kami dengan nama event dan tautan halamannya, plus info yang benar kalau ada, misalnya dari akun resmi penyelenggara. Sambil menunggu, cek akun resmi penyelenggara karena jadwal dan harga bisa berubah.", "Write to our email or WhatsApp with the event name and page link, plus the correct info if you have it, for example from the organizer's official account. Meanwhile, check the organizer's official account because dates and prices can change."),
+"fq17_q": ("Bagaimana menyimpan event favorit?", "How do I save favorite events?"),
+"fq17_a": ("Tekan ikon hati di kartu event. Daftarnya ada di Event, bagian Tersimpan. Event tersimpan disimpan di perangkatmu, jadi tidak ikut pindah ke perangkat lain dan bisa hilang kalau data browser dihapus.", "Tap the heart on an event card. Your list is under Events, in Saved. Saved events are stored on your device, so they do not follow you to another device and can disappear if you clear browser data."),
+"fq18_q": ("Bagaimana mengaktifkan notifikasi konser?", "How do I turn on concert alerts?"),
+"fq18_a": ("Buka Profil, cari Notifikasi konser, lalu aktifkan sendiri. Kami menyimpan langganan notifikasi dari browser, kota pilihan, jangkauan, dan jenis acara, tanpa GPS. Kamu bisa mematikannya kapan saja di Profil, dan data langganannya ikut terhapus.", "Open Profile, find Concert alerts, and turn them on yourself. We store the browser's alert subscription, your chosen city, range, and event types, with no GPS. You can turn them off any time in Profile, and the subscription data is deleted with it."),
+"fq19_q": ("Apa saja yang ada di halaman Naik gunung?", "What is on the Hiking page?"),
+"fq19_a": ("Daftar open trip, checklist packing, dan kalkulator patungan untuk menghitung biaya bersama. Semuanya pelengkap, bukan pengganti panduan resmi basecamp atau pengelola jalur. Open trip diselenggarakan pihak lain, jadi cek izin, asuransi, dan rekam jejak penyelenggaranya sebelum membayar.", "A list of open trips, a packing checklist, and a cost-split calculator. They are aids, not a replacement for official basecamp or trail-manager guidance. Open trips are run by third parties, so check the organizer's permits, insurance, and track record before paying."),
+"fq20_q": ("Bagaimana cara kerja Komunitas?", "How does Community work?"),
+"fq20_a": ("Komunitas menampilkan papan kiriman per kota dan tautan grup WhatsApp, Telegram, atau Discord. Kalau kotamu belum dibuka, tekan Kabari saya untuk masuk daftar tunggu. Di kolom komunitas dilarang menaruh tautan, nomor telepon, atau menjual tiket; untuk kontak, pakai fitur ajakan.", "Community shows per-city post boards and links to WhatsApp, Telegram, or Discord groups. If your city isn't open yet, press Notify me to join the waitlist. Links, phone numbers, and ticket sales are not allowed in community posts; use the invite feature to get in touch."),
+"fq21_q": ("Bagaimana aturan fitur Pesan?", "What are the rules for Messages?"),
+"fq21_a": ("Pesan, gambar, dan voice note hilang 10 menit setelah dikirim, dengan lampiran maksimal 5 MB. Tautan dan nomor telepon dilarang. Sebelum permintaanmu diterima, kamu hanya bisa mengirim satu pesan teks. Pesan yang mengganggu bisa dilaporkan lewat tombol ⚑, dan penggunanya bisa diblokir.", "Messages, images, and voice notes disappear 10 minutes after sending, with attachments up to 5 MB. Links and phone numbers are not allowed. Until your request is accepted you can send only one text message. Disturbing messages can be reported with the ⚑ button, and the user can be blocked."),
+"fq22_q": ("Bagaimana memasang promosi, Featured, atau sponsor?", "How do I place a promotion, Featured slot, or sponsorship?"),
+"fq22_a": ("Event biasa diajukan lewat Ajukan. Untuk penempatan Featured/Disorot, paket sponsor, atau partner, tulis ke email kami. Penempatan berbayar selalu diberi label yang jelas, dan kami berhak menolak materi yang menyesatkan.", "Regular events are submitted through Submit. For Featured placement, sponsorship packages, or partnerships, write to our email. Paid placements are always clearly labeled, and we may reject misleading material."),
+"fq23_q": ("Bisakah GoWithDME dipasang di HP dan dipakai offline?", "Can I install GoWithDME on my phone and use it offline?"),
+"fq23_a": ("Bisa. Buka GoWithDME di browser HP, lalu pilih Tambahkan ke layar utama atau Pasang aplikasi dari menu browser (namanya bisa berbeda di tiap browser). Beranda, Event, Naik gunung, dan Bantuan bisa dibuka tanpa sinyal setelah beranda pernah kamu buka. Halaman lain tetap butuh internet.", "Yes. Open GoWithDME in your phone's browser, then choose Add to Home screen or Install app from the browser menu (the name differs by browser). Home, Events, Hiking, and Help open without a signal once you have opened the home page before. Other pages still need internet."),
+"fq24_q": ("Bagaimana meminta akses, koreksi, atau penghapusan data pribadiku?", "How do I request access, correction, or deletion of my personal data?"),
+"fq24_a": ("Tulis ke personal@gowithdme.com dari email akunmu dan sebutkan permintaanmu: akses, koreksi, atau hapus. Kami menindaklanjutinya sesuai UU PDP. Data apa saja yang kami simpan dijelaskan di Kebijakan Privasi.", "Write to personal@gowithdme.com from your account email and state your request: access, correction, or deletion. We handle it under Indonesia's PDP Law. What data we keep is explained in the Privacy Policy."),
+"fq25_q": ("Apa yang bisa dipakai tanpa akun?", "What can I use without an account?"),
+"fq25_a": ("Tanpa akun kamu bisa melihat event, memakai checklist packing, menyimpan event, dan memakai pencarian; semuanya tersimpan di browser-mu. Akun dibutuhkan untuk ajakan, Pesan, Pindah tiket, dan mengajukan event.", "Without an account you can browse events, use the packing checklist, save events, and search; all of it is stored in your browser. An account is needed for invites, Messages, Ticket transfer, and submitting events."),
+"fq26_q": ("Email konfirmasi tidak masuk. Bagaimana?", "The confirmation email didn't arrive. What now?"),
+"fq26_a": ("Cek folder spam atau promosi dan pastikan alamat emailnya benar. Kalau tetap belum ada, hubungi kami lewat email atau WhatsApp dengan nama panggilan yang kamu daftarkan.", "Check your spam or promotions folder and make sure the email address is correct. If it still isn't there, contact us by email or WhatsApp with the nickname you registered."),
+}
+_HP2_J = {
+"hp_count": ("{n} jawaban", "{n} answers"),
+"hp_count_one": ("1 jawaban", "1 answer"),
+"hp_count_q": ("{n} hasil untuk “{q}”", "{n} results for “{q}”"),
+"hp_clear": ("Hapus pencarian", "Clear search"),
+}
+S.update(_HP2); J.update(_HP2_J); S.update(_HP2_J)
+
 # ---- Pencarian autoscope (js/search.js) ----
 # Artis & genre di panel pencarian (js/search.js, js/app.js)
 J.update({

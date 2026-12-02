@@ -164,6 +164,13 @@ html:where([data-dsk]) .pf-rail-card,html:where([data-dsk]) .pf-dash-card{paddin
 /* panel.css @900 */
 html:where([data-dsk]) .pf-dash-grid{grid-template-columns:minmax(0,1fr)}
 html:where([data-dsk]) .pf-rail{min-width:0}
+/* panel.css @560 */
+html:where([data-dsk]) .hpsb input{height:46px}
+html:where([data-dsk]) .hpk{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-bottom:12px}
+html:where([data-dsk]) .hpk::-webkit-scrollbar{display:none}
+html:where([data-dsk]) .hpkc{flex:0 0 auto;padding:10px 12px;border-radius:999px}
+html:where([data-dsk]) .hpkc small{display:none}
+html:where([data-dsk]) .hpkc .i{flex-basis:18px;width:18px;height:18px}
 /* bocoran aturan PC */
 html[data-dsk] .pnav{display:none}
 html[data-dsk] .topbar{grid-template-columns:auto minmax(0,1fr) auto}

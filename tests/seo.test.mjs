@@ -24,7 +24,7 @@ test("Tentang dan Hak Cipta memuat definisi organisasi sendiri (tanpa rujukan me
 });
 test("Bantuan: FAQPage berisi semua pertanyaan FAQ", () => {
   const faq = nodes(R("id/bantuan.html")).find((x) => x["@type"] === "FAQPage");
-  assert.equal(faq.mainEntity.length, 13);
+  assert.equal(faq.mainEntity.length, 26);
   assert.ok(faq.mainEntity.every((q) => q.name && q.acceptedAnswer.text));
 });
 test("halaman publik: meta robots lengkap + OG; halaman formulir tetap noindex tanpa JSON-LD", () => {
