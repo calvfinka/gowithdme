@@ -18,7 +18,7 @@ OWNER_SOCIAL=[("Blog","https://calvfinka.blogspot.com"),("GitHub","https://githu
 _ol={"id":"Sosial media","en":"Social"}
 S["owner_links"]=tuple((f'<p>{_ol[x]}: '+" · ".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in OWNER_SOCIAL)+"</p>") for x in ("id","en"))
 LANGS=["id","en"]; IDX={"id":0,"en":1}
-PAGES=["index","event","gunung","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket"]
+PAGES=["index","event","gunung","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket","sitemap"]
 # halaman /statistik hanya ada bila data/statistik.json berstatus aktif (sakelar 'publik' di Supabase); selain itu tidak dibangun dan file lamanya dihapus
 try: STAT_ON=bool(json.load(open(ROOT+"/data/statistik.json",encoding="utf-8")).get("aktif"))
 except Exception: STAT_ON=False
@@ -439,6 +439,26 @@ for l in LANGS:
     for f in os.listdir(f"{ROOT}/{l}/e"): os.remove(f"{ROOT}/{l}/e/{f}")
     for e in EV: open(f"{ROOT}/{l}/e/{e['slug']}.html","w",encoding="utf-8").write(ev_page(l,e))
     AP.tulis(ROOT,l,ARTISTS,ARTIS_BASE,ARTIS_PENGALIH)  # halaman lama /<bahasa>/a/... -> pengalih ke artis.gowithdme.com
+# ---- Peta Situs HTML (/<bahasa>/sitemap): event mendatang per bulan, diisi ke penanda <!--SM_EVENTS--> di halaman hasil build ----
+# sitemap.xml tetap dibuat untuk mesin pencari; halaman ini untuk pengunjung (tautan "Sitemap" di footer).
+import jelajah as _jl
+SM_T={"id":{"none":"Belum ada event mendatang.","n":"event"},"en":{"none":"No upcoming events yet.","n":"events"}}
+def sitemap_events(l):
+    up=sorted([e for e in EV if (e.get("end_date") or e["event_date"])[:10]>=_NOW],key=lambda e:(e["event_date"][:10],e["title"]))
+    if not up: return f"<p>{SM_T[l]['none']}</p>"
+    groups={}
+    for e in up: groups.setdefault(max(e["event_date"][:7],_NOW[:7]),[]).append(e)  # event yang sedang berjalan masuk bulan ini
+    out=[]
+    for i,k in enumerate(sorted(groups)):
+        es=groups[k]
+        li="".join(f'<li><a href="e/{esc(e["slug"])}">{esc(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])}</a>'
+                   f'<small>{esc(fdate(l,e["event_date"]))}{(" · "+esc(e["city"])) if e.get("city") else ""}</small></li>' for e in es)
+        out.append(f'<details{" open" if i==0 else ""}><summary>{esc(_jl.ym_label(l,k))} ({len(es)} {SM_T[l]["n"]})</summary><ul>{li}</ul></details>')
+    return "".join(out)
+for l in LANGS:
+    _f=f"{ROOT}/{l}/sitemap.html"; _h_=open(_f,encoding="utf-8").read()
+    assert "<!--SM_EVENTS-->" in _h_
+    open(_f,"w",encoding="utf-8").write(_h_.replace("<!--SM_EVENTS-->",sitemap_events(l),1))
 # ---- lapisan SEO (tools/seo.py): JSON-LD + meta robots + OG untuk halaman publik (NOINDEX tetap polos) ----
 # Dijalankan setelah EV dimuat, karena ItemList event mendatang butuh daftar event. Membaca file yang baru ditulis loop halaman di atas.
 SEO_EMAIL="halo@gowithdme.com"; SEO_SAME=["https://instagram.com/gowithdme"]
@@ -487,7 +507,7 @@ for e in EV:
 _dates=[(e.get("created_at") or "")[:10] for e in EV]+[(x.get("updated_at") or x.get("published_at") or "")[:10] for x in POSTS]
 _dates=[x for x in _dates if x]
 _LMTAG=f"<lastmod>{max(_dates)}</lastmod>" if _dates else ""
-open(ROOT+"/sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+"".join(rows).replace("@@LM@@",_LMTAG)+"</urlset>\n")
+open(ROOT+"/sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="sitemap.css"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+"".join(rows).replace("@@LM@@",_LMTAG)+"</urlset>\n")
 pre=urlparse(BASE).path.rstrip("/")
 open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+"".join(f"Disallow: {pre}/{x}\n" for x in ("login","id/login","en/login","ajukan","id/ajukan","en/ajukan","profil","id/profil","en/profil","pesan","id/pesan","en/pesan","tiket","id/tiket","en/tiket"))+f"Sitemap: {BASE}/sitemap.xml\n")
 

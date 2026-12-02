@@ -70,3 +70,16 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
 @supports not (color:color-mix(in srgb,red 10%,white)){
   html .promo-res.err{background:var(--soon-bg)}
 }
+
+/* Peta Situs (/sitemap) */
+.sitemap ul{padding-left:18px}.sitemap details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+.sitemap summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--ink)}
+.sitemap details ul{margin:0 0 10px;padding:0;list-style:none}.sitemap details li{padding:7px 0;border-top:1px solid var(--line)}
+.sitemap details small{display:block;color:var(--mute)}
+/* Pindah halaman tanpa kedip: browser menahan halaman lama sampai halaman baru siap (Chrome/Edge 126+; lainnya diabaikan) */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.14s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Kerangka "siluet" baru muncul bila data belum datang setelah 0,25 dtk, jadi pindah halaman yang cepat tidak berkedip */
+@keyframes skIn{from{opacity:0}to{opacity:1}}
+.tiles .sk{animation:sk 1.2s linear infinite,skIn .2s ease .25s backwards}

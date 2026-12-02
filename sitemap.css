@@ -1,0 +1,6 @@
+/* Tampilan sitemap.xml di browser (CSS, bukan XSLT: Chrome sudah mematikan XSLT). Mesin pencari mengabaikan berkas ini. */
+urlset{display:block;font:14px/1.5 system-ui,sans-serif;padding:16px;max-width:900px;margin:0 auto}
+url{display:block;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #8884}
+loc{display:block;font-weight:600;word-break:break-all}
+lastmod{display:block;opacity:.65;font-size:12px}
+link{display:none}

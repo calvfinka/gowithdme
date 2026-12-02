@@ -1249,3 +1249,29 @@ J.update({
 "pf_push_unsupported": ("Peramban ini belum mendukung notifikasi web. Coba Chrome atau Samsung Internet di Android.", "This browser does not support web notifications yet. Try Chrome or Samsung Internet on Android."),
 "pf_push_insecure": ("Notifikasi hanya tersedia lewat sambungan aman (https).", "Alerts are only available over a secure (https) connection."),
 })
+
+# ---- Halaman Peta situs /<bahasa>/sitemap (HTML untuk pengunjung; sitemap.xml tetap untuk mesin pencari) ----
+S.update({
+"sm_title": ("Peta Situs — GoWithDME", "Site Map — GoWithDME"),
+"sm_desc": ("Daftar semua halaman GoWithDME dan event mendatang, dikelompokkan per bulan.", "All GoWithDME pages and upcoming events, grouped by month."),
+"sm_h1": ("Peta Situs", "Site Map"),
+"sm_intro": ("Semua halaman utama GoWithDME dan event yang akan datang di satu tempat.", "All main GoWithDME pages and upcoming events in one place."),
+"sm_h_pages": ("Halaman utama", "Main pages"),
+"sm_h_events": ("Event mendatang", "Upcoming events"),
+"sm_h_more": ("Lainnya", "More"),
+"sm_home": ("Beranda", "Home"),
+"sm_event": ("Semua event", "All events"),
+"sm_gunung": ("Naik gunung", "Hiking"),
+"sm_komunitas": ("Komunitas", "Community"),
+"sm_teman": ("Cari teman", "Find a buddy"),
+"sm_jelajah": ("Jelajah event", "Browse events"),
+"sm_bantuan": ("Bantuan", "Help"),
+"sm_about": ("Tentang", "About"),
+"sm_privacy": ("Privasi", "Privacy Policy"),
+"sm_terms": ("Syarat &amp; Ketentuan", "Terms &amp; Conditions"),
+"sm_copyright": ("Hak Cipta", "Copyright"),
+"sm_xml": ("Sitemap XML (untuk mesin pencari)", "XML sitemap (for search engines)"),
+"sm_blog": ("Blog", "Blog"),
+"sm_artists": ("Artis", "Artists"),
+"sm_docs": ("Docs", "Docs"),
+})
