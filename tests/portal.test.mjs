@@ -229,3 +229,36 @@ test('buildPromoMessage: catatan opsional dan penanda belum tercatat', () => {
   const b = monetizeCore.buildPromoMessage({ ...base, synced: false, note: 'https://x.id' });
   assert.ok(b.includes('(belum tercatat di server)') && b.endsWith('Catatan: https://x.id'));
 });
+
+test('rankNearbyByEvents: kota ber-event naik ke atas, seri diurutkan jarak lalu nama', () => {
+  const rank = portalCore.rankNearbyByEvents;
+  const near = [{ city: 'Cimahi', distanceKm: 10 }, { city: 'Lembang', distanceKm: 12 }, { city: 'Garut', distanceKm: 47 }, { city: 'Subang', distanceKm: 41 }];
+  const evs = [{ city: 'Garut' }, { city: 'Garut' }, { city: 'Subang' }, { city: 'Lembang' }, null, {}];
+  const r = rank(near, evs);
+  assert.deepEqual(r.map(x => x.city), ['Garut', 'Lembang', 'Subang', 'Cimahi']);
+  assert.equal(r[0].events, 2);
+  assert.equal(r[3].events, 0);
+  assert.deepEqual(rank(null, null), []);
+});
+
+test('topArtistsByEvents: batas minimal, urutan event lalu kota, satu event sekali per artis', () => {
+  const split = ev => String(ev.lineup || '').split(',').map(x => x.trim()).filter(Boolean).map(x => ({ k: x.toLowerCase(), label: x }));
+  const evs = [
+    { lineup: 'Perunggu, Hindia', city: 'Jakarta' },
+    { lineup: 'Perunggu', city: 'Bandung' },
+    { lineup: 'Perunggu, Perunggu', city: 'Bandung' },
+    { lineup: 'Hindia, Dongker', city: 'Malang' },
+    { lineup: 'Dongker', city: 'Malang' },
+    { lineup: 'Solo Aja', city: 'Solo' },
+    null
+  ];
+  const r = portalCore.topArtistsByEvents(evs, split, { min: 2, limit: 5 });
+  assert.deepEqual(r.map(x => x.label), ['Perunggu', 'Hindia', 'Dongker']);
+  assert.equal(r[0].events, 3);
+  assert.equal(r[0].cities, 2);
+  assert.equal(r[1].cities, 2);
+  assert.equal(r[2].cities, 1);
+  assert.equal(portalCore.topArtistsByEvents(evs, split, { min: 2, limit: 1 }).length, 1);
+  assert.deepEqual(portalCore.topArtistsByEvents(evs, null), []);
+  assert.deepEqual(portalCore.topArtistsByEvents(null, split), []);
+});

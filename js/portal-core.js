@@ -67,6 +67,45 @@
     return out;
   }
 
+  // Kota sekitar + jumlah event aktif per kota; kota yang punya event naik ke atas, lalu yang lebih dekat.
+  function rankNearbyByEvents(nearby, events) {
+    var cnt = {};
+    (Array.isArray(events) ? events : []).forEach(function (ev) {
+      if (ev && ev.city) cnt[ev.city] = (cnt[ev.city] || 0) + 1;
+    });
+    return (Array.isArray(nearby) ? nearby : []).map(function (n) {
+      return { city: n.city, distanceKm: n.distanceKm, events: cnt[n.city] || 0 };
+    }).sort(function (a, b) {
+      return b.events - a.events || a.distanceKm - b.distanceKm || a.city.localeCompare(b.city);
+    });
+  }
+
+  // Artis dengan event terbanyak. artistsFn(ev) -> [{k,label}] (di situs: IB_Facets.artists, sudah membuang "line-up menyusul").
+  // Satu event dihitung sekali per artis. Hanya artis dengan >= min event yang ikut, supaya daftar tidak berisi nama sekali tampil.
+  function topArtistsByEvents(events, artistsFn, opts) {
+    var o = opts || {};
+    var min = o.min > 0 ? o.min : 2, limit = o.limit > 0 ? o.limit : 5;
+    var map = {};
+    if (typeof artistsFn !== 'function') return [];
+    (Array.isArray(events) ? events : []).forEach(function (ev) {
+      if (!ev) return;
+      var seen = {};
+      (artistsFn(ev) || []).forEach(function (a) {
+        if (!a || !a.k || seen[a.k]) return;
+        seen[a.k] = true;
+        var m = map[a.k] || (map[a.k] = { key: a.k, label: a.label, events: 0, cityMap: {} });
+        m.events++;
+        if (ev.city) m.cityMap[ev.city] = true;
+      });
+    });
+    return Object.keys(map).map(function (k) {
+      var m = map[k];
+      return { key: m.key, label: m.label, events: m.events, cities: Object.keys(m.cityMap).length };
+    }).filter(function (m) { return m.events >= min; }).sort(function (a, b) {
+      return b.events - a.events || b.cities - a.cities || a.label.localeCompare(b.label);
+    }).slice(0, limit);
+  }
+
   function filterEventsByLocation(events, opts, regions, geo, macroRegions) {
     var list = Array.isArray(events) ? events : [];
     var o = opts || {};
@@ -137,6 +176,8 @@
     resolveProvince: resolveProvince,
     resolveMacroRegion: resolveMacroRegion,
     getNearbyCities: getNearbyCities,
+    rankNearbyByEvents: rankNearbyByEvents,
+    topArtistsByEvents: topArtistsByEvents,
     filterEventsByLocation: filterEventsByLocation,
     summarizeRegionDensity: summarizeRegionDensity
   };

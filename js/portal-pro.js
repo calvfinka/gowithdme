@@ -549,6 +549,27 @@
     });
   }
 
+  /* ---- Kartu "Paling sering manggung": artis dengan event aktif terbanyak (hitungan line-up, bukan chart popularitas) ---- */
+  function renderTopArtists(evs){
+    var F=window.IB_Facets,box=$("nvTopArtists");
+    if(!PC||!PC.topArtistsByEvents||!F)return;
+    var top=PC.topArtistsByEvents(evs,F.artists,{min:2,limit:5});
+    if(!top.length){if(box)box.hidden=true;return}
+    if(!box){
+      var anchor=$("nvSponsorCard");if(!anchor||!anchor.parentNode)return;
+      box=d.createElement("section");box.className="nvc nvc-artists";box.id="nvTopArtists";
+      anchor.parentNode.insertBefore(box,anchor);
+    }
+    box.hidden=false;
+    var evW=trf("rail_ta_ev","event","events"),ctW=trf("rail_ta_city","kota","cities");
+    box.innerHTML='<h3><span>'+esc(trf("rail_ta_h","Paling sering manggung","Most on stage"))+'</span></h3>'+
+      '<p class="meta" style="margin:0 0 8px">'+esc(trf("rail_ta_p","Artis di line-up event aktif terbanyak.","Artists in the most active line-ups."))+'</p>'+
+      '<ol class="ta-list">'+top.map(function(a,i){
+        return'<li><a href="event?artis='+encodeURIComponent(F.slug(a.label))+'"><span class="ta-n">'+(i+1)+'</span><b>'+esc(a.label)+'</b><small>'+a.events+' '+esc(evW)+' \u00b7 '+a.cities+' '+esc(ctW)+'</small></a></li>';
+      }).join("")+'</ol>'+
+      '<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat semua artis","See all artists"))+'</a>';
+  }
+
   /* ---- Right Rail: Regional Pulse & Nearby Cities + Native Sponsor ---- */
   function renderRightRail(){
     var bars=$("railPulseBars"),nearBox=$("railNearBox"),spBox=$("nvSponsorCard");
@@ -571,19 +592,24 @@
       };
     }
     if(nearBox&&PC){
-      var loc=curLoc(),ref=(loc.city&&loc.city!=="semua"&&GEO[loc.city])?loc.city:(C.DEFAULT_CITY||"Bandung");
-      var near=PC.getNearbyCities(ref,GEO,100).slice(0,6);
+      var loc=curLoc(),isSet=!!(loc.city&&loc.city!=="semua"&&GEO[loc.city]),ref=isSet?loc.city:(C.DEFAULT_CITY||"Bandung");
+      var near=PC.getNearbyCities(ref,GEO,100);
+      near=(PC.rankNearbyByEvents?PC.rankNearbyByEvents(near,evs):near).slice(0,6);
       if(near.length){
         nearBox.hidden=false;
-        nearBox.innerHTML='<h4>'+esc(tr("rail_near_h",{c:ref}))+'</h4><div class="near-chips">'+near.map(function(n){
-          return'<button type="button" data-ncity="'+esc(n.city)+'">'+esc(n.city)+' <small>'+n.distanceKm+' km</small></button>';
+        var hint=isSet?"":' <button type="button" class="near-set" id="railNearSet">'+esc(trf("rail_near_set","lokasi belum diatur \u2013 atur","location not set \u2013 set it"))+'</button>';
+        nearBox.innerHTML='<h4>'+esc(tr("rail_near_h",{c:ref}))+hint+'</h4><div class="near-chips">'+near.map(function(n){
+          var has=n.events>0,ev=has?n.events+" "+trf("rail_near_ev","event","events"):trf("rail_near_none","belum ada event","no events yet");
+          return'<button type="button"'+(has?"":' class="none"')+' data-ncity="'+esc(n.city)+'">'+esc(n.city)+' <small>'+n.distanceKm+' km \u00b7 '+esc(ev)+'</small></button>';
         }).join("")+'</div>';
+        var setBtn=$("railNearSet");if(setBtn)setBtn.onclick=function(){var o=$("railLocOpen");if(o)o.click()};
         nearBox.onclick=function(e){
           var b=e.target.closest("[data-ncity]");if(!b)return;
           if(window.IB_Api&&IB_Api.setLocation)IB_Api.setLocation({city:b.dataset.ncity,prov:"",macro:"",radiusKm:50});
         };
       }else nearBox.hidden=true;
     }
+    renderTopArtists(evs);
     if(spBox&&spBox.getAttribute("data-ad-state")!=="ad"&&C.MONETIZE&&C.MONETIZE.NATIVE_SPONSOR){
       var sp=C.MONETIZE.NATIVE_SPONSOR;
       spBox.innerHTML='<h3><span>'+esc(tr("rail_sponsor_h"))+'</span><span class="sp-tier-hint">'+esc(L==="en"?sp.tier_hint_en:sp.tier_hint_id)+'</span></h3>'+
