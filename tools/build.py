@@ -213,6 +213,50 @@ def bersih_harga(desc,lb):
             out.append(t[:1].upper()+t[1:])
         else: out.append(x)
     return desc if out==parts else " ".join(out)
+# Meta description halaman event. Google biasanya hanya menampilkan ~155 karakter pertama, jadi bagian itu diisi hal yang
+# paling menentukan klik: tanggal, lokasi (sekali saja), pengisi acara utama, dan harga. Isi deskripsi menyusul setelahnya,
+# tanpa kalimat yang hanya mengulang tanggal/lokasi, dan dipotong di batas kalimat/kata (bukan di tengah kata).
+_TGL=re.compile(r"\b\d{1,2}\s*(?:[\u2013-]\s*\d{1,2}\s*)?(?:jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)[a-z]*\b",re.I)
+def _harga_frasa(l,e):
+    lb=re.sub(r"\s+"," ",(e.get("price_label") or "")).strip()
+    if not _harga_ada(lb): return ""
+    if re.search(r"gratis|free",lb,re.I) and not re.search(r"rp",lb,re.I): return "Gratis." if l=="id" else "Free."
+    musik=e.get("category") in ("konser","festival")
+    if len(lb)>46: lb=lb[:46].rsplit(" ",1)[0].rstrip(" ,;·-")
+    m=re.match(r"(?:mulai|muali)(?:\s+dari)?\s+(.*)",lb,re.I)
+    if l=="id": return (("Tiket" if musik else "Harga")+(" mulai "+m.group(1) if m else " "+lb)+".")
+    return (("Tickets" if musik else "Price")+(" from "+m.group(1) if m else ": "+lb)+".")
+def meta_desc(l,e,desc,where,sd,ed):
+    dt=fday(l,sd) if sd==ed else fdate_short(l,sd,ed,"")
+    ven0=(e.get("venue") or "").strip(); cty=(e.get("city") or "").strip()
+    if ven0 and cty and cty.lower() in ven0.lower(): where=ven0  # "Jakarta (lokasi ...)" + kota "Jakarta" tidak ditulis dua kali
+    parts=[dt+(" \u00b7 "+where if where else "")+"."]
+    names=split_lineup(e["lineup"]) if e.get("lineup") else []
+    pick=[];n=0
+    for x in names:
+        if len(pick)>=5 or n+len(x)>70: break
+        pick.append(x); n+=len(x)+2
+    if pick: parts.append(("Dengan " if l=="id" else "With ")+", ".join(pick)+".")
+    hf=_harga_frasa(l,e)
+    if hf: parts.append(hf)
+    out=" ".join(parts)
+    venue=(e.get("venue") or "").split(",")[0].strip().lower()
+    rest=[]
+    for x in re.split(r"(?<=[.!?])\s+",re.sub(r"\s+"," ",desc or "").strip()):
+        if not x or (len(venue)>=4 and venue in x.lower()) or _TGL.search(x): continue
+        rest.append(x)
+    if not rest and len(out)<110:  # info minim: lebih baik mengulang lokasi daripada deskripsi nyaris kosong
+        rest=[x for x in re.split(r"(?<=[.!?])\s+",re.sub(r"\s+"," ",desc or "").strip()) if x]
+    room=300-len(out)-1
+    if rest and room>=40:
+        t=""
+        for x in rest:
+            if len(t)+len(x)+(1 if t else 0)>room: break
+            t=(t+" "+x).strip()
+        if not t:
+            t=rest[0][:room].rsplit(" ",1)[0].rstrip(" ,;:-")+"\u2026"
+        out+=" "+t
+    return out[:300]
 def esc(x): return _h.escape(str(x),quote=True)
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace("</","<\\/")+'</script>'
 
@@ -372,7 +416,7 @@ def ev_page(l,e):
     relh=(f'<h2>{G["related"]}</h2><ul>'+"".join(f'<li><a href="{esc(x["slug"])}">{esc(x["title"])}</a> <small>{esc(fdate(l,x["event_date"]))}{(" · "+esc(x["city"])) if x.get("city") else ""} · {esc(" · ".join(why))}</small></li>' for x,why in rel)+f'</ul><p><a href="../event">{G["rel_more"]}</a></p>') if rel else f'<h2>{G["related"]}</h2><p>{G["rel_none"]}</p><p><a href="../event">{G["rel_more"]}</a></p>'
     return f"""<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(stitle)} | GoWithDME</title><meta name="description" content="{esc((fday(l,sd)+(' – '+fdate(l,ed) if ed!=sd else '')+' · '+where+'. '+desc)[:300])}">
+<title>{esc(stitle)} | GoWithDME</title><meta name="description" content="{esc(meta_desc(l,e,desc,where,sd,ed))}">
 <link rel="canonical" href="{u}"><link rel="alternate" hreflang="{l}" href="{u}"><link rel="alternate" hreflang="{o}" href="{BASE}/{o}/e/{e['slug']}"><link rel="alternate" hreflang="x-default" href="{BASE}/id/e/{e['slug']}">
 {ogm}
 <meta name="theme-color" content="#0E5A46"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
