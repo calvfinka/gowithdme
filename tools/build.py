@@ -189,6 +189,30 @@ def price_num(lb):
     m=re.search(r"Rp\.?\s*(\d[\d.]*)",lb)  # harus diawali angka: "Rp. 50.000" / "Rp." tanpa angka tidak boleh membuat build gagal
     d=m.group(1).replace(".","") if m else ""
     return int(d) if d else None
+# Deskripsi di database kadang masih berbunyi "Harga tiket belum diumumkan" padahal kolom price_label sudah terisi harga.
+# Akibatnya meta description di Google (dan JSON-LD) bertentangan dengan isi halaman. Fungsi ini membuang HANYA bagian harga
+# yang bertentangan itu; kalimat lain, spasi, dan baris baru deskripsi tidak diubah. Bila harga memang belum ada, deskripsi dibiarkan.
+_UNK=r"(?:belum\s+(?:diumumkan|tercatat|dikonfirmasi|dicek|ada)|menyusul|segera diumumkan|not\s+(?:yet\s+)?(?:been\s+)?(?:announced|confirmed|listed)|(?:has|have)\s+not\s+been\s+announced|tba|tbc|to be announced|coming soon)"
+def _harga_ada(lb):
+    if not lb or re.search(r"menyusul|belum|tba|tbc|segera|soon|\binfo\b",lb,re.I): return False
+    return bool(re.search(r"\d|gratis|free",lb,re.I))
+def bersih_harga(desc,lb):
+    if not desc or not _harga_ada(lb): return desc
+    parts=re.split(r"(?<=[.!?])\s+",desc.strip()); out=[]
+    for x in parts:
+        if re.search(r"termasuk|included|excluding|plus",x,re.I) or not re.search(r"\b(harga|prices?|pricing)\b",x,re.I) or not re.search(_UNK,x,re.I):
+            out.append(x); continue
+        core=x.rstrip(".!? ")
+        if re.fullmatch(r"(?:harga|prices?|ticket prices?)(?:\s+(?:tiket|masuk|resmi|ticket|general|presale))*(?:\s+(?:di\s+sumber|at the source))?\s+"+_UNK+r"(?:\s+(?:di\s+sumber|at the source|pengumuman resmi(?: penyelenggara)?))?",core,re.I):
+            continue  # kalimat yang hanya berisi "harga belum diumumkan" -> dibuang
+        t=re.sub(r"\s+dan\s+harga(?:\s+tiket)?(?=\s)","",x,flags=re.I)
+        t=re.sub(r"\bharga(?:\s+tiket)?\s+dan\s+","",t,flags=re.I)
+        t=re.sub(r"\s+and\s+(?:ticket\s+)?prices?(?=\s)","",t,flags=re.I)
+        t=re.sub(r"\b(?:ticket\s+)?prices?\s+and\s+","",t,flags=re.I)
+        if t!=x and not re.search(r"\bharga\b|\bprices?\b",t,re.I):
+            out.append(t[:1].upper()+t[1:])
+        else: out.append(x)
+    return desc if out==parts else " ".join(out)
 def esc(x): return _h.escape(str(x),quote=True)
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace("</","<\\/")+'</script>'
 
@@ -295,6 +319,7 @@ def ev_page(l,e):
     o="en" if l=="id" else "id"
     title=(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])
     desc=(e.get("description_en") if l=="en" and e.get("description_en") else e.get("description")) or title
+    desc=bersih_harga(desc,e.get("price_label")) or title
     sd=e["event_date"][:10]; ed=(e.get("end_date") or sd)[:10]
     t=TX[l]; cat=CAT[l].get(e.get("category"),e.get("category") or "")
     past=ed<_NOW
