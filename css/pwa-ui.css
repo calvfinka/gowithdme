@@ -189,3 +189,8 @@ html.gwm-app #dBody:has(>.dp)>.dp.pf{height:clamp(210px,calc(48*var(--vh)),360px
 html.gwm-app #dBody:has(>.dp)>.db{padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px))}
 html.gwm-app #dBody:has(>.dp)>.db h2{font-size:21px}
 html.gwm-app .db .pact .btn{flex:1 1 140px;min-width:0}
+
+/* v2: tombol melayang halaman lain tidak boleh tertutup navigasi bawah (tinggi --pw-bot) dan ikut kolom 430px di layar lebar */
+html.gwm-app .kx-fab,html.gwm-app .totop{bottom:calc(var(--pw-bot) + 14px);right:max(16px,calc(50% - var(--pw-w)/2 + 16px))}
+html.gwm-app .bl-dock{bottom:calc(var(--pw-bot) + 12px)}
+html.gwm-app .bl-toast{bottom:calc(var(--pw-bot) + 16px)}

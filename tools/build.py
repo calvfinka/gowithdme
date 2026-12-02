@@ -532,7 +532,7 @@ open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+
 # cangkang offline: halaman utama dua bahasa + semua CSS/JS (dengan ?v= yang sama persis dengan yang diminta halaman) + data event.
 # Diunduh service worker saat dipasang, jadi situs langsung bisa dibuka tanpa sinyal tanpa menunggu tiap halaman dikunjungi.
 SHELL_PAGES=["index","event","gunung","bantuan"]
-pre_pages,pre_assets=[],[]
+pre_pages,pre_assets=["./"],[]  # "./" = start_url manifest: tanpa ini ikon aplikasi yang dibuka offline jatuh ke halaman offline
 for l in LANGS:
     for p in SHELL_PAGES:
         pre_pages.append(f"{l}/{path(p)}")
@@ -546,3 +546,4 @@ open(ROOT+"/sw.js","w",encoding="utf-8").write(sw)
 print("selesai ->",BASE,"|",len(EV),"event statis,",len(POSTS),"tulisan blog")
 
 import runpy; runpy.run_path(f"{ROOT}/tools/canon_event.py")
+import pwa_static; print("navigasi aplikasi di halaman statis:",pwa_static.run(ROOT))  # harus terakhir: sesudah semua halaman statis dibuat
