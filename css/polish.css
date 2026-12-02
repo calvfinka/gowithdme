@@ -83,3 +83,6 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
 /* Kerangka "siluet" baru muncul bila data belum datang setelah 0,25 dtk, jadi pindah halaman yang cepat tidak berkedip */
 @keyframes skIn{from{opacity:0}to{opacity:1}}
 .tiles .sk{animation:sk 1.2s linear infinite,skIn .2s ease .25s backwards}
+/* Peta Situs: tautan berwarna dan bergaris bawah tipis supaya jelas bisa diklik */
+.sitemap li>a{color:var(--brand);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--brand) 40%,transparent)}
+.sitemap li>a:hover{text-decoration-color:currentColor}

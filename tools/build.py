@@ -443,6 +443,14 @@ for l in LANGS:
 # sitemap.xml tetap dibuat untuk mesin pencari; halaman ini untuk pengunjung (tautan "Sitemap" di footer).
 import jelajah as _jl
 SM_T={"id":{"none":"Belum ada event mendatang.","n":"event"},"en":{"none":"No upcoming events yet.","n":"events"}}
+def sm_range(l,e):
+    # tanggal event; event berhari-hari ditulis sebagai rentang (mis. "21 Nov – 6 Des 2026", "5–6 Des 2026")
+    sd=e["event_date"][:10]; ed=(e.get("end_date") or sd)[:10]
+    if ed<=sd: return fdate(l,sd)
+    y1,m1,d1=map(int,sd.split("-")); y2,m2,d2=map(int,ed.split("-"))
+    if (y1,m1)==(y2,m2): return f"{d1}–{d2} {MON[l][m1-1]} {y1}"
+    if y1==y2: return f"{d1} {MON[l][m1-1]} – {d2} {MON[l][m2-1]} {y1}"
+    return f"{fdate(l,sd)} – {fdate(l,ed)}"
 def sitemap_events(l):
     up=sorted([e for e in EV if (e.get("end_date") or e["event_date"])[:10]>=_NOW],key=lambda e:(e["event_date"][:10],e["title"]))
     if not up: return f"<p>{SM_T[l]['none']}</p>"
@@ -452,7 +460,7 @@ def sitemap_events(l):
     for i,k in enumerate(sorted(groups)):
         es=groups[k]
         li="".join(f'<li><a href="e/{esc(e["slug"])}">{esc(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])}</a>'
-                   f'<small>{esc(fdate(l,e["event_date"]))}{(" · "+esc(e["city"])) if e.get("city") else ""}</small></li>' for e in es)
+                   f'<small>{esc(sm_range(l,e))}{(" · "+esc(e["city"])) if e.get("city") else ""}</small></li>' for e in es)
         out.append(f'<details{" open" if i==0 else ""}><summary>{esc(_jl.ym_label(l,k))} ({len(es)} {SM_T[l]["n"]})</summary><ul>{li}</ul></details>')
     return "".join(out)
 for l in LANGS:
