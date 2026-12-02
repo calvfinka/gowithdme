@@ -5,7 +5,7 @@ var tr=function(k,a){return(global.IB_T&&IB_T(k,a))||k};
 var LANG=function(){return global.IB_LANG==="en"?"en":"id"};
 var C=function(){return global.IB_CONFIG||{}};
 function KB(){
-  var L=LANG(),mail=C().CONTACT_EMAIL||"halo@gowithdme.com",wa=C().CONTACT_WA_LABEL||"0822 4356 2960";
+  var L=LANG(),mail=C().CONTACT_EMAIL||"halo@gowithdme.com";
   return [
     {k:["daftar","sign up","register","akun baru","buat akun","signup"],a:{id:"Tekan Masuk → Daftar. Isi nama panggilan, email, dan password (min. 8 karakter), atau lanjut dengan Google.",en:"Tap Log in → Sign up. Enter nickname, email, and password (min. 8 characters), or continue with Google."},links:[{h:"login",t:L==="en"?"Log in":"Masuk"}]},
     {k:["lupa password","forgot","reset password","ganti password"],a:{id:"Di halaman Masuk, isi email lalu tekan “Lupa password?”. Cek juga folder spam.",en:"On Log in, enter email and press “Forgot password?”. Check spam too."},links:[{h:"login",t:L==="en"?"Log in":"Masuk"}]},
@@ -19,7 +19,7 @@ function KB(){
     {k:["tersimpan","saved","favorit","bookmark"],a:{id:"Tekan ikon hati di kartu event. Lihat di Event → Tersimpan (tersimpan di perangkatmu).",en:"Tap the heart on an event card. See Events → Saved (stored on your device)."},links:[{h:"event?kat=tersimpan",t:L==="en"?"Saved":"Tersimpan"}]},
     {k:["privasi","privacy","data pribadi","pdp"],a:{id:"Kami minimalkan data; tanpa cookie iklan pihak ketiga. Detail di Kebijakan Privasi.",en:"We minimise data; no third-party ad cookies. Details in the Privacy Policy."},links:[{h:"privacy",t:L==="en"?"Privacy":"Privasi"}]},
     {k:["sponsor","featured","disorot","promosi","kerja sama","iklan"],a:{id:"Penyelenggara bisa minta slot Featured/Disorot atau paket sponsor lewat email kontak.",en:"Organizers can request Featured slots or sponsorship packages via the contact email."},links:[{h:"about",t:L==="en"?"About":"Tentang"},{h:"bantuan#kontak",t:L==="en"?"Contact":"Kontak"}]},
-    {k:["kontak","hubungi","email","whatsapp","wa","support"],a:{id:"Email: "+mail+" · WhatsApp: "+wa+". Untuk laporan/sponsor, email lebih baik.",en:"Email: "+mail+" · WhatsApp: "+wa+". For reports/sponsorship, email is better."},links:[{h:"bantuan#kontak",t:L==="en"?"Contact":"Kontak"}]},
+    {k:["kontak","hubungi","email","whatsapp","wa","support"],a:{id:"Email: "+mail+" · WhatsApp: lewat tombol di halaman Kontak. Untuk laporan/sponsor, email lebih baik.",en:"Email: "+mail+" · WhatsApp: via the button on the Contact page. For reports/sponsorship, email is better."},links:[{h:"bantuan#kontak",t:L==="en"?"Contact":"Kontak"}]},
     {k:["aman","scam","tipu","blokir","lapor"],a:{id:"Jangan transfer uang ke orang baru. Bertemu di tempat umum. Pakai Blokir/Laporkan di chat.",en:"Do not transfer money to new contacts. Meet in public. Use Block/Report in chat."},links:[{h:"pesan",t:L==="en"?"Messages":"Pesan"}]},
     {k:["halo","hai","hello","hi","help","tolong","bantuan"],a:{id:"Halo! Aku panduan GoWithDME. Tanya soal daftar, event, gunung, ajakan, komunitas, atau pesan.",en:"Hi! I’m the GoWithDME guide. Ask about signup, events, hiking, invites, community, or messages."},links:[]}
   ];

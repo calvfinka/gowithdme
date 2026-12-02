@@ -9,7 +9,6 @@ window.IB_CONFIG = {
   CONTACT_EMAIL_ADMIN: "admin@gowithdme.com",   // administrasi: hak cipta / DMCA
   CONTACT_EMAIL_PERSONAL: "personal@gowithdme.com", // data pribadi: permintaan hak subjek data (privasi)
   CONTACT_WA: "6282243562960",
-  CONTACT_WA_LABEL: "0822 4356 2960",
   OWNER_NAME: "Kalfin Agus Setiawan",
   OWNER_LEGAL: "Kalfin Agus Setiawan",
   COPYRIGHT_YEAR: "2026",
@@ -23,3 +22,17 @@ window.IB_CONFIG = {
   AD_SLOT_HOME: "",
   AD_SLOT_SIDE: ""
 };
+/* tombol WhatsApp tanpa nomor di HTML */
+/* Pakai: <a href="bantuan#kontak" data-wa data-wa-text="pesan awal (opsional)">Hubungi kami</a>
+   Nomor tidak ada di HTML/tampilan; baru dipakai saat tombol ditekan. Tanpa JS, tautan jatuh ke halaman Bantuan. */
+(function () {
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-wa]");
+    if (!a) return;
+    var n = String((window.IB_CONFIG && window.IB_CONFIG.CONTACT_WA) || "").replace(/\D/g, "");
+    if (!n) return;
+    e.preventDefault();
+    var t = a.getAttribute("data-wa-text");
+    window.open("https://wa.me/" + n + (t ? "?text=" + encodeURIComponent(t) : ""), "_blank", "noopener,noreferrer");
+  });
+})();
