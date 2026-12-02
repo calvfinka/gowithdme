@@ -16,10 +16,10 @@ S = {
 "f_copyright": ("Hak Cipta", "Copyright"),
 "lang_label": ("Ganti bahasa", "Change language"),
 # --- meta ---
-"idx_title": ('GoWithDME — Cari Teman Nonton Festival & Naik Gunung di Kotamu', 'GoWithDME — Find Friends for Festivals & Hikes in Your City'),
-"idx_desc": ('Pergi sendiri? Cari teman nonton konser, festival, dan naik gunung di kotamu. Info event terbaru, ajakan barengan, dan komunitas per kota.', 'Going solo? Find company for concerts, festivals, and hikes in your city. Latest event info, meet-up invites, and city communities.'),
-"og_title": ('GoWithDME — Teman Perjalanan untuk Konser, Festival & Pendakian', 'GoWithDME — Travel Companions for Concerts, Festivals & Hikes'),
-"og_desc": ("Info event terbaru, ajakan barengan, dan komunitas per kota.", "Latest event info, meet-up invites, and city communities."),
+"idx_title": ('GoWithDME — Cari Teman Nonton Festival & Naik Gunung di Kotamu', 'Travel Buddies in Indonesia for Festivals & Hikes — GoWithDME'),
+"idx_desc": ('Pergi sendiri? Cari teman nonton konser, festival, dan naik gunung di kotamu. Info event terbaru, ajakan barengan, dan komunitas per kota.', 'Living in Indonesia and going solo? Find travel buddies for festivals, concerts, and mountain hikes. Event info, meet-up invites, and city communities.'),
+"og_title": ('GoWithDME — Teman Perjalanan untuk Konser, Festival & Pendakian', 'GoWithDME — Solo in Indonesia? Find Travel Buddies'),
+"og_desc": ("Info event terbaru, ajakan barengan, dan komunitas per kota.", "Find travel buddies for festivals, concerts, and mountain hikes in Indonesia. Ayo, jalan bareng!"),
 "ev_title": ("Semua Event — GoWithDME", "All Events — GoWithDME"),
 "ev_desc": ("Semua event konser, pameran, dan naik gunung yang aktif, bisa disaring menurut kota, waktu, dan harga.",
             "All active concerts, expos, and hiking events, filterable by city, time, and price."),
@@ -40,8 +40,8 @@ S = {
 "st_active": ("event aktif", "active events"),
 "st_live": ('ajakan terbuka', 'open invites'),
 "next7": ("7 hari ke depan", "Next 7 days"),
-"home_h": ('Pergi sendiri? Cari teman jalan.', 'Going solo? Find someone to go with.'),
-"home_p": ('Gabung komunitas kotamu untuk cari teman nonton festival dan naik gunung, tanya info, dan lihat ajakan barengan.', "Join your city's community to find company for festivals and hikes, ask questions, and see meet-up invites."),
+"home_h": ('Pergi sendiri? Cari teman jalan.', 'Solo in Indonesia? Find travel buddies for festivals, concerts, and mountain hikes — ayo, jalan bareng!'),
+"home_p": ('Gabung komunitas kotamu untuk cari teman nonton festival dan naik gunung, tanya info, dan lihat ajakan barengan.', "Already living in Indonesia? Join your city's community, see meet-up invites, and find company for festivals, concerts, and hikes."),
 "home_note": ("Belum ada event yang berlangsung hari ini. Ini yang akan mulai dalam 7 hari ke depan.", "Nothing is happening today. These start within the next 7 days."),
 "see_filter": ("Lihat semua event dan filter", "See all events and filters"),
 "cta1_h": ("🎤 Konser &amp; festival", "🎤 Concerts &amp; festivals"),
@@ -1194,7 +1194,7 @@ J.update({k:N[k] for k in ("ph_wa","sb_ph_title","sb_ph_title_trip","sb_ph_venue
 
 # --- Pindah tiket (/tiket): teks halaman (S) dan skrip (J). Surat itu sendiri ada di js/tiket-core.js (dua bahasa, dipilih pengguna). ---
 TK = {
-"nv_tiket": ("Pindah tiket event", "Transfer an event ticket"),
+"nv_tiket": ("Pindah tiket event", "Ticket transfer guide"),
 "sx_p_tiket": ("Pindah tiket event (surat kuasa)", "Ticket transfer letter"),
 "tk_title": ("Pindah Tiket Event — GoWithDME", "Transfer an Event Ticket — GoWithDME"),
 "tk_login_h": ("Masuk untuk membuat surat pindah tiket", "Log in to create a ticket transfer letter"),
@@ -1334,4 +1334,8 @@ S.update({
 "sm_blog": ("Blog", "Blog"),
 "sm_artists": ("Artis", "Artists"),
 "sm_docs": ("Docs", "Docs"),
+})
+S.update({
+"en_trust": ("", '<style>.en-trust,.en-picks{margin:14px 0 0}.en-trust h2,.en-picks h2{font-size:16px;margin:0 0 10px}.en-how{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.en-how li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.en-how .n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:800;font-size:13px;color:#fff;background:var(--g,#0E5A46)}.en-how b{display:block;font-size:14px}.en-how p{margin:2px 0 0;font-size:13px;color:var(--mute)}.en-tl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13px}.en-pk{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.en-pk a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;text-decoration:none}.en-pk a:hover{border-color:var(--mute)}.en-pk b{display:block;font-size:14px;line-height:1.3}.en-pk span{display:block;font-size:13px;color:var(--mute);margin-top:3px}.en-pk .pr{color:var(--ink);font-weight:600}</style><section class="en-trust" aria-labelledby="enHow"><h2 id="enHow">How it works</h2><ol class="en-how"><li><span class="n">1</span><div><b>Pick your city</b><p>Open the community space of the city hosting the event.</p></div></li><li><span class="n">2</span><div><b>Find someone to go with</b><p>Post your plan, or reply to someone else\'s invite.</p></div></li><li><span class="n">3</span><div><b>Meet safely</b><p>Pick a public place and tell someone close to you.</p></div></li></ol><p class="en-tl"><a href="https://docs.gowithdme.com/aman-bertemu/">Safe meet-up guide</a><a href="privacy">Privacy Policy</a><a href="terms">Terms &amp; Conditions</a></p></section>'),
+"en_picks": ("", '<section class="en-picks" aria-labelledby="enPk"><h2 id="enPk">Coming up</h2><div class="en-pk"><a href="e/lalala-festival-jakarta-2027"><b>LaLaLa Festival 2027 — Jakarta (ICE BSD)</b><span>17 Jan 2027 · ICE BSD City, Tangerang</span><span class="pr">Rp1.350.000 – Rp2.500.000 (presale; VVIP grup 6 orang Rp28.000.000)</span></a><a href="e/westlife-anniversary-tour-jakarta-2027"><b>Westlife — The Anniversary World Tour (Jakarta)</b><span>23 Jan 2027 · Stadion Utama Gelora Bung Karno (GBK), Senayan, Jakarta</span><span class="pr">Rp850.000 – Rp2.750.000 (belum termasuk pajak &amp; biaya)</span></a><a href="e/haraduta-gede-putri-2026-12-26"><b>Open Trip Mount Gede via Putri — 26-27 December 2026 (HARADUTA)</b><span>26–27 Dec 2026 · Basecamp Putri, Taman Nasional Gunung Gede Pangrango</span><span class="pr">Rp650.000 / orang</span></a></div></section>'),
 })
