@@ -5,6 +5,8 @@ sys.path.insert(0,os.path.dirname(__file__))
 from strings import S,J,PROV_EN
 import gen_og  # kartu pratinjau /og/<slug>.jpg untuk og:image
 import seo  # data terstruktur (JSON-LD), robots, OG: dipakai di bagian "lapisan SEO" di bawah
+import jelajah  # halaman jelajah per kota/bulan (tools/jelajah.py)
+from harga import price_num  # teks harga -> rupiah terendah (tools/harga.py; diuji di tests/jelajah.test.mjs)
 import gen_dsk  # css/dsk.css dan css/dsk-b.css (mode "situs desktop" di HP) dibuat dari css lain
 ROOT=os.path.join(os.path.dirname(__file__),"..")
 # Alamat situs untuk canonical, hreflang, dan sitemap. Default: domain utama gowithdme.com.
@@ -173,12 +175,6 @@ def seo_title(l,e,title):
     return " ".join(parts)+": "+tail
 def fdate(l,d):
     y,m,dd=map(int,d[:10].split("-")); return f"{dd} {MON[l][m-1]} {y}"
-def price_num(lb):
-    if not lb: return None
-    if re.search(r"gratis|free",lb,re.I): return 0
-    m=re.search(r"Rp\.?\s*(\d[\d.]*)",lb)  # harus diawali angka: "Rp. 50.000" / "Rp." tanpa angka tidak boleh membuat build gagal
-    d=m.group(1).replace(".","") if m else ""
-    return int(d) if d else None
 def esc(x): return _h.escape(str(x),quote=True)
 def ldj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace("</","<\\/")+'</script>'
 
@@ -297,6 +293,7 @@ def ev_page(l,e):
     tipsh="" if past else f'<h2>{G["tips"]}</h2><ul>'+"".join(f"<li>{esc(x)}</li>" for x in guide.tips(l,e))+"</ul>"
     rel=guide.related(l,e,EV,_NOW,split_lineup,_akey)
     relh=(f'<h2>{G["related"]}</h2><ul>'+"".join(f'<li><a href="{esc(x["slug"])}">{esc(x["title"])}</a> <small>{esc(fdate(l,x["event_date"]))}{(" · "+esc(x["city"])) if x.get("city") else ""} · {esc(" · ".join(why))}</small></li>' for x,why in rel)+f'</ul><p><a href="../event">{G["rel_more"]}</a></p>') if rel else f'<h2>{G["related"]}</h2><p>{G["rel_none"]}</p><p><a href="../event">{G["rel_more"]}</a></p>'
+    jcrumb,jblock=jelajah.event_links(JEL,l,e)
     return f"""<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(stitle)} | GoWithDME</title><meta name="description" content="{esc((fday(l,sd)+(' – '+fdate(l,ed) if ed!=sd else '')+' · '+where+'. '+desc)[:300])}">
@@ -305,10 +302,10 @@ def ev_page(l,e):
 <meta name="theme-color" content="#0E5A46"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>body{{font:16px/1.6 Inter,system-ui,sans-serif;margin:0;background:#f6f7f6;color:#14201b}}main{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}img{{max-width:100%;border-radius:14px;display:block}}h1{{font-size:1.6rem;line-height:1.25;margin:16px 0 4px}}.c{{color:#0E5A46;font-weight:600;font-size:.9rem}}dl{{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0}}dt{{font-weight:600}}dd{{margin:0}}.b{{display:inline-block;background:#0E5A46;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 6px 4px 0}}.b.l{{background:#fff;color:#0E5A46;border:1px solid #0E5A46}}small{{color:#5b6a63}}.end{{background:#fff3cd;color:#5c4400;padding:10px 14px;border-radius:10px}}h2{{font-size:1.15rem;margin:28px 0 6px}}h3{{font-size:1rem;margin:14px 0 0}}h3+p{{margin:2px 0 0}}main a:not(.b){{color:#0E5A46;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(14,90,70,.35)}}main a:not(.b):visited{{color:#0E5A46}}main a:not(.b):hover{{text-decoration-color:currentColor}}@media(prefers-color-scheme:dark){{body{{background:#101613;color:#e8efeb}}.b.l{{background:transparent;color:#7fd1b4;border-color:#7fd1b4}}.c,main a:not(.b),main a:not(.b):visited{{color:#7fd1b4}}main a:not(.b){{text-decoration-color:rgba(127,209,180,.4)}}small{{color:#9bb0a6}}}}</style>
 {ldj(ld)}{ldj(faqld)}{ldj(crumb)}</head><body><main>
-<nav><a href="../">GoWithDME</a> › <a href="../event">{t["all"]}</a></nav>
+<nav><a href="../">GoWithDME</a> › <a href="../event">{t["all"]}</a>{jcrumb}</nav>
 {f'<img src="{esc(pimg)}" alt="{esc(title)}" loading="eager">' if pimg else ""}{''.join(f'<img src="{esc(x)}" alt="{esc(title)}" loading="lazy">' for x in exs)}
 <div class="c">{esc(cat)}{(" · "+esc(e["genre"])) if e.get("genre") else ""}</div>
-<h1>{esc(title)}</h1>{banner}<dl>{dl}</dl><p>{esc(desc)}</p><p>{btn}</p>{routeh}{tipsh}{faq}{relh}<p><small>{t["note"]}</small></p>
+<h1>{esc(title)}</h1>{banner}<dl>{dl}</dl><p>{esc(desc)}</p><p>{btn}</p>{routeh}{tipsh}{faq}{relh}{jblock}<p><small>{t["note"]}</small></p>
 </main></body></html>
 """
 def _og_meta(e):
@@ -316,12 +313,14 @@ def _og_meta(e):
     return fdate("id",sd)+(" – "+fdate("id",ed) if ed!=sd else "")+((" · "+e["city"]) if e.get("city") else "")
 _OG_BATAS=(_date.fromisoformat(_NOW)-_tdm(days=61)).isoformat()  # event berakhir > ~2 bulan: kartu og/ tidak dibuat lagi (halaman tetap, pakai gambar bawaan)
 OG_OK=gen_og.build([e for e in EV if (e.get("end_date") or e["event_date"])[:10]>=_OG_BATAS],ROOT,_og_meta)
+JEL=jelajah.plan(EV,_NOW)   # kota/bulan mana yang punya halaman jelajah
 EVURLS=[]
 for l in LANGS:
     os.makedirs(f"{ROOT}/{l}/e",exist_ok=True)
     for f in os.listdir(f"{ROOT}/{l}/e"): os.remove(f"{ROOT}/{l}/e/{f}")
     for e in EV: open(f"{ROOT}/{l}/e/{e['slug']}.html","w",encoding="utf-8").write(ev_page(l,e))
     AP.tulis(ROOT,l,ARTISTS,ARTIS_BASE,ARTIS_PENGALIH)  # halaman lama /<bahasa>/a/... -> pengalih ke artis.gowithdme.com
+JELROWS=jelajah.tulis(ROOT,JEL,jelajah.Ctx(ROOT,BASE,esc,fdate,CAT,price_num))   # /<bahasa>/kota, /bulan, /jelajah
 # ---- lapisan SEO (tools/seo.py): JSON-LD + meta robots + OG untuk halaman publik (NOINDEX tetap polos) ----
 # Dijalankan setelah EV dimuat, karena ItemList event mendatang butuh daftar event. Membaca file yang baru ditulis loop halaman di atas.
 SEO_EMAIL="halo@gowithdme.com"; SEO_SAME=["https://instagram.com/gowithdme"]
@@ -366,6 +365,7 @@ for e in EV:
     if (e.get("end_date") or e["event_date"])[:10]<_OLD: continue
     alt="".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE}/{x}/e/{e["slug"]}"/>' for x in LANGS)
     for l in LANGS: rows.append(f"<url><loc>{BASE}/{l}/e/{e['slug']}</loc><lastmod>{(e.get('created_at') or e['event_date'])[:10]}</lastmod>{alt}</url>")
+rows+=JELROWS
 # lastmod halaman inti = tanggal konten terbaru yang benar-benar ada (event ditambahkan atau tulisan blog), bukan tanggal build
 _dates=[(e.get("created_at") or "")[:10] for e in EV]+[(x.get("updated_at") or x.get("published_at") or "")[:10] for x in POSTS]
 _dates=[x for x in _dates if x]
