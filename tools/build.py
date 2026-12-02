@@ -275,6 +275,22 @@ def lineup_days_html(l,e):
         links=", ".join((f'<a href="{ARTIS_BASE}/{l}/{esc(ARTISTS[_akey(x)]["slug"])}">{esc(x)}</a>' if _akey(x) in ARTISTS else esc(x)) for x in names)
         out.append(f"<b>{lb} {n} ({esc(dt)}):</b> {links}")
     return "<br>".join(out)
+def rundown_html(l,e):
+    # kolom events.rundown: satu baris per slot "Hari | Jam | Acara" (diisi dari panel admin). Kosong/format rusak -> "" (bagian tidak tampil)
+    rows=[]
+    for ln in (e.get("rundown") or "").splitlines():
+        p=[x.strip() for x in ln.split("|")]
+        if len(p)>=3 and p[0] and p[1] and "|".join(p[2:]).strip(): rows.append((p[0],p[1],"|".join(p[2:]).strip()))
+    if not rows: return ""
+    days={}
+    for d,j,a in rows: days.setdefault(d,[]).append((j,a))
+    def hari(d):
+        if l=="en":
+            for x,y in zip(MON["id"],MON["en"]): d=re.sub(r"\b"+x+r"\b",y,d)
+        return d
+    h2="Rundown" ; note="Jadwal bisa berubah. Cek akun resmi penyelenggara untuk pembaruan." if l=="id" else "Schedule may change. Check the organizer's official account for updates."
+    body="".join(f"<h3>{esc(hari(d))}</h3><ul>"+"".join(f"<li><b>{esc(j)}</b> {esc(a)}</li>" for j,a in xs)+"</ul>" for d,xs in days.items())
+    return f"<h2>{h2}</h2>{body}<p><small>{note}</small></p>"
 def ev_page(l,e):
     o="en" if l=="id" else "id"
     title=(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])
@@ -340,7 +356,7 @@ def ev_page(l,e):
 <nav><a href="../">GoWithDME</a> › <a href="../event">{t["all"]}</a></nav>
 {f'<img src="{esc(pimg)}" alt="{esc(title)}" loading="eager">' if pimg else ""}{''.join(f'<img src="{esc(x)}" alt="{esc(title)}" loading="lazy">' for x in exs)}
 <div class="c">{esc(cat)}{(" · "+esc(e["genre"])) if e.get("genre") else ""}</div>
-<h1>{esc(title)}</h1>{banner}<dl>{dl}</dl><p>{esc(desc)}</p><p>{btn}</p>{routeh}{tipsh}{faq}{relh}<p><small>{t["note"]}</small></p>
+<h1>{esc(title)}</h1>{banner}<dl>{dl}</dl><p>{esc(desc)}</p><p>{btn}</p>{rundown_html(l,e)}{routeh}{tipsh}{faq}{relh}<p><small>{t["note"]}</small></p>
 </main></body></html>
 """
 def _og_meta(e):
