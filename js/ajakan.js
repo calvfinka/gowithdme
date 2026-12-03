@@ -131,7 +131,7 @@ function mine(){
 function setupBadge(){
   var right=document.querySelector("#mm .mm-acc");if(!right||document.getElementById("ajMy"))return;
   var b=document.createElement("button");b.id="ajMy";b.type="button";b.hidden=true;
-  b.innerHTML='<svg class=\"i\" aria-hidden=\"true\"><use href=\"#ia-users\"/></svg><span>'+tr("aj_my")+'</span><span class="ajn" hidden></span>';
+  b.innerHTML='<span class=\"gwc\"><svg class=\"gi k1\" aria-hidden=\"true\"><use href=\"#gw-teman\"/></svg></span><span>'+tr("aj_my")+'</span><span class="ajn" hidden></span>';
   var mi=right.querySelector(".mm-msg");right.insertBefore(b,mi?mi.nextSibling:null);b.onclick=function(){var x=document.querySelector(".js-mm");if(x&&!document.getElementById("mm").hidden)x.click();mine()};
   window.IB_AjakanBadge=function(){sb.auth.getSession().then(function(r){var me=r.data.session&&r.data.session.user;b.hidden=!me;var ic=document.querySelector(".mm-ico");if(!me){if(ic)delete ic.dataset.a;return}
     sb.from("invitations").select("id").eq("host_id",me.id).in("status",["open","full"]).then(function(q){var ids=(q.data||[]).map(function(z){return z.id}),n=b.querySelector(".ajn");

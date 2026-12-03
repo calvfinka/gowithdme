@@ -10,3 +10,9 @@
 .gwc{--s:26px;width:calc(var(--s) + 10px);height:calc(var(--s) + 10px);padding:5px;border-radius:50%;flex:none;display:inline-grid;
   background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .mm-g a:hover .gwc,.mm-g a:focus-visible .gwc{border-color:color-mix(in srgb,var(--p,var(--brand)) 35%,var(--line))}
+/* v2: logo sosmed asli (br-*): chip netral, logo berwarna merek; X/GitHub mengikuti warna teks */
+.gwc.br{padding:6px;color:var(--ink,#111)}
+.gwc.br .gi{--p:currentColor}
+.mm-g #mmInstall .gwc,.mm-g a .gwc{flex:none}
+.foot .foot-ig .bi,.foot .foot-ig svg.bi{width:20px;height:20px;display:block;fill:none;stroke:none}
+.foot .foot-ig:hover{color:inherit}
