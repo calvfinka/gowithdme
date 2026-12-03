@@ -141,13 +141,13 @@ function list(){var past=state.cat==="selesai";
 function badge(e){var s=status(e);return'<span class="badge '+s.k+'">'+(s.k==="live"?"● ":"")+esc(s.l)+'</span>'}
 function where(e){return esc(e.venue||e.city||"")+(e.venue&&e.city&&e.venue!==e.city&&state.city==="semua"?", "+esc(e.city):"")}
 function priceOf(e){return e.price_label||""}
-function buddyBtn(e){return'<button class="buddy" type="button" data-bd="'+esc(e.id)+'" aria-label="'+esc(tr("buddy_aria"))+'">'+ic("users")+'<span>'+esc(tr("buddy_btn"))+'</span></button>'}
+function buddyBtn(e){return'<button class="buddy" type="button" data-bd="'+esc(e.id)+'" aria-label="'+esc(tr("buddy_aria"))+'" data-tip="'+esc(tr("tip_buddy"))+'">'+ic("users")+'<span>'+esc(tr("buddy_btn"))+'</span></button>'}
 function tile(e){var p=dparts(e.event_date),s=status(e),on=isSaved(e.id);
   var sp=e._sponsored?'<span class="meta-sp">'+esc(tr("promo_partner_badge"))+'</span>':'';
   return'<div class="tile'+(s.k==="past"?' past':'')+(e._sponsored?' is-sp':'')+'" data-id="'+esc(e.id)+'" tabindex="0" role="button" aria-label="'+esc(ttl(e))+'"><div class="thumb'+(e.poster_url?' pf':'')+'" style="'+posterStyle(e,1)+'">'+deco(e)+
     '<div class="d"><b>'+p.d+'</b><span>'+p.m+'</span></div>'+
-    '<button class="fav sh" type="button" data-sh="'+esc(e.id)+'" aria-label="'+esc(tr("share"))+'">'+ic("share")+'</button>'+
-    '<button class="fav" type="button" data-sv="'+esc(e.id)+'" aria-pressed="'+on+'" aria-label="'+esc(tr("sv_label"))+'">'+ic("heart")+'</button></div>'+
+    '<button class="fav sh" type="button" data-sh="'+esc(e.id)+'" aria-label="'+esc(tr("share"))+'" data-tip="'+esc(tr("tip_share"))+'">'+ic("share")+'</button>'+
+    '<button class="fav" type="button" data-sv="'+esc(e.id)+'" aria-pressed="'+on+'" aria-label="'+esc(tr("sv_label"))+'" data-tip="'+esc(tr("tip_save"))+'" data-tip-on="'+esc(tr("tip_saved"))+'">'+ic("heart")+'</button></div>'+
     '<div><div class="tt">'+esc(ttl(e))+'</div><div class="tm">'+where(e)+'</div><div class="tm">'+esc(kind(e))+(sp?' · '+sp:'')+'</div><div class="tm">'+badge(e)+newBadge(e)+featBadge(e)+invBadge(e)+'</div>'+
     '<div class="tm p'+(priceOf(e)?'':' t')+'">'+esc(priceOf(e)||tr("price_tbd"))+'</div>'+(s.k==="past"?'':buddyBtn(e))+'</div></div>'}
 function row(e){var p=dparts(e.event_date),s=status(e),on=isSaved(e.id);
@@ -156,8 +156,8 @@ function row(e){var p=dparts(e.event_date),s=status(e),on=isSaved(e.id);
     '<div class="rt"><b>'+esc(ttl(e))+'</b><span>'+esc(kind(e))+' · '+esc(rng(e))+sp+'</span></div>'+
     '<div class="rc">'+where(e)+'</div><div class="rs">'+badge(e)+newBadge(e)+featBadge(e)+invBadge(e)+'</div>'+
     '<div class="rp'+(priceOf(e)?'':' t')+'">'+esc(priceOf(e)||tr("price_soon"))+'</div>'+
-    '<div class="ra">'+(s.k==="past"?'':'<button class="rf rbd" type="button" data-bd="'+esc(e.id)+'" aria-label="'+esc(tr("buddy_aria"))+'" title="'+esc(tr("buddy_btn"))+'">'+ic("users")+'</button>')+'<button class="rf" type="button" data-sh="'+esc(e.id)+'" aria-label="'+esc(tr("share"))+'">'+ic("share")+'</button>'+
-    '<button class="rf" type="button" data-sv="'+esc(e.id)+'" aria-pressed="'+on+'" aria-label="'+esc(tr("sv_label"))+'">'+ic("heart")+'</button></div></div>'}
+    '<div class="ra">'+(s.k==="past"?'':'<button class="rf rbd" type="button" data-bd="'+esc(e.id)+'" aria-label="'+esc(tr("buddy_aria"))+'" data-tip="'+esc(tr("tip_buddy"))+'">'+ic("users")+'</button>')+'<button class="rf" type="button" data-sh="'+esc(e.id)+'" aria-label="'+esc(tr("share"))+'" data-tip="'+esc(tr("tip_share"))+'">'+ic("share")+'</button>'+
+    '<button class="rf" type="button" data-sv="'+esc(e.id)+'" aria-pressed="'+on+'" aria-label="'+esc(tr("sv_label"))+'" data-tip="'+esc(tr("tip_save"))+'" data-tip-on="'+esc(tr("tip_saved"))+'">'+ic("heart")+'</button></div></div>'}
 function sec(h,arr){if(!arr.length)return"";
   return'<div class="group">'+(h?'<h2>'+esc(h)+' <small>'+arr.length+'</small></h2>':'')+
    (state.view==="grid"?'<div class="tiles">'+arr.map(tile).join("")+'</div>':
@@ -274,7 +274,7 @@ function openEv(id,buddy){
   var rawTicket=safeUrl(e.ticket_url);
   var tixUrl=rawTicket&&window.IB_MonetizeCore?IB_MonetizeCore.buildPartnerTicketUrl(rawTicket,e.slug||e.id,C&&C.MONETIZE&&C.MONETIZE.AFFILIATE):rawTicket;
   var areas=(e.city&&window.IB_AREAS&&IB_AREAS[e.city])?IB_AREAS[e.city]:null;
-  $("dBody").innerHTML='<div class="dp'+(e.poster_url?' pf':'')+'" style="'+posterStyle(e,1)+'">'+deco(e)+badge(e)+featBadge(e)+'<button class="dx" type="button" id="dX" aria-label="'+esc(tr("close"))+'">&times;</button></div><div class="db">'+(e.extra_posters&&e.extra_posters.length?'<div class="dpx">'+e.extra_posters.map(function(u,i){return'<a href="'+esc(purl(u))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(purl(u))+'" alt="'+esc(ttl(e))+' – poster '+(i+2)+'"></a>'}).join("")+'</div>':"")+'<h2>'+esc(ttl(e))+'</h2><ul class="dm">'+
+  $("dBody").innerHTML='<div class="dp'+(e.poster_url?' pf':'')+'" style="'+posterStyle(e,1)+'">'+deco(e)+badge(e)+featBadge(e)+'<button class="dx" type="button" id="dX" aria-label="'+esc(tr("close"))+'" data-tip="'+esc(tr("tip_close"))+'">&times;</button></div><div class="db">'+(e.extra_posters&&e.extra_posters.length?'<div class="dpx">'+e.extra_posters.map(function(u,i){return'<a href="'+esc(purl(u))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(purl(u))+'" alt="'+esc(ttl(e))+' – poster '+(i+2)+'"></a>'}).join("")+'</div>':"")+'<h2>'+esc(ttl(e))+'</h2><ul class="dm">'+
    '<li>'+ic("cal")+'<span>'+p.full+(multi?esc(tr("to"))+dparts(e.end_date).full:'')+'</span></li>'+
    '<li>'+ic("pin")+'<span>'+esc(e.venue||e.city)+(e.city&&e.venue!==e.city?', '+esc(e.city):'')+'</span></li>'+
    '<li>'+ic("tag")+'<span>'+esc(e.price_label||tr("price_tbd"))+'</span></li>'+

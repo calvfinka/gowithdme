@@ -134,7 +134,11 @@
     '@media (prefers-reduced-motion:reduce){.gwm-tip{transition:none}}'+
     '[data-gwm-tip]{-webkit-touch-callout:none}';
   function inject(){if(d.getElementById("gwm-tip-css"))return;var s=d.createElement("style");s.id="gwm-tip-css";s.textContent=css;(d.head||d.documentElement).appendChild(s)}
-  function plain(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll("svg,.nb,[hidden]"),function(n){n.parentNode&&n.parentNode.removeChild(n)});return (c.textContent||"").replace(/\s+/g," ").trim()}
+  /* teks yang benar-benar tampil (elemen yang disembunyikan CSS, mis. label "Masuk" di layar sempit, tidak dihitung) */
+  function plain(el){
+    var t="",w=d.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest("svg,.nb,[hidden]"))continue;if(!(p.getClientRects&&p.getClientRects().length))continue;t+=n.nodeValue}
+    return t.replace(/\s+/g," ").trim()}
   function badge(el){var b=el.querySelector(".nb");if(!b||b.hidden)return "";var t=(b.textContent||"").trim();return t&&t!=="0"?t:""}
   /* ikon-saja: punya nama (aria-label / data-tip) tetapi tidak punya teks yang terlihat */
   function find(n){
@@ -144,9 +148,19 @@
     if(plain(el))return null;
     return el;
   }
+  /* nama event untuk tombol simpan / bagikan / cari teman di kartu dan baris daftar */
+  function evName(el){
+    if(!(el.hasAttribute("data-sv")||el.hasAttribute("data-sh")||el.hasAttribute("data-bd")))return "";
+    var c=el.closest(".tile,.r");if(!c)return "";
+    var n=c.matches(".tile")?c.getAttribute("aria-label"):((c.querySelector(".rt b")||{}).textContent);
+    return (n||"").trim();
+  }
   function label(el){
-    var t=el.getAttribute("data-tip")||el.getAttribute("aria-label")||"";
+    /* tombol berstatus (mis. Simpan): pakai teks khusus saat aktif */
+    var on=el.getAttribute("aria-pressed")==="true"&&el.getAttribute("data-tip-on");
+    var t=on||el.getAttribute("data-tip")||el.getAttribute("aria-label")||"";
     var n=badge(el);if(n)t+=" ("+n+")";
+    var e=evName(el);if(e)t+=" \u2014 "+(e.length>60?e.slice(0,57)+"\u2026":e);
     return t.trim();
   }
   function ensure(){if(tip)return tip;inject();tip=d.createElement("div");tip.className="gwm-tip";tip.setAttribute("role","tooltip");tip.setAttribute("aria-hidden","true");d.body.appendChild(tip);return tip}

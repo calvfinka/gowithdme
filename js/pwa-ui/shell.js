@@ -16,7 +16,7 @@ var prof=signed?"profil":"login";
 
 var h=d.createElement("header");h.className="pw-top";
 h.innerHTML='<a class="pw-logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="mk-bg" width="32" height="32" rx="7.5"/><path class="mk-g" d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16"/><path class="mk-b" d="M16.5 16H24.5"/></svg><span>GoWith<b>DME</b></span></a>'+
-  '<div class="pw-top-r"><button type="button" class="pw-ib" id="pwBell" aria-label="'+T.notif+'">'+svg("bell")+'<b class="pw-dot" hidden></b></button>'+'</div>';
+  '<div class="pw-top-r"><button type="button" class="pw-ib" id="pwBell" aria-label="'+T.notif+'" data-tip="'+(en?"Plans you joined and join requests (red dot = new)":"Plan yang kamu ikuti dan permintaan gabung (titik merah = baru)")+'">'+svg("bell")+'<b class="pw-dot" hidden></b></button>'+'</div>';
 
 function item(href,icon,label,on,extra){return'<a href="'+href+'"'+(on?' aria-current="page"':'')+(extra||"")+'>'+svg(icon)+'<span>'+label+'</span></a>'}
 var n=d.createElement("nav");n.className="pw-nav";n.setAttribute("aria-label",T.nav);

@@ -418,6 +418,34 @@ J.update({
 "k_gone": ("Kiriman ini sudah tidak tersedia.", "This post is no longer available."),
 })
 J.update({"buddy_btn": ("Cari teman", "Find buddies"), "buddy_btn_d": ("Cari teman jalan", "Find a buddy"), "buddy_aria": ("Cari teman untuk event ini", "Find a buddy for this event")})  # tombol ajakan di kartu dan detail event
+J.update({  # keterangan ikon (tahan / arahkan kursor); dipakai atribut data-tip, dibaca js/adaptive.js
+"tip_menu": ("Semua layanan: event, gunung, komunitas, alat, bantuan", "All services: events, hikes, community, tools, help"),
+"tip_inbox": ("Pesan masuk: balasan ajakan dan permintaan gabung", "Inbox: replies to invites and join requests"),
+"tip_close": ("Tutup (atau tekan Esc)", "Close (or press Esc)"),
+"tip_save": ("Simpan ke daftar Tersimpan di perangkat ini", "Save to the Saved list on this device"),
+"tip_saved": ("Sudah tersimpan. Ketuk lagi untuk menghapus", "Saved. Tap again to remove"),
+"tip_share": ("Bagikan tautan event ini", "Share this event's link"),
+"tip_buddy": ("Cari teman jalan atau lihat ajakan untuk event ini", "Find a buddy or see invites for this event"),
+"tip_grid": ("Tampilkan event sebagai kartu poster", "Show events as poster cards"),
+"tip_list": ("Tampilkan event sebagai daftar ringkas per baris", "Show events as a compact list"),
+"tip_bell": ("Plan yang kamu ikuti dan permintaan gabung", "Plans you joined and join requests"),
+"tip_filter": ("Saring event: hari ini, pekan ini, dan lainnya", "Filter events: today, this week and more"),
+"tip_login": ("Masuk atau daftar untuk menyimpan dan mengajak teman", "Log in or sign up to save events and invite buddies"),
+})
+S.update({  # keterangan ikon (versi untuk HTML) (tahan / arahkan kursor); dipakai atribut data-tip, dibaca js/adaptive.js
+"tip_menu": ("Semua layanan: event, gunung, komunitas, alat, bantuan", "All services: events, hikes, community, tools, help"),
+"tip_inbox": ("Pesan masuk: balasan ajakan dan permintaan gabung", "Inbox: replies to invites and join requests"),
+"tip_close": ("Tutup (atau tekan Esc)", "Close (or press Esc)"),
+"tip_save": ("Simpan ke daftar Tersimpan di perangkat ini", "Save to the Saved list on this device"),
+"tip_saved": ("Sudah tersimpan. Ketuk lagi untuk menghapus", "Saved. Tap again to remove"),
+"tip_share": ("Bagikan tautan event ini", "Share this event's link"),
+"tip_buddy": ("Cari teman jalan atau lihat ajakan untuk event ini", "Find a buddy or see invites for this event"),
+"tip_grid": ("Tampilkan event sebagai kartu poster", "Show events as poster cards"),
+"tip_list": ("Tampilkan event sebagai daftar ringkas per baris", "Show events as a compact list"),
+"tip_bell": ("Plan yang kamu ikuti dan permintaan gabung", "Plans you joined and join requests"),
+"tip_filter": ("Saring event: hari ini, pekan ini, dan lainnya", "Filter events: today, this week and more"),
+"tip_login": ("Masuk atau daftar untuk menyimpan dan mengajak teman", "Log in or sign up to save events and invite buddies"),
+})
 J.update({"pf_title": ("Profil — GoWithDME", "Profile — GoWithDME")})  # dipakai js/profil.js (gerbang tamu), bukan hanya <title>
 S.update({
 "pf_title": ("Profil — GoWithDME", "Profile — GoWithDME"),

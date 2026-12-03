@@ -10,7 +10,7 @@ var T=en?{hi:"Hi, {n}",friend:"You",sub:"What do you want to do today?",ph:"Sear
   empty:"No plans near you yet, be the first to create one",create:"Create Plan",friends:"Your chat friends",
   noFriends:"No chats yet. Join a plan and start getting to know people.",loginFriends:"Log in to see your chat friends.",login:"Log in",
   events:"Upcoming events",noEvents:"No events match this filter.",more:"More",error:"Couldn't load data.",retry:"Try again",
-  city:"Choose your city",allCity:"All cities",close:"Close",searchAll:"Search the whole site",filters:"Quick filters",filterBtn:"Filters",done:"Done",findPlan:"Find a plan",cats:"Categories",
+  city:"Choose your city",allCity:"All cities",close:"Close",searchAll:"Search the whole site",filters:"Quick filters",filterBtn:"Filters",filterTip:"Filter events: today, this week and more",done:"Done",findPlan:"Find a plan",cats:"Categories",
   hike:"Hiking",comm:"Community",mates:"Find buddies",saved:"Saved",submit:"Submit event",ticket:"Ticket transfer",blog:"Blog",help:"Help",
   deals:"Deals",promo:"Advertise",lang:"Bahasa Indonesia",theme:"Light / dark",install:"Install app",logout:"Log out"}
 :{hi:"Hai, {n}",friend:"Kamu",sub:"Mau nonton apa hari ini?",ph:"Cari konser, film, teman...",
@@ -20,7 +20,7 @@ var T=en?{hi:"Hi, {n}",friend:"You",sub:"What do you want to do today?",ph:"Sear
   empty:"Belum ada plan di dekatmu, yuk buat yang pertama",create:"Buat Plan",friends:"Teman Chat",
   noFriends:"Belum ada obrolan. Gabung plan dan mulai kenalan.",loginFriends:"Masuk untuk melihat teman chat kamu.",login:"Masuk",
   events:"Event Mendatang",noEvents:"Tidak ada event yang cocok dengan filter ini.",more:"Lainnya",error:"Gagal memuat data.",retry:"Coba lagi",
-  city:"Pilih kotamu",allCity:"Semua kota",close:"Tutup",searchAll:"Cari di seluruh situs",filters:"Filter cepat",filterBtn:"Filter",done:"Selesai",findPlan:"Cari plan",cats:"Kategori",
+  city:"Pilih kotamu",allCity:"Semua kota",close:"Tutup",searchAll:"Cari di seluruh situs",filters:"Filter cepat",filterBtn:"Filter",filterTip:"Saring event: hari ini, pekan ini, dan lainnya",done:"Selesai",findPlan:"Cari plan",cats:"Kategori",
   hike:"Naik Gunung",comm:"Komunitas",mates:"Cari Teman",saved:"Tersimpan",submit:"Ajukan Event",ticket:"Pindah Tiket",blog:"Blog",help:"Bantuan",
   deals:"Deals",promo:"Pasang Iklan",lang:"English",theme:"Terang / gelap",install:"Pasang aplikasi",logout:"Keluar"};
 
@@ -50,7 +50,7 @@ box.innerHTML=
  '<form class="pw-search" id="pwSearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="pwQ" placeholder="'+esc(T.ph)+'" aria-label="'+esc(T.ph)+'" enterkeyhint="search" autocomplete="off"></form>'+
  '<a class="pw-all" id="pwAll" hidden></a></section>'+
  '<div class="pw-catbar"><div class="pw-chips pw-cats" role="group" aria-label="'+T.cats+'">'+["","konser","nonton","nongkrong","olahraga","kuliner"].map(function(c){return chip("cat",c,T[c||"all"],!c)}).join("")+'</div>'+
- '<button type="button" class="pw-fbtn" id="pwFilter" aria-label="'+esc(T.filterBtn)+'" aria-haspopup="dialog">'+ico("sliders")+'<b class="pw-fc" id="pwFc" hidden></b></button></div>'+
+ '<button type="button" class="pw-fbtn" id="pwFilter" aria-label="'+esc(T.filterBtn)+'" data-tip="'+esc(T.filterTip)+'" aria-haspopup="dialog">'+ico("sliders")+'<b class="pw-fc" id="pwFc" hidden></b></button></div>'+
  '<dialog class="pw-sheet" id="pwFilterSheet"><h3>'+T.filters+'</h3><div class="pw-chips pw-quick" role="group" aria-label="'+T.filters+'">'+chip("when","today",T.today)+chip("when","week",T.week)+chip("t","near",T.near)+chip("t","free",T.free)+'</div><button type="button" class="pw-btn" data-fclose>'+T.done+'</button></dialog>'+
  '<nav class="pw-sc" aria-label="'+esc(T.more)+'">'+[["gunung","hike",T.hike],["komunitas","comm",T.comm],["teman","mates",T.mates],["#deals","deals",T.deals],["https://blog.gowithdme.com/","blog",T.blog]]
   .map(function(x){return'<a href="'+x[0]+'"><i>'+ico(x[1])+'</i><span>'+esc(x[2])+'</span></a>'}).join("")+'</nav>'+

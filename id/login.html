@@ -112,7 +112,7 @@
 <header class="topbar" id="top" data-skip="Lewati ke konten" data-top="Kembali ke atas">
 <div class="tb-main">
   <div class="tb-l">
-    <button class="ico-btn js-mm mm-ico" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mm" aria-label="Semua layanan"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <button class="ico-btn js-mm mm-ico" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mm" aria-label="Semua layanan" data-tip="Semua layanan: event, gunung, komunitas, alat, bantuan"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <a class="logo" href="./" aria-label="GoWithDME"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mk-bg" width="32" height="32" rx="7.5"/><path class="mk-g" d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16"/><path class="mk-b" d="M16.5 16H24.5"/></svg><span class="w">GoWith<b>DME</b></span></a>
   </div>
   <nav class="tb-nav" aria-label="Menu utama">
@@ -126,15 +126,15 @@
 </div>
   <div class="tb-r">
     <button class="tb-loc" id="tbLocBtn" type="button" aria-haspopup="dialog" aria-label="Jelajah Lokasi Indonesia"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span id="tbLocLbl">Seluruh Indonesia</span></button>
-    <a class="ico-btn tb-msg" id="tbMsgBtn" href="pesan" aria-label="Buka pesan masuk" hidden><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><b class="nb" id="tbMsgBadge" hidden>0</b></a>
-    <a class="tb-acc" id="tbAccBtn" href="login" aria-label="Masuk"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Masuk</span></a>
+    <a class="ico-btn tb-msg" id="tbMsgBtn" href="pesan" aria-label="Buka pesan masuk" data-tip="Pesan masuk: balasan ajakan dan permintaan gabung" hidden><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><b class="nb" id="tbMsgBadge" hidden>0</b></a>
+    <a class="tb-acc" id="tbAccBtn" href="login" aria-label="Masuk" data-tip="Masuk atau daftar untuk menyimpan dan mengajak teman"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Masuk</span></a>
     <a class="btn line sm tb-cta" href="ajukan"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Pasang Event</span></a>
   </div>
 </div>
 </header>
 <div class="mm" id="mm" hidden><div class="mm-bg" data-mmx="1"></div>
 <div class="mm-in" role="dialog" aria-modal="true" aria-label="Layanan GoWithDME">
-  <div class="mm-h"><a class="logo" href="./" aria-label="GoWithDME"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mk-bg" width="32" height="32" rx="7.5"/><path class="mk-g" d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16"/><path class="mk-b" d="M16.5 16H24.5"/></svg><span class="w">GoWith<b>DME</b></span></a><button class="ico-btn" type="button" data-mmx="1" aria-label="Tutup"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="mm-h"><a class="logo" href="./" aria-label="GoWithDME"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mk-bg" width="32" height="32" rx="7.5"/><path class="mk-g" d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16"/><path class="mk-b" d="M16.5 16H24.5"/></svg><span class="w">GoWith<b>DME</b></span></a><button class="ico-btn" type="button" data-mmx="1" aria-label="Tutup" data-tip="Tutup (atau tekan Esc)"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="mm-g">
     <section class="mm-acc"><h3>Akun Saya</h3>
       <a href="login" class="mm-login"><svg class="i" aria-hidden="true"><use href="#ia-user"/></svg>Masuk / Daftar</a>
@@ -190,7 +190,7 @@
         <h2 id="locDlgTitle">Jelajah Lokasi Indonesia</h2>
         <p class="meta">Pilih wilayah makro, 38 provinsi, 120+ kota/kabupaten, serta radius jarak terdekat dan basecamp populer.</p>
       </div>
-      <button class="ico-btn" id="locDlgX" type="button" aria-label="Tutup"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <button class="ico-btn" id="locDlgX" type="button" aria-label="Tutup" data-tip="Tutup (atau tekan Esc)"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="locd-s">
       <div class="locd-q">
