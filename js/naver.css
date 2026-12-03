@@ -4,7 +4,7 @@
 :root{--bh:60px;--svc:0px;
   --c1:#0F5C48;--c2:#E4501A;--c3:#B97A00;--c4:#2F6FDE;--c5:#7A4DD8;--c6:#D6336C}
 :root[data-theme="dark"]{--c1:#4DB496;--c2:#FF7A45;--c3:#F5B416;--c4:#6AA2FF;--c5:#A98BFF;--c6:#FF7FA8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#4DB496;--c2:#FF7A45;--c3:#F5B416;--c4:#6AA2FF;--c5:#A98BFF;--c6:#FF7FA8}}
+
 
 /* ================= HEADER: strip layanan + baris utama ================= */
 .topbar{display:block;height:auto;padding:0;top:calc(-1*var(--svc));border-bottom:1px solid var(--line)}
@@ -291,7 +291,7 @@ html .now .clock{display:grid;grid-template-columns:auto auto;justify-content:st
 .cal .o{color:var(--faint);opacity:.6}
 .cal .t{width:21px;justify-self:center;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;opacity:1}
 :root[data-theme="dark"] .cal .s{color:#FF7A6B}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cal .s{color:#FF7A6B}}
+
 @media (max-width:330px){html .now .clock{grid-template-columns:1fr;row-gap:10px}}
 
 /* ================= HP: header rapi (hamburger + logo di kiri), cari jadi ikon yang melebar saat diketuk ================= */

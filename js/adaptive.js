@@ -120,3 +120,71 @@
     },{passive:true});
   });
 })();
+
+/* Keterangan ikon (tooltip). Ikon tanpa teks menampilkan namanya (diambil dari aria-label / data-tip):
+   - PC: arahkan kursor sebentar, atau fokus lewat keyboard (Tab).
+   - Ponsel/tablet: TAHAN ikon sekitar setengah detik. Tahan tidak menjalankan tombolnya; ketuk biasa tetap berfungsi.
+   Lencana angka (mis. pesan baru) ikut disebut. Warna mengikuti tema lewat variabel --bg/--ink. */
+(function(){
+  var d=document,tip=null,timer=0,hideT=0,cur=null,suppress=0,lpTarget=null,sx=0,sy=0;
+  var css='.gwm-tip{position:fixed;z-index:2147483000;left:0;top:0;max-width:min(260px,calc(100vw - 20px));padding:6px 10px;border-radius:8px;'+
+    'background:var(--ink,#1D1D1F);color:var(--bg,#fff);font:600 12.5px/1.35 var(--f,system-ui,sans-serif);letter-spacing:0;pointer-events:none;'+
+    'box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;text-align:center;white-space:normal}'+
+    '.gwm-tip.on{opacity:1;transform:none}'+
+    '@media (prefers-reduced-motion:reduce){.gwm-tip{transition:none}}'+
+    '[data-gwm-tip]{-webkit-touch-callout:none}';
+  function inject(){if(d.getElementById("gwm-tip-css"))return;var s=d.createElement("style");s.id="gwm-tip-css";s.textContent=css;(d.head||d.documentElement).appendChild(s)}
+  function plain(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll("svg,.nb,[hidden]"),function(n){n.parentNode&&n.parentNode.removeChild(n)});return (c.textContent||"").replace(/\s+/g," ").trim()}
+  function badge(el){var b=el.querySelector(".nb");if(!b||b.hidden)return "";var t=(b.textContent||"").trim();return t&&t!=="0"?t:""}
+  /* ikon-saja: punya nama (aria-label / data-tip) tetapi tidak punya teks yang terlihat */
+  function find(n){
+    var el=n&&n.closest?n.closest("[data-tip],button[aria-label],a[aria-label],[role=button][aria-label]"):null;
+    if(!el||el.disabled||el.closest("[hidden]"))return null;
+    if(el.hasAttribute("data-tip"))return el;
+    if(plain(el))return null;
+    return el;
+  }
+  function label(el){
+    var t=el.getAttribute("data-tip")||el.getAttribute("aria-label")||"";
+    var n=badge(el);if(n)t+=" ("+n+")";
+    return t.trim();
+  }
+  function ensure(){if(tip)return tip;inject();tip=d.createElement("div");tip.className="gwm-tip";tip.setAttribute("role","tooltip");tip.setAttribute("aria-hidden","true");d.body.appendChild(tip);return tip}
+  function show(el){
+    var t=label(el);if(!t)return;
+    var b=ensure();b.textContent=t;b.style.left="0px";b.style.top="0px";b.classList.remove("on");
+    var r=el.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
+    var x=Math.round(r.left+r.width/2-w/2);x=Math.max(8,Math.min(vw-w-8,x));
+    /* di atas ikon; bila tidak muat (mis. bilah atas), di bawahnya. Pada layar sentuh jari menutupi bawah, jadi utamakan atas. */
+    var y=r.top-h-8;if(y<8)y=r.bottom+8;if(y+h>vh-8)y=Math.max(8,vh-h-8);
+    b.style.left=x+"px";b.style.top=y+"px";
+    cur=el;requestAnimationFrame(function(){b&&b.classList.add("on")});
+  }
+  function hide(){clearTimeout(timer);clearTimeout(hideT);if(tip)tip.classList.remove("on");cur=null}
+  function mark(el){if(el&&!el.hasAttribute("data-gwm-tip"))el.setAttribute("data-gwm-tip","")}
+  /* PC: kursor */
+  d.addEventListener("pointerover",function(e){
+    if(e.pointerType!=="mouse")return;var el=find(e.target);if(!el||el===cur)return;
+    clearTimeout(timer);timer=setTimeout(function(){show(el)},420);
+  });
+  d.addEventListener("pointerout",function(e){if(e.pointerType!=="mouse")return;var el=find(e.target);if(el&&!el.contains(e.relatedTarget))hide()});
+  d.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")hide()});
+  /* keyboard */
+  d.addEventListener("focusin",function(e){var el=find(e.target);if(!el)return;try{if(!el.matches(":focus-visible"))return}catch(x){return}show(el)});
+  d.addEventListener("focusout",hide);
+  d.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
+  /* ponsel/tablet: tahan */
+  d.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse")return;var el=find(e.target);if(!el)return;
+    mark(el);lpTarget=el;sx=e.clientX;sy=e.clientY;clearTimeout(timer);
+    timer=setTimeout(function(){show(el);suppress=Date.now()+900;clearTimeout(hideT);hideT=setTimeout(hide,1800)},480);
+  });
+  function cancelLP(){clearTimeout(timer);lpTarget=null}
+  d.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"||!lpTarget)return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)cancelLP()},{passive:true});
+  d.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse"){cancelLP();if(cur)clearTimeout(hideT),hideT=setTimeout(hide,1200)}});
+  d.addEventListener("pointercancel",function(){cancelLP();hide()});
+  d.addEventListener("scroll",hide,{passive:true,capture:true});
+  /* setelah tahan, lepas jari jangan ikut menekan tombolnya */
+  d.addEventListener("click",function(e){if(Date.now()<suppress&&find(e.target)){e.preventDefault();e.stopPropagation();suppress=0}},true);
+  d.addEventListener("contextmenu",function(e){if((lpTarget||Date.now()<suppress)&&find(e.target))e.preventDefault()});
+})();

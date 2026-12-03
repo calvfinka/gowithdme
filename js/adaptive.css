@@ -5,7 +5,7 @@
    high = penuh: kaca buram, latar bergerak, animasi masuk saat scroll, kilau kartu, transisi antar-halaman */
 :root{--tbh:58px;--tb:rgba(255,255,255,.82);--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme="dark"]{--tb:rgba(22,22,24,.8)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tb:rgba(22,22,24,.8)}}
+
 
 /* ---- aksesibilitas dasar ---- */
 .skip{position:fixed;left:12px;top:-64px;z-index:100;background:var(--brand);color:var(--brand-ink);padding:9px 14px;border-radius:9px;font-weight:600}

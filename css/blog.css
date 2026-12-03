@@ -330,7 +330,7 @@ body.bl{overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0p
 /* warna topik benar-benar dipakai: variabel diturunkan ulang di elemen yang membawa kelas .bl-c-* */
 .bl [class*="bl-c-"]{--cc:hsl(var(--h,160) 58% 32%);--cb:hsl(var(--h,160) 62% 93%);--cg:linear-gradient(135deg,hsl(var(--h,160) 58% 40%),hsl(calc(var(--h,160) + 38) 60% 26%))}
 :root[data-theme="dark"] .bl [class*="bl-c-"]{--cc:hsl(var(--h,160) 70% 72%);--cb:hsl(var(--h,160) 34% 19%);--cg:linear-gradient(135deg,hsl(var(--h,160) 48% 34%),hsl(calc(var(--h,160) + 38) 50% 20%))}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bl [class*="bl-c-"]{--cc:hsl(var(--h,160) 70% 72%);--cb:hsl(var(--h,160) 34% 19%);--cg:linear-gradient(135deg,hsl(var(--h,160) 48% 34%),hsl(calc(var(--h,160) + 38) 50% 20%))}}
+
 .bl-hero.bl-c-all{--cg:linear-gradient(135deg,#1f9a74,#17506b)}
 .bl-q input{padding-right:16px}.bl-q input:not(:placeholder-shown){padding-right:44px}
 

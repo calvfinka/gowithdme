@@ -10,7 +10,7 @@
        Tanpa ini bilah sempat hijau (#0E5A46) di setiap pindah halaman. Aturan tema sama dengan js/theme.js. */
     try{
       var pref=null;try{pref=localStorage.getItem("gwm-theme")}catch(e){}
-      var dark=pref==="dark"||(pref!=="light"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches));
+      var dark=pref==="dark";
       var tc=document.querySelector('meta[name="theme-color"]');
       if(tc)tc.setAttribute("content",dark?"#161618":"#FAFAF7");
     }catch(e){}

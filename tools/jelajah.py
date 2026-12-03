@@ -156,7 +156,7 @@ CSS=("body{font:16px/1.6 Inter,system-ui,sans-serif;margin:0;background:#f6f7f6;
      ".l{list-style:none;padding:0;margin:6px 0}.l li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(20,32,27,.1)}.l img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:#e3e8e5}.l div{min-width:0}"
      ".chips{margin:6px 0}.chips a{display:inline-block;margin:0 6px 8px 0;padding:6px 12px;border:1px solid rgba(14,90,70,.35);border-radius:999px}"
      "main a:not(.b){color:#0E5A46;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(14,90,70,.35)}main a:not(.b):visited{color:#0E5A46}main .chips a{text-decoration:none}"
-     "@media(prefers-color-scheme:dark){body{background:#101613;color:#e8efeb}h3,main a:not(.b),main a:not(.b):visited{color:#7fd1b4}.chips a{border-color:rgba(127,209,180,.4)}.l li{border-bottom-color:rgba(232,239,235,.12)}.l img{background:#1c2622}small{color:#9bb0a6}em{background:#3a3000;color:#ffe08a}}")
+     "")
 
 def _thumb(c,e,up):
     pu=e.get("poster_url") or ""

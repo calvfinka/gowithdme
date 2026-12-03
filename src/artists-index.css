@@ -7,11 +7,7 @@
   /* kartu Trending: hijau merek penuh */
   --tbg:#0F5C48;--tink:#FFFFFF;--tmute:rgba(255,255,255,.76);--tline:rgba(255,255,255,.38);--tchip:rgba(255,255,255,.16);
   --tbtn:#FFFFFF;--tbtni:#0F5C48;--tbd:transparent;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#161618;--ink:#F5F5F7;--mute:#A1A1A6;--faint:#6E6E73;--line:#2C2C30;--hover:#2A2A2E;--sel:#17332B;
-  --brand:#4DB496;--brand-ink:#062A20;--field:#26262A;
-  --tbg:#17332B;--tink:#EAFBF5;--tmute:#9CC9BB;--tline:rgba(79,201,164,.55);--tchip:rgba(79,201,164,.16);
-  --tbtn:#4DB496;--tbtni:#062A20;--tbd:rgba(79,201,164,.28);color-scheme:dark}}
+
 :root[data-theme="dark"]{
   --bg:#161618;--ink:#F5F5F7;--mute:#A1A1A6;--faint:#6E6E73;--line:#2C2C30;--hover:#2A2A2E;--sel:#17332B;
   --brand:#4DB496;--brand-ink:#062A20;--field:#26262A;
