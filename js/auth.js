@@ -300,7 +300,13 @@ function discordSync(ev,ses){
   if(!ids.some(function(i){return i.provider==="discord"}))return;
   var pt=ses.provider_token&&(ses.user.app_metadata||{}).provider==="discord"?ses.provider_token:undefined;
   dsDone=true;
-  try{sb.functions.invoke("discord-sync",{body:pt?{provider_token:pt}:{}}).catch(function(){})}catch(x){}
+  /* keepalive: permintaan tetap selesai walau halaman langsung berpindah (login memanggil goAfter() dan pindah halaman). */
+  try{
+    var C=window.IB_CONFIG||{};
+    fetch((C.SUPABASE_URL||"")+"/functions/v1/discord-sync",{method:"POST",keepalive:true,
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+ses.access_token,"apikey":C.SUPABASE_ANON_KEY||""},
+      body:JSON.stringify(pt?{provider_token:pt}:{})}).catch(function(){});
+  }catch(x){}
 }
 sb.auth.onAuthStateChange(function(ev,ses){
   discordSync(ev,ses);
