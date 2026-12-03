@@ -21,6 +21,7 @@ jobs:
           sparse-checkout: |
             js/config.js
             tools/jaga_aktif.py
+            tools/discord_admin.py
           sparse-checkout-cone-mode: false
       - name: Ping Supabase
         id: ping
@@ -51,3 +52,9 @@ jobs:
           else
             echo "Issue peringatan sudah terbuka, tidak dibuat ulang."
           fi
+
+      - name: Beri tahu admin (Supabase tidak menjawab)
+        if: always() && steps.ping.outcome == 'failure'
+        continue-on-error: true
+        env: {DISCORD_WEBHOOK_ADMIN: "${{ secrets.DISCORD_WEBHOOK_ADMIN }}"}
+        run: python3 tools/discord_admin.py "Supabase tidak menjawab" "Kemungkinan proyek dijeda. Buka dashboard Supabase dan klik Restore project bila statusnya Paused." || true

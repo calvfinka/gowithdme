@@ -47,3 +47,8 @@ jobs:
         run: |
           sleep 90  # beri waktu GitHub Pages selesai membangun supaya tautan event langsung bisa dibuka
           python3 tools/discord_event.py /tmp/events_before.json data/events.json || true
+      - name: Beri tahu admin (sinkron gagal)
+        if: failure()
+        continue-on-error: true
+        env: {DISCORD_WEBHOOK_ADMIN: "${{ secrets.DISCORD_WEBHOOK_ADMIN }}"}
+        run: python3 tools/discord_admin.py "Sinkron konten gagal" "Event atau blog dari Supabase belum masuk ke situs. Cek log, lalu jalankan ulang workflow." || true
