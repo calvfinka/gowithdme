@@ -567,7 +567,7 @@
       '<ol class="ta-list">'+top.map(function(a,i){
         return'<li><a href="event?artis='+encodeURIComponent(F.slug(a.label))+'"><span class="ta-n">'+(i+1)+'</span><b>'+esc(a.label)+'</b><small>'+esc(cnt(a.events,"event","event","events"))+' \u00b7 '+esc(cnt(a.cities,"kota","city","cities"))+'</small></a></li>';
       }).join("")+'</ol>'+
-      '<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat semua artis","See all artists"))+'</a>';
+      '<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/'+(top.length>=3?(L==="en"?"most-on-stage":"paling-sering-manggung"):"")+'" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat peringkat lengkap","See the full ranking"))+'</a>';
   }
 
   /* ---- Right Rail: Regional Pulse & Nearby Cities + Native Sponsor ---- */
