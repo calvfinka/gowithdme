@@ -34,7 +34,7 @@ html:where([data-dsk]) .deg{font-size:30px}
 html:where([data-dsk]) .wi{width:40px;height:40px}
 html:where([data-dsk]) .pl,html:where([data-dsk]) .form,html:where([data-dsk]) .ajf .g2{grid-template-columns:1fr}
 html:where([data-dsk]) .hx .sel{flex:1 1 120px;max-width:none}
-/* style.css @420 */
+/* style.css @340 */
 html:where([data-dsk]) .logo .w{display:none}
 /* style.css @360 */
 html:where([data-dsk]) .shg{grid-template-columns:repeat(3,1fr)}
