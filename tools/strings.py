@@ -792,6 +792,12 @@ NV = {
 "t6_title": ("Cek Berat Ransel Pendakian — GoWithDME", "Hiking Pack Weight Check — GoWithDME"),
 "t6_desc": ("Bandingkan berat ransel dengan berat badan untuk tektok atau bermalam, dan lihat berapa kg yang perlu dikurangi.", "Compare your pack weight with your body weight for a day hike or overnight trip, and see how many kg to cut."),
 "t6_how": ("Berat ransel dibagi berat badan. Patokan umum: tektok maksimal 15%, bermalam 20% (sampai 25% bagi yang terlatih). Bila melebihi batas, hasilnya menunjukkan berapa kg yang sebaiknya dikurangi atau dibagi ke teman.", "Pack weight divided by body weight. Rule of thumb: day hike up to 15%, overnight 20% (up to 25% if trained). If you go over, the result shows how many kg to cut or share with friends."),
+# --- pemberitahuan di halaman Pesan ---
+"nt_h": ("Pemberitahuan", "Notices"), "nt_from": ("Dari GoWithDME", "From GoWithDME"),
+"nt_reply": ("Balas", "Reply"), "nt_close": ("Tutup", "Dismiss"), "nt_send": ("Kirim", "Send"),
+"nt_ph": ("Tulis balasanmu (tanpa tautan atau nomor telepon)", "Write your reply (no links or phone numbers)"),
+"nt_sent": ("Terkirim. Kami baca balasanmu.", "Sent. We read your reply."),
+"nt_go_profile": ("Atur kota di Profil", "Set city in Profile"), "nt_go_invites": ("Cari teman bareng", "Find meet-ups"), "nt_go_tools": ("Alat bantu pendakian", "Hiking tools"),
 "nv_profile": ("Profil Saya", "My profile"), "nv_login": ("Masuk / Daftar", "Log in or sign up"),
 "nv_help": ("Bantuan & FAQ", "Help & FAQ"), "nv_contact": ("Hubungi kami", "Contact"),
 "mm_copy": ("© <span class=\"yr\"></span> GoWithDME", "© <span class=\"yr\"></span> GoWithDME"),
