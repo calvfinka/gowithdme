@@ -124,6 +124,7 @@ if(ARR.error){
     setAfter();
     var opts={redirectTo:location.origin+location.pathname};
     if(p==="google")opts.queryParams={prompt:"select_account"};
+    if(p==="discord")opts.scopes="identify email guilds.join"; /* guilds.join: masuk otomatis ke server GoWithDME */
     sb.auth.signInWithOAuth({provider:p,options:opts}).then(function(r){
       if(r.error){takeAfter();msg(tr("a_oauth_off",{p:label}),"err")}
     },function(){takeAfter();msg(tr("a_oauth_off",{p:label}),"err")});
@@ -291,7 +292,18 @@ $("fAll").onsubmit=function(e){e.preventDefault();var btn=this.querySelector('[t
     /* nama sudah dipakai orang lain (indeks unik profiles_nickname_ci dari supabase/patch_pengguna_baru.sql) */
     var taken=err&&(err.code==="23505"||/profiles_nickname_ci/.test(String(err.message||"")));
     msg(taken?tr("pe_nick_taken"):friendlyErr(err),"err")})};
-sb.auth.onAuthStateChange(function(ev){
+/* Sambungkan akun Discord ke akun website + masuk server (Edge Function discord-sync). Senyap; gagal tidak mengganggu login. */
+var dsDone=false;
+function discordSync(ev,ses){
+  if(dsDone||ev!=="SIGNED_IN"||!ses||!ses.user)return;
+  var ids=ses.user.identities||[];
+  if(!ids.some(function(i){return i.provider==="discord"}))return;
+  var pt=ses.provider_token&&(ses.user.app_metadata||{}).provider==="discord"?ses.provider_token:undefined;
+  dsDone=true;
+  try{sb.functions.invoke("discord-sync",{body:pt?{provider_token:pt}:{}}).catch(function(){})}catch(x){}
+}
+sb.auth.onAuthStateChange(function(ev,ses){
+  discordSync(ev,ses);
   if(ev==="PASSWORD_RECOVERY"){recovering=true;var mn0=document.querySelector("main.auth-pg");if(mn0)mn0.classList.remove("wide");$("guest").hidden=true;$("me").hidden=true;$("rec").hidden=false;msg(tr("a_recover"),"ok");return}
   if(ev==="SIGNED_IN"&&ARR.confirmed&&!arrDone){holding=false;setTimeout(welcome,0);return}
   if(ev==="SIGNED_IN"&&!holding&&goAfter())return;
