@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{lang}}"><head>
+{{>head}}<title>{{t4_title}}</title><meta name="description" content="{{t4_desc}}">
+<meta property="og:title" content="{{t4_title}}"><meta property="og:description" content="{{t4_desc}}"><meta property="og:image" content="{{og_img}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/panel.css">
+{{hreflang}}</head><body>
+{{>icons}}{{>bar}}
+<main class="page sub tool">
+<p class="meta"><a href="alat">← {{alt_back}}</a></p>
+<h1>{{sp_h}}</h1><p class="meta">{{sp_p}}</p>
+<div class="card tool1">
+  <div class="form">
+    <label>{{sp_people}}<input id="spPeople" type="number" min="1" inputmode="numeric" value="4"></label>
+    <label>{{sp_days}}<input id="spDays" type="number" min="1" inputmode="numeric" value="2"></label>
+    <label>{{sp_hrs}}<input id="spHrs" type="number" min="1" max="14" inputmode="numeric" value="6"></label>
+    <label>{{sp_water}}<select id="spWater"><option value="0" selected>{{sp_water_n}}</option><option value="1">{{sp_water_y}}</option></select></label>
+    <label class="full">{{sp_cold}}<select id="spCold"><option value="0" selected>{{sp_cold_w}}</option><option value="1">{{sp_cold_c}}</option></select></label>
+  </div><div class="res" id="spRes"></div><p class="meta" style="margin:6px 0 0">{{sp_note}}</p>
+</div>
+<section><h2 class="kh">{{alt_how_h}}</h2><p class="meta">{{t4_how}}</p></section>
+<section><h2 class="kh">{{alt_more}}</h2>
+  <div class="cards">
+    <a class="card tl" href="alat-packing"><h3>{{pack_h}}</h3><p>{{pack_p}}</p></a>
+    <a class="card tl" href="alat-patungan"><h3>{{split_h}}</h3><p>{{split_p}}</p></a>
+    <a class="card tl" href="alat-waktu"><h3>{{tm_h}}</h3><p>{{tm_p}}</p></a>
+    <a class="card tl" href="alat-suhu"><h3>{{tp_h}}</h3><p>{{tp_p}}</p></a>
+    <a class="card tl" href="alat-ransel"><h3>{{ld_h}}</h3><p>{{ld_p}}</p></a>
+  </div></section>
+</main>
+<div class="page" style="padding-top:0">{{>foot}}</div>
+<div id="toast" role="status"></div>
+<script src="../js/i18n.js"></script><script src="../js/config.js"></script><script src="../js/tools.js"></script>
+</body></html>

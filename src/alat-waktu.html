@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{lang}}"><head>
+{{>head}}<title>{{t3_title}}</title><meta name="description" content="{{t3_desc}}">
+<meta property="og:title" content="{{t3_title}}"><meta property="og:description" content="{{t3_desc}}"><meta property="og:image" content="{{og_img}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/panel.css">
+{{hreflang}}</head><body>
+{{>icons}}{{>bar}}
+<main class="page sub tool">
+<p class="meta"><a href="alat">← {{alt_back}}</a></p>
+<h1>{{tm_h}}</h1><p class="meta">{{tm_p}}</p>
+<div class="card tool1">
+  <div class="form">
+    <label>{{tm_dist}}<input id="tmDist" type="number" min="0" step="0.1" inputmode="decimal" placeholder="7"></label>
+    <label>{{tm_up}}<input id="tmUp" type="number" min="0" inputmode="numeric" placeholder="1200"></label>
+    <label>{{tm_pace}}<select id="tmPace"><option value="1.4">{{tm_pace_s}}</option><option value="1.2" selected>{{tm_pace_n}}</option><option value="1.0">{{tm_pace_f}}</option></select></label>
+    <label>{{tm_load}}<select id="tmLoad"><option value="1.0">{{tm_load_l}}</option><option value="1.1" selected>{{tm_load_m}}</option><option value="1.2">{{tm_load_h}}</option></select></label>
+    <label class="full">{{tm_start}}<input id="tmStart" type="time" value="06:00"></label>
+  </div><div class="res" id="tmRes"></div><p class="meta" style="margin:6px 0 0">{{tm_note}}</p>
+</div>
+<section><h2 class="kh">{{alt_how_h}}</h2><p class="meta">{{t3_how}}</p></section>
+<section><h2 class="kh">{{alt_more}}</h2>
+  <div class="cards">
+    <a class="card tl" href="alat-packing"><h3>{{pack_h}}</h3><p>{{pack_p}}</p></a>
+    <a class="card tl" href="alat-patungan"><h3>{{split_h}}</h3><p>{{split_p}}</p></a>
+    <a class="card tl" href="alat-logistik"><h3>{{sp_h}}</h3><p>{{sp_p}}</p></a>
+    <a class="card tl" href="alat-suhu"><h3>{{tp_h}}</h3><p>{{tp_p}}</p></a>
+    <a class="card tl" href="alat-ransel"><h3>{{ld_h}}</h3><p>{{ld_p}}</p></a>
+  </div></section>
+</main>
+<div class="page" style="padding-top:0">{{>foot}}</div>
+<div id="toast" role="status"></div>
+<script src="../js/i18n.js"></script><script src="../js/config.js"></script><script src="../js/tools.js"></script>
+</body></html>

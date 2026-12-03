@@ -18,7 +18,7 @@ OWNER_SOCIAL=[("Blog","https://calvfinka.blogspot.com"),("GitHub","https://githu
 _ol={"id":"Sosial media","en":"Social"}
 S["owner_links"]=tuple((f'<p>{_ol[x]}: '+" · ".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in OWNER_SOCIAL)+"</p>") for x in ("id","en"))
 LANGS=["id","en"]; IDX={"id":0,"en":1}
-PAGES=["index","event","gunung","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket","sitemap"]
+PAGES=["index","event","gunung","alat","alat-packing","alat-patungan","alat-waktu","alat-logistik","alat-suhu","alat-ransel","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket","sitemap"]
 # halaman /statistik hanya ada bila data/statistik.json berstatus aktif (sakelar 'publik' di Supabase); selain itu tidak dibangun dan file lamanya dihapus
 try: STAT_ON=bool(json.load(open(ROOT+"/data/statistik.json",encoding="utf-8")).get("aktif"))
 except Exception: STAT_ON=False
@@ -61,6 +61,13 @@ SX_PAGES=[
  ("home","./","sx_p_home","page","beranda home utama awal sedang berlangsung live"),
  ("events","event","sx_p_events","page","semua event acara kalender daftar all events calendar"),
  ("hike","gunung","sx_p_mtn","page","naik gunung pendakian hiking open trip checklist packing patungan kalkulator"),
+ ("tools","alat","alt_h","page","alat bantu pendakian hiking tools gunung kalkulator"),
+ ("t_pack","alat-packing","nv_pack","page","checklist packing perlengkapan daftar barang bawaan naik gunung packing list"),
+ ("t_split","alat-patungan","nv_split","page","patungan bagi biaya kalkulator open trip split cost iuran"),
+ ("t_time","alat-waktu","nv_t_time","page","estimasi waktu pendakian durasi naismith jam naik turun hike time"),
+ ("t_supply","alat-logistik","nv_t_supply","page","air makanan gas logistik kebutuhan minum kalori tabung water food gas"),
+ ("t_temp","alat-suhu","nv_t_temp","page","suhu puncak dingin angin wind chill temperatur gunung hipotermia temperature"),
+ ("t_load","alat-ransel","nv_t_load","page","berat ransel carrier beban kg persen pack weight"),
  ("invite","teman","sx_p_invite","page","ajakan barengan teman bareng cari teman meet up invite buddy gabung join"),
  ("comm","komunitas","sx_p_comm","page","komunitas forum diskusi grup whatsapp telegram discord community"),
  ("submit","ajukan","sx_p_submit","page","ajukan pengajuan tambah event buat open trip poster submit create host"),
@@ -490,7 +497,7 @@ for l in LANGS:
         main=None
         if p=="bantuan":
             g.append(seo.faq_node(pu,[(plain(S[f"fq{n}_q"][IDX[l]]),plain(S[f"fq{n}_a"][IDX[l]])) for n in range(1,FAQN+1)])); main={"@id":pu+"#faq"}
-        g=seo.webpage(BASE,l,p,pu,title,desc,"AboutPage" if p=="about" else "WebPage",main)+g
+        g=seo.webpage(BASE,l,p,pu,title,desc,"AboutPage" if p=="about" else "WebPage",main,[(S["alt_h"][IDX[l]],f"{BASE}/{l}/alat")] if p.startswith("alat-") else ())+g
         if p=="event": g.append(seo.event_itemlist(BASE,l,pu,UPCOMING,lambda e:(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])))
         blk=seo.ldj({"@context":"https://schema.org","@graph":g})+seo.ROBOTS_META
         if 'property="og:title"' not in h: blk+=seo.og_block(BASE,l,pu,title,desc,f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png")

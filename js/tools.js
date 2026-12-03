@@ -1,6 +1,7 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
 var tr=window.IB_T||function(k){return k},ITEMS=tr("pack").split("|");
+if($("pl")){
 var KEY="ib_packing",saved={};
 try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 $("pl").innerHTML=ITEMS.map(function(t,i){return'<li><label><input type="checkbox" data-i="'+i+'"'+(saved[i]?" checked":"")+'> '+t+'</label></li>'}).join("");
@@ -8,7 +9,9 @@ function prog(){var n=document.querySelectorAll("#pl input:checked").length;$("p
 $("pl").onchange=function(e){saved[e.target.dataset.i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(x){}prog()};
 $("pReset").onclick=function(){saved={};try{localStorage.removeItem(KEY)}catch(x){}[].forEach.call(document.querySelectorAll("#pl input"),function(i){i.checked=false});prog()};
 prog();
+}
 function calc(){
+  if(!$("hasil"))return;
   var t=Math.max(0,+$("total").value||0),n=Math.max(1,Math.floor(+$("orang").value||1)),a=Math.min(30,Math.max(0,+$("admin").value||0));
   var hf=$("hostFee")?Math.min(25,Math.max(0,+$("hostFee").value||0)):0;
   var res=window.IB_MonetizeCore?IB_MonetizeCore.calculateTripSplitWithFee(t,n,a,hf):{perPerson:Math.ceil(t*(100+a)/(100000*n))*1000,grandTotal:Math.round(t*(100+a+hf)/100)};
@@ -25,7 +28,7 @@ function num(i){var e=$(i);return e&&e.value!==""?+e.value:NaN}
 function nf(x,d){return (+x).toLocaleString(tr("numloc"),{maximumFractionDigits:d==null?1:d})}
 function hm(h){var t=Math.round(h*60);return tr("tm_hm",{h:Math.floor(t/60),m:t%60})}
 function clock(min){min=((Math.round(min)%1440)+1440)%1440;var h=Math.floor(min/60),m=min%60;return(h<10?"0":"")+h+(window.IB_LANG==="en"?":":".")+(m<10?"0":"")+m}
-function on(ids,fn){ids.forEach(function(i){var e=$(i);if(e){e.oninput=fn;e.onchange=fn}});fn()}
+function on(ids,fn){if(!$(ids[0]))return;ids.forEach(function(i){var e=$(i);if(e){e.oninput=fn;e.onchange=fn}});fn()}
 
 /* 1. Estimasi waktu: Naismith (5 km/jam + 1 jam per 600 m naik), turun 65% waktu naik, istirahat 10 mnt per jam jalan */
 on(["tmDist","tmUp","tmPace","tmLoad","tmStart"],function(){

@@ -23,53 +23,20 @@
   <section class="group tools-g" id="tools">
     <h2>{{tools_h}}</h2><p class="meta" style="margin:-6px 0 12px">{{tools_p}}</p>
     <div class="cards">
-      <div class="card"><h3>{{pack_h}}</h3><p>{{pack_p}}</p>
-        <div class="prog"><i id="pbar"></i></div><div class="meta" id="pcount"></div><ul class="pl" id="pl"></ul>
-        <button class="btn line sm" id="pReset" type="button" style="margin-top:8px">{{reset}}</button></div>
-      <div class="card"><h3>{{split_h}}</h3><p>{{split_p}}</p>
-        <div class="form">
-          <label>{{l_total}}<input id="total" type="number" min="0" inputmode="numeric" placeholder="{{ph_total}}"></label>
-          <label>{{l_people}}<input id="orang" type="number" min="1" inputmode="numeric" value="4"></label>
-          <label>{{l_buffer}}<input id="admin" type="number" min="0" max="30" inputmode="numeric" value="5"></label>
-          <label>{{l_host_fee}}<input id="hostFee" type="number" min="0" max="25" inputmode="numeric" value="0"></label>
-        </div><div class="res" id="hasil"></div></div>
-      <div class="card" id="t-time"><h3>{{tm_h}}</h3><p>{{tm_p}}</p>
-        <div class="form">
-          <label>{{tm_dist}}<input id="tmDist" type="number" min="0" step="0.1" inputmode="decimal" placeholder="7"></label>
-          <label>{{tm_up}}<input id="tmUp" type="number" min="0" inputmode="numeric" placeholder="1200"></label>
-          <label>{{tm_pace}}<select id="tmPace"><option value="1.4">{{tm_pace_s}}</option><option value="1.2" selected>{{tm_pace_n}}</option><option value="1.0">{{tm_pace_f}}</option></select></label>
-          <label>{{tm_load}}<select id="tmLoad"><option value="1.0">{{tm_load_l}}</option><option value="1.1" selected>{{tm_load_m}}</option><option value="1.2">{{tm_load_h}}</option></select></label>
-          <label class="full">{{tm_start}}<input id="tmStart" type="time" value="06:00"></label>
-        </div><div class="res" id="tmRes"></div><p class="meta" style="margin:6px 0 0">{{tm_note}}</p></div>
-      <div class="card" id="t-supply"><h3>{{sp_h}}</h3><p>{{sp_p}}</p>
-        <div class="form">
-          <label>{{sp_people}}<input id="spPeople" type="number" min="1" inputmode="numeric" value="4"></label>
-          <label>{{sp_days}}<input id="spDays" type="number" min="1" inputmode="numeric" value="2"></label>
-          <label>{{sp_hrs}}<input id="spHrs" type="number" min="1" max="14" inputmode="numeric" value="6"></label>
-          <label>{{sp_water}}<select id="spWater"><option value="0" selected>{{sp_water_n}}</option><option value="1">{{sp_water_y}}</option></select></label>
-          <label class="full">{{sp_cold}}<select id="spCold"><option value="0" selected>{{sp_cold_w}}</option><option value="1">{{sp_cold_c}}</option></select></label>
-        </div><div class="res" id="spRes"></div><p class="meta" style="margin:6px 0 0">{{sp_note}}</p></div>
-      <div class="card" id="t-temp"><h3>{{tp_h}}</h3><p>{{tp_p}}</p>
-        <div class="form">
-          <label class="full">{{tp_mtn}}<input id="tpMtn" list="tpList" autocomplete="off" placeholder="{{tp_mtn_ph}}"></label><datalist id="tpList"></datalist>
-          <label>{{tp_base_h}}<input id="tpBaseH" type="number" min="0" inputmode="numeric" placeholder="1200"></label>
-          <label>{{tp_top_h}}<input id="tpTopH" type="number" min="0" inputmode="numeric" placeholder="3000"></label>
-          <label>{{tp_base_t}}<input id="tpBaseT" type="number" inputmode="decimal" placeholder="22"></label>
-          <label>{{tp_wind}}<input id="tpWind" type="number" min="0" inputmode="numeric" value="0"></label>
-        </div><div class="res" id="tpRes"></div><p class="meta" style="margin:6px 0 0">{{tp_note}}</p></div>
-      <div class="card" id="t-load"><h3>{{ld_h}}</h3><p>{{ld_p}}</p>
-        <div class="form">
-          <label>{{ld_body}}<input id="ldBody" type="number" min="0" inputmode="decimal" placeholder="60"></label>
-          <label>{{ld_pack}}<input id="ldPack" type="number" min="0" step="0.5" inputmode="decimal" placeholder="12"></label>
-          <label class="full">{{ld_kind}}<select id="ldKind"><option value="d">{{ld_kind_d}}</option><option value="o" selected>{{ld_kind_o}}</option></select></label>
-        </div><div class="res" id="ldRes"></div><p class="meta" style="margin:6px 0 0">{{ld_note}}</p></div>
+    <a class="card tl" href="alat-packing"><h3>{{pack_h}}</h3><p>{{pack_p}}</p></a>
+    <a class="card tl" href="alat-patungan"><h3>{{split_h}}</h3><p>{{split_p}}</p></a>
+    <a class="card tl" href="alat-waktu"><h3>{{tm_h}}</h3><p>{{tm_p}}</p></a>
+    <a class="card tl" href="alat-logistik"><h3>{{sp_h}}</h3><p>{{sp_p}}</p></a>
+    <a class="card tl" href="alat-suhu"><h3>{{tp_h}}</h3><p>{{tp_p}}</p></a>
+    <a class="card tl" href="alat-ransel"><h3>{{ld_h}}</h3><p>{{ld_p}}</p></a>
     </div>
+    <p style="margin-top:14px"><a class="btn line sm" href="alat">{{alt_all}}</a></p>
   </section>
   {{>foot}}
 </main>
 </div>
 <dialog id="dlg"><div id="dBody"></div></dialog>
 <div id="toast" role="status"></div>
-{{>libs}}<script src="../js/ads-core.js"></script><script src="../js/ads.js"></script><script>window.IB_MODE="gunung"</script><script src="../js/share.js"></script><script src="../js/safety-core.js"></script><script src="../js/ajakan.js"></script><script src="../js/forum-event.js"></script><script src="../js/now.js"></script><script src="../js/app.js"></script><script src="../js/tools.js"></script>
+{{>libs}}<script src="../js/ads-core.js"></script><script src="../js/ads.js"></script><script>window.IB_MODE="gunung"</script><script src="../js/share.js"></script><script src="../js/safety-core.js"></script><script src="../js/ajakan.js"></script><script src="../js/forum-event.js"></script><script src="../js/now.js"></script><script src="../js/app.js"></script>
 </body>
 </html>

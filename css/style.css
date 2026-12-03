@@ -446,3 +446,5 @@ html body .tb-main .search.nvs:focus-within{border-width:1px;border-color:var(--
 html body .tb-main .search.nvs .sxk{display:none}
 html body .tb-main .search.nvs .sxgo{border:0;background:none;box-shadow:none;filter:none;color:var(--mute)}
 html body .tb-main .search.nvs .sxgo:hover,html body .tb-main .search.nvs:focus-within .sxgo{background:none;color:var(--ink);filter:none}
+a.card.tl{display:block;color:inherit;text-decoration:none}a.card.tl:hover,a.card.tl:focus-visible{border-color:var(--brand)}
+.tool>h1{margin:6px 0 4px}.tool1{max-width:640px;margin:14px 0 22px}.tool .cards{max-width:960px}.tool .kh{margin-top:6px}
