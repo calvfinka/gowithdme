@@ -230,6 +230,19 @@ def _harga_frasa(l,e):
     m=re.match(r"(?:mulai|muali)(?:\s+dari)?\s+(.*)",lb,re.I)
     if l=="id": return (("Tiket" if musik else "Harga")+(" mulai "+m.group(1) if m else " "+lb)+".")
     return (("Tickets" if musik else "Price")+(" from "+m.group(1) if m else ": "+lb)+".")
+# Kalimat deskripsi yang hanya mengulang apa yang sudah ada di awal meta dibuang dari bagian sisa, supaya 155 karakter pertama di
+# Google tidak berisi hal yang sama dua kali. Kalimat harga dibuang HANYA bila semua angka rupiahnya sudah tertulis di frasa harga awalan
+# (hf); kalimat dengan angka lain (misalnya presale vs on the spot) tetap dipertahankan. Daftar line-up dibuang bila memuat >=2 nama
+# yang sudah dipakai sebagai pengisi acara; kalimat lain tidak disentuh.
+def _amt(t): return {re.sub(r"\D","",m) for m in re.findall(r"(?:rp\.?|idr)\s?(\d[\d.,]*)",t or "",re.I) if re.sub(r"\D","",m)}
+def _redundan(x,low,hf):
+    t=x.lower()
+    if hf:
+        a=_amt(x)
+        if a and a<=_amt(hf): return True
+    if len(low)>=2 and sum(1 for n in low if len(n)>=3 and n in t)>=2: return True
+    if len(low)>=2 and re.match(r"(?:line-?up|lineup)\s*(?:tercatat\s*|terkonfirmasi\s*)?:",t): return True
+    return False
 def meta_desc(l,e,desc,where,sd,ed):
     dt=fday(l,sd) if sd==ed else fdate_short(l,sd,ed,"")
     ven0=(e.get("venue") or "").strip(); cty=(e.get("city") or "").strip()
@@ -246,11 +259,13 @@ def meta_desc(l,e,desc,where,sd,ed):
     out=" ".join(parts)
     venue=(e.get("venue") or "").split(",")[0].strip().lower()
     rest=[]
+    low=[n.lower() for n in names]
     for x in re.split(r"(?<=[.!?])\s+",re.sub(r"\s+"," ",desc or "").strip()):
         if not x or (len(venue)>=4 and venue in x.lower()) or _TGL.search(x): continue
+        if _redundan(x,low,hf): continue
         rest.append(x)
-    if not rest and len(out)<110:  # info minim: lebih baik mengulang lokasi daripada deskripsi nyaris kosong
-        rest=[x for x in re.split(r"(?<=[.!?])\s+",re.sub(r"\s+"," ",desc or "").strip()) if x]
+    if not rest and len(out)<110:  # info minim: lebih baik mengulang lokasi daripada deskripsi nyaris kosong (tetap tanpa harga/line-up yang sudah ada di awalan)
+        rest=[x for x in re.split(r"(?<=[.!?])\s+",re.sub(r"\s+"," ",desc or "").strip()) if x and not _redundan(x,low,hf)]
     room=300-len(out)-1
     if rest and room>=40:
         t=""
