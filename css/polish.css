@@ -8,7 +8,7 @@
 .nv-home .nv-hero::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;
   background:radial-gradient(55% 100% at 50% 0%,rgba(14,90,70,.1),rgba(14,90,70,0) 72%)}
 @supports (color:color-mix(in srgb,red 10%,white)){
-  .nv-home .nv-hero::before{background:radial-gradient(55% 100% at 50% 0%,color-mix(in srgb,var(--brand) 10%,transparent),transparent 72%)}
+  .nv-home .nv-hero::before{background:radial-gradient(55% 100% at 50% 0%,color-mix(in srgb,var(--brand) 4%,transparent),transparent 72%)}
 }
 .nv-hero p{line-height:1.55}
 @supports (text-wrap:balance){.nv-hero h1{text-wrap:balance}}

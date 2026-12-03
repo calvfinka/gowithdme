@@ -1,21 +1,21 @@
 /* GWM Super-Portal Pro — Design System & Responsive Layout
    Typography: Plus Jakarta Sans + JetBrains Mono
-   Palette: Crisp Surface (#F7F8FA/#FFFFFF light, #0D1110/#151B19 dark), Emerald Brand (#0E5A46/#34D399), Coral Accent (#E4501A).
+   Palette: Crisp Surface (#F7F8FA/#FFFFFF light, #0D1110/#151B19 dark), Logo Green (#0F5C48/#4DB496), Coral Accent (#E4501A).
    Zero static pill clutter; single-line interactive navigation; accessible dark/light parity. */
 
 :root{
   --f:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --bg:#FFFFFF;--side:#F7F8FA;--ink:#0D1110;--mute:#5A6662;--faint:#8A9691;--line:#E5E9E7;
-  --hover:#EEF2F0;--sel:#E3F1EB;--brand:#0E5A46;--brand-ink:#FFFFFF;--accent:#E4501A;--accent-ink:#FFFFFF;
+  --hover:#EEF2F0;--sel:#E3F1EB;--brand:#0F5C48;--brand-ink:#FFFFFF;--accent:#E4501A;--accent-ink:#FFFFFF;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0D1110;--side:#151B19;--ink:#F1F5F3;--mute:#98A7A1;--faint:#66756F;--line:#232C28;
-  --hover:#1C2421;--sel:#123328;--brand:#34D399;--brand-ink:#05241A;--accent:#FF6A33;--accent-ink:#1A0A03;
+  --bg:#0E0F10;--side:#161718;--ink:#F3F4F4;--mute:#9AA0A3;--faint:#6B7174;--line:#2A2D2F;
+  --hover:#202224;--sel:#1B2824;--brand:#4DB496;--brand-ink:#04140E;--accent:#FF6A33;--accent-ink:#1A0A03;
 }}
 :root[data-theme="dark"]{
-  --bg:#0D1110;--side:#151B19;--ink:#F1F5F3;--mute:#98A7A1;--faint:#66756F;--line:#232C28;
-  --hover:#1C2421;--sel:#123328;--brand:#34D399;--brand-ink:#05241A;--accent:#FF6A33;--accent-ink:#1A0A03;
+  --bg:#0E0F10;--side:#161718;--ink:#F3F4F4;--mute:#9AA0A3;--faint:#6B7174;--line:#2A2D2F;
+  --hover:#202224;--sel:#1B2824;--brand:#4DB496;--brand-ink:#04140E;--accent:#FF6A33;--accent-ink:#1A0A03;
 }
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
