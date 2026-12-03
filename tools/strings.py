@@ -801,7 +801,7 @@ NV = {
 "nv_apps_h": ("Pintasan", "Shortcuts"),
 "nv_a_all": ("Semua event", "All events"), "nv_a_concert": ("Konser", "Concerts"), "nv_a_expo": ("Pameran", "Expos"), "nv_a_hike": ("Gunung", "Hiking"),
 "nv_a_invite": ("Ajakan", "Invites"), "nv_a_comm": ("Komunitas", "Community"), "nv_a_msgs": ("Pesan", "Messages"), "nv_a_saved": ("Tersimpan", "Saved"),
-"nv_a_pack": ("Perlengkapan", "Packing"), "nv_a_split": ("Patungan", "Split"), "nv_a_submit": ("Ajukan", "Submit"), "nv_a_help": ("Bantuan", "Help"),
+"nv_a_pack": ("Perlengkapan", "Packing"), "nv_a_split": ("Patungan", "Split"), "nv_a_submit": ("Ajukan", "Submit"), "nv_a_help": ("Bantuan", "Help"), "nv_a_more": ("Lainnya", "More"),
 "nv_ban_aria": ("Event pilihan", "Featured events"), "nv_prev": ("Sebelumnya", "Previous"), "nv_next": ("Berikutnya", "Next"),
 "nv_pause": ("Jeda putar otomatis", "Pause autoplay"), "nv_play": ("Putar otomatis", "Start autoplay"),
 "nv_view": ("Lihat detail", "View details"), "nv_slide": ("Slide {n} dari {t}", "Slide {n} of {t}"),
