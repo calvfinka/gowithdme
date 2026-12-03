@@ -14,7 +14,6 @@
 .tb-main .tb-l{display:flex;align-items:center;gap:8px;min-width:0}
 .tb-main .tb-l .mm-ico{display:grid;flex:none}
 html .topbar{background:var(--bg)}
-html[data-tier="high"] .topbar{background:var(--tb)}
 
 /* ================= GREEN WINDOW (kotak pencarian) ================= */
 .search.nvs{position:relative;display:flex;align-items:center;width:100%;max-width:640px;margin-inline:auto;justify-self:stretch;
@@ -65,7 +64,6 @@ body.nv-in .mm-login{display:none!important}body.nv-in .mm-me{display:flex!impor
 .mm-ico{position:relative}
 .mm-ico[data-m="1"]::after,.mm-ico[data-a="1"]::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#E4501A;box-shadow:0 0 0 2px var(--bg)}
 @keyframes mmDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-html:not([data-tier="low"]) .mm:not([hidden]) .mm-in{animation:mmDrop .18s var(--ease)}
 @media (prefers-reduced-motion:reduce){.mm-in{animation:none!important}}
 
 /* ================= HEADER: responsif ================= */
@@ -87,7 +85,6 @@ html:not([data-tier="low"]) .mm:not([hidden]) .mm-in{animation:mmDrop .18s var(-
 .nv-hero .search.nvs{max-width:700px;height:58px;padding-left:24px;border-width:3px}
 .nv-hero .search.nvs input{font-size:17px}
 .nv-hero .search.nvs .sxgo{width:46px;height:46px}.nv-hero .search.nvs .sxgo svg{width:22px;height:22px}
-html[data-tier="high"] .nv-hero h1{background:linear-gradient(100deg,var(--ink) 40%,var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* tren bergulir */
 .nv-trend{position:relative;width:100%;max-width:700px}
@@ -123,8 +120,6 @@ html[data-tier="high"] .nv-hero h1{background:linear-gradient(100deg,var(--ink) 
 .ap-ic{position:relative;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:var(--c);background:var(--sel);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,var(--bg)),color-mix(in srgb,var(--c) 8%,var(--bg)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent),0 1px 2px color-mix(in srgb,var(--c) 14%,transparent);-webkit-tap-highlight-color:transparent}
 @supports not (background:color-mix(in srgb,red 10%,white)){.ap-ic{background:var(--sel);box-shadow:inset 0 0 0 1px var(--line)}}
 .ap-ic .i{width:25px;height:25px;stroke-width:1.7;transform-origin:50% 60%}
-html:not([data-tier="low"]) .ap-ic{transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
-html:not([data-tier="low"]) .ap-ic .i{transition:transform .28s var(--ease)}
 @media (hover:hover){.app:hover .ap-ic{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 6px 14px -6px color-mix(in srgb,var(--c) 45%,transparent)}.app:hover .ap-ic .i{transform:scale(1.1) rotate(-4deg)}}
 .app:active .ap-ic{transform:scale(.94)}
 .app:focus-visible .ap-ic .i{transform:scale(1.1)}
@@ -266,9 +261,6 @@ html[data-tier="low"] .pf::before{filter:brightness(.6)}
 
 /* ===== PERMUKAAN BERBEDA: HP = aplikasi (bottom nav), Desktop = portal (strip layanan + panel kanan) ===== */
 :root{-webkit-text-size-adjust:100%}
-.mm-q{padding:10px 0 4px;border-top:1px solid var(--line)}
-.mm-q .qsw{display:grid;gap:6px;width:100%}.mm-q .qsw>span{font-size:12.5px;font-weight:600;color:var(--mute)}
-.mm-q .qsw .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mm-q .qsw .seg button{padding:0 4px;white-space:nowrap}
 
 @media (max-width:768px){
 

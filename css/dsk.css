@@ -67,8 +67,6 @@ html:where([data-dsk]) dialog{width:100%!important;max-width:100%;margin:auto 0 
 html:where([data-dsk]) dialog.shr,html:where([data-dsk]) dialog.aqd{width:calc(100% - 32px)!important;max-width:380px;margin:auto;border-radius:16px;border-bottom:1px solid var(--line);max-height:calc(88*var(--vh))}
 html:where([data-dsk]) .db{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 html:where([data-dsk]) .dp{height:min(calc(46*var(--vh)),300px)}
-/* adaptive.css @640 */
-html:where([data-dsk])[data-tier="mid"] .khero,html:where([data-dsk])[data-tier="high"] .khero{padding:16px;border-radius:16px}
 /* naver.css @900 */
 html:where([data-dsk]){--svc:0px;--bh:56px}
 html:where([data-dsk]) .tb-main{gap:10px;padding-inline:14px}

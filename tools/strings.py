@@ -704,8 +704,6 @@ S.update({
 "tab_me": ("Akun", "Account"),
 "skip": ("Lewati ke konten", "Skip to content"),
 "totop": ("Kembali ke atas", "Back to top"),
-"q_label": ("Kualitas tampilan", "Visual quality"),
-"q_auto": ("Otomatis", "Auto"), "q_low": ("Hemat", "Saver"), "q_mid": ("Seimbang", "Balanced"), "q_high": ("Penuh", "Full"),
 })
 
 # --- Gaya portal (terinspirasi Naver): menu layanan, mega menu, pintasan, banner, tab topik, panel kanan ---

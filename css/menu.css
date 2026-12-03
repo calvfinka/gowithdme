@@ -49,7 +49,6 @@
   .mm-bg{background:transparent}
   .mm-in{left:var(--mml,16px);transform:none;width:380px;max-height:min(560px,calc(100*var(--vh) - var(--mmt,64px) - 16px));padding:0 16px 14px;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.2)}
   @keyframes mmDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-  html:not([data-tier="low"]) .mm:not([hidden]) .mm-in{animation:mmDrop .18s var(--ease)}
   body.mm-open{overflow:auto}
 }
 /* tablet kecil: kartu di tengah */
@@ -104,12 +103,6 @@
 
 /* preferensi: kualitas tampilan satu baris penuh, tema dan bahasa satu baris */
 .mm-ph{margin:10px 0 2px;padding-top:14px;border-top:1px solid var(--line)}
-.mm-q{padding:8px 0 4px;border-top:0}
-.mm-q .qsw{display:grid;gap:7px;width:100%}
-.mm-q .qsw>span{font-size:12.5px;font-weight:600;color:var(--mute)}
-.mm-q .qsw .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px;border-radius:11px;background:var(--side)}
-.mm-q .qsw button{height:34px;padding:0 4px;border-radius:9px;font-size:13px;white-space:nowrap}
-.mm-q .qsw button[aria-pressed="true"]{box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .mm-f{margin-top:10px;padding-top:0;border-top:0;flex-wrap:nowrap}
 .mm-f .btn{flex:1;min-width:0;justify-content:center;height:42px;border-radius:12px;font-weight:600}
 .mm-lang{flex:none;font-size:13px;font-weight:500}
@@ -124,7 +117,6 @@
 @media (max-width:640px){
   .mm-in{padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
   .mm-h{padding-top:calc(14px + var(--sat))}
-  html:not([data-tier="low"]) .mm:not([hidden]) .mm-in{animation:mmUp .22s var(--ease)}
   @keyframes mmUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 }
 @media (min-width:900px){

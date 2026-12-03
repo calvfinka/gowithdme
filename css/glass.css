@@ -36,13 +36,6 @@
   --gl-ink-hi:#FFFFFF;                 /* aksen putih murni untuk judul di gelap */
 }
 
-/* ---------- latar ambient: bercak cahaya lembut supaya kaca punya sesuatu untuk "dibiaskan" ---------- */
-html:not([data-tier="low"])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(60vmax 44vmax at 8% -6%,var(--gl-glow-a),transparent 62%),
-    radial-gradient(50vmax 38vmax at 100% 6%,var(--gl-glow-b),transparent 60%),
-    radial-gradient(60vmax 40vmax at 50% 110%,var(--gl-glow-a),transparent 65%)}
-
 /* ---------- bilah atas ---------- */
 html .topbar,html[data-tier] .topbar{background:var(--gl-2);border-bottom:1px solid var(--gl-bd);box-shadow:inset 0 -1px 0 var(--gl-hi)}
 
@@ -96,19 +89,6 @@ html .mm-g a:hover,html .mm-g a:focus-visible,html .mm-g .mm-share:hover,html .m
 html .mm .mm-g section .i{box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 3px 8px color-mix(in srgb,var(--brand) 25%,transparent)}
 html .mm-foot{border-top:1px solid var(--gl-bd)}
 
-/* ---------- blur hanya di perangkat yang kuat (tier low = tanpa blur, latar solid) ---------- */
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  html:not([data-tier="low"]) .topbar,
-  html:not([data-tier="low"]) .nv-tabs,
-  html:not([data-tier="low"]) .mm-in,
-  html:not([data-tier="low"]) .nv-tr-list,
-  html:not([data-tier="low"]) .search.nvs{-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
-  html:not([data-tier="low"]) .nvc,
-  html:not([data-tier="low"]) .nv-apps,
-  html:not([data-tier="low"]) .tm-home,
-  html:not([data-tier="low"]) .mm-g section{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
-  html:not([data-tier="low"]) .mm-bg{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-}
 /* tier low / browser tanpa blur: kaca jadi solid agar teks tetap terbaca */
 html[data-tier="low"]{--gl:var(--side);--gl-2:var(--bg);--gl-menu:var(--bg)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){

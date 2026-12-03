@@ -79,7 +79,7 @@ Saklar di `js/config.js`: `EVENTS_SOURCE: "live"` (Supabase dulu, default) atau 
 - **Pengajuan event dan open trip** oleh publik, disetujui admin.
 - **Blog** dan **Arsip Blog** (impor cadangan Blogger lewat admin).
 - **Panel Admin:** beranda tugas, tinjau, postingan, statistik, buat baru.
-- **Tampilan:** gaya portal ala Naver di beranda, terang/gelap, mode adaptif (Otomatis/Hemat/Seimbang/Penuh), HP dan PC, dua bahasa.
+- **Tampilan:** gaya portal ala Naver di beranda, terang/gelap, mode hemat otomatis di semua perangkat (mode adaptif sudah dihapus), HP dan PC, dua bahasa.
 - Alat bantu: kalkulator patungan dan checklist packing (`js/tools.js`), cuaca dan jam WIB (Open-Meteo, tanpa kunci).
 
 ## Keamanan, privasi, hukum
