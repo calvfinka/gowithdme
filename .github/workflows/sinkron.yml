@@ -17,6 +17,8 @@ jobs:
         with: {fetch-depth: 0}  # riwayat penuh: bersih_lama.py memeriksa umur berkas poster lewat git log
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Simpan daftar event sebelum sinkron (untuk notifikasi Discord)
+        run: cp data/events.json /tmp/events_before.json || true
       - name: Ambil data dan bangun
         run: |
           python3 tools/gen_events.py
@@ -38,3 +40,10 @@ jobs:
       - name: Beri tahu mesin pencari (IndexNow)
         if: steps.commit.outputs.changed == 'true'
         run: python3 tools/indexnow.py || true
+      - name: Beri tahu Discord (event baru)
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env: {DISCORD_WEBHOOK_EVENTS: "${{ secrets.DISCORD_WEBHOOK_EVENTS }}"}
+        run: |
+          sleep 90  # beri waktu GitHub Pages selesai membangun supaya tautan event langsung bisa dibuka
+          python3 tools/discord_event.py /tmp/events_before.json data/events.json || true

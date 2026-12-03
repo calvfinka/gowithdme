@@ -1101,6 +1101,7 @@ _FOOT = {"f_docs": ("Docs", "Docs"), "f_sitemap": ("Sitemap", "Sitemap"),
 "ft_terms": ("Syarat", "Terms &amp; Conditions"), "ft_privacy": ("Privasi", "Privacy Policy")}
 _FOOT["f_by"]=("Dibuat oleh","Made by")
 _FOOT["f_explore"]=("Jelajah event","Browse events")
+_FOOT["en_discord"]=("", '<a href="https://discord.gg/jRhvn7bV" target="_blank" rel="noopener">Discord</a>')  # tautan Discord: hanya EN, ID kosong supaya halaman ID tidak berubah
 S.update(_FOOT)
 
 # ---- Daftar ajakan kosong: selalu ada jalan berikutnya (js/empty-core.js + js/teman.js) ----
