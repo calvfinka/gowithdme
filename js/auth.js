@@ -124,9 +124,14 @@ if(ARR.error){
   g.appendChild(b)})();
 /* Rapikan halaman masuk: judul ringkas, catatan teknis disembunyikan, persetujuan jadi kecil di dasar kartu (tautan kebijakan tetap utuh). */
 (function(){var G=document.getElementById("guest");if(!G)return;
-  var en=window.IB_LANG==="en",hd=G.querySelector(".auth-hd"),h=hd&&hd.querySelector("h1,h2"),sub=hd&&hd.querySelector("p");
-  if(h)h.textContent=en?"Welcome to GoWithDME":"Selamat datang di GoWithDME";
-  if(sub)sub.textContent=en?"Sign in or sign up to find shows and people to go with.":"Masuk atau daftar untuk menemukan konser dan teman nonton.";
+  var en=window.IB_LANG==="en",hd=G.querySelector(".auth-hd");
+  function titles(){ /* judul = elemen pertama di .auth-hd yang bukan paragraf keterangan (tag apa pun: h1-h6, div, strong...) */
+    if(!hd)return;var sub=hd.querySelector("p"),h=hd.querySelector("h1,h2,h3,h4,h5,h6,[class*=title],[class*=ttl]");
+    if(!h)for(var i=0;i<hd.children.length;i++)if(hd.children[i]!==sub&&hd.children[i].tagName!=="P"){h=hd.children[i];break}
+    if(!h&&sub&&sub.previousElementSibling)h=sub.previousElementSibling;
+    if(h&&h!==sub)h.textContent=en?"Welcome to GoWithDME":"Selamat datang di GoWithDME";
+    if(sub)sub.textContent=en?"Sign in or sign up to find shows and people to go with.":"Masuk atau daftar untuk menemukan konser dan teman nonton."}
+  titles();addEventListener("load",function(){titles();setTimeout(titles,400)}); /* ulang bila teks terjemahan dipasang belakangan */
   var grid=G.querySelector(".oauth-grid"),ag=G.querySelector("p.auth-agree:not(#phAg)");
   if(grid)for(var n=grid.nextElementSibling;n&&n.tagName==="P";n=n.nextElementSibling)if(n!==ag){n.hidden=true;n.style.display="none"}
   if(ag){var st=document.createElement("style");st.textContent="#guest .ag-sm{margin:18px 0 0;font-size:11.5px;line-height:1.5;text-align:center;opacity:.7}";document.head.appendChild(st);ag.classList.add("ag-sm");G.appendChild(ag)}
