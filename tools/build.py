@@ -26,7 +26,7 @@ if STAT_ON: PAGES.append("statistik")
 else:
     for _f in ("id/statistik.html","en/statistik.html","statistik.html"):
         if os.path.exists(f"{ROOT}/{_f}"): os.remove(f"{ROOT}/{_f}")
-STAT_LINK='<a href="statistik"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>{{nv_stats}}</a>'
+STAT_LINK='<a href="statistik"><span class="gwc"><svg class="gi k7" aria-hidden="true"><use href="#gw-statistik"/></svg></span>{{nv_stats}}</a>'
 NOINDEX=("login","ajukan","profil","pesan","tiket")  # halaman formulir: tidak diindeks, tanpa hreflang, tidak masuk sitemap
 APP=("index","event","gunung")  # halaman dengan sidebar, pencarian, jam, dan cuaca
 def path(p): return "" if p=="index" else p
