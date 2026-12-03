@@ -520,5 +520,58 @@ $("fRec").onsubmit=function(e){e.preventDefault();var p=$("nPass").value;
     }).catch(function(){done(T.net,"err")})}
   window.IB_PK={refresh:refresh};
 })();
+/* ---- Poles tampilan halaman masuk: terang/gelap, HP/tablet/PC. Hanya gaya + penataan tombol; logika masuk tidak disentuh. ---- */
+(function(){var G=document.getElementById("guest");if(!G||document.getElementById("gwLoginPolish"))return;
+var en=window.IB_LANG==="en";
+var css=
+"#guest{--gw-b:#0f5c45;--gw-bs:rgba(15,92,69,.18);--gw-line:rgba(127,127,127,.30);--gw-fill:rgba(127,127,127,.08);max-width:460px;margin-left:auto;margin-right:auto;box-sizing:border-box}"+
+"@media (prefers-color-scheme:dark){#guest{--gw-b:#3fbf93;--gw-bs:rgba(63,191,147,.28)}}"+
+":root[data-theme=dark] #guest,.dark #guest,body.dark #guest{--gw-b:#3fbf93;--gw-bs:rgba(63,191,147,.28)}"+
+":root[data-theme=light] #guest,.light #guest{--gw-b:#0f5c45;--gw-bs:rgba(15,92,69,.18)}"+
+"#guest .auth-hd{margin-bottom:18px}"+
+"#guest .auth-hd h1,#guest .auth-hd h2,#guest .auth-hd h3{font-size:clamp(24px,6vw,30px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}"+
+"#guest .auth-hd p{font-size:15px;line-height:1.5;opacity:.72;margin:0}"+
+"#guest .oauth-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0}"+
+"#guest .oauth-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--gw-line);background:var(--gw-fill);color:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:border-color .15s,transform .15s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}"+
+"#guest .oauth-btn:hover{border-color:var(--gw-b);box-shadow:0 2px 10px rgba(0,0,0,.08)}"+
+"#guest .oauth-btn:active{transform:scale(.97)}"+
+"#guest .oauth-btn:focus-visible,#guest .gw-seg button:focus-visible{outline:2px solid var(--gw-b);outline-offset:2px}"+
+"#guest .oauth-btn:disabled{opacity:.55;cursor:default}"+
+"#guest .oa-pk,#guest .oa-wa{grid-column:1/-1!important}"+
+"#guest .oa-pk{order:0;background:var(--gw-b);border-color:transparent;color:#fff}"+
+"#guest .oa-pk:hover{border-color:transparent;filter:brightness(1.08)}"+
+"#guest .oa-wa{order:1}"+
+"#guest .gw-or{order:2;grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:12.5px;opacity:.65;margin:6px 0 2px}"+
+"#guest .gw-or:before,#guest .gw-or:after{content:'';flex:1;height:1px;background:var(--gw-line)}"+
+"#guest .oauth-btn.gw-ic{order:3;grid-column:span 1!important;padding:0;min-height:54px}"+
+"#guest .oauth-btn.gw-ic svg,#guest .oauth-btn.gw-ic img{width:22px;height:22px}"+
+"#guest .gw-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--gw-fill)}"+
+"#guest .gw-seg>*{flex:1;min-height:42px;border-radius:11px;font-weight:600;transition:background .15s,box-shadow .15s}"+
+"#guest .gw-seg>.on{box-shadow:0 1px 4px rgba(0,0,0,.14)}"+
+"#guest input:not([type=checkbox]):not([type=radio]){min-height:50px;border-radius:12px;font-size:16px;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}"+
+"#guest input:not([type=checkbox]):not([type=radio]):focus{outline:none;border-color:var(--gw-b);box-shadow:0 0 0 3px var(--gw-bs)}"+
+"#guest .btn.pri.block{min-height:52px;border-radius:14px;font-size:16px;font-weight:700;transition:transform .15s,filter .15s,box-shadow .15s}"+
+"#guest .btn.pri.block:hover{filter:brightness(1.06)}#guest .btn.pri.block:active{transform:scale(.985)}"+
+"@media (max-width:359px){#guest .oauth-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}"+
+"@media (min-width:768px){#guest{padding:28px 32px}#guest .oauth-btn{min-height:54px}#guest .oauth-btn.gw-ic{min-height:58px}}"+
+"@media (prefers-reduced-motion:reduce){#guest *{transition:none!important}}";
+var st=document.createElement("style");st.id="gwLoginPolish";st.textContent=css;document.head.appendChild(st);
+function iconify(){var grid=G.querySelector(".oauth-grid");if(!grid)return;
+  var first=null;
+  [].forEach.call(grid.querySelectorAll(".oauth-btn"),function(b){
+    if(b.classList.contains("oa-pk")||b.classList.contains("oa-wa")||b.classList.contains("gw-ic"))return;
+    var lb=(b.textContent||"").trim()||b.dataset.oauth||"";
+    if(lb){b.setAttribute("aria-label",lb);b.title=lb}
+    [].slice.call(b.childNodes).forEach(function(n){
+      if(n.nodeType===3)b.removeChild(n);
+      else if(n.nodeType===1&&n.tagName!=="SVG"&&n.tagName!=="svg"&&n.tagName!=="IMG"&&!n.querySelector("svg,img"))b.removeChild(n)});
+    b.classList.add("gw-ic")});
+  first=grid.querySelector(".gw-ic");
+  if(first&&!grid.querySelector(".gw-or")){var d=document.createElement("div");d.className="gw-or";d.textContent=en?"or continue with":"atau lanjut dengan";grid.appendChild(d)}}
+function seg(){var s=document.getElementById("sLogin");if(s&&s.parentElement)s.parentElement.classList.add("gw-seg")}
+iconify();seg();
+var g=G.querySelector(".oauth-grid");
+if(g&&window.MutationObserver)new MutationObserver(function(){iconify()}).observe(g,{childList:true});
+})();
 show();
 })();
