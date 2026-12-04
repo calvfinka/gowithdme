@@ -33,7 +33,7 @@ test("halaman publik: meta robots lengkap + OG; halaman formulir tetap noindex t
       const h = R(`${l}/${f}.html`);
       assert.match(h, /max-snippet:-1/, `${l}/${f} robots`);
       assert.match(h, /property="og:title"/, `${l}/${f} og`);
-      assert.equal((h.match(/<title>/g) || []).length, 1);
+      assert.equal((h.replace(/<svg[\s\S]*?<\/svg>/g, "").match(/<title>/g) || []).length, 1, `${l}/${f} title dokumen`); /* <title> di dalam SVG (ikon) bukan judul halaman */
     }
   for (const f of ["login", "ajukan", "profil", "pesan"]) assert.ok(!/ld\+json/.test(R(`id/${f}.html`)));
 });
