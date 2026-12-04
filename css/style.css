@@ -230,6 +230,20 @@ input[type=number],input[type=search],select{font-family:var(--f)}
 /* ---- halaman hukum ---- */
 .legal h1{font-size:30px}.legal h2{font-size:17px;margin:26px 0 6px}.legal p,.legal li{color:var(--mute)}
 .legal .note{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400;padding:10px 14px;border-radius:10px;margin-top:14px}
+.legal h2,.legal h3{scroll-margin-top:84px}.legal h3{font-size:15px;margin:18px 0 4px}
+.legal ol{padding-left:22px;color:var(--mute)}
+.legal .toc{border:1px solid var(--line);border-radius:12px;background:var(--side);padding:12px 16px;margin:16px 0 4px}
+.legal .toc b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+.legal .toc ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}.legal .toc li{padding:3px 0;break-inside:avoid}
+.legal .toc a{color:var(--brand);text-decoration:none}.legal .toc a:hover{text-decoration:underline}
+.legal .plain{border-left:3px solid var(--brand);padding:2px 0 2px 12px;margin:10px 0}
+.legal details.fq{border-bottom:1px solid var(--line)}.legal details.fq summary{cursor:pointer;list-style:none;padding:12px 28px 12px 0;font-weight:600;position:relative;color:var(--ink)}
+.legal details.fq summary::-webkit-details-marker{display:none}
+.legal details.fq summary::after{content:"";position:absolute;right:6px;top:50%;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.legal details.fq[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.legal details.fq p{margin:0 0 14px;max-width:62ch}
+@media (max-width:600px){.legal .toc ul{columns:1}}
+@media (prefers-reduced-motion:reduce){.legal details.fq summary::after{transition:none}}
 
 /* ---- responsif ---- */
 /* ---- ticker event akan datang ---- */

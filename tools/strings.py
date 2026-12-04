@@ -26,8 +26,8 @@ S = {
 "gn_title": ("Niche Gunung — GoWithDME", "Mountain Hiking — GoWithDME"),
 "gn_desc": ("Open trip dan jadwal naik gunung, daftar perlengkapan, dan kalkulator patungan biaya.", "Open trips and hiking schedules, packing checklist, and cost-split calculator."),
 "lg_title": ("Masuk — GoWithDME", "Log in — GoWithDME"),
-"pv_title": ("Kebijakan Privasi — GoWithDME", "Privacy Policy — GoWithDME"),
-"pv_desc": ("Kebijakan Privasi GoWithDME.", "GoWithDME Privacy Policy."),
+"pv_title": ("Kebijakan Privasi GoWithDME — Data, Cookie & Hapus Akun", "GoWithDME Privacy Policy — Data, Cookies & Account Deletion"),
+"pv_desc": ("Kebijakan Privasi GoWithDME: data apa yang dikumpulkan, cookie, pihak ketiga, hak kamu, dan cara menghapus akun. Penjelasan singkat sesuai UU PDP.", "GoWithDME Privacy Policy: what data we collect, cookies, third parties, your rights, and how to delete your account. Plain-language, aligned with Indonesia's PDP Law."),
 "tm_title": ("Syarat & Ketentuan — GoWithDME", "Terms & Conditions — GoWithDME"),
 "tm_desc": ("Syarat & Ketentuan GoWithDME.", "GoWithDME Terms & Conditions."),
 # --- beranda ---
