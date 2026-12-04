@@ -25,7 +25,7 @@ def entity(BASE,l,owner,social,email,extra_same=()):
       {"@type":"Organization","@id":org_id,"name":"GoWithDME","alternateName":ALT,"url":f"{BASE}/{l}/",
        "description":DEF[l],"slogan":{"id":"Pergi sendiri? Cari teman jalan.","en":"Going solo? Find someone to go with."}[l],
        "logo":{"@type":"ImageObject","url":f"{BASE}/assets/icon-512.png","width":512,"height":512},
-       "image":f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png",
+       "image":f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2",
        "areaServed":{"@type":"Country","name":"Indonesia"},"knowsAbout":KNOWS[l],
        "sameAs":list(extra_same),"founder":{"@id":per_id},
        "contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":email,"availableLanguage":["id","en"],"areaServed":"ID"}]},

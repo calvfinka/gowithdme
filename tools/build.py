@@ -108,7 +108,7 @@ for l in LANGS:
         hl="" if p in NOINDEX else (f'<link rel="canonical" href="{BASE}/{l}/{path(p)}">'
             +"".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/{path(p)}">' for x in LANGS)
             +f'<link rel="alternate" hreflang="x-default" href="{BASE}/id/{path(p)}">')
-        h=h.replace("{{lang}}",l).replace("{{switch}}",sw).replace("{{hreflang}}",hl).replace("{{og_img}}",f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png")
+        h=h.replace("{{lang}}",l).replace("{{switch}}",sw).replace("{{hreflang}}",hl).replace("{{og_img}}",f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2")
         h=re.sub(r"\{\{(\w+)\}\}",lambda m:S[m.group(1)][IDX[l]],h)
         assert "{{" not in h,(l,p)
         need=[x for x in ("i18n","config","word-filter","portal-core","monetize-core","next-core","lineup-core","events-src","regions","geo-core","blogtab-core","gunung-data","search-index","search","navauth","naver","portal-pro","track","push-core","push-sync") if f"../js/{x}.js" not in h]
@@ -394,9 +394,9 @@ def ev_page(l,e):
     if pu and not re.match(r"https?://",pu) and not os.path.exists(f"{ROOT}/{pu.lstrip('/')}"): pu=""
     pimg=pu if (not pu or re.match(r"https?://",pu)) else "../../"+pu.lstrip("/")
     exs=[x for x in (e.get("extra_posters") or []) if isinstance(x,str) and x.startswith("https://")]  # poster tambahan (Hari 2, dst)
-    img=pu or f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png"
+    img=pu or f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2"
     if not re.match(r"https?://",img): img=BASE+"/"+img.lstrip("/")  # og:image dan JSON-LD wajib URL absolut
-    ogimg=f"{BASE}/og/{e['slug']}.jpg" if e['slug'] in OG_OK else f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png"  # pratinjau medsos: kartu 1200x630 di domain sendiri
+    ogimg=f"{BASE}/og/{e['slug']}.jpg" if e['slug'] in OG_OK else f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2"  # pratinjau medsos: kartu 1200x630 di domain sendiri
     ogd=(fday(l,sd)+(' – '+fdate(l,ed) if ed!=sd else '')+(' · '+where if where else '')+'. '+desc)[:200]
     ogm=(f'<meta property="og:type" content="website"><meta property="og:site_name" content="GoWithDME"><meta property="og:locale" content="{"id_ID" if l=="id" else "en_US"}">'
          f'<meta property="og:url" content="{u}"><meta property="og:title" content="{esc(stitle)}"><meta property="og:description" content="{esc(ogd)}">'
@@ -515,7 +515,7 @@ for l in LANGS:
         g=seo.webpage(BASE,l,p,pu,title,desc,"AboutPage" if p=="about" else "WebPage",main,[(S["alt_h"][IDX[l]],f"{BASE}/{l}/alat")] if p.startswith("alat-") else ())+g
         if p=="event": g.append(seo.event_itemlist(BASE,l,pu,UPCOMING,lambda e:(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])))
         blk=seo.ldj({"@context":"https://schema.org","@graph":g})+seo.ROBOTS_META
-        if 'property="og:title"' not in h: blk+=seo.og_block(BASE,l,pu,title,desc,f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png")
+        if 'property="og:title"' not in h: blk+=seo.og_block(BASE,l,pu,title,desc,f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2")
         assert "</head>" in h,(l,p)
         open(f,"w",encoding="utf-8").write(h.replace("</head>",blk+"</head>",1))
 # ---- halaman template pindah ke subdomain: pengalih supaya tautan lama tidak 404 (301 asli diatur di Cloudflare) ----

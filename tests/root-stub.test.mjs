@@ -7,7 +7,7 @@ const meta = (h, k) => (h.match(new RegExp(`<meta (?:property|name)="${k}" conte
 test("alamat akar: pratinjau tautan lengkap tanpa JavaScript (OG + Twitter + gambar)", () => {
   const h = R("index.html");
   assert.ok(meta(h, "og:title") && meta(h, "og:description"));
-  assert.match(meta(h, "og:image"), /^https:\/\/gowithdme\.com\/assets\/og-image\.png$/);
+  assert.match(meta(h, "og:image"), /^https:\/\/gowithdme\.com\/assets\/og-image\.png(\?v=\d+)?$/);
   assert.equal(meta(h, "twitter:card"), "summary_large_image");
   assert.match(h, /<title>[^<]{10,}<\/title>/);
   assert.ok(fs.existsSync(new URL("../assets/og-image.png", import.meta.url)));
