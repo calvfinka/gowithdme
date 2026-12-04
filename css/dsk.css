@@ -1,5 +1,7 @@
 /* Dibuat oleh tools/gen_dsk.py. Jangan edit tangan. Tata letak HP untuk mode "situs desktop" (html[data-dsk]). */
 html[data-dsk] body{zoom:var(--dz)}
+/* style.css @600 */
+html:where([data-dsk]) .legal .toc ul{columns:1}
 /* style.css @900 */
 html:where([data-dsk]) .topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
 html:where([data-dsk]) .shell{grid-template-columns:1fr}
