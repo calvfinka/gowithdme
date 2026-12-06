@@ -1234,6 +1234,44 @@ _SINCE = {
 }
 S.update(_SINCE); J.update(_SINCE)
 
+# ---- Kartu "Yang Baru Di Daerah Kamu" (js/terbaru.js) ----
+_TB = {
+"tb_k": ("Yang baru", "What's new"),
+"tb_h": ("Yang Baru Di Daerah Kamu", "What's New Near You"),
+"tb_sum": ("Sejak kunjunganmu terakhir ({w}), ini yang baru dan penting buat kamu.", "Since your last visit ({w}), here's what's new and worth a look."),
+"tb_sum_now": ("Ini yang baru dan penting buat kamu.", "Here's what's new and worth a look."),
+"tb_city": ("Kotamu: {c}", "Your city: {c}"),
+"tb_city_none": ("Pilih kotamu", "Choose your city"),
+"tb_city_chg": ("Ganti", "Change"),
+"tb_kpi_new": ("Event baru", "New events"),
+"tb_kpi_city": ("Di kotamu", "In your city"),
+"tb_kpi_all": ("Event aktif", "Active events"),
+"tb_kpi_end": ("Segera berakhir", "Ending soon"),
+"tb_s_new": ("Baru diupload", "Just added"),
+"tb_s_hot": ("Paling ramai dilihat", "Most viewed"),
+"tb_s_hot_all": ("Paling ramai dilihat (seluruh Indonesia)", "Most viewed (all Indonesia)"),
+"tb_s_city": ("Di {c}", "In {c}"),
+"tb_s_end": ("Segera berakhir", "Ending soon"),
+"tb_empty": ("Belum ada event baru di daerah kamu", "No new events in your area yet"),
+"tb_city_ask": ("Pilih kotamu supaya event di daerahmu tampil di sini.", "Choose your city to see events near you here."),
+"tb_tag_new": ("Baru", "New"),
+"tb_tag_tpl": ("Template baru", "New template"),
+"tb_views": ("{n} orang melihat", "{n} people viewed"),
+"tb_views1": ("1 orang melihat", "1 person viewed"),
+"tb_end_today": ("Berakhir hari ini", "Ends today"),
+"tb_end_tm": ("Berakhir besok", "Ends tomorrow"),
+"tb_end_n": ("Berakhir {n} hari lagi", "Ends in {n} days"),
+"tb_view": ("Lihat Event", "View event"),
+"tb_view_tpl": ("Lihat Template", "View template"),
+"tb_all": ("Lihat semua event", "See all events"),
+"tb_later": ("Nanti saja", "Maybe later"),
+"tb_close": ("Tutup", "Close"),
+"tb_aria": ("Yang baru di daerah kamu", "What's new near you"),
+"tb_foot": ("Dari event GoWithDME yang sudah terbit. Kota hanya dari pilihanmu, tanpa GPS.", "From published GoWithDME events. Your city is only what you choose, no GPS."),
+"tb_free": ("Gratis", "Free"),
+}
+J.update(_TB)
+
 # ---- Saran otomatis di formulir (js/suggest.js) ----
 _SUG = {"sg_list": ("Saran", "Suggestions")}
 S.update(_SUG); J.update(_SUG)
