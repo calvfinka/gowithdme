@@ -59,6 +59,7 @@ function readSavedIds(){
 }
 function writeSavedIds(ids){
   try{localStorage.setItem("ib_saved",JSON.stringify(ids))}catch(e){}
+  try{document.dispatchEvent(new CustomEvent("ib:saved"))}catch(e){}
 }
 
 function interestLabel(k){return PC?PC.interestLabel(k,tr):String(k||"")}

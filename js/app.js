@@ -244,7 +244,9 @@ function reset(){state.limit=12;state.inv=false;var fb=$("fInv");if(fb){fb.setAt
   try{localStorage.removeItem("gwm_loc")}catch(e){}
   ["city","when","price","sort"].forEach(function(i){$(i).value=state[i]});clearFilterUrl();render()}
 /* ---- Aksi: simpan, bagikan, kalender, peta ---- */
-function toggleSave(id){id=String(id);var i=saved.indexOf(id);if(i>-1)saved.splice(i,1);else saved.push(id);write("ib_saved",saved);toast(i>-1?tr("sv_rm"):tr("sv_add"));render()}
+function toggleSave(id){id=String(id);var i=saved.indexOf(id);if(i>-1)saved.splice(i,1);else saved.push(id);write("ib_saved",saved);document.dispatchEvent(new CustomEvent("ib:saved"));toast(i>-1?tr("sv_rm"):tr("sv_add"));render()}
+/* simpanan digabung dengan server setelah login (js/saved-sync.js) */
+document.addEventListener("ib:saved-merge",function(e){var a=e.detail&&e.detail.ids;if(Array.isArray(a)){saved=a.map(String);if(state.events.length)render()}});
 function ics(e){var f=function(s){return s.replace(/-/g,"")},n=new Date(endOf(e)+"T00:00:00Z");n.setUTCDate(n.getUTCDate()+1);
   var t=function(s){return String(s||"").replace(/[\\;,]/g,"\\$&").replace(/\r?\n/g,"\\n")};
   var fold=function(l){var o=[];while(l.length>70){o.push(l.slice(0,70));l=" "+l.slice(70)}o.push(l);return o.join("\r\n")};

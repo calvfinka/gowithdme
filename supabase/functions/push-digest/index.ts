@@ -10,12 +10,15 @@
 // MODE TES (dari panel admin): POST {"test":true} + header Authorization: Bearer <token login Pemilik>.
 //   Hanya Pemilik atau staf berizin push.test (admin_push_can), dan HANYA dikirim ke langganan milik akun itu sendiri. Tidak mengubah last_sent_at dan tidak menyentuh pengguna lain.
 //
+// MODE ANTREAN (notifikasi lanjutan, supabase/notifikasi_lanjutan.sql): POST {"queue":"status"} (kabar pengajuan event, dipicu trigger)
+//   atau {"queue":"saved"} (pengingat event tersimpan, dipicu jadwal 09.30 WIB). Tidak menyentuh last_sent_at milik digest.
+//
 // POST body (opsional): {"dry": true} -> hanya hitung siapa yang akan dikabari, tanpa mengirim.
 // Query ?sync=1 -> tunggu sampai selesai dan balas ringkasan (untuk uji manual); tanpa itu langsung dibalas 202 dan kerja berlanjut.
 
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { buildPayload } from "./digest.js";
+import { buildPayload, buildQueuePayload } from "./digest.js";
 import { mark, logRun } from "./mark.js";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -79,6 +82,47 @@ async function run(dry: boolean) {
   return { due: due.length, sent: ok.length, dead: dead.length, failed: failed.length, mark: m.via, logged: lg.logged };
 }
 
+type QDue = { sub_id: number; endpoint: string; p256dh: string; auth: string; lang: string; queue_ids: number[]; items: unknown[] };
+
+// Kirim isi antrean (status pengajuan / pengingat tersimpan). Hasil pengiriman ke langganan dicatat lewat mark() TANPA ok,
+// jadi last_sent_at (patokan digest event baru) tidak berubah. Baris antrean ditandai terkirim bila minimal satu perangkat berhasil.
+async function runQueue(mode: "status" | "saved") {
+  const startedAt = new Date().toISOString();
+  const { data, error } = await db.rpc("push_queue_due", { p_mode: mode, p_limit: 2000 });
+  if (error) throw new Error("push_queue_due: " + error.message);
+  const due = (data ?? []) as QDue[];
+  if (!due.length) return { mode, due: 0, sent: 0, dead: 0, failed: 0 };
+
+  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+  const done = new Set<number>(), dead: number[] = [], failed: number[] = [];
+  let sent = 0;
+
+  for (let i = 0; i < due.length; i += BATCH) {
+    await Promise.all(due.slice(i, i + BATCH).map(async (s) => {
+      const p = buildQueuePayload({ lang: s.lang, items: s.items as never, today });
+      if (!p) { s.queue_ids.forEach((id) => done.add(id)); return; }   // tak ada yang layak dikabarkan: tutup supaya tidak berulang
+      p.url = SITE + p.url;
+      try {
+        await webpush.sendNotification(
+          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+          JSON.stringify(p),
+          { TTL: mode === "status" ? 24 * 60 * 60 : TTL_SECONDS, urgency: mode === "status" ? "high" : "normal" },
+        );
+        sent++;
+        s.queue_ids.forEach((id) => done.add(id));
+      } catch (e) {
+        const code = (e as { statusCode?: number }).statusCode;
+        if (code === 404 || code === 410) dead.push(s.sub_id);
+        else failed.push(s.sub_id);
+      }
+    }));
+  }
+
+  await mark(db, { ok: [], dead, failed, startedAt, maxFails: MAX_FAILS });
+  if (done.size) await db.rpc("push_queue_done", { p_ids: [...done] });
+  return { mode, due: due.length, sent, dead: dead.length, failed: failed.length, closed: done.size };
+}
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -124,7 +168,7 @@ Deno.serve(async (req) => {
   if (!cronOk && !bearer) return json({ error: "unauthorized" }, 401);
   if (!VAPID_PUBLIC || !VAPID_PRIVATE) return json({ error: "VAPID belum diatur" }, 500);
 
-  let body: { dry?: boolean; test?: boolean } = {};
+  let body: { dry?: boolean; test?: boolean; queue?: string } = {};
   try { body = await req.json(); } catch { /* body kosong */ }
   if (!cronOk) {   // tanpa rahasia jadwal: hanya mode tes milik Pemilik yang boleh
     if (body.test !== true) return json({ error: "unauthorized" }, 401);
@@ -132,6 +176,16 @@ Deno.serve(async (req) => {
     return json(r.body, r.status);
   }
   const dry = body.dry === true;
+
+  if (body.queue === "status" || body.queue === "saved") {
+    const mode = body.queue;
+    if (new URL(req.url).searchParams.get("sync") === "1") {
+      try { return json(await runQueue(mode)); } catch (e) { return json({ error: String((e as Error).message) }, 500); }
+    }
+    // @ts-ignore EdgeRuntime ada di runtime Supabase
+    EdgeRuntime.waitUntil(runQueue(mode).then((r) => console.log("push-queue", JSON.stringify(r)), (e) => console.error("push-queue gagal", e)));
+    return json({ queued: true, queue: mode }, 202);
+  }
 
   if (new URL(req.url).searchParams.get("sync") === "1" || dry) {
     try { return json(await run(dry)); } catch (e) { return json({ error: String((e as Error).message) }, 500); }

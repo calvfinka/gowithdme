@@ -95,3 +95,33 @@ Supaya kelihatan berapa notifikasi yang sampai dan berapa yang diketuk. Tidak me
 
 **Cara membaca:** rasio ketuk adalah perkiraan. Ketukan dari pengguna yang tidak sedang login tidak terhitung, satu pengguna dengan dua perangkat dihitung satu ketukan, dan ketukan sehari setelah kiriman masuk ke hari ketuknya. Gunakan untuk melihat tren naik atau turun, bukan angka pasti. Data lebih dari 180 hari dibuang otomatis.
 
+
+## Notifikasi lanjutan (Sesi 3)
+
+Dua jenis notifikasi baru, selain digest event baru. Hanya untuk pengguna yang SUDAH mengaktifkan notifikasi di Profil (izin tetap opt-in, tidak ada izin baru).
+
+| Jenis | Kapan | Tujuan ketukan |
+|---|---|---|
+| Status pengajuan event | Seketika, saat admin menyetujui / menolak (alasan penolakan ikut) | Halaman event (disetujui) atau halaman Ajukan (ditolak) |
+| Pengingat event tersimpan | 09.30 WIB: acara mulai BESOK, atau acara multi-hari yang hari terakhirnya BESOK. Beberapa event digabung jadi satu notifikasi | Event itu, atau daftar Tersimpan bila lebih dari satu |
+| Digest beberapa event baru | (sudah ada) 10.00 WIB | Kartu "Yang Baru Di Daerah Kamu" di beranda (`?terbaru=1`) |
+
+**Batas 1 notifikasi per hari:** pengingat event tersimpan didahulukan; digest dilewati untuk pengguna yang sudah dikabari pengingat dalam 20 jam terakhir (event barunya ikut terkirim di digest berikutnya, tidak hilang). Kabar status pengajuan tidak dihitung karena hasil dari tindakan pengguna sendiri.
+
+**Event tersimpan sekarang disinkronkan ke server** (tabel `event_saved`) untuk pengguna yang login, lewat `js/saved-sync.js`. Penggabungan = gabungan simpanan perangkat dan server (perangkat kosong tidak menghapus apa pun). Pengguna yang tidak login tetap hanya menyimpan di perangkat.
+
+**Pasang (urut):**
+1. Supabase > SQL Editor: jalankan `supabase/notifikasi_lanjutan.sql` (membuat `event_saved`, `push_queue`, trigger status, jadwal `push_saved` 09.30 WIB, dan memperbarui `push_digest_due`).
+2. Deploy ulang Edge Function: `supabase functions deploy push-digest --no-verify-jwt` (berkas `index.ts` dan `digest.js` berubah).
+3. `python3 tools/build.py`, lalu `git add -A`, commit, `git push`.
+
+**Uji:**
+```sql
+select * from push_queue order by id desc limit 20;
+select push_saved_enqueue();                -- isi antrean pengingat sekarang (tidak mengirim)
+select * from push_queue_due('saved');      -- siapa yang akan dikirimi
+select push_queue_kick('saved');            -- kirim sekarang
+```
+Atau panggil langsung: `curl -X POST ".../functions/v1/push-digest?sync=1" -H "x-cron-secret: ..." -d '{"queue":"saved"}'` (atau `"status"`); hasilnya `{due, sent, dead, failed, closed}`.
+
+**Catatan:** iPhone/iPad tetap butuh situs di Layar Utama (iOS 16.4+). Ketukan notifikasi ini ikut terhitung di pengukuran lewat `?src=push`. Ide yang belum dikerjakan: artis favorit (belum ada tabel ikuti artis), ajakan barengan, pesan masuk, balasan forum.

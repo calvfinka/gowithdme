@@ -111,7 +111,7 @@ for l in LANGS:
         h=h.replace("{{lang}}",l).replace("{{switch}}",sw).replace("{{hreflang}}",hl).replace("{{og_img}}",f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2")
         h=re.sub(r"\{\{(\w+)\}\}",lambda m:S[m.group(1)][IDX[l]],h)
         assert "{{" not in h,(l,p)
-        need=[x for x in ("i18n","config","word-filter","portal-core","monetize-core","next-core","lineup-core","events-src","regions","geo-core","blogtab-core","gunung-data","search-index","search","navauth","naver","portal-pro","track","push-core","push-sync") if f"../js/{x}.js" not in h]
+        need=[x for x in ("i18n","config","word-filter","portal-core","monetize-core","next-core","lineup-core","events-src","regions","geo-core","blogtab-core","gunung-data","search-index","search","navauth","naver","portal-pro","track","push-core","push-sync","saved-sync-core","saved-sync") if f"../js/{x}.js" not in h]
         h=h.replace("</body>","".join(f'<script src="../js/{x}.js"></script>' for x in need)+"\n</body>",1)
         h=h.replace("</body>",'<script src="../js/pwa-ui/shell.js"></script>\n</body>',1)  # tampilan aplikasi (PWA)
         h=re.sub(r'(\.\./(?:js|css)/(?:pwa-ui/)?[\w.-]+\.(?:js|css))"',r'\1?v='+VER+'"',h)
