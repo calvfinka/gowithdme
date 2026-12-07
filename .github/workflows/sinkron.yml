@@ -17,6 +17,8 @@ jobs:
         with: {fetch-depth: 0}  # riwayat penuh: bersih_lama.py memeriksa umur berkas poster lewat git log
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Pasang Pillow untuk kartu pratinjau
+        run: pip install pillow
       - name: Simpan daftar event sebelum sinkron (untuk notifikasi Discord)
         run: cp data/events.json /tmp/events_before.json || true
       - name: Ambil data dan bangun
