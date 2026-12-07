@@ -1,0 +1,43 @@
+# SEO event lewat: jalan SETELAH "Sinkron konten" (build.py). Mengeluarkan event lewat dari sitemap.xml dan menambal halaman event lewat
+# (label selesai, eventStatus, CTA, rekomendasi). Tidak mengubah workflow lama.
+#
+# Sakelar (Settings > Secrets and variables > Actions > Variables), nama: EVENT_LEWAT_MODE
+#   (kosong / "dry")  -> hanya dry-run: laporan di log, TIDAK ada commit.   <- bawaan, aman
+#   "apply"           -> tulis perubahan dan commit
+#   "off"             -> lewati sepenuhnya
+# Manual: tab Actions > "SEO event lewat" > Run workflow (pilih apply bila ingin menulis).
+name: SEO event lewat
+on:
+  workflow_run:
+    workflows: ["Sinkron konten"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      apply: {description: "Tulis perubahan (kosongkan = dry-run)", type: boolean, default: false}
+permissions:
+  contents: write
+  pages: write
+concurrency: {group: sinkron, cancel-in-progress: false}   # satu antrean dengan Sinkron konten: tidak saling menimpa
+jobs:
+  event-lewat:
+    if: ${{ vars.EVENT_LEWAT_MODE != 'off' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.repository.default_branch }}"}   # ambil hasil commit Sinkron konten yang terbaru
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Dry-run (selalu, supaya laporan ada di log)
+        run: python3 tools/event_lewat.py
+      - name: Tulis perubahan dan commit
+        id: commit
+        if: ${{ vars.EVENT_LEWAT_MODE == 'apply' || inputs.apply == true }}
+        run: |
+          python3 tools/event_lewat.py --apply
+          git config user.name "gwm-bot"; git config user.email "gwm-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "changed=false" >> $GITHUB_OUTPUT; else git commit -m "SEO: event lewat keluar sitemap, halaman diberi label selesai"; git pull --rebase --autostash; git push; echo "changed=true" >> $GITHUB_OUTPUT; fi
+      - name: Minta GitHub Pages membangun ulang
+        if: steps.commit.outputs.changed == 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh api -X POST "/repos/${{ github.repository }}/pages/builds" || true
