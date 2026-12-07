@@ -44,7 +44,8 @@
   <form id="fReg" hidden novalidate>
     <label class="f">{{lg_nick}}<input id="rNick" type="text" maxlength="30" autocomplete="nickname" placeholder="{{lg_nick_ph}}" aria-describedby="eNick" required><small class="f-err" id="eNick" role="alert" hidden></small></label>
     <label class="f">{{lg_email}}<input id="rEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="nama@email.com" aria-describedby="eEmail" required><small class="f-err" id="eEmail" role="alert" hidden></small><small class="f-hint" id="hEmail" role="status" hidden></small></label>
-    <label class="f">{{lg_pass8}}<input id="rPass" type="password" minlength="8" autocomplete="new-password" placeholder="{{lg_newpass_ph}}" aria-describedby="ePass" required><small class="f-err" id="ePass" role="alert" hidden></small></label>
+    <label class="f">{{lg_pass8}}<input id="rPass" type="password" data-meter minlength="8" autocomplete="new-password" placeholder="{{lg_newpass_ph}}" aria-describedby="ePass" required><small class="f-err" id="ePass" role="alert" hidden></small></label>
+    <label class="f">{{lg_pass2}}<input id="rPass2" type="password" minlength="8" autocomplete="new-password" aria-describedby="ePass2" required><small class="f-err" id="ePass2" role="alert" hidden></small></label>
     <label class="chk"><input id="rConsent" type="checkbox" aria-describedby="eConsent"> <span>{{lg_agree2}}</span></label>
     <small class="f-err chk-err" id="eConsent" role="alert" hidden></small>
     <div class="msg err f-sum" id="rSum" role="alert" hidden></div>
@@ -67,6 +68,7 @@
     <h1 class="acct-h">{{acct_h}}</h1>
     <p class="acct-sub">{{acct_sub}}</p>
   </div>
+  <section class="card ck" id="ckBox" hidden aria-live="polite"></section>
   <div class="acct-grid">
     <aside class="acct-side">
       <section class="card acct-id">
@@ -138,6 +140,18 @@
           <button class="btn ghost" type="submit">{{ce_btn}}</button>
           <p class="meta">{{ce_note}}</p>
         </form>
+        <div class="pw-box" id="pwBox" hidden>
+          <h3 class="kh">{{pw_h}} <span class="badge" id="pwBadge"></span></h3>
+          <p class="meta" id="pwSub"></p>
+          <form id="fPass" novalidate>
+            <label class="f" id="pwCurL" hidden>{{pw_cur}}<input id="pwCur" type="password" autocomplete="current-password"><small class="f-err" id="ePwCur" role="alert" hidden></small></label>
+            <label class="f">{{pw_new}}<input id="pwNew" type="password" minlength="8" autocomplete="new-password" placeholder="{{lg_newpass_ph}}" data-meter><small class="f-err" id="ePwNew" role="alert" hidden></small></label>
+            <label class="f">{{pw_conf}}<input id="pwNew2" type="password" minlength="8" autocomplete="new-password"><small class="f-err" id="ePwNew2" role="alert" hidden></small></label>
+            <label class="f" id="pwNonceL" hidden>{{pw_nonce}}<input id="pwNonce" type="text" inputmode="numeric" autocomplete="one-time-code"></label>
+            <button class="btn ghost" id="pwBtn" type="submit">{{pw_btn_change}}</button>
+            <p class="auth-links"><button class="lnk" id="pwForgot" type="button" hidden>{{pw_forgot}}</button></p>
+          </form>
+        </div>
         <div class="acct-loc"><b>{{lg_loc_h}}</b><span class="meta" id="locSt">{{lg_loc_p}}</span><button class="btn ghost sm" id="bLoc" type="button">{{lg_loc_btn}}</button></div>
       </section>
     </div>
@@ -145,11 +159,12 @@
 </div>
 <div class="card auth-card" id="rec" hidden>
   <h3>{{lg_rec_h}}</h3><p>{{lg_rec_p}}</p>
-  <form id="fRec"><label class="f">{{lg_pass8}}<input id="nPass" type="password" minlength="8" autocomplete="new-password" placeholder="{{lg_newpass_ph}}" required></label>
+  <form id="fRec"><label class="f">{{lg_pass8}}<input id="nPass" type="password" minlength="8" autocomplete="new-password" placeholder="{{lg_newpass_ph}}" data-meter required></label>
+  <label class="f">{{pw_conf}}<input id="nPass2" type="password" minlength="8" autocomplete="new-password" required></label>
   <button class="btn pri block" type="submit">{{lg_rec_btn}}</button></form>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13.1.0/dist/bundle/index.umd.min.js"></script><script>window.SimpleWebAuthnBrowser||document.write('<script src="https://unpkg.com/@simplewebauthn/browser@13.1.0/dist/bundle/index.umd.min.js"><\/script>')</script>
-<script src="../js/i18n.js"></script><script src="../js/config.js"></script><script src="../js/word-filter.js"></script><script src="../js/supa.js"></script><script src="../js/signup-core.js"></script><script src="../js/regions.js"></script><script src="../js/geo-core.js"></script><script src="../js/auth.js"></script>
+<script src="../js/i18n.js"></script><script src="../js/config.js"></script><script src="../js/word-filter.js"></script><script src="../js/supa.js"></script><script src="../js/signup-core.js"></script><script src="../js/password-ui.js"></script><script src="../js/regions.js"></script><script src="../js/geo-core.js"></script><script src="../js/auth.js"></script>
 </body></html>

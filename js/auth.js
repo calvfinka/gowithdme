@@ -19,7 +19,7 @@ $("fLogin").onsubmit=function(e){e.preventDefault();msg(tr("processing"));holdin
     msg(tr("a_redirect"),"ok");logLocation(function(){holding=false;goAfter()})})};
 /* ---- Daftar akun: validasi per kolom, galat khusus, panel "cek email", dan masuk otomatis setelah konfirmasi ---- */
 var SC=window.IB_SignupCore,PEND="gwm_signup",ARR=SC.parseArrival((window.IB_ARRIVAL||{}).hash,(window.IB_ARRIVAL||{}).search),arrDone=false;
-var FIELDS={nick:["rNick","eNick"],email:["rEmail","eEmail"],pass:["rPass","ePass"],consent:["rConsent","eConsent"]};
+var FIELDS={nick:["rNick","eNick"],email:["rEmail","eEmail"],pass:["rPass","ePass"],pass2:["rPass2","ePass2"],consent:["rConsent","eConsent"]};
 /* Tujuan setelah konfirmasi disimpan di localStorage: tautan email biasanya terbuka di tab baru, tempat sessionStorage kosong. */
 function savePending(email){try{localStorage.setItem(PEND,JSON.stringify({email:email,next:safeNext(null),t:Date.now()}))}catch(e){}}
 function readPending(){try{var v=JSON.parse(localStorage.getItem(PEND)||"null");return v&&Date.now()-v.t<864e5?v:null}catch(e){return null}}
@@ -55,6 +55,7 @@ $("fReg").onsubmit=function(e){e.preventDefault();clearReg();msg("");
     var n=0;for(var k in v.errors){n++;fieldErr(k,k==="nick"&&v.raw?null:v.errors[k],k==="nick"?v.raw:null)}
     if(n>1)sum(tr("su_e_fix",{n:n}));
     return focusField(v.first)}
+  if($("rPass2")&&$("rPass2").value!==$("rPass").value){fieldErr("pass2","su_e_pass2");return focusField("pass2")}
   btn.disabled=true;msg(tr("processing"));setAfter(null);
   sb.auth.signUp({email:email,password:$("rPass").value,options:{data:{nickname:nick},emailRedirectTo:redirectUrl()}}).then(function(r){
     btn.disabled=false;msg("");
@@ -251,6 +252,7 @@ function show(){if(recovering||holding)return;getMe().then(function(m){
   $("pNick").value=p.nickname||"";loadCities($("pCity"),true).then(function(){$("pCity").value=p.city_id||"";setDirty(false)});
   loadExtra(m.user.id);
   if(window.IB_PK)IB_PK.refresh();
+  if(window.IB_PW)IB_PW.refresh(m);
 })}
 /* ---- profil diperluas: bio, minat, level, privasi, statistik ---- */
 var INT=["konser","festival","pameran","naikgunung","camping","pop","rock","indie","edm","jazz","hiphop","dangdut","kpop"],LV=["pemula","menengah","sulit"],sel=[];
@@ -265,7 +267,7 @@ function loadExtra(id){
     setExtra(true);var d=r.data,st=d.stats||{};
     $("sPosts").textContent=st.posts||0;$("sJoined").textContent=st.joined||0;$("sHosted").textContent=st.hosted||0;
     $("pBio").value=d.bio||"";$("pBioN").textContent=($("pBio").value||"").length+"/200";sel=(d.interests||[]).slice();drawInt();$("pLevel").value=d.level||"";
-    $("pPublic").checked=d.is_public!==false;$("pShowV").checked=d.show_visitors!==false;$("pLog").checked=!(x[1].data&&x[1].data.log_visits===false);setDirty(false)})}
+    $("pPublic").checked=d.is_public!==false;$("pShowV").checked=d.show_visitors!==false;$("pLog").checked=!(x[1].data&&x[1].data.log_visits===false);setDirty(false);if(window.IB_PW)IB_PW.checklist(d)})}
 function setExtra(on){$("fExtra").hidden=!on;$("me").classList.toggle("has-extra",!!on)}
 setExtra(false);
 /* ---- ruang edit: penanda perubahan, navigasi bagian, salin ID ---- */
@@ -336,8 +338,9 @@ sb.auth.onAuthStateChange(function(ev,ses){
   show()});
 $("fRec").onsubmit=function(e){e.preventDefault();var p=$("nPass").value;
   if(p.length<8)return msg(tr("a_pass8"),"err");
-  sb.auth.updateUser({password:p}).then(function(r){if(r.error)return msg(friendlyErr(r.error),"err");
-    recovering=false;$("rec").hidden=true;$("nPass").value="";msg(tr("a_passok"),"ok");show()})};
+  if($("nPass2")&&$("nPass2").value!==p)return msg(tr("pw_e_mismatch"),"err");
+  sb.auth.updateUser({password:p,data:{has_password:true}}).then(function(r){if(r.error)return msg(friendlyErr(r.error),"err");
+    recovering=false;$("rec").hidden=true;$("nPass").value="";if($("nPass2"))$("nPass2").value="";msg(tr("a_passok"),"ok");show()})};
 /* ---- Daftar / masuk dengan WhatsApp (OTP) + gaya tombol email link ---- */
 (function(){
   var EN=window.IB_LANG==="en",C=window.IB_CONFIG||{},KEY=C.SUPABASE_ANON_KEY,FN=(C.SUPABASE_URL||"")+"/functions/v1/";
