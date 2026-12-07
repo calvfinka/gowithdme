@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.aistudio/
+cari-teman-*.zip
+node_modules
+tools/.og-cache/
+gowithdme-seo.zip

@@ -1,0 +1,8 @@
+/* Beranda lebih sederhana (tahap 1): satu pintu lokasi (tombol di header), tanpa tombol ajakan ganda, grid ikon 6 */
+.nv-go{display:none!important}
+#locQuickBar,#kChips{display:none!important}
+#locScopeBar:has(#locScopeClear[hidden]){display:none!important}
+html .nv-apps-in{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-flow:row!important;overflow:visible!important;gap:2px}
+html .nv-apps-in .app{min-width:0;font-size:11.5px}
+.nv-apps button.app{background:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+@media (min-width:700px){html .nv-apps-in .app{font-size:12.5px}}

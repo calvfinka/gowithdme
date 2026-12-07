@@ -1,0 +1,281 @@
+/* GWM — keseimbangan tampilan: skala font (clamp), tinggi kontrol, jarak, sudut, dan poster.
+   Dimuat PALING AKHIR (setelah naver.css). Nilai di layar PC (>1000px) sengaja dibuat sama dengan sebelumnya;
+   yang berubah terutama di HP dan layar menengah.
+   Mode "situs desktop" di HP: css/dsk.css (dibuat otomatis oleh tools/gen_dsk.py dari file css ini dan lainnya). */
+
+:root{
+  /* skala font — satu tangga untuk semua halaman */
+  --fs-xs:clamp(11.5px,calc(10.9px + .2*var(--vw)),12.5px);   /* lencana, keterangan kecil */
+  --fs-s:clamp(12.5px,calc(11.9px + .2*var(--vw)),13.5px);    /* chip, label ikon, tombol kecil */
+  --fs-m:14px;                                                /* isi, tombol */
+  --fs-l:clamp(15px,calc(14px + .25*var(--vw)),16px);         /* judul kartu, lead */
+  --fs-xl:clamp(18px,calc(14px + 1*var(--vw)),22px);          /* judul bagian (h2) */
+  --fs-h1:clamp(21px,calc(13px + 2.4*var(--vw)),34px);        /* judul hero beranda */
+  --fs-pg:clamp(22px,calc(15px + 1.8*var(--vw)),26px);        /* judul halaman */
+  --fs-bn:clamp(19px,calc(9px + 1.9*var(--vw)),34px);         /* judul banner */
+  /* kontrol: tombol, chip, ikon (HP/layar sentuh sedikit lebih besar) */
+  --ctl:34px;--ctl-sm:30px;--ctl-lg:44px;--chip:var(--ctl);--ico:34px;
+  /* jarak & sudut */
+  --gx:clamp(14px,calc(6px + 2.4*var(--vw)),28px);            /* tepi kiri-kanan halaman */
+  --gap:clamp(14px,calc(10px + 1*var(--vw)),20px);            /* jarak antarbagian */
+  --r-card:16px;--r-ctl:10px;--r-poster:12px}
+@media (pointer:coarse){:root{--ctl:38px;--ctl-sm:34px;--ctl-lg:46px;--ico:38px}}
+
+/* ---------- font ---------- */
+.nv-hero h1{font-size:var(--fs-h1)}
+.nv-hero p{font-size:clamp(14px,calc(13px + .35*var(--vw)),16px);line-height:1.5}
+.head h1,.head h2{font-size:var(--fs-pg)}
+.khero h1{font-size:clamp(24px,calc(16px + 2*var(--vw)),32px)}
+.khero p{font-size:var(--fs-m)}
+.nv-feed .head h2{font-size:var(--fs-xl)}
+.db h2{font-size:clamp(20px,calc(15px + 1.2*var(--vw)),22px)}
+.nv-sl h3{font-size:var(--fs-bn)}
+.nv-sl p{font-size:clamp(12.5px,calc(11.5px + .3*var(--vw)),14px)}
+.app,.ap-t{font-size:var(--fs-s)}
+.nv-tr-h,.nv-roll a,.nv-tr-list a{font-size:var(--fs-s)}
+.nv-roll a small,.nv-tr-list a small{font-size:var(--fs-xs)}
+.nv-cat button{font-size:clamp(14px,calc(13px + .3*var(--vw)),15px)}
+.nv-flt button,.mfilters a,.mfilters button,.kchip,.sxc button,.sxtry button{font-size:var(--fs-s)}
+.tt{font-size:var(--fs-s)}.tm{font-size:var(--fs-xs)}
+.badge,.cmty,.kk{font-size:var(--fs-xs)}
+.btn,.nvc-login .sub{font-size:var(--fs-s)}
+.btn{font-size:clamp(13px,calc(12.5px + .15*var(--vw)),13.5px)}
+.nvc h3{font-size:var(--fs-s)}.nvc-login b{font-size:var(--fs-l)}.nvc-login p{font-size:var(--fs-s)}
+.meta,.note,.res,.msg,.ksafe{font-size:var(--fs-s)}
+.group h2{font-size:var(--fs-s)}
+@media (min-width:1500px){.head h1,.head h2{font-size:30px}.khero h1{font-size:38px}}
+
+/* ---------- tinggi tombol, chip, ikon: seragam ---------- */
+.btn{height:var(--ctl);min-height:0}
+.btn.sm{height:var(--ctl-sm);min-height:0}
+.ico-btn{width:var(--ico);height:var(--ico)}
+.tb-main .right .btn{height:var(--ctl);padding:0 14px}
+.nv-sl .btn{height:var(--ctl);padding:0 16px}
+.nvc-login .btn,.nv-more .btn{height:var(--ctl-lg)}
+.nv-flt button,.mfilters a,.mfilters button,.kchip,.sxc button,.sxtry button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--chip);padding:0 14px;line-height:1}
+.nv-flt{padding:10px 0 8px}
+.mfilters{padding:12px 0 2px}
+.nv-cat button{padding:12px 16px 11px}
+.sel{height:var(--ctl)}
+.search input{height:var(--ctl)}
+.search.nvs{height:44px}
+.nv-hero .search.nvs{height:56px}
+.search.nvs .sxgo{width:36px;height:36px}
+.nv-hero .search.nvs .sxgo{width:44px;height:44px}
+:root{--ic:clamp(44px,calc(38px + .9*var(--vw)),52px)}
+.ap-ic{width:var(--ic);height:var(--ic);border-radius:calc(var(--ic)*.33)}
+.ap-ic .i{width:calc(var(--ic)*.5);height:calc(var(--ic)*.5)}
+.nv-apps-in{gap:4px}.app{gap:7px;padding:8px 2px;line-height:1.25}
+
+/* ---------- jarak & sudut seragam ---------- */
+.nv-apps,.nvc,.nv-ban{border-radius:var(--r-card)}
+html[data-tier] .now,html[data-tier] .stats,html[data-tier] .info,html[data-tier] .khero{border-radius:var(--r-card)}
+.info,.rows,.empty{border-radius:var(--r-card)}
+.thumb,.rd,.nvc-recent .th{border-radius:var(--r-poster)}
+.rd{border-radius:calc(var(--r-poster) - 2px)}
+.nvc-recent .th{border-radius:10px}
+.nv-hero{gap:var(--gap);padding-top:clamp(20px,calc(8px + 3*var(--vw)),34px)}
+.nv-apps,.nv-cols{margin-top:var(--gap)}
+.nv-cols{gap:var(--gap) 22px}
+.nv-rail{gap:var(--gap)}
+.nvc{padding:16px}
+.group{margin-top:clamp(18px,calc(12px + 1*var(--vw)),24px)}
+.tiles{gap:clamp(14px,calc(10px + 1*var(--vw)),20px) 14px}
+@media (max-width:900px){.main{padding-inline:var(--gx)}}
+@media (max-width:640px){.nv-home .main{padding-inline:var(--gx)}.tiles{gap:16px 12px}.nv-hero .search.nvs{height:52px}.nv-hero .search.nvs .sxgo{width:40px;height:40px}}
+
+/* ---------- poster: seragam, utuh, dan setinggi blok teks di sebelahnya ---------- */
+.thumb,.sk{aspect-ratio:4/5}
+.nv-sl{--ctlgap:46px;--ph:calc(var(--sh) - var(--pad)*2 - var(--ctlgap));--pwmax:min(300px,calc(34*var(--vw)))}
+.nv-sl[data-o="land"]{--pwmax:min(400px,calc(44*var(--vw)))}
+.nv-sl[data-o="tall"]{--pwmax:min(210px,calc(24*var(--vw)))}
+.nv-sl-in{grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:var(--pad) clamp(16px,calc(8px + 2.4*var(--vw)),40px) var(--pad) clamp(18px,calc(8px + 3*var(--vw)),44px);gap:clamp(14px,calc(6px + 2*var(--vw)),28px)}
+.nv-sl-tx{min-height:var(--ph);padding-bottom:0;align-content:center;align-self:start}
+.nv-sl-po,.nv-sl[data-o] .nv-sl-po{height:auto;max-width:none;width:min(var(--pwmax),calc(var(--ph)*var(--ar,.8)));aspect-ratio:var(--ar,.8);
+  align-self:start;margin-block:calc((var(--ph) - min(var(--ph),var(--pwmax)/var(--ar,.8)))/2);border-radius:var(--r-poster)}
+div.nv-sl-po{aspect-ratio:4/5;--ar:.8}
+.nv-sl[data-o="none"] .nv-sl-in{grid-template-columns:minmax(0,1fr)}
+.nv-ban-ctl{left:clamp(16px,calc(8px + 3*var(--vw)),44px);bottom:14px}
+.nv-sl-tx .btn{margin-top:4px}
+@media (max-width:640px){
+  .nv-sl{--sh:256px;--pad:16px;--ctlgap:44px;--pwmax:min(150px,calc(34*var(--vw)))}
+  .nv-sl[data-o="land"]{--pwmax:min(190px,calc(44*var(--vw)))}
+  .nv-sl[data-o="tall"]{--pwmax:min(110px,calc(26*var(--vw)))}
+  .nv-sl-in{padding:var(--pad) 16px var(--pad) 18px;gap:14px}
+  .nv-sl-tx{gap:8px}
+  .nv-sl-po,.nv-sl[data-o] .nv-sl-po{border-radius:var(--r-poster)}
+}
+.dp.pf{height:clamp(210px,calc(48*var(--vh)),360px)}
+
+/* Susunan Desktop (768px+): Happening Now (.nv-feed) di kiri sejajar dengan Date & Weather + Today on GWM (.nv-rail) di kanan */
+@media (min-width: 768px) {
+  .nv-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas:
+      "ban ban"
+      "feed rail";
+    gap: 20px;
+    align-items: start;
+  }
+  .nv-ban {
+    grid-area: ban;
+  }
+  .nv-feed {
+    grid-area: feed;
+    min-width: 0;
+  }
+  .nv-rail {
+    grid-area: rail;
+    position: sticky;
+    top: calc(var(--tbh, 58px) + 16px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .nv-rail .nvc-login,
+  .nv-rail .nvc-recent {
+    display: none;
+  }
+  .nv-rail .now {
+    grid-template-columns: auto 1fr;
+    gap: 10px 14px;
+    align-items: center;
+  }
+  .nv-rail .now > div:nth-child(3) {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 10px;
+  }
+  .nv-feed .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 16px 14px;
+  }
+}
+
+/* Perbaikan kotak Tanggal, Jam, Kalender, dan Cuaca di halaman Event/Gunung mode desktop agar tidak tumpang tindih */
+@media (min-width: 768px) and (max-width: 1150px) {
+  .dsk-main .now {
+    display: grid;
+    grid-template-columns: minmax(145px, auto) minmax(210px, 1fr);
+    gap: 14px 20px;
+    align-items: center;
+  }
+  .dsk-main .now > div:first-child {
+    min-width: 0;
+  }
+  .dsk-main .now > div:nth-child(2) {
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .dsk-main .now > div:nth-child(3) {
+    grid-column: 1 / -1;
+    border-left: 0 !important;
+    border-top: 1px solid var(--line);
+    padding-left: 0 !important;
+    padding-top: 12px;
+    justify-content: space-between;
+  }
+}
+
+/* Pastikan kolom tanggal/jam (.now) selalu cukup lebar (min 165px) agar tidak menabrak kalender di semua zoom/layar */
+.now {
+  grid-template-columns: minmax(165px, auto) minmax(0, 1fr) !important;
+  column-gap: 18px !important;
+}
+@media (min-width: 1151px) {
+  .now {
+    grid-template-columns: minmax(165px, auto) auto minmax(0, 1fr) !important;
+  }
+}
+
+/* HP: aturan 2 kolom + !important di atas mengalahkan aturan 1 kolom di style.css/naver.css, sehingga jam+kalender
+   memakan hampir seluruh lebar dan cuaca terdorong keluar layar (teks "Gerimis Bandung..." tertumpuk per huruf).
+   Di layar HP paksa satu kolom, cuaca boleh turun baris, dan semua anak grid boleh menyusut. */
+@media (max-width: 640px) {
+  .now,
+  html[data-tier] .now {
+    grid-template-columns: minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+    max-width: 100%;
+  }
+  .now > div,
+  .now > div + div {
+    min-width: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .now > div + div { border-top: 1px solid var(--line); }
+  .now .clock {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+  .now .cal { width: min(154px, 100%); }
+  .now .wx { flex-wrap: wrap; row-gap: 6px; }
+  .now .wd { flex: 1 1 140px; min-width: 0; overflow-wrap: break-word; word-break: normal; }
+}
+@media (max-width: 340px) {
+  .now .clock { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+}
+
+/* Di kolom samping (.nv-rail) kartu cuaca/jam HARUS satu kolom: dua kolom + !important di atas membuat teks cuaca
+   terdorong keluar kartu dan melebarkan halaman (HP maupun desktop). Ditaruh setelah aturan di atas. */
+.nv-rail .now,
+html[data-tier] .nv-rail .now{grid-template-columns:minmax(0,1fr) !important;column-gap:0 !important}
+.nv-rail .now>div{min-width:0}
+.nv-rail .now .wx{flex-wrap:wrap;row-gap:6px}
+.nv-rail .now .wd{min-width:0;flex:1 1 120px;overflow-wrap:anywhere}
+.nv-rail .now .wmsg{overflow-wrap:anywhere}
+.nv-rail .now .clock{max-width:100%}
+.nv-rail,.nv-rail>*{min-width:0}
+/* Pesan cuaca/jam di halaman lain (mis. Event, Gunung) juga tidak boleh melebihi kartunya */
+.now>div,.now .wx{min-width:0}
+.now .wmsg,.now .wd{overflow-wrap:anywhere}
+
+/* Tombol "Cari teman" di kartu event dan rincian event */
+.buddy{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin-top:2px;min-height:34px;padding:0 12px;border:1.5px solid var(--brand);border-radius:999px;background:transparent;color:var(--brand);font:600 var(--fs-xs,13px)/1 var(--f);cursor:pointer;transition:background-color .15s,color .15s}
+.buddy .i{width:16px;height:16px}
+.buddy:hover,.buddy:focus-visible{background:var(--brand);color:var(--brand-ink)}
+.rf.rbd{color:var(--brand)}
+.btn.buddy-d{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.buddy-d .i{width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+@media (pointer:coarse){.buddy{min-height:38px}}
+
+
+/* ---- Zona ketuk kartu event: "Cari teman" berdiri sendiri, tanpa sorotan biru satu kartu ---- */
+.tile,.r,.tk{-webkit-tap-highlight-color:transparent}
+.tile:active{background:var(--side)}
+.tile:has(.buddy:active,.fav:active){background:transparent}
+.buddy,.fav,.rf{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.buddy{position:relative;margin-top:6px}
+.buddy::after{content:"";position:absolute;inset:-6px -6px -4px -2px}  /* area ketuk diperluas: ketukan meleset tidak membuka pratinjau */
+.buddy:active{background:var(--brand);color:var(--brand-ink);transform:scale(.97)}
+.fav:active,.rf:active{transform:scale(.92)}
+
+/* ---- Pratinjau event: tombol tutup, aksi utama menempel di bawah, tampilan lebar di desktop ---- */
+.dx{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:400 26px/1 var(--f);cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.dx:hover,.dx:focus-visible{background:rgba(0,0,0,.8)}
+.db .pact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:sticky;bottom:0;z-index:2;padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
+.db .pact .btn{flex:1 1 140px;justify-content:center;text-align:center;min-height:44px}
+.db .row{margin-top:6px}
+@media (max-width:640px){
+  .dp .badge{bottom:14px}
+  .db{padding-top:14px}
+  .db h2{font-size:21px}
+}
+@media (min-width:900px){
+  dialog#dlg:has(#dBody>.dp){width:min(980px,calc(92*var(--vw)));max-height:calc(90*var(--vh))}
+  #dBody:has(>.dp){display:grid;grid-template-columns:minmax(300px,42%) minmax(0,1fr);align-items:start}
+  #dBody:has(>.dp)>.dp,#dBody:has(>.dp)>.dp.pf{position:sticky;top:0;height:min(calc(90*var(--vh)),760px);border-radius:14px 0 0 14px}
+  #dBody:has(>.dp)>.db{padding:26px 28px 22px}
+  #dBody:has(>.dp)>.db h2{font-size:26px}
+  .db .pact .btn{flex:0 1 auto;min-width:150px}
+}
+/* poster tambahan (event multi-hari) di halaman detail */
+.dpx{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.dpx a{flex:0 0 auto;scroll-snap-align:start}
+.dpx img{height:150px;width:auto;border-radius:10px;display:block}

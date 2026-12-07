@@ -1,0 +1,27 @@
+# Digest mingguan: satu pesan Discord berisi event terdekat (14 hari ke depan) dari data/events.json.
+# Jalan tiap Senin 09:00 WIB, atau manual: tab Actions > "Digest mingguan" > Run workflow.
+# Perlu secret DISCORD_WEBHOOK_DIGEST. Tanpa secret, langkahnya dilewati. Kegagalan tidak membuka issue.
+name: Digest mingguan
+on:
+  schedule: [{cron: "0 2 * * 1"}]  # Senin 02:00 UTC = 09:00 WIB
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: digest-mingguan, cancel-in-progress: false}
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/events.json
+            tools/discord_digest.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Kirim digest ke Discord
+        continue-on-error: true
+        env: {DISCORD_WEBHOOK_DIGEST: "${{ secrets.DISCORD_WEBHOOK_DIGEST }}"}
+        run: python3 tools/discord_digest.py data/events.json || true

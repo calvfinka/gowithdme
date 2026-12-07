@@ -1,0 +1,103 @@
+/* GWM — lapisan tampilan di atas style.css.
+   Tata letak mengikuti lebar layar (HP / tablet / PC). Efek visual: SATU mode HEMAT untuk semua perangkat
+   (<html data-tier="low"> dipasang js/adaptive.js): tanpa animasi, blur, atau bayangan berat.
+   Mode adaptif (seimbang / penuh) sudah dihapus. */
+:root{--tbh:58px;--tb:rgba(255,255,255,.82);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme="dark"]{--tb:rgba(22,22,24,.8)}
+
+
+/* ---- aksesibilitas dasar ---- */
+.skip{position:fixed;left:12px;top:-64px;z-index:100;background:var(--brand);color:var(--brand-ink);padding:9px 14px;border-radius:9px;font-weight:600}
+.skip:focus{top:calc(8px + var(--sat))}
+main:focus,.page:focus{outline:none}
+
+/* ---- bilah atas ---- */
+.topbar.scrolled{box-shadow:0 1px 0 var(--line),0 8px 20px -14px rgba(0,0,0,.4)}
+.pnav{display:none}
+.right .btn{white-space:nowrap}
+
+/* ---- tombol ke atas ---- */
+.totop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:27;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .2s,transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:0}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+
+/* ---- poster lebih menonjol: rasio potret ---- */
+.thumb,.sk{aspect-ratio:4/5}
+.r{content-visibility:auto;contain-intrinsic-size:auto 62px}
+
+/* ---- HP & tablet: tanpa tab bawah; chip bisa digeser dengan snap ---- */
+@media (max-width:900px){
+  .mfilters,.kchips{scroll-snap-type:x proximity}
+  .mfilters>*,.kchips>*{scroll-snap-align:start}
+}
+
+/* ---- PC: menu utama di bilah atas, ruang lebih lega ---- */
+@media (min-width:901px){
+  .topbar{grid-template-columns:200px auto minmax(180px,1fr) auto}
+  .right{grid-column:4}
+  .search{justify-self:stretch;max-width:560px;margin-inline:auto}
+  .pnav{display:flex;gap:2px;align-items:center}
+  .pnav a{padding:7px 12px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--mute);white-space:nowrap}
+  .pnav a:hover{background:var(--hover);color:var(--ink)}
+  .pnav a[aria-current="page"]{color:var(--brand);background:var(--sel)}
+  .nav [aria-current="true"],.nav [aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--brand)}
+}
+.main{max-width:1760px;width:100%;margin-inline:auto}
+@media (min-width:641px){.tiles{grid-template-columns:repeat(auto-fill,minmax(clamp(160px,calc(13.5*var(--vw)),236px),1fr))}}
+@media (min-width:1500px){
+  .shell{grid-template-columns:256px minmax(0,1fr)}
+  .main{padding:26px 40px 52px}
+  .topbar{padding-inline:24px}
+  .head h1,.head h2{font-size:30px}
+  .khero h1{font-size:38px}
+}
+@media (min-width:1700px){body{font-size:15px}.tt{font-size:14px}.tm{font-size:13px}}
+@media (min-width:2200px){body{font-size:16px}.main{padding-inline:56px}}
+
+/* ---- HP: ringkas, poster di depan, rincian jadi lembar bawah ---- */
+@media (max-width:640px){
+  .now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .now>div{padding:10px 0}
+  .now>div+div{padding-left:14px;border-left:1px solid var(--line);border-top:0}
+  .now>div:nth-child(3){grid-column:1/-1;padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .clock{grid-template-columns:1fr;row-gap:0}
+  .clock .day,.clock .dt{grid-column:1}
+  .clock .tm{grid-column:1;grid-row:auto;font-size:24px}
+  .deg{font-size:26px}.wi{width:36px;height:36px}.wx{gap:8px}
+  .fc{gap:2px}.fd{padding:4px 0}.fd svg.wi{width:26px;height:26px}
+  .tiles{gap:16px 12px}
+  #pgShare{display:none}
+  .khero{gap:10px}.khero h1{font-size:24px}
+  dialog{width:100%!important;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:calc(92*var(--vh));border-bottom:0}
+  /* dialog kecil (pesan, tips, konfirmasi, bagikan): kartu di tengah, bukan bottom sheet */
+  dialog.shr,dialog.aqd{width:calc(100% - 32px)!important;max-width:380px;margin:auto;border-radius:16px;border-bottom:1px solid var(--line);max-height:calc(88*var(--vh))}
+  .db{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .dp{height:min(calc(46*var(--vh)),300px)}
+}
+@media (pointer:coarse){
+  .btn{min-height:38px}.btn.sm{min-height:34px}
+  .sel{height:38px}
+  .ico-btn{width:38px;height:38px}
+  .search input{height:38px}
+  .nav a,.nav button{padding:10px}
+  .fav{width:32px;height:32px}
+  .rf{width:38px;height:38px}
+}
+
+/* ====================== TINGKAT HEMAT (low) ====================== */
+html[data-tier="low"] *,html[data-tier="low"] *::before,html[data-tier="low"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-tier="low"] .sk{background:var(--hover)}
+html[data-tier="low"] .tick .vp{overflow-x:auto}
+html[data-tier="low"] .tick .dup{display:none}
+html[data-tier="low"] .thumb svg.deco,html[data-tier="low"] .dp svg.deco{display:none}
+html[data-tier="low"] dialog,html[data-tier="low"] .sxp,html[data-tier="low"] .totop{box-shadow:none}
+html[data-tier="low"] dialog::backdrop{background:rgba(0,0,0,.65)}
+html[data-tier="low"] .tile{content-visibility:auto;contain-intrinsic-size:auto 250px}
+html[data-tier="low"] .topbar.scrolled{box-shadow:0 1px 0 var(--line)}
+
+/* Pilih kota dari menu hanya di HP (di layar lebar tombol kota ada di bilah atas) */
+@media (min-width:641px){.mm-g #mmLoc{display:none}}
+/* Tiga tautan mulai di beranda */
+.nv-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:560px}
+.nv-go .btn{height:auto;min-height:44px;padding:8px 10px;font-size:14.5px;line-height:1.2;text-align:center;white-space:normal}

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="{{lang}}"><head>
+{{>head}}<title>{{pv_title}}</title><meta name="description" content="{{pv_desc}}">
+{{hreflang}}</head><body>
+{{>icons}}{{>bar}}
+{{body}}
+<div class="page" style="padding-top:0">{{>foot}}</div>
+<script src="../js/i18n.js"></script><script src="../js/config.js"></script><script>document.getElementById("year").textContent=new Date().getFullYear();[].forEach.call(document.querySelectorAll("[data-mail]"),function(a){var C=IB_CONFIG,k=a.getAttribute("data-mail"),m=k==="admin"?C.CONTACT_EMAIL_ADMIN:k==="personal"?C.CONTACT_EMAIL_PERSONAL:C.CONTACT_EMAIL;if(!m)return;a.href="mailto:"+m;if(a.hasAttribute("data-t"))a.textContent=m})</script>
+</body></html>

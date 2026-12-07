@@ -1,0 +1,29 @@
+# Deploy otomatis Edge Function push-digest ke Supabase setiap ada perubahan di supabase/functions/push-digest/.
+# Butuh dua secret repo: SUPABASE_ACCESS_TOKEN dan SUPABASE_PROJECT_ID (Settings > Secrets and variables > Actions).
+# Manual: tab Actions > "Deploy push-digest" > Run workflow.
+# Verify JWT sengaja mati (--no-verify-jwt --yes): fungsi memeriksa PUSH_CRON_SECRET sendiri.
+name: Deploy push-digest
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/push-digest/**"
+      - ".github/workflows/deploy-push-digest.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: deploy-push-digest, cancel-in-progress: false}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+        run: supabase functions deploy push-digest --no-verify-jwt --yes --project-ref "$SUPABASE_PROJECT_ID"
