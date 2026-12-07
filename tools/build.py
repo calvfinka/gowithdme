@@ -378,6 +378,18 @@ def rundown_html(l,e):
     h2="Rundown" ; note="Jadwal bisa berubah. Cek akun resmi penyelenggara untuk pembaruan." if l=="id" else "Schedule may change. Check the organizer's official account for updates."
     body="".join(f"<h3>{esc(hari(d))}</h3><ul>"+"".join(f"<li><b>{esc(j)}</b> {esc(a)}</li>" for j,a in xs)+"</ul>" for d,xs in days.items())
     return f"<h2>{h2}</h2>{body}<p><small>{note}</small></p>"
+def en_ok(e):
+    # Halaman /en/e/ hanya dianggap versi Inggris yang sah bila deskripsi Inggrisnya ada (judul boleh sama: nama acara).
+    # Tanpa itu isinya teks Indonesia di bawah /en/, yang dibaca mesin pencari sebagai duplikat halaman /id/.
+    return bool((e.get("description_en") or "").strip())
+def ev_head_links(l,e,u):
+    o="en" if l=="id" else "id"; sl=e["slug"]; idu=f"{BASE}/id/e/{sl}"
+    if en_ok(e):
+        return (f'<link rel="canonical" href="{u}"><link rel="alternate" hreflang="{l}" href="{u}"><link rel="alternate" hreflang="{o}" href="{BASE}/{o}/e/{sl}">'
+                f'<link rel="alternate" hreflang="x-default" href="{idu}">')
+    if l=="en":   # belum diterjemahkan: arahkan ke versi Indonesia, jangan diindeks, tanpa hreflang
+        return f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{idu}">'
+    return f'<link rel="canonical" href="{u}"><link rel="alternate" hreflang="id" href="{u}"><link rel="alternate" hreflang="x-default" href="{u}">'
 def ev_page(l,e):
     o="en" if l=="id" else "id"
     title=(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])
@@ -437,7 +449,7 @@ def ev_page(l,e):
     return f"""<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(stitle)} | GoWithDME</title><meta name="description" content="{esc(meta_desc(l,e,desc,where,sd,ed))}">
-<link rel="canonical" href="{u}"><link rel="alternate" hreflang="{l}" href="{u}"><link rel="alternate" hreflang="{o}" href="{BASE}/{o}/e/{e['slug']}"><link rel="alternate" hreflang="x-default" href="{BASE}/id/e/{e['slug']}">
+{ev_head_links(l,e,u)}
 {ogm}
 <meta name="theme-color" content="#0E5A46"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>body{{font:16px/1.6 Inter,system-ui,sans-serif;margin:0;background:#f6f7f6;color:#14201b}}main{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}img{{max-width:100%;border-radius:14px;display:block}}h1{{font-size:1.6rem;line-height:1.25;margin:16px 0 4px}}.c{{color:#0E5A46;font-weight:600;font-size:.9rem}}dl{{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0}}dt{{font-weight:600}}dd{{margin:0}}.b{{display:inline-block;background:#0E5A46;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 6px 4px 0}}.b.l{{background:#fff;color:#0E5A46;border:1px solid #0E5A46}}small{{color:#5b6a63}}.end{{background:#fff3cd;color:#5c4400;padding:10px 14px;border-radius:10px}}h2{{font-size:1.15rem;margin:28px 0 6px}}h3{{font-size:1rem;margin:14px 0 0}}h3+p{{margin:2px 0 0}}main a:not(.b){{color:#0E5A46;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(14,90,70,.35)}}main a:not(.b):visited{{color:#0E5A46}}main a:not(.b):hover{{text-decoration-color:currentColor}}</style>
@@ -539,8 +551,9 @@ _TODAY=_date.today().isoformat()
 _OLD=(_date.today()-__import__("datetime").timedelta(days=30)).isoformat()  # event yang berakhir >30 hari lalu: halaman tetap ada, tapi keluar dari sitemap
 for e in EV:
     if (e.get("end_date") or e["event_date"])[:10]<_OLD: continue
-    alt="".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE}/{x}/e/{e["slug"]}"/>' for x in LANGS)
-    for l in LANGS: rows.append(f"<url><loc>{BASE}/{l}/e/{e['slug']}</loc><lastmod>{(e.get('created_at') or e['event_date'])[:10]}</lastmod>{alt}</url>")
+    _L=LANGS if en_ok(e) else ["id"]   # event tanpa deskripsi Inggris: hanya versi /id/ masuk sitemap
+    alt="".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE}/{x}/e/{e["slug"]}"/>' for x in _L)
+    for l in _L: rows.append(f"<url><loc>{BASE}/{l}/e/{e['slug']}</loc><lastmod>{(e.get('created_at') or e['event_date'])[:10]}</lastmod>{alt}</url>")
 # lastmod halaman inti = tanggal konten terbaru yang benar-benar ada (event ditambahkan atau tulisan blog), bukan tanggal build
 rows+=_jl.tulis(ROOT,JP,_jl.Ctx(ROOT,BASE,esc,fdate,CAT,price_num))  # hub /jelajah, /kota/*, /bulan/*, kombinasi; masing-masing ber-hreflang
 _dates=[(e.get("created_at") or "")[:10] for e in EV]+[(x.get("updated_at") or x.get("published_at") or "")[:10] for x in POSTS]
