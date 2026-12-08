@@ -123,3 +123,15 @@ html.gwm-app .mp.has-t{height:calc(100*var(--vh) - var(--pw-top) - 12px)}
   .mp-back{display:grid}.mp .ms-b{max-width:84%}
   html.gwm-app .mp{height:calc(100*var(--vh) - var(--pw-top) - var(--pw-bot))}html.gwm-app .mp.has-t{height:calc(100*var(--vh) - var(--pw-top))}
 }
+
+/* Aplikasi (PWA): badan dibatasi 430px (dan di-zoom bila Chrome memakai "Situs desktop"), tetapi @media membaca lebar layar asli.
+   Tanpa blok ini, layar >=820px memakai dua kolom desktop di dalam badan 430px: kolom chat tinggal ~44px dan teks turun satu huruf per baris.
+   Di aplikasi selalu satu panel per layar, sama seperti blok HP di atas. */
+html.gwm-app main.ms.page{padding:0;margin:0}
+html.gwm-app .mp{grid-template-columns:minmax(0,1fr);border:0;border-radius:0;height:calc(100*var(--vh) - var(--pw-top) - var(--pw-bot))}
+html.gwm-app .mp.has-t{height:calc(100*var(--vh) - var(--pw-top))}
+html.gwm-app .mp-main{display:none;border-left:0}
+html.gwm-app .mp.has-t .mp-main{display:flex}
+html.gwm-app .mp.has-t .mp-side{display:none}
+html.gwm-app .mp-back{display:grid}
+html.gwm-app .mp .ms-b{max-width:84%}
