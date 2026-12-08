@@ -145,3 +145,11 @@ Muatan `type: "chat"` yang dikenali (dikirim oleh Edge Function `chat-push`):
 | `badge` | jumlah belum dibaca | (tidak berubah) |
 
 Tombol "Balas" dan "Lihat" tampil di Android Chrome / Samsung Internet. Peramban yang tidak mendukung tombol tetap menampilkan notifikasinya, tinggal diketuk.
+
+
+## Notifikasi pesan saat aplikasi ditutup (Sesi 5)
+
+- `sw.js` kini memulihkan langganan SENDIRI saat peramban memutar alamat push (event `pushsubscriptionchange` dan `periodicsync`): alamat baru dikirim ke Edge Function `chat-push-rotate` dengan alamat lama sebagai bukti. Alamat terakhir diingat lewat pesan `gwm-ep` dari `js/chat-live.js`.
+- Pop-up melayang di HP: Android yang memutuskan (saluran notifikasi situs harus "Pop-up/Muncul di layar"). Kode mengirim `urgency: high`, getar, `renotify`, dan tidak senyap. Saat situs terbuka, `chat-live.js` menampilkan spanduk melayang sendiri.
+- HP Samsung/Xiaomi: matikan penghemat baterai untuk Chrome dan aplikasi GoWithDME (Baterai > Batas penggunaan latar belakang > hapus dari "Aplikasi tidur"), kalau tidak notifikasi tertahan saat aplikasi ditutup.
+- Install PWA: service worker hanya mengunduh halaman offline saat install; cangkang diunduh di belakang layar lewat pesan `gwm-warm` dari `js/pwa.js`.

@@ -11,6 +11,10 @@ function canPush(){return!!(W.isSecureContext&&"serviceWorker" in N&&"PushManage
 function reg(){return N.serviceWorker.ready}
 function drop(){set(KEY,null);if(canPush())reg().then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(s)s.unsubscribe()}).catch(function(){})}
 /* ---- daftar push ---- */
+/* Service worker diberi tahu alamat langganan terakhir supaya bisa menyambung ulang SENDIRI saat aplikasi ditutup (sw.js: rotate/heal),
+   dan didaftarkan pemeriksaan berkala (Chrome, aplikasi terpasang) yang memulihkan langganan yang hilang tanpa membuka aplikasi. */
+function tell(ep){reg().then(function(r){if(r.active)r.active.postMessage({type:"gwm-ep",endpoint:ep});
+  if(r.periodicSync&&r.periodicSync.register)return r.periodicSync.register("gwm-push-check",{minInterval:12*36e5})}).catch(function(){})}
 function subscribe(force){
   if(!me||saving||!canPush()||Notification.permission!=="granted")return;
   var P=W.IB_PushCore,key=P.keyBytes(C.VAPID_PUBLIC_KEY);if(!key)return;saving=true;
@@ -18,8 +22,9 @@ function subscribe(force){
     if(s&&P.sameKey(s.options&&s.options.applicationServerKey,key))return s;
     return(s?s.unsubscribe():Promise.resolve()).then(function(){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})})})})
   .then(function(s){var o=get(KEY),row=P.subRow(s.toJSON());
+    if(row&&o&&o.endpoint===row.endpoint&&!tell.done){tell.done=1;tell(row.endpoint)}
     if(!row||(!force&&o&&o.uid===me&&o.endpoint===row.endpoint&&Date.now()-o.ts<36e5))return;
-    return sb.rpc("chat_push_save",{p_endpoint:row.endpoint,p_p256dh:row.p256dh,p_auth:row.auth,p_lang:en?"en":"id"}).then(function(x){if(!x.error)set(KEY,{uid:me,endpoint:row.endpoint,ts:Date.now()})})})
+    return sb.rpc("chat_push_save",{p_endpoint:row.endpoint,p_p256dh:row.p256dh,p_auth:row.auth,p_lang:en?"en":"id"}).then(function(x){if(!x.error){set(KEY,{uid:me,endpoint:row.endpoint,ts:Date.now()});tell(row.endpoint)}})})
   .catch(function(){}).then(function(){saving=false})}
 /* Kartu penjelasan sebelum dialog izin peramban. "Nanti aja" (atau dialog ditutup tanpa memilih) = muncul lagi paling cepat 24 jam. */
 function later(){set(LATER,Date.now())}
@@ -51,9 +56,24 @@ function refresh(){if(me)sb.rpc("chat_unread").then(function(r){if(!r.error)pain
 function soon(){clearTimeout(timer);timer=setTimeout(refresh,500)}
 /* ---- pesan masuk saat situs terbuka ---- */
 function viewing(tid){return!D.hidden&&D.hasFocus()&&/\/pesan(\.html)?$/.test(location.pathname)&&new URLSearchParams(location.search).get("t")===tid}
-function banner(x){var a=D.getElementById("gwmMsgPop");if(a)a.remove();a=D.createElement("a");a.id="gwmMsgPop";a.setAttribute("role","status");
-  a.href="pesan?t="+encodeURIComponent(x.thread_id);a.textContent=(en?"New message from ":"Pesan baru dari ")+(x.nickname||(en?"Someone":"Pengguna"));
-  D.body.appendChild(a);setTimeout(function(){a.remove()},6000)}
+function banner(x){var a=D.getElementById("gwmMsgPop");if(a)a.remove();
+  var nm=x.nickname||(en?"Someone":"Pengguna"),u=x.avatar_url;
+  a=D.createElement("a");a.id="gwmMsgPop";a.setAttribute("role","status");a.href="pesan?t="+encodeURIComponent(x.thread_id);
+  a.setAttribute("aria-label",(en?"New message from ":"Pesan baru dari ")+nm);a.dataset.name=nm;
+  var ic=D.createElement("span");ic.className="gp-av";
+  if(u&&/^https:\/\//.test(u))ic.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')";else ic.textContent=nm.charAt(0).toUpperCase();
+  var tx=D.createElement("span");tx.className="gp-tx";
+  var b=D.createElement("b");b.textContent=nm;var sm=D.createElement("small");sm.textContent=en?"New message":"Pesan baru";
+  tx.appendChild(b);tx.appendChild(sm);
+  var go=D.createElement("span");go.className="gp-go";go.textContent=en?"Open":"Buka";
+  a.appendChild(ic);a.appendChild(tx);a.appendChild(go);
+  /* geser ke atas = tutup */
+  var y0=null;a.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
+  a.addEventListener("touchmove",function(e){if(y0==null)return;var d=e.touches[0].clientY-y0;if(d<0)a.style.transform="translateY("+d+"px)"},{passive:true});
+  a.addEventListener("touchend",function(e){if(y0==null)return;var d=e.changedTouches[0].clientY-y0;y0=null;if(d<-24){e.preventDefault();a.remove()}else a.style.transform=""});
+  D.body.appendChild(a);
+  try{if(N.vibrate)N.vibrate([120,60,120])}catch(e){}
+  setTimeout(function(){a.classList.add("out");setTimeout(function(){a.remove()},220)},6000)}
 function incoming(m){
   if(!m||m.sender_id===me||seen[m.id])return;seen[m.id]=1;soon();
   sb.rpc("chat_inbox").then(function(r){
@@ -65,7 +85,12 @@ function incoming(m){
 function start(uid){
   me=uid;
   var s=D.createElement("style");s.textContent="#tbMsgBadge,#mm .mm-msg .nb,#pwChat .pw-count{background:#E11D2E!important;color:#fff!important}#pwChat .pw-count~.pw-count,#mm .mm-msg .nb~.nb{display:none}"+
-    "#gwmMsgPop{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:auto;max-width:380px;z-index:9999;padding:13px 16px;border-radius:14px;background:#17181c;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.35)}"+
+    "#gwmMsgPop{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);margin:0 auto;max-width:400px;box-sizing:border-box;z-index:2147483000;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:#17181c;color:#fff;text-decoration:none;box-shadow:0 10px 34px rgba(0,0,0,.4);animation:gpIn .28s cubic-bezier(.2,.9,.3,1.1);touch-action:pan-x}"+
+    "#gwmMsgPop.out{opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .2s}"+
+    "@keyframes gpIn{from{opacity:0;transform:translateY(-24px) scale(.97)}}@media(prefers-reduced-motion:reduce){#gwmMsgPop{animation:none}}"+
+    "#gwmMsgPop .gp-av{flex:none;width:42px;height:42px;border-radius:50%;background:#0E5A46 center/cover;display:grid;place-items:center;font-weight:800;font-size:18px}"+
+    "#gwmMsgPop .gp-tx{flex:1;min-width:0;display:grid;gap:1px}#gwmMsgPop b{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gwmMsgPop small{font-size:12.5px;color:#c9cbd1}"+
+    "#gwmMsgPop .gp-go{flex:none;padding:7px 14px;border-radius:999px;background:#fff;color:#17181c;font-size:13px;font-weight:800}"+
     "#gwmAsk{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:auto;max-width:380px;box-sizing:border-box;z-index:9998;padding:14px 16px;border-radius:14px;background:#17181c;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35)}"+
     "#gwmAsk p{margin:0 0 12px;font-weight:700;line-height:1.4}#gwmAsk div{display:flex;justify-content:flex-end;gap:8px}"+
     "#gwmAsk button{min-height:40px;padding:0 16px;border:0;border-radius:999px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;background:transparent;color:#c9cbd1}#gwmAsk button[data-a=yes]{background:#fff;color:#17181c}";

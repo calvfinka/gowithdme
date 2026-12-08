@@ -7,7 +7,7 @@ const tick = () => new Promise((r) => setTimeout(r, 20));
 
 async function run(row) {
   let onInsert; const added = [], calls = [];
-  const el = () => ({ setAttribute() {}, remove() {}, appendChild() {}, querySelectorAll: () => [], dataset: {} });
+  const el = () => ({ setAttribute() {}, remove() {}, appendChild() {}, addEventListener() {}, classList: { add() {} }, style: {}, querySelectorAll: () => [], dataset: {} });
   const ls = { "sb-x-auth-token": "{}" };
   const store = new Proxy(ls, { get: (o, k) => k === "getItem" ? (x) => o[x] ?? null : k === "setItem" ? (x, v) => { o[x] = v; } : k === "removeItem" ? (x) => { delete o[x]; } : o[k] });
   const channel = { on(_t, f, cb) { if (f.event === "INSERT") onInsert = cb; return channel; }, subscribe() {} };
@@ -23,7 +23,8 @@ async function run(row) {
 }
 test("pesan masuk: muncul pemberitahuan bernama dan badge terisi", async () => {
   const r = await run({ thread_id: "t1", nickname: "Sari" });
-  assert.equal(r.added[0].textContent, "Pesan baru dari Sari");
+  assert.equal(r.added[0].dataset.name, "Sari"); // spanduk melayang memuat nama pengirim
+  assert.match(r.added[0].href, /^pesan\?t=t1$/);
   assert.equal(r.badge.textContent, 3);
 });
 test("diblokir atau dibisukan: tidak ada pemberitahuan", async () => {

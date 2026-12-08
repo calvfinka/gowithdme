@@ -7,19 +7,19 @@
    - Pustaka Supabase (versi dikunci di CDN): salinan dulu.
    - Font Google: salinan dulu (tanpa ini teks offline jatuh ke font sistem).
    - Selain itu (Supabase API, cuaca, login, admin, POST) TIDAK disentuh.
-   Siap-offline sejak kunjungan pertama: saat dipasang, "cangkang aplikasi" (halaman utama + CSS/JS-nya + data event) diunduh di belakang layar.
+   Siap-offline sejak kunjungan pertama: setelah aktif, "cangkang aplikasi" (halaman utama + CSS/JS-nya + data event) diunduh di belakang layar (pesan gwm-warm), BUKAN saat install, supaya PWA cepat siap dipasang.
    Daftarnya dibuat tools/build.py (PRE di bawah), disimpan di CORE (tidak ikut dipangkas), dan dipakai sebagai salinan cadangan navigasi.
    Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan.
    pushsubscriptionchange: peramban mengganti langganan -> buat ulang di sini, lalu minta halaman yang terbuka menyimpannya (js/push-sync.js; service worker tak punya sesi login). */
 "use strict";
-var VER = "202612081034";
+var VER = "202612081101";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
 var KEEP = [CORE, PAGES, STATIC, DATA, CDN];
 var LIMIT = {}; LIMIT[PAGES] = 40; LIMIT[STATIC] = 160; LIMIT[DATA] = 16;
 var SCOPE = self.registration.scope;
 var OFFLINE_KEY = SCOPE + "__offline";
 var OFFLINE_SRC = ["offline", "offline.html"];
-var PRE = {"pages":["","id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202612081034","css/adaptive.css?v=202612081034","css/naver.css?v=202612081034","css/dsk.css?v=202612081034","css/balance.css?v=202612081034","css/dsk-b.css?v=202612081034","css/polish.css?v=202612081034","css/portal-pro.css?v=202612081034","css/glass.css?v=202612081034","css/gwicons.css?v=202612081034","css/pwa-ui.css?v=202612081034","css/simple.css?v=202612081034","css/fit.css?v=202612081034","js/pwa-ui/detect.js?v=202612081034","js/pwa-ui/viewport.js?v=202612081034","js/theme.js?v=202612081034","js/pwa.js?v=202612081034","js/adaptive.js?v=202612081034","css/ads.css?v=202612081034","css/teman.css?v=202612081034","css/terbaru.css?v=202612081034","js/i18n.js?v=202612081034","js/config.js?v=202612081034","js/word-filter.js?v=202612081034","js/next-core.js?v=202612081034","js/lineup-core.js?v=202612081034","js/events-src.js?v=202612081034","js/supa.js?v=202612081034","js/probation-core.js?v=202612081034","js/regions.js?v=202612081034","js/geo-core.js?v=202612081034","js/ads-core.js?v=202612081034","js/ads.js?v=202612081034","js/share.js?v=202612081034","js/safety-core.js?v=202612081034","js/ajakan.js?v=202612081034","js/empty-core.js?v=202612081034","js/since-core.js?v=202612081034","js/city-core.js?v=202612081034","js/teman.js?v=202612081034","js/forum-event.js?v=202612081034","js/now.js?v=202612081034","js/gwm-bot.js?v=202612081034","js/home.js?v=202612081034","js/terbaru-core.js?v=202612081034","js/terbaru.js?v=202612081034","js/app.js?v=202612081034","js/ipgeo-core.js?v=202612081034","js/ipgeo.js?v=202612081034","js/pwa-ui/core.js?v=202612081034","js/pwa-ui/home.js?v=202612081034","js/portal-core.js?v=202612081034","js/monetize-core.js?v=202612081034","js/blogtab-core.js?v=202612081034","js/gunung-data.js?v=202612081034","js/search-index.js?v=202612081034","js/search.js?v=202612081034","js/navauth.js?v=202612081034","js/naver.js?v=202612081034","js/portal-pro.js?v=202612081034","js/track.js?v=202612081034","js/push-core.js?v=202612081034","js/push-sync.js?v=202612081034","js/saved-sync-core.js?v=202612081034","js/saved-sync.js?v=202612081034","js/pwa-ui/shell.js?v=202612081034","css/panel.css?v=202612081034","js/bantuan.js?v=202612081034","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
+var PRE = {"pages":["","id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202612081101","css/adaptive.css?v=202612081101","css/naver.css?v=202612081101","css/dsk.css?v=202612081101","css/balance.css?v=202612081101","css/dsk-b.css?v=202612081101","css/polish.css?v=202612081101","css/portal-pro.css?v=202612081101","css/glass.css?v=202612081101","css/gwicons.css?v=202612081101","css/pwa-ui.css?v=202612081101","css/simple.css?v=202612081101","css/fit.css?v=202612081101","js/pwa-ui/detect.js?v=202612081101","js/pwa-ui/viewport.js?v=202612081101","js/theme.js?v=202612081101","js/pwa.js?v=202612081101","js/adaptive.js?v=202612081101","css/ads.css?v=202612081101","css/teman.css?v=202612081101","css/terbaru.css?v=202612081101","js/i18n.js?v=202612081101","js/config.js?v=202612081101","js/word-filter.js?v=202612081101","js/next-core.js?v=202612081101","js/lineup-core.js?v=202612081101","js/events-src.js?v=202612081101","js/supa.js?v=202612081101","js/probation-core.js?v=202612081101","js/regions.js?v=202612081101","js/geo-core.js?v=202612081101","js/ads-core.js?v=202612081101","js/ads.js?v=202612081101","js/share.js?v=202612081101","js/safety-core.js?v=202612081101","js/ajakan.js?v=202612081101","js/empty-core.js?v=202612081101","js/since-core.js?v=202612081101","js/city-core.js?v=202612081101","js/teman.js?v=202612081101","js/forum-event.js?v=202612081101","js/now.js?v=202612081101","js/gwm-bot.js?v=202612081101","js/home.js?v=202612081101","js/terbaru-core.js?v=202612081101","js/terbaru.js?v=202612081101","js/app.js?v=202612081101","js/ipgeo-core.js?v=202612081101","js/ipgeo.js?v=202612081101","js/pwa-ui/core.js?v=202612081101","js/pwa-ui/home.js?v=202612081101","js/portal-core.js?v=202612081101","js/monetize-core.js?v=202612081101","js/blogtab-core.js?v=202612081101","js/gunung-data.js?v=202612081101","js/search-index.js?v=202612081101","js/search.js?v=202612081101","js/navauth.js?v=202612081101","js/naver.js?v=202612081101","js/portal-pro.js?v=202612081101","js/track.js?v=202612081101","js/push-core.js?v=202612081101","js/push-sync.js?v=202612081101","js/saved-sync-core.js?v=202612081101","js/saved-sync.js?v=202612081101","js/pwa-ui/shell.js?v=202612081101","css/panel.css?v=202612081101","js/bantuan.js?v=202612081101","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
 var LIB = /^https:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/@supabase\/supabase-js@\d+\.\d+\.\d+\//;
 var SKIP = /\/(?:admin|login)(?:\.html)?\/?$/;
 var ASSET = /\.(?:css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?)$/i;
@@ -119,7 +119,7 @@ function warm(url, name, isPage) { // satu berkas cangkang: gagal = dilewati, ti
     return caches.open(name).then(function (c) { return clean(res).then(function (r) { return c.put(u, r); }); });
   }).catch(function () {});
 }
-function shell() { // unduh bertahap (6 sekaligus) agar tidak berebut dengan halaman yang sedang dibuka
+function shell() { // unduh bertahap (4 sekaligus) agar tidak berebut dengan halaman yang sedang dibuka
   var jobs = [];
   PRE.pages.forEach(function (u) { jobs.push([u, CORE, true]); });
   PRE.assets.forEach(function (u) { jobs.push([u, STATIC, false]); });
@@ -130,13 +130,22 @@ function shell() { // unduh bertahap (6 sekaligus) agar tidak berebut dengan hal
     var j = jobs[i++];
     return warm(j[0], j[1], j[2]).then(worker);
   }
-  var w = [], n = Math.min(6, jobs.length);
+  var w = [], n = Math.min(4, jobs.length);
   while (n--) w.push(worker());
   return Promise.all(w);
 }
 
+/* Pemasangan SENGAJA ringan (hanya halaman offline): Chrome baru menganggap PWA "siap dipasang" setelah service worker aktif,
+   jadi mengunduh puluhan berkas di sini membuat tombol Pasang muncul lama. Cangkang diunduh di belakang layar setelah
+   halaman meminta (pesan gwm-warm dari js/pwa.js saat browser menganggur). */
 self.addEventListener("install", function (ev) {
-  ev.waitUntil(precache().then(shell).then(function () { return self.skipWaiting(); }));
+  ev.waitUntil(precache().then(function () { return self.skipWaiting(); }));
+});
+var warming = null;
+self.addEventListener("message", function (ev) {
+  var d = ev.data || {};
+  if (d.type === "gwm-warm") { if (!warming) warming = shell().catch(function () {}).then(function () { warming = null; }); ev.waitUntil(warming); }
+  else if (d.type === "gwm-ep" && typeof d.endpoint === "string" && /^https:\/\//.test(d.endpoint)) ev.waitUntil(rememberEp(d.endpoint));
 });
 self.addEventListener("activate", function (ev) {
   ev.waitUntil(caches.keys().then(function (ks) {
@@ -204,7 +213,7 @@ self.addEventListener("push", function (ev) {
   var en = d.lang === "en" || (!d.lang && /^en/i.test((self.navigator && self.navigator.language) || ""));
   var name = typeof d.name === "string" ? d.name.replace(/\s+/g, " ").trim().slice(0, 60) : "";
   var text = typeof d.text === "string" ? d.text.replace(/\s+/g, " ").trim().slice(0, 140) : "";
-  var thread = typeof d.thread === "string" && /^[\w-]{1,64}$/.test(d.thread) ? d.thread : "";
+  var thread = typeof d.thread === "string" && /^[\w-]{1,64}$/.test(d.thread) ? d.thread : (typeof d.tid === "string" && /^[\w-]{1,64}$/.test(d.tid) ? d.tid : "");
   var main = safeTarget(d.url);
   var reply = main + (main.indexOf("?") < 0 ? "?" : "&") + "balas=1";
   if (name) title = (en ? "New message from " : "Pesan baru dari ") + name;
@@ -213,7 +222,7 @@ self.addEventListener("push", function (ev) {
   if (thread) opts.tag = "gwm-chat-" + thread;
   opts.actions = [{ action: "reply", title: en ? "Reply" : "Balas" }, { action: "open", title: en ? "View" : "Lihat" }];
   opts.data = { url: main, reply: d.reply ? safeTarget(d.reply) : reply, lines: text ? [text] : [], count: text ? 1 : 0 };
-  opts.renotify = true; opts.vibrate = [180, 80, 180];
+  opts.renotify = true; opts.vibrate = [220, 90, 220]; opts.silent = false; opts.timestamp = Date.now(); /* bunyi + getar = Android boleh memunculkannya sebagai pop-up melayang */
   try { if (self.navigator.setAppBadge && d.badge > 0) self.navigator.setAppBadge(d.badge).catch(function () {}); } catch (e) {}
   var prev = (thread && text && self.registration.getNotifications)
     ? Promise.resolve(self.registration.getNotifications({ tag: opts.tag })).then(function (l) { return l && l[0]; }).catch(function () { return null; })
@@ -226,21 +235,52 @@ self.addEventListener("push", function (ev) {
       opts.body = opts.data.lines.join("\n");
       title = title + " (" + opts.data.count + ")";
     }
-    if (r[0]) { opts.silent = true; delete opts.vibrate; opts.renotify = false; }
+    if (r[0]) { opts.silent = true; delete opts.vibrate; opts.renotify = false; } /* halaman terbuka sudah berbunyi sendiri */
     return self.registration.showNotification(title, opts);
   }));
 });
-self.addEventListener("pushsubscriptionchange", function (ev) {
-  // Langganan diganti/dibuang peramban. Buat ulang dengan kunci yang sama (bila peramban tak melakukannya sendiri), lalu beri tahu halaman terbuka.
-  // Menyimpan ke server dilakukan push-sync.js di halaman (butuh sesi login); bila tak ada halaman terbuka, dilakukan pada kunjungan berikutnya.
-  ev.waitUntil((function () {
-    var old = ev.oldSubscription, key = old && old.options && old.options.applicationServerKey;
-    var fresh = ev.newSubscription ? Promise.resolve(ev.newSubscription)
-      : (key ? self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }).catch(function () { return null; }) : Promise.resolve(null));
-    return fresh.then(function () { return self.clients.matchAll({ type: "window", includeUncontrolled: true }); })
-      .then(function (list) { list.forEach(function (c) { try { c.postMessage({ type: "gwm-push-changed" }); } catch (e) {} }); })
-      .catch(function () {});
-  })());
+/* ---- Langganan tetap hidup walau aplikasi DITUTUP ----
+   Peramban/FCM kadang memutar alamat langganan. Service worker tak punya sesi login, jadi alamat baru dikirim ke Edge Function
+   chat-push-rotate dengan bukti alamat LAMA (rahasia perangkat ini). Alamat terakhir diingat di cache (pesan gwm-ep dari chat-live.js). */
+var ROTATE = "https://jhqkylnqvhrljpaknjcg.supabase.co/functions/v1/chat-push-rotate";
+var VAPID = "BK1qjnpi9oj0cjeRgS1uBCduniyd_sHQVzzOHrCs4eg0OsfV6xg7LDmL5YDUN4qAl5KAsou19kYZzxjJXJEqzB8";
+var EP_KEY = SCOPE + "__ep";
+function rememberEp(ep) {
+  return caches.open(CORE).then(function (c) { return c.put(EP_KEY, new Response(ep, { headers: { "content-type": "text/plain" } })); }).catch(function () {});
+}
+function lastEp() {
+  return caches.open(CORE).then(function (c) { return c.match(EP_KEY); }).then(function (r) { return r ? r.text() : ""; }).catch(function () { return ""; });
+}
+function vapidKey() {
+  var p = VAPID.replace(/-/g, "+").replace(/_/g, "/"); while (p.length % 4) p += "=";
+  var b = atob(p), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u;
+}
+function rotate(oldEp, sub) {
+  var j = null; try { j = sub && sub.toJSON ? sub.toJSON() : null; } catch (e) {}
+  var ep = (j && j.endpoint) || (sub && sub.endpoint) || "";
+  if (!ep || !oldEp || oldEp === ep) return Promise.resolve();
+  if (!j || !j.keys || !j.keys.p256dh || !j.keys.auth) return Promise.resolve();
+  return fetch(ROTATE, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ old: oldEp, endpoint: ep, p256dh: j.keys.p256dh, auth: j.keys.auth }) })
+    .then(function (r) { return r && (r.ok || r.status === 404) ? rememberEp(ep) : null; }).catch(function () {});
+}
+function heal(oldSub, newSub) { // buat ulang bila perlu, sambungkan ke server, beri tahu halaman terbuka
+  var old = oldSub && oldSub.options && oldSub.options.applicationServerKey;
+  var fresh = newSub ? Promise.resolve(newSub)
+    : self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: old || vapidKey() }).catch(function () { return null; });
+  return Promise.all([fresh, lastEp()]).then(function (r) {
+    return rotate((oldSub && oldSub.endpoint) || r[1], r[0]);
+  }).then(function () { return self.clients.matchAll({ type: "window", includeUncontrolled: true }); })
+    .then(function (list) { list.forEach(function (c) { try { c.postMessage({ type: "gwm-push-changed" }); } catch (e) {} }); })
+    .catch(function () {});
+}
+self.addEventListener("pushsubscriptionchange", function (ev) { ev.waitUntil(heal(ev.oldSubscription, ev.newSubscription)); });
+self.addEventListener("periodicsync", function (ev) { // pemeriksaan berkala (Chrome, aplikasi terpasang): langganan hilang/berganti -> pulihkan
+  if (ev.tag !== "gwm-push-check") return;
+  ev.waitUntil(self.registration.pushManager.getSubscription().then(function (sub) {
+    if (!sub) return (self.Notification && self.Notification.permission === "denied") ? null : heal(null, null);
+    return lastEp().then(function (ep) { return ep && ep !== sub.endpoint ? rotate(ep, sub) : rememberEp(sub.endpoint); });
+  }).catch(function () {}));
 });
 self.addEventListener("notificationclick", function (ev) {
   ev.notification.close();

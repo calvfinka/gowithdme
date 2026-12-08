@@ -3,16 +3,26 @@
   "use strict";
   var L = document.documentElement.lang === "en" ? "en" : "id";
   var T = {
-    id: { off: "Kamu sedang offline. Menampilkan data tersimpan.", on: "Kembali online.", ios: "Di iPhone/iPad: ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama." },
-    en: { off: "You're offline. Showing saved data.", on: "Back online.", ios: "On iPhone/iPad: tap the Share button, then choose Add to Home Screen." }
+    id: { off: "Kamu sedang offline. Menampilkan data tersimpan.", on: "Kembali online.", ios: "Di iPhone/iPad: ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.", wait: "Memasang aplikasi… tunggu sebentar, ikonnya akan muncul di layar utama.", done: "Aplikasi terpasang. Buka dari layar utama." },
+    en: { off: "You're offline. Showing saved data.", on: "Back online.", ios: "On iPhone/iPad: tap the Share button, then choose Add to Home Screen.", wait: "Installing… the icon will appear on your home screen shortly.", done: "App installed. Open it from your home screen." }
   }[L];
 
   var h = location.hostname;
   if ("serviceWorker" in navigator && (location.protocol === "https:" || h === "localhost" || h === "127.0.0.1")) {
     var s = document.currentScript || document.querySelector('script[src*="pwa.js"]');
-    var url;
-    try { url = new URL("../sw.js", s && s.src ? s.src : document.baseURI).href; } catch (e) { url = "/sw.js"; }
-    window.addEventListener("load", function () { navigator.serviceWorker.register(url).catch(function () {}); });
+    var url, key = "";
+    try { url = new URL("../sw.js", s && s.src ? s.src : document.baseURI).href; key = (s && s.src) || ""; } catch (e) { url = "/sw.js"; }
+    /* Daftar SEGERA (tidak menunggu semua gambar selesai dimuat): Chrome baru menawarkan "Pasang aplikasi" setelah service worker aktif. */
+    var reg = function () {
+      navigator.serviceWorker.register(url).then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
+        /* cangkang offline diunduh di belakang layar, sekali per versi, saat browser menganggur (tidak berebut dengan halaman) */
+        var seen = ""; try { seen = localStorage.getItem("gwm_warm") || ""; } catch (e) {}
+        if (!key || seen === key || !r.active) return;
+        var go = function () { try { r.active.postMessage({ type: "gwm-warm" }); localStorage.setItem("gwm_warm", key); } catch (e) {} };
+        if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 6000 }); else setTimeout(go, 3000);
+      }).catch(function () {});
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reg); else reg();
   }
 
   var dp = null;
@@ -21,7 +31,7 @@
     e.preventDefault(); dp = e;
     var b = btn(); if (b) b.hidden = false;
   });
-  window.addEventListener("appinstalled", function () { dp = null; var b = btn(); if (b) b.hidden = true; });
+  window.addEventListener("appinstalled", function () { dp = null; var b = btn(); if (b) b.hidden = true; show(T.done, 4000); });
   /* iOS tidak punya beforeinstallprompt: tombol Pasang tetap tampil (kecuali sudah terpasang) dan menampilkan petunjuk manual */
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var inApp = navigator.standalone === true || !!(window.matchMedia && matchMedia("(display-mode: standalone)").matches);
@@ -31,8 +41,12 @@
     var b = e.target.closest && e.target.closest("#mmInstall");
     if (!b) return;
     if (!dp) { if (ios) show(T.ios, 7000); return; }
-    dp.prompt();
-    dp.userChoice.then(function () { dp = null; b.hidden = true; }, function () {});
+    var ev = dp; dp = null; b.disabled = true;
+    ev.prompt();
+    ev.userChoice.then(function (c) {
+      b.disabled = false;
+      if (c && c.outcome === "accepted") { b.hidden = true; show(T.wait, 9000); } /* Chrome menyusun paket aplikasi di server Google: beri tahu supaya tidak dikira macet */
+    }, function () { b.disabled = false; });
   });
 
   var pill = null;

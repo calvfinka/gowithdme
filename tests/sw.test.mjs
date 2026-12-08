@@ -47,7 +47,7 @@ function setup(net) {
     },
   };
   const ctx = vm.createContext({
-    self, caches, Response, Request, URL, Promise, Headers,
+    self, caches, Response, Request, URL, Promise, Headers, atob, Uint8Array,
     setTimeout: (f, ms) => setTimeout(f, ms >= 1000 ? 5 : ms),
     fetch: async (req) => { const u = typeof req === "string" ? req : req.url; state.calls.push(u); return net(u); },
   });
@@ -191,6 +191,14 @@ test("batas jumlah salinan halaman (40)", async () => {
 });
 
 /* ---- cangkang offline (precache saat pasang) ---- */
+/* Pemasangan ringan: cangkang diunduh lewat pesan gwm-warm (dikirim js/pwa.js saat browser menganggur), bukan saat install. */
+function installWarm(e) {
+  e.p = (async () => {
+    let a; e.handlers.install({ waitUntil: (p) => (a = p) }); await a;
+    let b; e.handlers.message({ data: { type: "gwm-warm" }, waitUntil: (p) => (b = p) }); await b;
+  })();
+  return e.p;
+}
 const SRC_PRE = SRC.replace(/var PRE = .*?; \/\*PRE\*\//, 'var PRE = {"pages":["id/","id/event"],"assets":["css/a.css?v=T1","js/a.js?v=T1"],"data":["data/events.json"]}; /*PRE*/');
 function setupPre(net) {
   const e = setup(net); // objek env dasar (handlers dari SRC tanpa cangkang)
@@ -208,9 +216,16 @@ const shellNet = (u) => {
   if (u.endsWith("events.json")) return mk('[{"x":1}]', { type: "basic", ct: "application/json" });
   return mk("HAL:" + u, { type: "basic" });
 };
-test("install: cangkang diunduh (halaman -> CORE, aset -> STATIC, data -> DATA)", async () => {
+test("install ringan: hanya halaman offline, cangkang TIDAK diunduh (PWA cepat siap dipasang)", async () => {
   const e = setupPre(shellNet);
   await e.handlers.install({ waitUntil: (p) => (e.p = p) }); await e.p;
+  assert.ok(e.state.skipped);
+  assert.equal(await e.cache("gwm-core-T1").match(O + "/id/event"), undefined);
+  assert.equal(await e.cache("gwm-static-T1").match(O + "/css/a.css?v=T1"), undefined);
+});
+test("install: cangkang diunduh (halaman -> CORE, aset -> STATIC, data -> DATA)", async () => {
+  const e = setupPre(shellNet);
+  await installWarm(e);
   assert.ok(e.state.skipped);
   assert.equal(await (await e.cache("gwm-core-T1").match(O + "/id/event")).text(), "HAL:" + O + "/id/event");
   assert.ok(await e.cache("gwm-static-T1").match(O + "/css/a.css?v=T1"));
@@ -218,7 +233,7 @@ test("install: cangkang diunduh (halaman -> CORE, aset -> STATIC, data -> DATA)"
 });
 test("install: satu berkas cangkang gagal/404 tidak menggagalkan pemasangan", async () => {
   const e = setupPre((u) => (u.endsWith("a.js?v=T1") ? mk("x", { status: 404 }) : u.endsWith("/id/event") ? down() : shellNet(u)));
-  await e.handlers.install({ waitUntil: (p) => (e.p = p) });
+  installWarm(e);
   await assert.doesNotReject(e.p);
   assert.ok(e.state.skipped);
   assert.ok(await e.cache("gwm-core-T1").match(O + "/id/"));
@@ -226,13 +241,13 @@ test("install: satu berkas cangkang gagal/404 tidak menggagalkan pemasangan", as
 });
 test("install: balasan HTML palsu (bukan html / bukan same-origin) tidak disimpan sebagai halaman", async () => {
   const e = setupPre((u) => (u.endsWith("/id/") ? mk("{}", { type: "basic", ct: "application/json" }) : shellNet(u)));
-  await e.handlers.install({ waitUntil: (p) => (e.p = p) }); await e.p;
+  await installWarm(e);
   assert.equal(await e.cache("gwm-core-T1").match(O + "/id/"), undefined);
 });
 test("offline sejak awal: halaman cangkang yang belum pernah dibuka tetap tampil (bukan halaman offline)", async () => {
   let on = true;
   const e = setupPre((u) => (on ? shellNet(u) : down()));
-  await e.handlers.install({ waitUntil: (p) => (e.p = p) }); await e.p;
+  await installWarm(e);
   on = false;
   const { res } = await fire(e, O + "/id/event?kat=konser", { mode: "navigate" });
   assert.equal(await res.text(), "HAL:" + O + "/id/event");
@@ -240,13 +255,13 @@ test("offline sejak awal: halaman cangkang yang belum pernah dibuka tetap tampil
 test("offline: aset cangkang dilayani dari STATIC", async () => {
   let on = true;
   const e = setupPre((u) => (on ? shellNet(u) : down()));
-  await e.handlers.install({ waitUntil: (p) => (e.p = p) }); await e.p;
+  await installWarm(e);
   on = false;
   assert.equal(await (await fire(e, O + "/css/a.css?v=T1")).res.text(), "ASET:" + O + "/css/a.css?v=T1");
 });
 test("cangkang tidak ikut dipangkas oleh batas halaman (40)", async () => {
   const e = setupPre(shellNet);
-  await e.handlers.install({ waitUntil: (p) => (e.p = p) }); await e.p;
+  await installWarm(e);
   for (let i = 0; i < 45; i++) await fire(e, O + "/id/e/ev-" + i, { mode: "navigate" });
   assert.ok(await e.cache("gwm-core-T1").match(O + "/id/event"));
 });
@@ -345,7 +360,8 @@ test("pushsubscriptionchange: tanpa kunci lama / gagal berlangganan -> tidak mel
   let waits = [];
   e.handlers.pushsubscriptionchange({ waitUntil: (x) => waits.push(x) });
   await Promise.all(waits);
-  assert.equal(e.state.subs.length, 0);
+  assert.equal(e.state.subs.length, 1); // tanpa kunci lama: pakai kunci VAPID situs, supaya langganan tetap pulih saat aplikasi tertutup
+  assert.ok(e.state.subs[0].applicationServerKey.length === 65);
   e.state.subFail = true; waits = [];
   e.handlers.pushsubscriptionchange({ oldSubscription: { options: { applicationServerKey: KEYB } }, waitUntil: (x) => waits.push(x) });
   await Promise.all(waits);
@@ -400,4 +416,33 @@ test("klik tombol Balas membuka percakapan (balas=1), klik biasa/Lihat membuka a
     await Promise.all(waits);
     assert.deepEqual(e.state.opened, [want], action);
   }
+});
+
+// ---- Langganan pulih sendiri saat aplikasi tertutup + payload chat dari server ----
+test("pushsubscriptionchange: alamat baru dikirim ke chat-push-rotate dengan alamat LAMA sebagai bukti", async () => {
+  const e = setup(() => mk("{}"));
+  const sub = { endpoint: "https://fcm.example/new-endpoint-0123456789", toJSON: () => ({ endpoint: "https://fcm.example/new-endpoint-0123456789", keys: { p256dh: "P".repeat(30), auth: "A".repeat(12) } }) };
+  const waits = [];
+  e.handlers.pushsubscriptionchange({ oldSubscription: { endpoint: "https://fcm.example/old-endpoint-0123456789", options: { applicationServerKey: KEYB } }, newSubscription: sub, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.ok(e.state.calls.some((u) => /\/functions\/v1\/chat-push-rotate$/.test(u)));
+});
+test("pushsubscriptionchange: alamat sama -> tidak memanggil server", async () => {
+  const e = setup(() => mk("{}"));
+  const j = { endpoint: "https://fcm.example/same-0123456789012345", keys: { p256dh: "P".repeat(30), auth: "A".repeat(12) } };
+  const waits = [];
+  e.handlers.pushsubscriptionchange({ oldSubscription: { endpoint: j.endpoint }, newSubscription: { endpoint: j.endpoint, toJSON: () => j }, waitUntil: (x) => waits.push(x) });
+  await Promise.all(waits);
+  assert.ok(!e.state.calls.some((u) => /chat-push-rotate/.test(u)));
+});
+test("pesan dari server (tid, tanpa name/text): satu notifikasi per percakapan, bunyi + getar, tidak senyap", async () => {
+  const e = setup(() => mk("x"));
+  const ev = pushEv({ type: "chat", title: "Dina", body: "Pesan baru dari Dina", tag: "gwm-chat-aaaa", tid: "aaaa-bbbb", url: O + "/id/pesan?t=aaaa-bbbb", badge: 1 });
+  e.handlers.push(ev); await Promise.all(ev.waits);
+  const n = e.state.notes[0];
+  assert.equal(n.t, "Dina");
+  assert.equal(n.o.tag, "gwm-chat-aaaa-bbbb");
+  assert.equal(n.o.renotify, true);
+  assert.equal(n.o.silent, false);
+  assert.ok(n.o.vibrate && n.o.vibrate.length >= 3);
 });

@@ -1,0 +1,49 @@
+/* Pesan: tampilan HP + aplikasi (PWA) yang presisi. Dimuat SETELAH pesan.css (menimpa tinggi/posisi panel).
+   Masalah yang diperbaiki:
+   - Percakapan dulu duduk di bawah header situs dan tingginya dihitung dari 100vh. Saat bilah alamat Chrome menyusut atau keyboard
+     muncul, halaman ikut tergulir: header percakapan hilang, kotak ketik terdorong keluar, tampilan "loncat".
+   - Kini percakapan = lembar layar penuh (seperti WhatsApp): satu header, daftar pesan yang bergulir sendiri, kotak ketik menempel di bawah.
+     Tingginya mengikuti area yang benar-benar terlihat (visualViewport, js/pesan-fit.js), jadi keyboard tidak mendorong apa pun.
+   - Gelembung: baris jam + centang tidak lagi membuat gelembung terkirim lebih tinggi dari yang diterima. */
+
+/* ---- Gelembung (semua layar) ---- */
+.mp .ms-b{line-height:1.38;width:fit-content;min-width:56px}
+.mp .ms-m{line-height:14px;min-height:14px;margin-top:1px;white-space:nowrap}
+.mp .ms-m .lf:empty{display:none}
+.mp .ms-m .mtk{display:inline-block;height:14px;line-height:14px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px}
+.mp .ms-m time{font-variant-numeric:tabular-nums}
+.mp .ms-b.out .ms-m .ob{line-height:14px}
+
+/* ---- HP: lembar layar penuh untuk percakapan ---- */
+@media (max-width:819px){
+  html:has(.mp.has-t),html:has(.mp.has-t) body{overflow:hidden;overscroll-behavior:none}
+  body:has(.mp.has-t) :is(#top,.pw-top,.pw-nav,.bnav,.totop,.skip){display:none!important}
+  body:has(.mp.has-t){padding-top:0;padding-bottom:0}
+  main.ms.page:has(.mp.has-t){padding:0;margin:0;max-width:none}
+  .mp.has-t{position:fixed;left:0;right:0;top:var(--mvt,0px);height:var(--mvh,100dvh);min-height:0;z-index:60;border:0;border-radius:0;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--bg)}
+  .mp.has-t .mp-main{height:100%;min-height:0;overflow:hidden}
+  .mp-main .ms-h{padding:max(10px,env(safe-area-inset-top,0px)) 10px 10px;gap:6px;background:var(--bg)}
+  .mp-main .ms-who{gap:10px}
+  .mp-wn b{font-size:15.5px}
+  /* catatan aturan: satu baris, ketuk untuk membuka (tidak makan 4 baris layar) */
+  .mp-main .ms-note,.mp-main .gwm-bot-tip{display:block;margin:6px 10px 0;padding:6px 10px;font-size:11.5px;line-height:1.35;border-radius:10px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  .mp-main .ms-note.open,.mp-main .gwm-bot-tip.open{white-space:normal;overflow:visible;text-overflow:clip}
+  .mp .ms-list{padding:10px 12px;overflow-x:hidden}
+  .mp .ms-b{max-width:82%}
+  .ms-more{width:24px;height:24px;opacity:.4}
+  /* 16px: Chrome tidak memperbesar halaman saat kotak ketik disentuh (penyebab tampilan tiba-tiba "zoom") */
+  .mp .ms-bar textarea{font-size:16px}
+  #mComp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---- Aplikasi terpasang: sama, tetapi lebar dibatasi seperti badan aplikasi (430px) dan di tengah ---- */
+html.gwm-app:not(.gwm-zoomed) .mp.has-t{
+  position:fixed;top:var(--mvt,0px);height:var(--mvh,100dvh);min-height:0;z-index:60;border:0;border-radius:0;
+  left:max(0px,calc((100% - var(--pw-w,430px)) / 2));right:max(0px,calc((100% - var(--pw-w,430px)) / 2));
+  grid-template-rows:minmax(0,1fr);background:var(--bg)}
+html.gwm-app:not(.gwm-zoomed) .mp.has-t .mp-main{height:100%;min-height:0;overflow:hidden}
+html.gwm-app:not(.gwm-zoomed):has(.mp.has-t),html.gwm-app:not(.gwm-zoomed):has(.mp.has-t) body{overflow:hidden;overscroll-behavior:none}
+html.gwm-app:not(.gwm-zoomed) .mp-main .ms-h{padding-top:max(10px,env(safe-area-inset-top,0px))}
+html.gwm-app .mp .ms-bar textarea{font-size:16px}
