@@ -42,7 +42,7 @@ jobs:
 
       - run: npx cap add android
       - name: Pasang google-services.json buat push
-        run: cp android-app/google-services.json android/app/google-services.json
+        run: cp google-services.json android/app/google-services.json
 
       - name: Ikon aplikasi (opsional, bila gagal pakai ikon bawaan)
         continue-on-error: true
