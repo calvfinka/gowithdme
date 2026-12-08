@@ -12,7 +12,7 @@
    Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan.
    pushsubscriptionchange: peramban mengganti langganan -> buat ulang di sini, lalu minta halaman yang terbuka menyimpannya (js/push-sync.js; service worker tak punya sesi login). */
 "use strict";
-var VER = "202612080900";
+var VER = "202612081200";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
 var KEEP = [CORE, PAGES, STATIC, DATA, CDN];
 var LIMIT = {}; LIMIT[PAGES] = 40; LIMIT[STATIC] = 160; LIMIT[DATA] = 16;
@@ -170,6 +170,19 @@ function safeTarget(u) { // hanya alamat satu domain; selain itu jatuh ke berand
 function safeImg(u) { // poster hanya dari https
   try { return new URL(u).protocol === "https:"; } catch (e) { return false; }
 }
+function pageRings() { // adakah halaman terlihat yang siap membunyikan notifikasinya sendiri?
+  return self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    var asks = list.filter(function (c) { return c.visibilityState === "visible"; }).map(function (c) {
+      return new Promise(function (res) {
+        var ch = new MessageChannel(), t = setTimeout(function () { done(false); }, 800);
+        function done(v) { clearTimeout(t); ch.port1.close(); res(v); }
+        ch.port1.onmessage = function (e) { done(e.data === true); };
+        c.postMessage({ type: "gwm-chat-ping" }, [ch.port2]);
+      });
+    });
+    return Promise.all(asks).then(function (a) { return a.indexOf(true) >= 0; });
+  }).catch(function () { return false; });
+}
 self.addEventListener("push", function (ev) {
   var d = {};
   try { d = ev.data ? ev.data.json() : {}; } catch (e) { d = {}; }
@@ -183,7 +196,15 @@ self.addEventListener("push", function (ev) {
     tag: typeof d.tag === "string" ? d.tag.slice(0, 60) : "gwm-digest",
     data: { url: safeTarget(d.url) }
   };
-  ev.waitUntil(self.registration.showNotification(typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME", opts));
+  var title = typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME";
+  if (d.type !== "chat") { ev.waitUntil(self.registration.showNotification(title, opts)); return; }
+  // Pesan baru: bunyi + getar bawaan HP. Bila halaman yang terlihat sudah membunyikan sendiri, notifikasinya senyap (tidak dobel).
+  opts.renotify = true; opts.vibrate = [180, 80, 180];
+  try { if (self.navigator.setAppBadge && d.badge > 0) self.navigator.setAppBadge(d.badge).catch(function () {}); } catch (e) {}
+  ev.waitUntil(pageRings().then(function (rings) {
+    if (rings) { opts.silent = true; delete opts.vibrate; opts.renotify = false; }
+    return self.registration.showNotification(title, opts);
+  }));
 });
 self.addEventListener("pushsubscriptionchange", function (ev) {
   // Langganan diganti/dibuang peramban. Buat ulang dengan kunci yang sama (bila peramban tak melakukannya sendiri), lalu beri tahu halaman terbuka.

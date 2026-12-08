@@ -123,6 +123,9 @@ function tap(){
 
 W.IB_PushSync={run:run,tap:tap,remember:remember,forget:forget};
 
+/* Notifikasi pesan (badge, bunyi, daftar push) ada di chat-live.js; dimuat dari sini supaya tidak perlu mengubah HTML tiap halaman. */
+try{var me=W.document.currentScript;if(me&&me.src){var cl=W.document.createElement("script");cl.src=me.src.replace(/push-sync\.js.*$/,"chat-live.js?v=1");W.document.head.appendChild(cl)}}catch(e){}
+
 /* Jalan otomatis: sesaat setelah halaman siap (tidak mengganggu pemuatan), dan saat service worker memberi tahu langganan berubah. */
 function start(){tap();after(3000).then(function(){return run()})}
 if(W.document&&W.document.readyState==="complete")start();
