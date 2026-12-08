@@ -550,25 +550,190 @@
     });
   }
 
-  /* ---- Kartu "Paling sering manggung": artis dengan event aktif terbanyak (hitungan line-up, bukan chart popularitas) ---- */
-  function renderTopArtists(evs){
+  /* ---- Kartu "Paling sering manggung" v2: foto artis, tren vs minggu lalu, event terdekat, kota terbanyak, filter, waktu update.
+     Semua angka dihitung dari data event asli (IB_Api.events). "Minggu lalu" = foto keadaan 7 hari lalu: hanya event yang sudah terdaftar
+     (published_at/created_at) saat itu dan masih aktif/masuk periode saat itu. Foto dari tabel artist_photos (status approved, publik). ---- */
+  var TA={scope:"aktif",photos:null,photoReq:false,bound:false};
+  var TA_MON={id:["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
+  var taFmtDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta"});
+  var taFmtHM=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false});
+  function taT(a,b){return L==="en"?b:a}
+  function taAdd(iso,n){return new Date(Date.parse(iso+"T00:00:00Z")+n*864e5).toISOString().slice(0,10)}
+  function taEnd(e){return e.end_date||e.event_date}
+  function taAdded(e){var s=e&&(e.published_at||e.created_at);if(!s)return"";var t=new Date(s);return isNaN(t.getTime())?"":taFmtDay.format(t)}
+  function taDay(iso){var p=String(iso||"").split("-");return p.length<3?"":(+p[2])+" "+TA_MON[L][+p[1]-1]}
+  function taIn(e,T,scope){
+    var s=e.event_date,en=taEnd(e);if(!s)return false;
+    if(scope==="30hari")return s<=T&&en>=taAdd(T,-29);
+    if(scope==="minggu"){var dow=(new Date(T+"T00:00:00Z").getUTCDay()+6)%7,ws=taAdd(T,-dow),we=taAdd(ws,6);return s<=we&&en>=ws}
+    return en>=T;
+  }
+  function taRank(evs,F,T,scope,min,cut){
+    var map={};
+    evs.forEach(function(e){
+      if(!e||!taIn(e,T,scope))return;
+      if(cut&&taAdded(e)>cut)return;
+      var seen={};
+      (F.artists(e)||[]).forEach(function(a){
+        if(!a||!a.k||seen[a.k])return;seen[a.k]=1;
+        var m=map[a.k]||(map[a.k]={key:a.k,label:a.label,events:0,cm:{}});
+        m.events++;if(e.city)m.cm[e.city]=(m.cm[e.city]||0)+1;
+      });
+    });
+    var arr=Object.keys(map).map(function(k){var m=map[k];m.cities=Object.keys(m.cm).length;return m}).filter(function(m){return m.events>=min});
+    arr.sort(function(a,b){return b.events-a.events||b.cities-a.cities||a.label.localeCompare(b.label)});
+    arr.forEach(function(m,i){m.rank=i+1});
+    return arr;
+  }
+  function taTopCity(m){var best="",bn=0;Object.keys(m.cm).sort().forEach(function(c){if(m.cm[c]>bn){bn=m.cm[c];best=c}});return{city:best,n:bn}}
+  function taNext(base,F,key,T){
+    var mine=base.filter(function(e){return e&&e.event_date&&(F.artists(e)||[]).some(function(a){return a.k===key})});
+    var act=mine.filter(function(e){return taEnd(e)>=T}).sort(function(a,b){
+      var x=a.event_date<T?T:a.event_date,y=b.event_date<T?T:b.event_date;
+      return x<y?-1:x>y?1:(a.event_date<b.event_date?-1:a.event_date>b.event_date?1:0)});
+    if(act.length)return{ev:act[0],past:false};
+    var past=mine.sort(function(a,b){var x=taEnd(a),y=taEnd(b);return x<y?1:x>y?-1:0});
+    return past.length?{ev:past[0],past:true}:null;
+  }
+  function taTrend(m,prev,prevBy,curBy,scope){
+    if(!prev.length)return null;
+    var p=prevBy[m.key];
+    if(!p)return{k:"new",d:0,why:taT("Baru masuk peringkat ("+m.events+" event di "+m.cities+" kota).","New in the ranking ("+m.events+" events in "+m.cities+" cities).")};
+    var d=p.rank-m.rank,dEv=m.events-p.events,dCt=m.cities-p.cities,why="";
+    if(d>0){
+      if(dCt>=2)why=taT("Naik karena tur bertambah "+dCt+" kota dibanding minggu lalu ("+p.cities+" \u2192 "+m.cities+" kota).","Up because the tour grew by "+dCt+" cities since last week ("+p.cities+" \u2192 "+m.cities+").");
+      else if(dEv>0)why=taT("Naik karena bertambah "+dEv+" event dibanding minggu lalu ("+p.events+" \u2192 "+m.events+").","Up because it gained "+dEv+" event"+(dEv>1?"s":"")+" since last week ("+p.events+" \u2192 "+m.events+").");
+      else why=taT("Naik karena event artis di atasnya berkurang.","Up because the artists above lost events.");
+      return{k:"up",d:d,why:why};
+    }
+    if(d<0){
+      if(dEv<0)why=scope==="aktif"||scope==="kota"?taT("Turun karena "+(-dEv)+" event sudah selesai ("+p.events+" \u2192 "+m.events+").","Down because "+(-dEv)+" event"+(dEv<-1?"s":"")+" ended ("+p.events+" \u2192 "+m.events+")."):taT("Turun karena berkurang "+(-dEv)+" event di periode ini ("+p.events+" \u2192 "+m.events+").","Down: "+(-dEv)+" fewer event"+(dEv<-1?"s":"")+" in this period ("+p.events+" \u2192 "+m.events+").");
+      else why=taT("Turun karena dilewati artis lain.","Down because other artists moved ahead.");
+      return{k:"down",d:-d,why:why};
+    }
+    return{k:"same",d:0,why:taT("Posisi sama seperti minggu lalu.","Same position as last week.")};
+  }
+  /* inti hitungan (murni, tanpa DOM) */
+  function taBuild(all,F,T,scope,locEvs,limit){
+    var base=scope==="kota"?(locEvs||[]):all,min=(scope==="minggu"||scope==="kota")?1:2;
+    var cur=taRank(base,F,T,scope,min,""),cut=taAdd(T,-7),prev=taRank(base,F,cut,scope,min,cut),curBy={},prevBy={};
+    cur.forEach(function(m){curBy[m.key]=m});prev.forEach(function(m){prevBy[m.key]=m});
+    return cur.slice(0,limit||5).map(function(m){
+      var tc=taTopCity(m);
+      return{key:m.key,label:m.label,rank:m.rank,events:m.events,cities:m.cities,topCity:tc.city,topN:tc.n,
+        next:taNext(base,F,m.key,T),trend:taTrend(m,prev,prevBy,curBy,scope)};
+    });
+  }
+  function taLastUpdate(all){
+    var mx=0;all.forEach(function(e){var s=e&&(e.published_at||e.created_at);if(!s)return;var t=Date.parse(s);if(t>mx)mx=t});
+    if(!mx)return"";
+    var dt=new Date(mx),day=taFmtDay.format(dt),T=taFmtDay.format(new Date()),hm=taFmtHM.format(dt);
+    var w=day===T?taT("Hari ini","Today"):day===taAdd(T,-1)?taT("Kemarin","Yesterday"):taDay(day);
+    return w+", "+hm+" WIB";
+  }
+  function taPhotoUrl(label,F){var m=TA.photos||{};return m[F.slug(label)]||m[F.norm(label)]||""}
+  function taSavePhotos(m){try{localStorage.setItem("gwm_ta_ph",JSON.stringify({t:Date.now(),m:m}))}catch(e){}}
+  function taLoadPhotos(F){
+    if(TA.photos||TA.photoReq)return;
+    try{var s=JSON.parse(localStorage.getItem("gwm_ta_ph")||"null");if(s&&s.m&&Date.now()-s.t<216e5){TA.photos=s.m;return}}catch(e){}
+    if(!window.sb||!C.SUPABASE_URL)return;
+    TA.photoReq=true;
+    var base=C.SUPABASE_URL+"/storage/v1/object/public/artist-photos/";
+    Promise.resolve(window.sb.from("artist_photos").select("artist_id,storage_path,is_main").eq("status","approved").limit(300)).then(function(r){
+      var rows=(r&&r.data)||[],ids=[],best={};
+      rows.forEach(function(x){if(!x.artist_id||!x.storage_path)return;var b=best[x.artist_id];if(!b||(x.is_main&&!b.is_main))best[x.artist_id]=x;if(ids.indexOf(x.artist_id)<0)ids.push(x.artist_id)});
+      if(!ids.length)return{};
+      return Promise.resolve(window.sb.from("artists").select("id,name,slug,nama_panggung").in("id",ids)).then(function(r2){
+        var m={};
+        ((r2&&r2.data)||[]).forEach(function(a){
+          var p=best[a.id];if(!p)return;
+          var url=base+String(p.storage_path).split("/").map(encodeURIComponent).join("/");
+          [a.slug,a.name&&F.slug(a.name),a.nama_panggung&&F.slug(a.nama_panggung)].forEach(function(k){if(k&&!m[k])m[k]=url});
+        });
+        taSavePhotos(m);return m;
+      });
+    }).then(function(m){TA.photos=m||{};renderTopArtists()},function(){TA.photos={}});
+  }
+  function taInitials(s){var w=String(s).replace(/[^\w\s]/g,"").trim().split(/\s+/);return((w[0]||"?").charAt(0)+(w.length>1?w[1].charAt(0):"")).toUpperCase()}
+  function taHue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+  function taAvatar(label,url){
+    return'<span class="ta-av" style="background:hsl('+taHue(label)+',42%,36%)" aria-hidden="true"><i>'+esc(taInitials(label))+'</i>'+
+      (url?'<img src="'+esc(url)+'" alt="" loading="lazy" decoding="async">':"")+'</span>';
+  }
+  function taEvHref(e){return e.slug?("e/"+encodeURIComponent(e.slug)):("event?e="+encodeURIComponent(e.id))}
+  function renderTopArtists(){
     var F=window.IB_Facets,box=$("nvTopArtists");
-    if(!PC||!PC.topArtistsByEvents||!F)return;
-    var top=PC.topArtistsByEvents(evs,F.artists,{min:2,limit:5});
-    if(!top.length){if(box)box.hidden=true;return}
+    if(!F||!window.IB_Api||!window.IB_Api.events)return;
+    var all=window.IB_Api.events()||[],T=taFmtDay.format(new Date()),scope=TA.scope,loc=curLoc();
+    var locSet=!!((loc.city&&loc.city!=="semua")||loc.prov||loc.macro),locEvs=null,locLbl="";
+    if(scope==="kota"&&locSet&&PC&&PC.filterEventsByLocation){
+      var o={city:loc.city&&loc.city!=="semua"?loc.city:"",prov:loc.prov||"",macro:loc.macro||"",radiusKm:o_r(loc)};
+      locEvs=PC.filterEventsByLocation(all,o,REG,GEO,MAC);
+      locLbl=formatLocLabel({city:o.city||"semua",prov:o.prov,macro:o.macro,radiusKm:o.city?o.radiusKm:0});
+    }
+    function o_r(l){return l.city&&l.city!=="semua"?(l.radiusKm>0?l.radiusKm:50):0}
+    var top=taBuild(all,F,T,scope,locEvs,5);
+    if(!top.length&&scope==="aktif"){if(box)box.hidden=true;return}
     if(!box){
       var anchor=$("nvSponsorCard");if(!anchor||!anchor.parentNode)return;
       box=d.createElement("section");box.className="nvc nvc-artists";box.id="nvTopArtists";
       anchor.parentNode.insertBefore(box,anchor);
     }
+    if(!TA.bound){
+      TA.bound=true;
+      box.addEventListener("click",function(e){
+        var b=e.target.closest("[data-ta]");
+        if(b){var v=b.getAttribute("data-ta");TA.scope=TA.scope===v?"aktif":v;renderTopArtists();return}
+        if(e.target.closest("[data-ta-loc]")){var op=$("railLocOpen");if(op)op.click()}
+      });
+      box.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")t.hidden=true},true);
+    }
+    taLoadPhotos(F);
     box.hidden=false;
+    var subs={aktif:taT("Artis di line-up event aktif terbanyak.","Artists in the most active line-ups."),
+      "30hari":taT("Artis yang paling sering manggung dalam 30 hari terakhir.","Artists on stage most often in the last 30 days."),
+      minggu:taT("Artis dengan event terbanyak pekan ini (Senin\u2013Minggu).","Artists with the most events this week (Mon\u2013Sun)."),
+      kota:locSet?taT("Artis dengan event aktif terbanyak di "+locLbl+".","Artists with the most active events in "+locLbl+"."):taT("Atur lokasi untuk melihat artis di kotamu.","Set your location to see artists near you.")};
+    var chips=[["30hari",taT("30 Hari Terakhir","Last 30 Days")],["minggu",taT("Minggu Ini","This Week")],["kota",taT("Kota Kamu","Your City")]].map(function(c){
+      return'<button type="button" data-ta="'+c[0]+'" aria-pressed="'+(scope===c[0])+'"'+(scope===c[0]?' class="on"':"")+'>'+esc(c[1])+'</button>';
+    }).join("");
+    var crown={aktif:taT("RAJA PANGGUNG MINGGU INI","STAGE KING THIS WEEK"),minggu:taT("RAJA PANGGUNG MINGGU INI","STAGE KING THIS WEEK"),
+      "30hari":taT("RAJA PANGGUNG 30 HARI","STAGE KING \u00b7 30 DAYS"),kota:taT("RAJA PANGGUNG KOTAMU","STAGE KING \u00b7 YOUR CITY")}[scope];
+    var list;
+    if(!top.length){
+      list='<li class="ta-empty">'+(scope==="kota"&&!locSet?'<button type="button" class="ta-setloc" data-ta-loc="1">'+esc(taT("Atur lokasi","Set location"))+'</button>':esc(taT("Belum ada artis di periode ini.","No artists in this period yet.")))+'</li>';
+    }else list=top.map(function(a){
+      var tr_=a.trend,tg="";
+      if(tr_){
+        tg=tr_.k==="new"?'<span class="ta-tr new">NEW</span>':
+           tr_.k==="up"?'<span class="ta-tr up" aria-label="'+esc(taT("naik "+tr_.d+" peringkat","up "+tr_.d))+'">\u25B2 '+tr_.d+'</span>':
+           tr_.k==="down"?'<span class="ta-tr down" aria-label="'+esc(taT("turun "+tr_.d+" peringkat","down "+tr_.d))+'">\u25BC '+tr_.d+'</span>':
+           '<span class="ta-tr same" aria-label="'+esc(taT("tetap","unchanged"))+'">\u2013</span>';
+      }
+      var sub="";
+      if(a.cities>1&&a.topN<2)sub=esc(taT("Tersebar di "+a.cities+" kota","Spread across "+a.cities+" cities"));
+      else if(a.topCity)sub=esc(taT("Paling sering di: ","Most often in: "))+'<b>'+esc(a.topCity)+'</b> ('+a.topN+'\u00d7)';
+      var nx="";
+      if(a.next){
+        var ev=a.next.ev,s=ev.event_date,lab=a.next.past?taDay(taEnd(ev)):(s<T?taT("berlangsung","ongoing"):s===T?taT("hari ini","today"):taDay(s));
+        nx='<a class="ta-next" href="'+esc(taEvHref(ev))+'"><span>'+esc(a.next.past?taT("Event terakhir: ","Latest event: "):taT("Event terdekat: ","Next event: "))+'</span><b>'+esc((ev.city?ev.city+", ":"")+lab)+'</b></a>';
+      }
+      var top1=a.rank===1;
+      return'<li class="ta-it'+(top1?" ta-top":"")+'">'+
+        '<a class="ta-main" href="event?artis='+encodeURIComponent(F.slug(a.label))+'"><span class="ta-n">'+a.rank+'</span>'+taAvatar(a.label,taPhotoUrl(a.label,F))+
+        '<span class="ta-tx">'+(top1?'<em class="ta-crown">\uD83D\uDC51 '+esc(crown)+'</em>':"")+'<span class="ta-nm"><b>'+esc(a.label)+'</b>'+tg+'</span>'+
+        '<small>'+esc(cnt(a.events,"event","event","events"))+' \u00b7 '+esc(cnt(a.cities,"kota","city","cities"))+'</small></span></a>'+
+        (tr_&&tr_.why?'<p class="ta-why">'+esc(tr_.why)+'</p>':"")+(sub?'<p class="ta-sub">'+sub+'</p>':"")+nx+'</li>';
+    }).join("");
+    var upd=taLastUpdate(all);
     box.innerHTML='<h3><span>'+esc(trf("rail_ta_h","Paling sering manggung","Most on stage"))+'</span></h3>'+
-      '<p class="meta" style="margin:0 0 8px">'+esc(trf("rail_ta_p","Artis di line-up event aktif terbanyak.","Artists in the most active line-ups."))+'</p>'+
-      '<ol class="ta-list">'+top.map(function(a,i){
-        return'<li><a href="event?artis='+encodeURIComponent(F.slug(a.label))+'"><span class="ta-n">'+(i+1)+'</span><b>'+esc(a.label)+'</b><small>'+esc(cnt(a.events,"event","event","events"))+' \u00b7 '+esc(cnt(a.cities,"kota","city","cities"))+'</small></a></li>';
-      }).join("")+'</ol>'+
+      '<p class="meta" style="margin:0 0 8px">'+esc(subs[scope])+'</p>'+
+      '<div class="ta-filter" role="group" aria-label="'+esc(taT("Filter periode","Period filter"))+'">'+chips+'</div>'+
+      '<ol class="ta-list">'+list+'</ol>'+
+      '<p class="ta-upd"><i class="ta-dot" aria-hidden="true"></i>'+(upd?esc(taT("Terakhir update: ","Last updated: ")+upd)+' \u00b7 ':"")+esc(taT("\u25B2\u25BC vs 7 hari lalu","\u25B2\u25BC vs 7 days ago"))+'</p>'+
       '<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/'+(top.length>=3?(L==="en"?"most-on-stage":"paling-sering-manggung"):"")+'" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat peringkat lengkap","See the full ranking"))+'</a>';
   }
+  window.IB_TopArtistsPro={build:taBuild,lastUpdate:taLastUpdate};
 
   /* ---- Right Rail: Regional Pulse & Nearby Cities + Native Sponsor ---- */
   function renderRightRail(){
@@ -609,7 +774,7 @@
         };
       }else nearBox.hidden=true;
     }
-    renderTopArtists(evs);
+    renderTopArtists();
     if(spBox&&spBox.getAttribute("data-ad-state")!=="ad"&&C.MONETIZE&&C.MONETIZE.NATIVE_SPONSOR){
       var sp=C.MONETIZE.NATIVE_SPONSOR;
       spBox.innerHTML='<h3><span>'+esc(tr("rail_sponsor_h"))+'</span><span class="sp-tier-hint">'+esc(L==="en"?sp.tier_hint_en:sp.tier_hint_id)+'</span></h3>'+
