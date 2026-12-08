@@ -1,7 +1,7 @@
 /* Notifikasi pesan di sisi situs: daftar Web Push otomatis (tanpa saklar), badge merah yang selalu segar, bunyi + pemberitahuan saat situs dibuka.
    Dimuat oleh js/push-sync.js. Server: tabel chat_push_subs, trigger trg_chat_push, Edge Function chat-push. */
 (function(){
-var W=window,D=document,N=navigator,C=W.IB_CONFIG||{},KEY="gwm_chatpush",ASK="gwm_chatpush_ask";
+var W=window,D=document,N=navigator,C=W.IB_CONFIG||{},KEY="gwm_chatpush",LATER="gwm_chatpush_later";
 var me="",ac=null,seen={},timer=null,saving=false;
 var en=/^en/i.test(D.documentElement.lang||"");
 function get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -21,10 +21,16 @@ function subscribe(force){
     if(!row||(!force&&o&&o.uid===me&&o.endpoint===row.endpoint&&Date.now()-o.ts<36e5))return;
     return sb.rpc("chat_push_save",{p_endpoint:row.endpoint,p_p256dh:row.p256dh,p_auth:row.auth,p_lang:en?"en":"id"}).then(function(x){if(!x.error)set(KEY,{uid:me,endpoint:row.endpoint,ts:Date.now()})})})
   .catch(function(){}).then(function(){saving=false})}
-/* Peramban mewajibkan izin diminta dari sentuhan pengguna: diminta otomatis pada klik pertama, diulang paling cepat 3 hari bila diabaikan. */
-function askOnce(){
-  if(!canPush()||Notification.permission!=="default"||Date.now()-(get(ASK)||0)<2592e5)return;
-  D.addEventListener("click",function(){set(ASK,Date.now());try{Promise.resolve(Notification.requestPermission()).then(function(p){if(p==="granted")subscribe(true)})}catch(e){}},{once:true,capture:true})}
+/* Kartu penjelasan sebelum dialog izin peramban. "Nanti aja" (atau dialog ditutup tanpa memilih) = muncul lagi paling cepat 24 jam. */
+function later(){set(LATER,Date.now())}
+function askCard(){
+  if(!canPush()||Notification.permission!=="default"||Date.now()-(get(LATER)||0)<864e5||D.getElementById("gwmAsk"))return;
+  var c=D.createElement("div");c.id="gwmAsk";c.setAttribute("role","dialog");c.setAttribute("aria-labelledby","gwmAskT");
+  c.innerHTML='<p id="gwmAskT">'+(en?"Turn on notifications so you don\u2019t miss messages":"Aktifkan notif biar nggak ketinggalan pesan")+'</p><div><button type="button" data-a="no">'+(en?"Not now":"Nanti aja")+'</button><button type="button" data-a="yes">'+(en?"Turn on":"Aktifkan")+'</button></div>';
+  c.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;c.remove();
+    if(b.getAttribute("data-a")!=="yes")return later();
+    try{Promise.resolve(Notification.requestPermission()).then(function(p){if(p==="granted")subscribe(true);else if(p==="default")later()}).catch(later)}catch(x){later()}});
+  D.body.appendChild(c)}
 /* ---- bunyi ---- */
 function unlock(){try{var A=W.AudioContext||W.webkitAudioContext;if(!A)return;ac=ac||new A();if(ac.state==="suspended")ac.resume()}catch(e){}}
 function ready(){return!!ac&&ac.state==="running"}
@@ -59,10 +65,13 @@ function incoming(m){
 function start(uid){
   me=uid;
   var s=D.createElement("style");s.textContent="#tbMsgBadge,#mm .mm-msg .nb,#pwChat .pw-count{background:#E11D2E!important;color:#fff!important}#pwChat .pw-count~.pw-count,#mm .mm-msg .nb~.nb{display:none}"+
-    "#gwmMsgPop{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:auto;max-width:380px;z-index:9999;padding:13px 16px;border-radius:14px;background:#17181c;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.35)}";
+    "#gwmMsgPop{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:auto;max-width:380px;z-index:9999;padding:13px 16px;border-radius:14px;background:#17181c;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.35)}"+
+    "#gwmAsk{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);margin:auto;max-width:380px;box-sizing:border-box;z-index:9998;padding:14px 16px;border-radius:14px;background:#17181c;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35)}"+
+    "#gwmAsk p{margin:0 0 12px;font-weight:700;line-height:1.4}#gwmAsk div{display:flex;justify-content:flex-end;gap:8px}"+
+    "#gwmAsk button{min-height:40px;padding:0 16px;border:0;border-radius:999px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;background:transparent;color:#c9cbd1}#gwmAsk button[data-a=yes]{background:#fff;color:#17181c}";
   D.head.appendChild(s);
   ["pointerdown","keydown"].forEach(function(n){D.addEventListener(n,unlock,{passive:true,capture:true})});
-  subscribe();askOnce();refresh();
+  subscribe();setTimeout(askCard,2500);refresh();
   try{sb.channel("gwm-live-"+uid).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},function(p){incoming(p.new)})
     .on("postgres_changes",{event:"UPDATE",schema:"public",table:"chat_messages"},soon).subscribe()}catch(e){}
   setInterval(function(){if(!D.hidden)refresh()},45000); /* pesan hilang setelah 10 menit: angka ikut turun */
