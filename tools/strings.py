@@ -669,7 +669,7 @@ J.update({
 # --- Sesi 3: pesan antar pengguna + header sadar-login ---
 S.update({
 "ms_title": ("Pesan — GoWithDME", "Messages — GoWithDME"),
-"ms_desc": ("Kirim pesan, gambar, dan voice note antar pengguna. Semua pesan hilang dalam 10 menit.", "Send messages, images and voice notes between users. Everything disappears after 10 minutes."),
+"ms_desc": ("Panel pesan: balas, reaksi, sematkan, dan cari percakapan. Pesan, gambar, dan voice note hilang dalam 10 menit.", "Send messages, images and voice notes between users. Everything disappears after 10 minutes."),
 })
 J.update({
 "nav_profile": ("Profil", "Profile"), "msg_nav": ("Pesan", "Messages"), "sx_p_msgs": ("Pesan", "Messages"),
@@ -694,7 +694,22 @@ J.update({
 "ms_mic_deny": ("Mikrofon tidak tersedia atau izin ditolak.", "Microphone unavailable or permission denied."),
 "ms_need": ("Masuk untuk memakai pesan. Fitur ini hanya untuk pengguna yang sudah masuk.", "Log in to use messages. This feature is for logged-in users only."),
 "ms_login": ("Masuk", "Log in"), "ms_back": ("Kembali", "Back"), "ms_send": ("Kirim pesan", "Send message"), "ms_send_btn": ("Kirim", "Send"),
-"ms_sql": ("Fitur pesan belum aktif: jalankan supabase/schema_pesan.sql di Supabase.", "Messaging is not enabled yet: run supabase/schema_pesan.sql in Supabase."),
+"ms_sql": ("Fitur pesan belum aktif: jalankan supabase/schema_pesan.sql dan supabase/schema_pesan_v2.sql di Supabase.", "Messaging is not enabled yet: run supabase/schema_pesan.sql and supabase/schema_pesan_v2.sql in Supabase."),
+})
+J.update({
+"ms_search": ("Cari percakapan…", "Search conversations…"), "ms_new": ("Pesan baru", "New message"), "ms_more": ("Opsi", "Options"),
+"ms_f_all": ("Semua", "All"), "ms_f_unread": ("Belum dibaca", "Unread"), "ms_f_req": ("Permintaan", "Requests"), "ms_f_arch": ("Arsip", "Archived"),
+"ms_req_n": ("{n} permintaan pesan menunggu", "{n} message request(s) waiting"), "ms_noresult": ("Tidak ada percakapan yang cocok.", "No matching conversations."),
+"ms_pinned": ("Disematkan", "Pinned"), "ms_muted": ("Dibisukan", "Muted"),
+"ms_pin": ("Sematkan", "Pin"), "ms_unpin": ("Lepas sematan", "Unpin"), "ms_mute": ("Bisukan", "Mute"), "ms_unmute": ("Suarakan", "Unmute"),
+"ms_arch": ("Arsipkan", "Archive"), "ms_unarch": ("Keluarkan dari arsip", "Unarchive"), "ms_readall": ("Tandai semua dibaca", "Mark all as read"), "ms_profile": ("Lihat profil", "View profile"),
+"ms_pick": ("Pilih percakapan di samping atau mulai pesan baru.", "Pick a conversation or start a new message."),
+"ms_find_ph": ("Cari nama pengguna…", "Search by name…"), "ms_find_min": ("Ketik minimal 2 huruf.", "Type at least 2 letters."), "ms_find_none": ("Tidak ada pengguna ditemukan.", "No users found."),
+"ms_reply": ("Balas", "Reply"), "ms_copy": ("Salin", "Copy"), "ms_copied": ("Teks tersalin.", "Text copied."), "ms_you": ("Kamu", "You"),
+"ms_unsend": ("Tarik pesan", "Unsend"), "ms_unsend_q": ("Tarik pesan ini? Pesan hilang untuk kamu dan lawan bicara.", "Unsend this message? It disappears for both of you."),
+"ms_typing": ("sedang mengetik…", "typing…"), "ms_new_below": ("Pesan baru", "New messages"), "ms_emoji": ("Emoji", "Emoji"), "ms_yday": ("Kemarin", "Yesterday"),
+"ms_gone_reply": ("Pesan sudah hilang", "Message expired"), "ms_close": ("Tutup", "Close"),
+"ms_wait_s": ("Menunggu diterima", "Waiting to be accepted"), "ms_req_s": ("Permintaan pesan", "Message request"),
 })
 
 # --- Tata letak adaptif: navigasi utama, tab bawah (HP), pilihan kualitas tampilan ---
