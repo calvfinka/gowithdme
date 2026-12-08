@@ -21,3 +21,8 @@ test("pesan.css: di aplikasi selalu satu kolom, tanpa bergantung pada lebar laya
 test("pesan.css: blok aplikasi di luar @media dan di bagian paling akhir berkas", () => {
   assert.ok(!/@media/.test(after), "blok aplikasi tidak boleh di dalam @media");
 });
+
+test("pesan.css: saat aplikasi di-zoom (Situs desktop), tinggi panel dibagi --pw-z supaya tidak lebih tinggi dari layar", () => {
+  assert.ok(after.includes("html.gwm-app.gwm-zoomed .mp{height:calc(100*var(--vh) / var(--pw-z,1)"), "tinggi .mp tidak dikoreksi zoom");
+  assert.ok(after.includes("html.gwm-app.gwm-zoomed .mp.has-t{height:calc(100*var(--vh) / var(--pw-z,1)"), "tinggi .mp.has-t tidak dikoreksi zoom");
+});

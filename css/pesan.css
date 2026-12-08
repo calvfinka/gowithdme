@@ -135,3 +135,8 @@ html.gwm-app .mp.has-t .mp-main{display:flex}
 html.gwm-app .mp.has-t .mp-side{display:none}
 html.gwm-app .mp-back{display:grid}
 html.gwm-app .mp .ms-b{max-width:84%}
+/* Aplikasi + zoom koreksi ("Situs desktop" di Chrome HP, js/pwa-ui/viewport.js): html di-zoom --pw-z kali, tetapi 100vh dihitung dari tinggi
+   layout lalu ikut dikalikan zoom, sehingga panel menjadi --pw-z kali lebih tinggi dari layar (kotak ketik terdorong keluar, pesan tak terlihat).
+   Bagi dengan zoom supaya tinggi akhirnya sama dengan layar. */
+html.gwm-app.gwm-zoomed .mp{height:calc(100*var(--vh) / var(--pw-z,1) - var(--pw-top) - var(--pw-bot))}
+html.gwm-app.gwm-zoomed .mp.has-t{height:calc(100*var(--vh) / var(--pw-z,1) - var(--pw-top))}
