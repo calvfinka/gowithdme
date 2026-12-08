@@ -51,6 +51,8 @@ jobs:
           npx @capacitor/assets generate --android --iconBackgroundColor '#0E5A46' --iconBackgroundColorDark '#0E5A46'
 
       - run: npx cap sync android
+      - name: Hapus ikon adaptive yang gagal
+        run: rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
       - run: python3 ../tools/android_patch.py
         env:
