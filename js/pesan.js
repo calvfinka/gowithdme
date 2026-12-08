@@ -1,6 +1,8 @@
-/* Panel Pesan v2: dua kolom (daftar + percakapan), filter, sematkan/bisukan/arsip, balas, reaksi, tarik pesan, centang baca,
-   indikator mengetik, cari pengguna, emoji, tempel/seret gambar, draf. Teks, gambar, voice note maks. 5 MB, hilang 10 menit.
-   Aturan ditegakkan di supabase/schema_pesan.sql + schema_pesan_v2.sql. */
+/* Panel Pesan v3: dua kolom (daftar + percakapan), filter, sematkan/bisukan/arsip, balas, reaksi, tarik pesan, centang baca,
+   indikator mengetik, cari pengguna dan isi chat, emoji, tempel/seret gambar, draf. Teks, gambar, voice note maks. 5 MB, hilang 10 menit.
+   v3: pesan muncul langsung (Supabase Realtime), kirim optimistis + tombol kirim ulang, pratinjau foto/voice note,
+   penanda "belum dibaca", dan KUNCI CHAT (PIN / sandi / sidik jari, tersimpan di perangkat).
+   Aturan ditegakkan di supabase/schema_pesan.sql + schema_pesan_v2.sql + schema_pesan_v3.sql. */
 (function(){
 var tr=window.IB_T||function(k){return k};
 if(!window.sb){msg(tr("a_notready"),"err");return}
@@ -8,14 +10,20 @@ var root=$("pRoot"),Q=new URLSearchParams(location.search),me=null,MAX=5*1024*10
 var EXT={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","audio/webm":"webm","audio/ogg":"ogg","audio/mp4":"mp4","audio/mpeg":"mp3"};
 var RX6=["👍","❤️","😂","😮","😢","🙏"];
 var EMO=["😀","😂","😍","🥰","😊","😉","😎","🤔","😅","😢","😭","😡","👍","👎","🙏","👏","🙌","💪","🔥","🎉","❤️","💚","✨","👋","🤝","⛰️","🏕️","🎶","🎤","🎫","🚗","📍"];
-var st={inbox:[],f:"all",q:"",th:null,ms:{},nodes:{},reply:null,gch:null,tch:null,iI:null,pT:null,pushed:false,tick:null,rec:null,lastTyp:0,typTO:null,typing:false,busy:false,stick:true,rt:null,pop:null};
+var st={inbox:[],f:"all",q:"",th:null,ms:{},nodes:{},reply:null,gch:null,tch:null,iI:null,pT:null,pushed:false,tick:null,rec:null,lastTyp:0,typTO:null,typing:false,stick:true,rt:null,pop:null,out:{},hits:{},qSeq:0,qT:null,rtOk:false,rxCh:null,lastSync:0,lastInbox:0,gen:0,divDone:false,un:null,lm:null,act:Date.now(),hideAt:0,mrT:null};
 var I={plus:'<path d="M12 5v14M5 12h14"/>',more:'<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>',back:'<path d="M15 18l-6-6 6-6"/>',
 send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
 mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 01-14 0M12 17v5"/>',smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
 reply:'<path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 00-4-4H4"/>',pin:'<path d="M12 17v5M9 3h6l-1 7 3 3H7l3-3-1-7z"/>',mute:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>',
 arch:'<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 002 2h12a2 2 0 002-2V8M10 12h4"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
 copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',down:'<path d="M12 5v14M5 12l7 7 7-7"/>',
-user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',ban:'<circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/>',chk:'<path d="M5 12l5 5L20 7"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',chat:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'};
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',ban:'<circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/>',chk:'<path d="M5 12l5 5L20 7"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',chat:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',fp:'<path d="M12 11v3a5 5 0 01-1 3M8 14a4 4 0 018 0c0 2-.5 4-1.5 5.5M5 12a7 7 0 0114 0c0 3-.3 5-1 7M9 20c.7-1.5 1-3 1-5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',warn:'<path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/>',retry:'<path d="M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5M21 12a9 9 0 01-15 6.7L3 16M3 21v-5h5"/>'};
+function uid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}
+  return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==="x"?r:r&3|8).toString(16)})}
+function lsg(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function lss(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function ic(n){return'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+"</svg>"}
 function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},Math.max(2800,m.length*60))}
 function av(p){var u=p.avatar_url;return'<span class="pav" aria-hidden="true"'+(u?' style="background:center/cover url(\''+esc(u).replace(/\'/g,"%27")+'\')"':"")+'>'+(u?"":esc((p.nickname||"?").charAt(0).toUpperCase()))+'</span>'}
@@ -66,19 +74,24 @@ function placeholder(){var m=$("mpMain");if(m)m.innerHTML='<div class="mp-ph">'+
 /* ---------- Kotak masuk ---------- */
 function loadInbox(cb){sb.rpc("chat_inbox").then(function(r){
   if(r.error){if(!$("mp"))return fail(r.error);return}
-  st.inbox=r.data||[];drawList();syncTh();title();if(cb)cb()})}
+  st.inbox=r.data||[];st.lastInbox=Date.now();drawList();syncTh();title();if(cb)cb()})}
+/* Cari isi chat: hanya pesan teks yang masih aktif (10 menit). RLS membatasi ke percakapan milik sendiri; chat terkunci tidak ditampilkan. */
+function snipAt(b,q){var i=b.toLowerCase().indexOf(q.toLowerCase()),s=Math.max(0,i-18);return(s?"…":"")+b.slice(s,s+70)}
+function findText(q){var n=++st.qSeq;if(q.length<2){if(Object.keys(st.hits).length){st.hits={};drawList()}return}
+  sb.from("chat_messages").select("thread_id,body").eq("kind","text").gt("expires_at",new Date().toISOString()).ilike("body","%"+q.replace(/[\\%_]/g,"\\$&")+"%").order("created_at",{ascending:false}).limit(40).then(function(r){
+    if(n!==st.qSeq||r.error)return;var h={};(r.data||[]).forEach(function(m){if(!h[m.thread_id])h[m.thread_id]=snipAt(m.body||"",q)});st.hits=h;drawList()})}
 function title(){var n=0;st.inbox.forEach(function(x){if(!x.muted&&!x.archived)n+=x.unread||0});document.title=(n?"("+n+") ":"")+BASE}
 function counts(){var c={unread:0,req:0,arch:0};st.inbox.forEach(function(x){if(x.archived){c.arch++;return}if(isReq(x))c.req++;if(x.unread)c.unread++});return c}
 function visible(){var q=st.q.toLowerCase();return st.inbox.filter(function(x){
-  if(q)return nm(x).toLowerCase().indexOf(q)>=0||(x.last_body||"").toLowerCase().indexOf(q)>=0;
+  if(q)return nm(x).toLowerCase().indexOf(q)>=0||(!hasLock(x.thread_id)&&((x.last_body||"").toLowerCase().indexOf(q)>=0||!!st.hits[x.thread_id]));
   if(st.f==="arch")return x.archived;if(x.archived)return false;
   if(st.f==="unread")return x.unread>0;if(st.f==="req")return isReq(x);return !isReq(x)})}
 function prev(x){return x.last_kind==="image"?"🖼 "+esc(tr("ms_img")):x.last_kind==="voice"?"🎤 "+esc(tr("ms_vn")):x.last_body?esc(x.last_body.slice(0,60)):'<i>'+esc(tr("ms_gone"))+'</i>'}
-function row(x){var on=st.th&&st.th.thread_id===x.thread_id;
-  var tk=x.last_mine&&x.last_kind?'<span class="mtk'+(x.last_read?" rd":"")+'">'+(x.last_read?"✓✓":"✓")+'</span> ':"";
+function row(x){var on=st.th&&st.th.thread_id===x.thread_id,L=hasLock(x.thread_id);
+  var tk=!L&&x.last_mine&&x.last_kind?'<span class="mtk'+(x.last_read?" rd":"")+'">'+(x.last_read?"✓✓":"✓")+'</span> ':"";
   return'<div class="mp-row'+(on?" on":"")+(x.unread?" unr":"")+'" data-t="'+x.thread_id+'" role="button" tabindex="0">'+av(x)+
    '<span class="mp-rb"><span class="mp-rt"><b>'+esc(nm(x))+(x.verified?" ✓":"")+'</b><time>'+(x.last_at?esc(rel(x.last_at)):"")+'</time></span>'+
-   '<span class="mp-rp"><small>'+tk+prev(x)+'</small><span class="mp-ri">'+(x.muted?'<span class="mp-fl" title="'+esc(tr("ms_muted"))+'">'+ic("mute")+'</span>':"")+(x.pinned?'<span class="mp-fl" title="'+esc(tr("ms_pinned"))+'">'+ic("pin")+'</span>':"")+(x.unread?'<em class="nb'+(x.muted?" mt":"")+'">'+x.unread+'</em>':"")+'</span></span></span>'+
+   '<span class="mp-rp"><small>'+tk+(L?'<i>'+ic("lock")+' '+esc(tr("lk_row"))+'</i>':st.q&&st.hits[x.thread_id]&&(x.last_body||"").toLowerCase().indexOf(st.q.toLowerCase())<0?esc(st.hits[x.thread_id]):prev(x))+'</small><span class="mp-ri">'+(L?'<span class="mp-fl" title="'+esc(tr("lk_row"))+'">'+ic("lock")+'</span>':"")+(x.muted?'<span class="mp-fl" title="'+esc(tr("ms_muted"))+'">'+ic("mute")+'</span>':"")+(x.pinned?'<span class="mp-fl" title="'+esc(tr("ms_pinned"))+'">'+ic("pin")+'</span>':"")+(x.unread?'<em class="nb'+(x.muted?" mt":"")+'">'+x.unread+'</em>':"")+'</span></span></span>'+
    '<button class="mp-rm" data-x="rmenu" data-t="'+x.thread_id+'" type="button" aria-label="'+esc(tr("ms_more"))+'">'+ic("more")+'</button></div>'}
 function drawList(){var L=$("mpList"),C=$("mpChips");if(!L)return;var c=counts(),V=visible();
   var chips=[["all",tr("ms_f_all")],["unread",tr("ms_f_unread"),c.unread],["req",tr("ms_f_req"),c.req],["arch",tr("ms_f_arch"),c.arch]];
@@ -94,23 +107,28 @@ function syncTh(){if(!st.th)return;var t=st.inbox.filter(function(x){return x.th
   var ch=t.status!==st.th.status||t.blocked!==st.th.blocked;st.th=t;if(ch){drawHead();drawComp()}}
 /* ---------- Percakapan ---------- */
 function setURL(id,mode){var u="pesan"+(id?"?t="+id:"");try{if(mode==="push"){history.pushState({mp:1},"",u);st.pushed=true}else history.replaceState({mp:id?1:0},"",u)}catch(e){}}
-function leave(){clearInterval(st.pT);clearInterval(st.tick);clearTimeout(st.typTO);
+function leave(){clearInterval(st.pT);clearInterval(st.tick);clearTimeout(st.typTO);clearTimeout(st.mrT);
   [st.tch].forEach(function(c){if(c){try{sb.removeChannel(c)}catch(e){}}});st.tch=null;
   if(st.rec){try{st.rec.stop()}catch(e){}}st.th=null;st.ms={};st.nodes={};st.reply=null;st.typing=false;closePop()}
 function openThread(id,mode){var t=st.inbox.filter(function(x){return x.thread_id===id})[0];
   if(!t){return sb.rpc("chat_inbox").then(function(r){if(r.error)return fail(r.error);st.inbox=r.data||[];drawList();
     if(!st.inbox.some(function(x){return x.thread_id===id})){msg(tr("pf_nf"),"err");setURL(null,"replace");return placeholder()}openThread(id,mode)})}
-  var had=!!st.th;if(mode==="push"&&had)mode="replace";leave();st.th=t;st.stick=true;if(mode)setURL(id,mode);
+  var had=!!st.th;if(mode==="push"&&had)mode="replace";leave();if(st.un&&st.un!==id)st.un=null;st.th=t;st.stick=true;st.divDone=false;st.gen++;if(mode)setURL(id,mode);
   $("mp").classList.add("has-t");drawList();
+  if(lk(id)){lockScreen(t);return}
   $("mpMain").innerHTML='<div class="ms-h" id="mHead"></div><p class="ms-note">'+esc(tr("ms_rule"))+'</p>'+(window.GWMBot?GWMBot.tipHtml("thread"):"")+'<div id="mReq"></div>'+
    '<div class="ms-wrap"><div class="ms-list" id="mList" aria-live="polite"><div id="mItems"></div><p class="meta ms-gone" id="mGone" hidden>'+esc(tr("ms_gone_all"))+'</p></div>'+
    '<button type="button" class="mp-newp" id="mNew" data-x="bottom" hidden>'+ic("down")+'<span>'+esc(tr("ms_new_below"))+'</span></button></div><div id="mComp"></div>';
-  drawHead();drawComp();loadThread();
+  drawHead();drawComp();restoreOut(id);loadThread();
   var L=$("mList");L.addEventListener("scroll",function(){st.stick=L.scrollHeight-L.scrollTop-L.clientHeight<80;if(st.stick)$("mNew").hidden=true});
-  try{st.tch=sb.channel("typ-"+id,{config:{broadcast:{self:false}}}).on("broadcast",{event:"typ"},function(p){if(p&&p.payload&&p.payload.u!==me.id)typing()}).subscribe()}catch(e){}
-  st.pT=setInterval(function(){if(!document.hidden)loadThread()},8000);st.tick=setInterval(left,1000);
+  try{st.tch=sb.channel("typ-"+id,{config:{broadcast:{self:false}}}).on("broadcast",{event:"typ"},function(p){if(p&&p.payload&&p.payload.u!==me.id)typing()})
+    .on("broadcast",{event:"uns"},function(){loadThread()}).on("broadcast",{event:"rx"},function(){loadRx()}).subscribe()}catch(e){}
+  /* Realtime yang mengantar pesan; polling hanya cadangan (30 dtk bila Realtime hidup, 8 dtk bila tidak). */
+  st.pT=setInterval(function(){if(document.hidden)return;if(st.rtOk&&Date.now()-st.lastSync<30000)return;loadThread()},8000);
+  st.tick=setInterval(function(){left();idleChk()},1000);
   var ta=$("mTxt");if(ta&&window.matchMedia&&matchMedia("(min-width:820px)").matches)ta.focus()}
-function closeThread(){st.pushed=false;leave();var m=$("mp");if(m)m.classList.remove("has-t");placeholder();drawList()}
+function closeThread(){st.pushed=false;leave();st.un=null;var m=$("mp");if(m)m.classList.remove("has-t");placeholder();drawList()}
+function bc(ev){try{if(st.tch)st.tch.send({type:"broadcast",event:ev,payload:{u:me.id}})}catch(x){}}
 function typing(){st.typing=true;subline();clearTimeout(st.typTO);st.typTO=setTimeout(function(){st.typing=false;subline()},3500)}
 function drawHead(){var t=st.th,h=$("mHead");if(!h)return;
   h.innerHTML='<button class="ico-btn mp-back" data-x="back" type="button" aria-label="'+esc(tr("ms_back"))+'">'+ic("back")+'</button>'+
@@ -132,7 +150,7 @@ function drawComp(){var c=$("mComp"),t=st.th;if(!c||!t)return;var ok=t.status===
   var ta=$("mTxt");ta.value=v;grow(ta);paintReply()}
 function grow(ta){ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,120)+"px";var n=ta.value.length,c=$("mCnt"),s=$("mSend");
   if(c){c.hidden=n<800;c.textContent=n+"/1000"}if(s)s.classList.toggle("idle",!ta.value.trim())}
-function draft(){var ta=$("mTxt");if(!ta||!st.th)return;try{if(ta.value)sessionStorage.setItem("gwm_draft_"+st.th.thread_id,ta.value);else sessionStorage.removeItem("gwm_draft_"+st.th.thread_id)}catch(e){}}
+function draft(){var ta=$("mTxt");if(!ta||!st.th)return;if(hasLock(st.th.thread_id))return;try{if(ta.value)sessionStorage.setItem("gwm_draft_"+st.th.thread_id,ta.value);else sessionStorage.removeItem("gwm_draft_"+st.th.thread_id)}catch(e){}}
 function setReply(m){st.reply=m;paintReply();var ta=$("mTxt");if(ta)ta.focus()}
 function paintReply(){var r=$("mRp");if(!r)return;if(!st.reply){r.hidden=true;r.innerHTML="";return}
   r.hidden=false;r.innerHTML='<div>'+ic("reply")+'<span><b>'+esc(st.reply.sender_id===me.id?tr("ms_you"):nm(st.th))+'</b><small>'+esc(snip(st.reply))+'</small></span></div><button class="ico-btn" data-x="rpx" type="button" aria-label="'+esc(tr("k_cancel"))+'">'+ic("x")+'</button>'}
@@ -150,6 +168,7 @@ function mkNode(m){var mine=m.sender_id===me.id,d=document.createElement("div");
   var im=d.querySelector(".ms-img");if(im)im.addEventListener("load",function(){if(st.stick)scrollBottom()});
   return d}
 function fixGroups(){var it=$("mItems");if(!it)return;var p=null;[].forEach.call(it.children,function(d){
+  if(!d.dataset.id&&!d.dataset.cid){p=null;return}
   d.classList.toggle("gp",!!(p&&p.dataset.s===d.dataset.s&&+d.dataset.ts-+p.dataset.ts<120000));p=d})}
 function dropNode(id){var d=st.nodes[id];if(!d)return;d.remove();delete st.nodes[id];delete st.ms[id];
   [].forEach.call(root.querySelectorAll('.ms-q[data-m="'+id+'"]'),function(q){var g=document.createElement("div");g.className="ms-q gone";g.textContent=tr("ms_gone_reply");q.replaceWith(g)});
@@ -158,45 +177,111 @@ function scrollBottom(){var L=$("mList");if(L){L.scrollTop=L.scrollHeight;st.sti
 function rxApply(rows){var by={};rows.forEach(function(r){(by[r.message_id]=by[r.message_id]||[]).push(r)});
   Object.keys(st.nodes).forEach(function(id){var el=st.nodes[id].querySelector(".ms-rx");if(!el)return;
     el.innerHTML=(by[id]||[]).map(function(r){return'<button type="button" class="rx'+(r.mine?" mine":"")+'" data-x="rx" data-m="'+id+'" data-e="'+esc(r.emoji)+'">'+esc(r.emoji)+(r.n>1?' <i>'+r.n+'</i>':"")+'</button>'}).join("")})}
-function loadThread(){var th=st.th;if(!th)return;var id=th.thread_id;
+function place(d){var it=$("mItems"),o=it.querySelector(".ms-b.out");if(o)it.insertBefore(d,o);else it.appendChild(d)}
+/* Satu pesan masuk/berubah (dari Realtime atau hasil kirim). Mengembalikan true bila node baru dipasang. */
+function ingest1(m){var items=$("mItems");if(!items||!st.th||m.thread_id!==st.th.thread_id||lk(m.thread_id))return false;
+  var mine=m.sender_id===me.id;st.ms[m.id]=m;takeOut(m);
+  if(st.nodes[m.id]){tick(st.nodes[m.id],m);return false}
+  var d=mkNode(m);place(d);st.nodes[m.id]=d;fixGroups();left();
+  if(mine||st.stick)scrollBottom();else{var n=$("mNew");if(n)n.hidden=false}
+  if(!mine){st.typing=false;subline();if(!document.hidden)markRead()}
+  return true}
+function markRead(){clearTimeout(st.mrT);st.mrT=setTimeout(function(){var id=st.th&&st.th.thread_id;if(!id||lk(id))return;sb.rpc("chat_mark_read",{p_thread:id}).then(function(){loadInbox()})},250)}
+function loadRx(){var th=st.th;if(!th||lk(th.thread_id))return;var id=th.thread_id;
+  sb.rpc("chat_reactions_of",{p_thread:id}).then(function(r){if(st.th&&st.th.thread_id===id&&r.data)rxApply(r.data)})}
+function loadThread(){var th=st.th;if(!th||lk(th.thread_id))return;var id=th.thread_id,g=st.gen;
   Promise.all([sb.from("chat_messages").select("*").eq("thread_id",id).order("created_at").limit(200),sb.rpc("chat_reactions_of",{p_thread:id})]).then(function(a){
-    if(!st.th||st.th.thread_id!==id)return;var r=a[0];if(r.error||!r.data)return;var items=$("mItems");if(!items)return;
+    if(!st.th||st.th.thread_id!==id||g!==st.gen||lk(id))return;var r=a[0];if(r.error||!r.data)return;var items=$("mItems");if(!items)return;
+    st.lastSync=Date.now();
     var seen={};r.data.forEach(function(m){seen[m.id]=1});Object.keys(st.nodes).forEach(function(k){if(!seen[k])dropNode(k)});
-    var fresh=0,other=false,unread=false;
-    r.data.forEach(function(m){var mine=m.sender_id===me.id;if(!mine&&!m.read_at)unread=true;st.ms[m.id]=m;
+    var fresh=0,other=false,unread=false,firstUn=null,nUn=0;
+    r.data.forEach(function(m){var mine=m.sender_id===me.id;if(!mine&&!m.read_at){unread=true;nUn++;if(!firstUn)firstUn=m.id}st.ms[m.id]=m;
       if(st.nodes[m.id]){tick(st.nodes[m.id],m);return}
-      var d=mkNode(m);items.appendChild(d);st.nodes[m.id]=d;fresh++;if(!mine)other=true});
+      takeOut(m);var d=mkNode(m);place(d);st.nodes[m.id]=d;fresh++;if(!mine)other=true});
+    if(!st.divDone){st.divDone=true;if(firstUn&&st.nodes[firstUn]){var dv=document.createElement("div");dv.className="ms-div";dv.id="mDiv";dv.innerHTML="<span>"+esc(tr("ms_unread_div",{n:nUn}))+"</span>";items.insertBefore(dv,st.nodes[firstUn])}}
     fixGroups();rxApply(a[1]&&a[1].data||[]);left();
     if(fresh){if(st.stick||!other)scrollBottom();else{var n=$("mNew");if(n)n.hidden=false}}
     if(unread&&!document.hidden)sb.rpc("chat_mark_read",{p_thread:id}).then(function(){loadInbox()});else if(fresh)loadInbox()})}
 function left(){var it=$("mItems");if(!it)return;var now=Date.now();
   Object.keys(st.nodes).forEach(function(id){var d=st.nodes[id],s=(+d.dataset.exp-now)/1000;if(s<=0){dropNode(id);return}var l=d.querySelector(".lf");if(l)l.textContent=tr("ms_left",{t:mmss(s)})+" · "});
-  var g=$("mGone");if(g)g.hidden=!!Object.keys(st.nodes).length}
-/* ---------- Kirim ---------- */
-function setBusy(b){st.busy=b;[].forEach.call(root.querySelectorAll(".ms-bar button"),function(x){x.disabled=b||(x.dataset.x!=="send"&&x.dataset.x!=="emo"&&st.th.status!=="accepted")})}
-function args(o){if(st.reply)o.p_reply=st.reply.id;return o}
-function afterSend(){st.reply=null;paintReply();loadThread();loadInbox()}
-function send(){var t=$("mTxt");if(!t||st.busy)return;var v=t.value.trim();if(!v)return;
+  var g=$("mGone");if(g)g.hidden=!!Object.keys(st.nodes).length||!!it.querySelector(".ms-b.out")}
+/* ---------- Kirim (optimistis + kirim ulang) ---------- */
+/* Pesan tampil langsung sebagai gelembung "mengirim". Bila gagal, gelembung tetap ada dengan tombol Kirim ulang / Ubah / Hapus.
+   client_id dikirim ke server sehingga kirim ulang tidak membuat pesan dobel (supabase/schema_pesan_v3.sql). Teks yang gagal juga disimpan
+   di perangkat (localStorage) 1 jam supaya tidak hilang walau halaman ditutup; lampiran hanya di memori. */
+function outKey(){return"gwm_out_"+me.id}
+function persistOut(){var a=[];Object.keys(st.out).forEach(function(k){var o=st.out[k];if(o.kind==="text"&&o.state!=="sent"&&!hasLock(o.tid))a.push({cid:o.cid,tid:o.tid,body:o.body,reply:o.reply,ts:o.ts})});lss(outKey(),a.length?a:null)}
+function loadOut(){var a=lsg(outKey())||[],now=Date.now();a.forEach(function(x){if(x&&x.cid&&x.body&&now-x.ts<3600000&&!st.out[x.cid])st.out[x.cid]={cid:x.cid,tid:x.tid,kind:"text",body:x.body,reply:x.reply||null,ts:x.ts,state:"failed",err:"",net:true}});persistOut()}
+function restoreOut(tid){Object.keys(st.out).forEach(function(k){if(st.out[k].tid===tid)paintOut(st.out[k])})}
+function outHtml(o){var b;
+  if(o.kind==="text")b='<span class="ms-t">'+esc(o.body).replace(/\n/g,"<br>")+'</span>';
+  else if(o.kind==="image")b='<img class="ms-img" src="'+esc(o.url)+'" alt="'+esc(tr("ms_img"))+'">';
+  else b='<audio controls preload="none" src="'+esc(o.url)+'"></audio><small> '+mmss(o.dur||0)+'</small>';
+  var f=o.state==="failed"?'<div class="ms-fail" role="alert"><span>'+ic("warn")+esc(o.err||tr("ms_failed"))+'</span><span class="ms-fa">'+
+      '<button type="button" class="btn sm" data-x="retry" data-c="'+o.cid+'">'+ic("retry")+esc(tr("ms_retry"))+'</button>'+
+      (o.kind==="text"&&!o.net?'<button type="button" class="btn ghost sm" data-x="oedit" data-c="'+o.cid+'">'+esc(tr("ms_edit"))+'</button>':"")+
+      '<button type="button" class="btn ghost sm" data-x="odel" data-c="'+o.cid+'">'+esc(tr("ms_discard"))+'</button></span></div>'
+    :'<small class="ms-m"><span class="ob">'+ic("clock")+esc(tr("ms_sending"))+'</span></small>';
+  return b+f}
+function paintOut(o){var items=$("mItems");if(!items||!st.th||st.th.thread_id!==o.tid)return;
+  var d=items.querySelector('.ms-b.out[data-cid="'+o.cid+'"]');
+  if(!d){d=document.createElement("div");d.dataset.cid=o.cid;d.dataset.s=me.id;d.dataset.ts=o.ts;items.appendChild(d)}
+  d.className="ms-b me out"+(o.state==="failed"?" bad":"");d.innerHTML=outHtml(o);fixGroups();
+  var g=$("mGone");if(g)g.hidden=true;if(st.stick)scrollBottom()}
+function rmOut(o){var d=document.querySelector('.ms-b.out[data-cid="'+o.cid+'"]');if(d)d.remove();if(o.url){try{URL.revokeObjectURL(o.url)}catch(e){}}delete st.out[o.cid];persistOut();fixGroups();left()}
+function takeOut(m){var o=m.client_id&&st.out[m.client_id];if(o)rmOut(o)}
+function isNet(e){var m=e&&e.message||"";return !navigator.onLine||/fetch|network|load failed|timeout|offline|aborted/i.test(m)}
+function mkOut(o){o.cid=uid();o.tid=st.th.thread_id;o.reply=st.reply?st.reply.id:null;o.ts=Date.now();o.state="sending";o.err="";o.net=false;
+  if(o.blob){o.url=URL.createObjectURL(o.blob);o.path=o.tid+"/"+me.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+EXT[o.mime]}
+  st.out[o.cid]=o;return o}
+function deliver(o){o.state="sending";o.err="";paintOut(o);
+  var up=o.kind==="text"||o.up?Promise.resolve():sb.storage.from("chat").upload(o.path,o.blob,{contentType:o.mime,upsert:false}).then(function(u){
+      if(u.error&&!/already exists|duplicate/i.test(u.error.message||""))throw u.error;o.up=true});
+  up.then(function(){return sb.rpc("chat_send",{p_thread:o.tid,p_kind:o.kind,p_body:o.kind==="text"?o.body:null,p_path:o.kind==="text"?null:o.path,
+      p_size:o.blob?o.blob.size:null,p_dur:o.dur||null,p_reply:o.reply||null,p_client:o.cid})})
+   .then(function(r){if(r.error)throw r.error;sent(o,r.data)})
+   .catch(function(e){if(st.out[o.cid]!==o)return;var m=e&&e.message||"";o.state="failed";o.net=isNet(e);if(!o.net&&o.up&&o.path){sb.storage.from("chat").remove([o.path]);o.up=false}
+     o.err=/schema cache|p_client/i.test(m)?tr("ms_sql"):o.net?tr("ms_failed_net"):(window.IB_ErrText&&e?IB_ErrText(e):m)||tr("ms_failed");
+     persistOut();paintOut(o)})}
+function sent(o,id){o.id=id;o.state="sent";
+  if(st.th&&st.th.thread_id===o.tid&&st.th.status==="request"&&st.th.started_by===me.id)toast(tr("ms_sent_req"));
+  sb.from("chat_messages").select("*").eq("id",id).maybeSingle().then(function(r){if(r.data)ingest1(r.data);rmOut(o);loadInbox()},function(){rmOut(o);loadInbox()})}
+function addOut(o){persistOut();paintOut(o);scrollBottom()}
+function send(){var t=$("mTxt");if(!t||!st.th||st.th.blocked)return;var v=t.value.trim();if(!v)return;
   if(window.IB_WordFilter){var wf=IB_WordFilter.enforce(v,{userId:me&&me.id,userLabel:(me&&(me.user_metadata&&me.user_metadata.full_name||me.email))||"Anggota",context:"chat_message"});if(!wf.ok)return toast(wf.message)}
-  setBusy(true);var id=st.th.thread_id;
-  sb.rpc("chat_send",args({p_thread:id,p_kind:"text",p_body:v,p_path:null,p_size:null,p_dur:null})).then(function(r){setBusy(false);
-    if(r.error)return toast(r.error.message);t.value="";grow(t);draft();afterSend();scrollBottom();
-    if(st.th&&st.th.status==="request"&&st.th.started_by===me.id)toast(tr("ms_sent_req"))})}
+  var o=mkOut({kind:"text",body:v});t.value="";grow(t);draft();st.reply=null;paintReply();addOut(o);deliver(o)}
 function sendFile(kind,blob,mime,dur){if(!st.th||st.th.status!=="accepted")return toast(tr("ms_acc_hint"));
   if(blob.size>MAX)return toast(tr("ms_big"));if(!EXT[mime])return toast(tr("ms_type"));
-  var tid=st.th.thread_id,p=tid+"/"+me.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+EXT[mime];setBusy(true);
-  sb.storage.from("chat").upload(p,blob,{contentType:mime,upsert:false}).then(function(u){if(u.error)throw u.error;
-    return sb.rpc("chat_send",args({p_thread:tid,p_kind:kind,p_body:null,p_path:p,p_size:blob.size,p_dur:dur||null})).then(function(r){if(r.error){sb.storage.from("chat").remove([p]);throw r.error}})})
-   .then(function(){afterSend();scrollBottom()}).catch(function(e){toast(e.message||tr("ms_err"))}).then(function(){setBusy(false)})}
+  var o=mkOut({kind:kind,blob:blob,mime:mime,dur:dur||0});st.reply=null;paintReply();addOut(o);deliver(o)}
+function retryOut(c){var o=st.out[c];if(o&&o.state==="failed")deliver(o)}
+function discardOut(c){var o=st.out[c];if(!o)return;if(o.up&&o.path)sb.storage.from("chat").remove([o.path]);rmOut(o)}
+function editOut(c){var o=st.out[c],t=$("mTxt");if(!o||!t)return;rmOut(o);t.value=o.body;grow(t);draft();t.focus()}
+window.addEventListener("online",function(){Object.keys(st.out).forEach(function(k){var o=st.out[k];if(o.state==="failed"&&o.net)deliver(o)})});
+/* Foto: kecilkan dulu bila besar (maks. 1600 px), lalu pratinjau sebelum dikirim. */
+function shrink(f){return new Promise(function(res){
+  if(f.size<900*1024||f.type==="image/gif"||!window.createImageBitmap)return res(f);
+  createImageBitmap(f).then(function(bm){var k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas"),x;c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+    x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);if(bm.close)bm.close();
+    c.toBlob(function(b){res(b&&b.size<f.size?b:f)},"image/jpeg",.82)},function(){res(f)})})}
+function sizeTxt(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function preview(o){return new Promise(function(res){var u=URL.createObjectURL(o.blob),d=document.createElement("dialog"),img=o.kind==="image";d.className="aqd mp-pv";
+  d.innerHTML='<form method="dialog" class="aqf"><h3>'+esc(tr(img?"ms_pv_img":"ms_pv_vn"))+'</h3>'+
+    (img?'<img class="mp-pvi" alt="" src="'+u+'">':'<audio class="mp-pva" controls src="'+u+'"></audio><p class="meta">'+esc(tr("ms_pv_len",{t:mmss(o.dur||0)}))+'</p>')+
+    '<p class="meta">'+esc(sizeTxt(o.blob.size))+'</p><div class="row"><button class="btn ghost sm" value="no" formnovalidate>'+esc(tr(img?"k_cancel":"ms_discard"))+'</button><button class="btn pri sm" value="ok">'+esc(tr("ms_send_btn"))+'</button></div></form>';
+  document.body.appendChild(d);d.addEventListener("close",function(){var ok=d.returnValue==="ok";try{URL.revokeObjectURL(u)}catch(e){}d.remove();res(ok)});d.showModal()})}
+function pickImage(f){if(!st.th||st.th.status!=="accepted")return toast(tr("ms_acc_hint"));if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type))return toast(tr("ms_type"));
+  var tid=st.th.thread_id;shrink(f).then(function(b){if(b.size>MAX)return toast(tr("ms_big"));var mt=b.type||f.type;
+    return preview({kind:"image",blob:b,mime:mt}).then(function(ok){if(ok&&st.th&&st.th.thread_id===tid)sendFile("image",b,mt)})})}
 function mic(){var b=$("mMic");if(st.rec){st.rec.stop();return}
   if(!navigator.mediaDevices||!window.MediaRecorder)return toast(tr("ms_mic_deny"));
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-    var mt=["audio/webm","audio/ogg","audio/mp4"].filter(function(x){return MediaRecorder.isTypeSupported(x)})[0]||"",ck=[],t0=Date.now(),iv,rec;
+    var mt=["audio/webm","audio/ogg","audio/mp4"].filter(function(x){return MediaRecorder.isTypeSupported(x)})[0]||"",ck=[],t0=Date.now(),iv,rec,tid=st.th&&st.th.thread_id;
     rec=st.rec=new MediaRecorder(s,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
     rec.ondataavailable=function(e){if(e.data.size)ck.push(e.data)};
-    rec.onstop=function(){clearInterval(iv);s.getTracks().forEach(function(x){x.stop()});var d=Math.round((Date.now()-t0)/1000),type=(rec.mimeType||mt||"audio/webm").split(";")[0];st.rec=null;
-      if(b){b.innerHTML=ic("mic");b.classList.remove("rec")}if(d<1||!st.th)return;sendFile("voice",new Blob(ck,{type:type}),type,Math.min(d,120))};
-    rec.start();if(b)b.classList.add("rec");iv=setInterval(function(){var d=(Date.now()-t0)/1000;if(b)b.textContent="⏹ "+mmss(d);if(d>=120)rec.stop()},250)
+    rec.onstop=function(){clearInterval(iv);s.getTracks().forEach(function(x){x.stop()});var d=Math.min(Math.round((Date.now()-t0)/1000),120),type=(rec.mimeType||mt||"audio/webm").split(";")[0];st.rec=null;
+      var mb=$("mMic");if(mb){mb.innerHTML=ic("mic");mb.classList.remove("rec")}if(d<1||!st.th||st.th.thread_id!==tid)return;
+      var blob=new Blob(ck,{type:type});preview({kind:"voice",blob:blob,mime:type,dur:d}).then(function(ok){if(ok&&st.th&&st.th.thread_id===tid)sendFile("voice",blob,type,d)})};
+    rec.start();if(b)b.classList.add("rec");iv=setInterval(function(){var d=(Date.now()-t0)/1000,mb=$("mMic");if(mb)mb.textContent="⏹ "+mmss(d);if(d>=120)rec.stop()},250)
   }).catch(function(){toast(tr("ms_mic_deny"))})}
 /* ---------- Aksi ---------- */
 function pref(tid,o,done){var a={p_thread:tid};Object.keys(o).forEach(function(k){a[k]=o[k]});
@@ -211,11 +296,11 @@ function msgMenu(btn,m){var mine=m.sender_id===me.id,it=[{ic:"reply",t:tr("ms_re
   if(m.kind==="text")it.push({ic:"copy",t:tr("ms_copy"),fn:function(){var done=function(){toast(tr("ms_copied"))};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m.body).then(done,function(){toast(tr("ms_err"))});else toast(tr("ms_err"))}});
   if(mine)it.push({ic:"trash",t:tr("ms_unsend"),danger:true,fn:function(){askDlg({title:tr("ms_unsend"),text:tr("ms_unsend_q"),ok:tr("ms_unsend")}).then(function(ok){if(!ok)return;
-    sb.rpc("chat_unsend",{p_msg:m.id}).then(function(r){if(r.error)return toast(r.error.message);dropNode(m.id);loadInbox()})})}});
+    sb.rpc("chat_unsend",{p_msg:m.id}).then(function(r){if(r.error)return toast(r.error.message);dropNode(m.id);bc("uns");loadInbox()})})}});
   else it.push({ic:"flag",t:tr("ms_rep"),danger:true,fn:function(){askDlg({title:tr("ms_rep"),text:tr("ms_rep_p"),input:true,ph:tr("ms_rep_p"),ok:tr("k_send")||"Kirim"}).then(function(why){if(why===null)return;
     sb.rpc("chat_report",{p_msg:m.id,p_reason:why}).then(function(r){toast(r.error?r.error.message:tr("ms_rep_ok"))})})}});
   pop(btn,it,function(e){react(m.id,e)})}
-function react(mid,e){sb.rpc("chat_react",{p_msg:mid,p_emoji:e}).then(function(r){if(r.error)return toast(r.error.message);loadThread()})}
+function react(mid,e){sb.rpc("chat_react",{p_msg:mid,p_emoji:e}).then(function(r){if(r.error)return toast(r.error.message);loadRx();bc("rx")})}
 function lightbox(src){var d=document.createElement("dialog");d.className="mp-lb";d.innerHTML='<img alt="" src="'+esc(src)+'"><button type="button" class="ico-btn" aria-label="'+esc(tr("ms_close"))+'">'+ic("x")+'</button>';
   d.addEventListener("click",function(){d.close()});d.addEventListener("close",function(){d.remove()});document.body.appendChild(d);d.showModal()}
 function newDlg(){var d=document.createElement("dialog");d.className="aqd mp-find";
@@ -232,18 +317,107 @@ function newDlg(){var d=document.createElement("dialog");d.className="aqd mp-fin
 function openWith(u){sb.rpc("chat_open",{p_other:u}).then(function(r){
   if(r.error){toast(window.IB_ErrText?IB_ErrText(r.error):r.error.message);return}
   var id=r.data;loadInbox(function(){openThread(id,Q.get("u")&&!st.th?"replace":"push")})})}
+/* ---------- Kunci chat ---------- */
+/* PIN / sandi / sidik jari per percakapan. Disimpan di PERANGKAT ini (localStorage, PBKDF2-SHA256 + garam acak), bukan di server.
+   Chat terkunci: isi dan pratinjau disembunyikan, tidak ikut pencarian isi, tidak dimuat dari server sampai dibuka.
+   Terkunci lagi saat chat ditutup, halaman dimuat ulang, tab disembunyikan > 30 dtk, atau diam > 5 menit. */
+function lkKey(){return"gwm_lock_"+me.id}
+function lkMap(){return st.lm||(st.lm=lsg(lkKey())||{})}
+function lkSave(tid,v){var m=lkMap();if(v)m[tid]=v;else delete m[tid];lss(lkKey(),Object.keys(m).length?m:null)}
+function hasLock(tid){return !!(me&&lkMap()[tid])}
+function lk(tid){return hasLock(tid)&&st.un!==tid}
+function canLock(){return !!(window.crypto&&crypto.subtle&&window.TextEncoder)}
+function b64(buf){var s="";new Uint8Array(buf).forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function kdf(secret,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:150000},k,256)}).then(b64)}
+function same(a,b){if(a.length!==b.length)return false;var d=0;for(var i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
+function lkFk(tid){return"gwm_lockf_"+me.id+"_"+tid}
+function lkWait(tid){var f=lsg(lkFk(tid));return f&&f.u>Date.now()?Math.ceil((f.u-Date.now())/1000):0}
+function lkBump(tid){var f=lsg(lkFk(tid))||{n:0,u:0};f.n++;if(f.n>=5)f.u=Date.now()+Math.min(900,30*Math.pow(2,f.n-5))*1000;lss(lkFk(tid),f);return lkWait(tid)}
+/* Hasil: {ok:true} | {ok:false,wait:detik} (wait>0 = terkunci sementara karena terlalu banyak salah) */
+function attempt(tid,secret){var w=lkWait(tid),L=lkMap()[tid];if(w)return Promise.resolve({ok:false,wait:w});if(!L)return Promise.resolve({ok:true});
+  return kdf(secret,unb64(L.s)).then(function(h){if(same(h,L.h)){lss(lkFk(tid),null);return{ok:true}}return{ok:false,wait:lkBump(tid)}})}
+function bioAvail(){return window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&navigator.credentials&&canLock()?
+  PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function(){return false}):Promise.resolve(false)}
+function bioMake(tid){return navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"GoWithDME",id:location.hostname},
+  user:{id:new TextEncoder().encode(tid),name:(me.email||me.id).slice(0,60),displayName:"GoWithDME"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}}).then(function(c){return b64(c.rawId)})}
+function bioGet(id){return navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,
+  allowCredentials:[{type:"public-key",id:unb64(id)}],userVerification:"required",timeout:60000}}).then(function(){return true},function(){return false})}
+function relock(){var id=st.un;if(!id)return;st.un=null;if(st.th&&st.th.thread_id===id)openThread(id,null)}
+function idleChk(){if(st.un&&Date.now()-st.act>300000)relock()}
+function waitTxt(w){return tr("lk_wait",{s:w})}
+function lockScreen(t){var L=lkMap()[t.thread_id],pin=L.k==="pin",m=$("mpMain");if(!m)return;
+  m.innerHTML='<div class="ms-h"><button class="ico-btn mp-back" data-x="back" type="button" aria-label="'+esc(tr("ms_back"))+'">'+ic("back")+'</button>'+
+   '<span class="ms-who">'+av(t)+'<span class="mp-wn"><b>'+esc(nm(t))+'</b><small>'+esc(tr("lk_row"))+'</small></span></span></div>'+
+   '<form class="mp-lk" id="lkF" novalidate><span class="mp-lki">'+ic("lock")+'</span><h2>'+esc(tr("lk_title"))+'</h2><p>'+esc(tr(pin?"lk_hint_pin":"lk_hint_pw",{n:nm(t)}))+'</p>'+
+   '<input id="lkIn" type="password" '+(pin?'inputmode="numeric" pattern="[0-9]*" maxlength="6"':'maxlength="64"')+' autocomplete="off" aria-label="'+esc(tr(pin?"lk_pin":"lk_pw"))+'" placeholder="'+esc(tr(pin?"lk_pin":"lk_pw"))+'">'+
+   '<p class="mp-lke" id="lkE" role="alert"></p>'+
+   '<div class="row"><button class="btn pri" type="submit">'+esc(tr("lk_open"))+'</button>'+(L.bio?'<button type="button" class="btn ghost" data-x="lkbio">'+ic("fp")+esc(tr("lk_bio_btn"))+'</button>':"")+'</div>'+
+   '<button type="button" class="mp-lkf" data-x="lkforgot">'+esc(tr("lk_forgot"))+'</button></form>';
+  var w=lkWait(t.thread_id);if(w)$("lkE").textContent=waitTxt(w);
+  var i=$("lkIn");if(i&&!(L.bio&&matchMedia("(pointer:coarse)").matches))i.focus();
+  if(L.bio)setTimeout(function(){if(st.th&&st.th.thread_id===t.thread_id&&$("lkF")&&!document.hidden)bioUnlock(true)},250)}
+function unlocked(tid){st.un=tid;st.act=Date.now();openThread(tid,null)}
+function pwUnlock(){var t=st.th,i=$("lkIn"),e=$("lkE");if(!t||!i)return;var v=i.value;if(!v)return;
+  attempt(t.thread_id,v).then(function(r){if(!st.th||st.th.thread_id!==t.thread_id||!$("lkF"))return;
+    if(r.ok)return unlocked(t.thread_id);i.value="";e.textContent=r.wait?waitTxt(r.wait):tr("lk_wrong");i.focus()})}
+function bioUnlock(quiet){var t=st.th,L=t&&lkMap()[t.thread_id];if(!L||!L.bio||lkWait(t.thread_id))return;
+  bioGet(L.bio).then(function(ok){if(ok&&st.th&&st.th.thread_id===t.thread_id&&$("lkF"))unlocked(t.thread_id);else if(!ok&&!quiet)toast(tr("lk_bio_no"))})}
+function forgotLock(){var t=st.th;if(!t)return;askDlg({title:tr("lk_forgot"),text:tr("lk_forgot_q"),ok:tr("lk_forgot_ok")}).then(function(ok){if(!ok)return;
+  lkSave(t.thread_id,null);lss(lkFk(t.thread_id),null);var go=function(){location.href="login?next=pesan"};
+  try{sb.auth.signOut({scope:"local"}).then(go,go)}catch(e){go()}})}
+/* Dialog isi PIN/sandi (untuk ubah/hapus kunci dari luar layar kunci). Resolve true bila benar. */
+function secretDlg(tid){return new Promise(function(res){var L=lkMap()[tid],pin=L&&L.k==="pin",d=document.createElement("dialog"),done=false;d.className="aqd";
+  d.innerHTML='<form class="aqf" novalidate><h3>'+esc(tr("lk_verify"))+'</h3><input type="password" '+(pin?'inputmode="numeric" pattern="[0-9]*" maxlength="6"':'maxlength="64"')+' autocomplete="off" aria-label="'+esc(tr(pin?"lk_pin":"lk_pw"))+'" placeholder="'+esc(tr(pin?"lk_pin":"lk_pw"))+'"><p class="mp-lke" role="alert"></p>'+
+   '<div class="row"><button type="button" class="btn ghost sm" data-c="1">'+esc(tr("k_cancel"))+'</button><button class="btn pri sm" type="submit">'+esc(tr("lk_open"))+'</button></div></form>';
+  document.body.appendChild(d);var f=d.querySelector("form"),i=d.querySelector("input"),e=d.querySelector(".mp-lke");
+  function fin(v){if(done)return;done=true;res(v);if(d.open)d.close();d.remove()}
+  d.addEventListener("close",function(){fin(false)});d.querySelector("[data-c]").addEventListener("click",function(){fin(false)});
+  f.addEventListener("submit",function(ev){ev.preventDefault();if(!i.value)return;attempt(tid,i.value).then(function(r){if(r.ok)return fin(true);i.value="";e.textContent=r.wait?waitTxt(r.wait):tr("lk_wrong")})});
+  d.showModal();i.focus()})}
+function guard(tid){return st.un===tid||!hasLock(tid)?Promise.resolve(true):secretDlg(tid)}
+function lockDlg(tid){if(!canLock())return toast(tr("lk_nosup"));
+  bioAvail().then(function(bio){var d=document.createElement("dialog"),kind="pin";d.className="aqd mp-lkd";
+    d.innerHTML='<form class="aqf" novalidate><h3>'+esc(tr("lk_set"))+'</h3><p>'+esc(tr("lk_set_p"))+'</p>'+
+     '<div class="mp-seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" data-k="pin">'+esc(tr("lk_pin"))+'</button><button type="button" role="radio" aria-checked="false" data-k="pw">'+esc(tr("lk_pw"))+'</button></div>'+
+     '<input name="a" type="password" autocomplete="new-password"><input name="b" type="password" autocomplete="new-password" placeholder="'+esc(tr("lk_again"))+'" aria-label="'+esc(tr("lk_again"))+'">'+
+     (bio?'<label class="mp-ck"><input type="checkbox" name="bio" checked> <span>'+esc(tr("lk_bio"))+'</span></label>':"")+
+     '<p class="mp-lke" role="alert"></p><div class="row"><button type="button" class="btn ghost sm" data-c="1">'+esc(tr("k_cancel"))+'</button><button class="btn pri sm" type="submit">'+esc(tr("lk_save"))+'</button></div></form>';
+    document.body.appendChild(d);var f=d.querySelector("form"),a=f.a,b=f.b,e=d.querySelector(".mp-lke"),segs=d.querySelectorAll("[data-k]");
+    function mode(k){kind=k;[].forEach.call(segs,function(x){var on=x.dataset.k===k;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
+      a.value=b.value="";e.textContent="";a.placeholder=tr(k==="pin"?"lk_ph_pin":"lk_ph_pw");a.setAttribute("aria-label",a.placeholder);a.maxLength=k==="pin"?6:64;
+      [a,b].forEach(function(x){x.inputMode=k==="pin"?"numeric":"text"})}
+    mode("pin");[].forEach.call(segs,function(x){x.addEventListener("click",function(){mode(x.dataset.k)})});
+    d.addEventListener("close",function(){d.remove()});d.querySelector("[data-c]").addEventListener("click",function(){d.close()});
+    f.addEventListener("submit",function(ev){ev.preventDefault();var v=a.value;
+      if(kind==="pin"&&!/^\d{4,6}$/.test(v))return e.textContent=tr("lk_e_pin");if(kind==="pw"&&v.length<6)return e.textContent=tr("lk_e_pw");if(v!==b.value)return e.textContent=tr("lk_e_same");
+      var salt=crypto.getRandomValues(new Uint8Array(16)),wantBio=bio&&f.bio&&f.bio.checked,btn=f.querySelector("[type=submit]");btn.disabled=true;
+      kdf(v,salt).then(function(h){var rec={k:kind,s:b64(salt),h:h,bio:null};
+        var next=wantBio?bioMake(tid).then(function(id){rec.bio=id},function(){toast(tr("lk_bio_fail"))}):Promise.resolve();
+        return next.then(function(){lkSave(tid,rec);lss(lkFk(tid),null);if(st.th&&st.th.thread_id===tid)st.un=tid;try{sessionStorage.removeItem("gwm_draft_"+tid)}catch(x){}
+          d.close();drawList();persistOut();toast(tr("lk_on"))})}).catch(function(){btn.disabled=false;e.textContent=tr("ms_err")})});
+    d.showModal();a.focus()})}
+function lockItems(t){var id=t.thread_id;if(!canLock())return[];
+  if(!hasLock(id))return[{ic:"lock",t:tr("lk_lock"),fn:function(){lockDlg(id)}}];
+  return[{ic:"lock",t:tr("lk_change"),fn:function(){guard(id).then(function(ok){if(ok)lockDlg(id)})}},
+    {ic:"x",t:tr("lk_remove"),fn:function(){guard(id).then(function(ok){if(!ok)return;askDlg({title:tr("lk_remove"),text:tr("lk_remove_q"),ok:tr("lk_remove")}).then(function(y){if(!y)return;
+      lkSave(id,null);lss(lkFk(id),null);drawList();toast(tr("lk_removed"))})})}}]}
 /* ---------- Event ---------- */
 root.addEventListener("click",function(ev){var b=ev.target.closest("[data-x]"),x=b&&b.dataset.x;
   if(!b){var rw=ev.target.closest(".mp-row[data-t]");if(rw)return openThread(rw.dataset.t,"push");
     var im=ev.target.closest(".ms-img");if(im&&im.src)return lightbox(im.src);return}
   if(x==="new")return newDlg();
-  if(x==="f"){st.f=b.dataset.f;st.q="";var q=$("mpQ");if(q)q.value="";return drawList()}
+  if(x==="lkbio")return bioUnlock();if(x==="lkforgot")return forgotLock();
+  if(x==="f"){st.f=b.dataset.f;st.q="";st.hits={};var q=$("mpQ");if(q)q.value="";return drawList()}
   if(x==="smenu")return pop(b,[{ic:"chk",t:tr("ms_readall"),fn:function(){sb.rpc("chat_mark_all_read").then(function(r){if(r.error)return toast(r.error.message);loadInbox();if(st.th)loadThread()})}}]);
-  if(x==="rmenu"){ev.stopPropagation();var t=st.inbox.filter(function(y){return y.thread_id===b.dataset.t})[0];if(t)return pop(b,prefItems(t).concat([{ic:"user",t:tr("ms_profile"),fn:function(){location.href="profil?u="+t.other_id}}]))}
+  if(x==="rmenu"){ev.stopPropagation();var t=st.inbox.filter(function(y){return y.thread_id===b.dataset.t})[0];if(t)return pop(b,prefItems(t).concat(lockItems(t),[{ic:"user",t:tr("ms_profile"),fn:function(){location.href="profil?u="+t.other_id}}]))}
   if(x==="back"){if(st.pushed)return history.back();setURL(null,"replace");return closeThread()}
   if(!st.th)return;
-  if(x==="tmenu")return pop(b,prefItems(st.th).concat([{ic:"user",t:tr("ms_profile"),fn:function(){location.href="profil?u="+st.th.other_id}},{ic:"ban",t:st.th.blocked?tr("ms_unblock"):tr("ms_block"),danger:!st.th.blocked,fn:function(){blockFlow(st.th)}}]));
+  if(x==="tmenu")return pop(b,prefItems(st.th).concat(lockItems(st.th),[{ic:"user",t:tr("ms_profile"),fn:function(){location.href="profil?u="+st.th.other_id}},{ic:"ban",t:st.th.blocked?tr("ms_unblock"):tr("ms_block"),danger:!st.th.blocked,fn:function(){blockFlow(st.th)}}]));
   if(x==="send")return send();if(x==="img")return $("mFile").click();if(x==="mic")return mic();
+  if(x==="retry")return retryOut(b.dataset.c);if(x==="odel")return discardOut(b.dataset.c);if(x==="oedit")return editOut(b.dataset.c);
   if(x==="emo"){var e=$("mEmo");if(e)e.hidden=!e.hidden;return}
   if(x==="ins"){var ta=$("mTxt");if(!ta)return;var s=ta.selectionStart==null?ta.value.length:ta.selectionStart,en=ta.selectionEnd==null?s:ta.selectionEnd;
     ta.value=ta.value.slice(0,s)+b.dataset.e+ta.value.slice(en);ta.selectionStart=ta.selectionEnd=s+b.dataset.e.length;grow(ta);draft();ta.focus();return}
@@ -259,23 +433,35 @@ root.addEventListener("keydown",function(ev){var t=ev.target;
     if(ev.key==="Escape"&&st.reply){st.reply=null;paintReply()}return}
   if((ev.key==="Enter"||ev.key===" ")&&t.classList&&t.classList.contains("mp-row")&&t.dataset.t){ev.preventDefault();openThread(t.dataset.t,"push")}});
 root.addEventListener("input",function(ev){var t=ev.target;
-  if(t.id==="mpQ"){st.q=t.value.trim();return drawList()}
+  if(t.id==="mpQ"){st.q=t.value.trim();drawList();clearTimeout(st.qT);st.qT=setTimeout(function(){findText(st.q)},300);return}
   if(t.id==="mTxt"){grow(t);draft();var n=Date.now();if(st.tch&&t.value&&n-st.lastTyp>2500){st.lastTyp=n;try{st.tch.send({type:"broadcast",event:"typ",payload:{u:me.id}})}catch(e){}}}});
-root.addEventListener("change",function(ev){if(ev.target.id!=="mFile")return;var f=ev.target.files[0];ev.target.value="";if(f)sendFile("image",f,f.type)});
-root.addEventListener("paste",function(ev){if(ev.target.id!=="mTxt")return;var cd=ev.clipboardData,f=cd&&cd.files&&cd.files[0];if(f&&/^image\//.test(f.type)){ev.preventDefault();sendFile("image",f,f.type)}});
+root.addEventListener("change",function(ev){if(ev.target.id!=="mFile")return;var f=ev.target.files[0];ev.target.value="";if(f)pickImage(f)});
+root.addEventListener("paste",function(ev){if(ev.target.id!=="mTxt")return;var cd=ev.clipboardData,f=cd&&cd.files&&cd.files[0];if(f&&/^image\//.test(f.type)){ev.preventDefault();pickImage(f)}});
 root.addEventListener("dragover",function(ev){if(st.th&&ev.dataTransfer&&[].indexOf.call(ev.dataTransfer.types||[],"Files")>=0)ev.preventDefault()});
-root.addEventListener("drop",function(ev){if(!st.th||!ev.dataTransfer||!ev.dataTransfer.files.length)return;ev.preventDefault();var f=ev.dataTransfer.files[0];if(/^image\//.test(f.type))sendFile("image",f,f.type);else toast(tr("ms_type"))});
+root.addEventListener("drop",function(ev){if(!st.th||!ev.dataTransfer||!ev.dataTransfer.files.length)return;ev.preventDefault();var f=ev.dataTransfer.files[0];if(/^image\//.test(f.type))pickImage(f);else toast(tr("ms_type"))});
+root.addEventListener("submit",function(ev){if(ev.target.id==="lkF"){ev.preventDefault();pwUnlock()}});
+["pointerdown","keydown","touchstart"].forEach(function(n){root.addEventListener(n,function(){st.act=Date.now()},{passive:true,capture:true})});
 /* ---------- Realtime + awal ---------- */
-function rtStart(){var t;function onRT(p){clearTimeout(t);t=setTimeout(function(){loadInbox();var n=p&&p.new;if(st.th&&n&&n.thread_id===st.th.thread_id)loadThread()},350)}
-  try{st.gch=sb.channel("pesan-"+me.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},onRT).on("postgres_changes",{event:"UPDATE",schema:"public",table:"chat_messages"},onRT).subscribe()}catch(e){}
-  st.iI=setInterval(function(){if(!document.hidden)loadInbox()},20000)}
+function rtStart(){var t,tx;
+  function onMsg(p){var n=p&&p.new;clearTimeout(t);t=setTimeout(loadInbox,350);
+    if(!n||!st.th||n.thread_id!==st.th.thread_id||lk(n.thread_id))return;
+    if(n.expires_at&&new Date(n.expires_at)<=new Date()){dropNode(n.id);return}
+    ingest1(n)}
+  function onRx(){if(!st.th||lk(st.th.thread_id))return;clearTimeout(tx);tx=setTimeout(loadRx,250)}
+  try{st.gch=sb.channel("pesan-"+me.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},onMsg).on("postgres_changes",{event:"UPDATE",schema:"public",table:"chat_messages"},onMsg)
+    .subscribe(function(s){st.rtOk=s==="SUBSCRIBED";if(st.rtOk){loadInbox();if(st.th)loadThread()}})}catch(e){}
+  /* Reaksi di kanal terpisah: bila schema_pesan_v3.sql belum dijalankan, pesan tetap realtime. */
+  try{st.rxCh=sb.channel("pesan-rx-"+me.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_reactions"},onRx).on("postgres_changes",{event:"UPDATE",schema:"public",table:"chat_reactions"},onRx).subscribe()}catch(e){}
+  st.iI=setInterval(function(){if(!document.hidden&&(!st.rtOk||Date.now()-st.lastInbox>60000))loadInbox()},20000)}
 function route(mode){var t=new URLSearchParams(location.search).get("t");if(t)openThread(t,mode);else{closeThread()}}
 window.addEventListener("popstate",function(){if(me&&$("mp"))route(null)});
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&me&&$("mp")){loadInbox();if(st.th)loadThread()}});
+document.addEventListener("visibilitychange",function(){if(document.hidden){st.hideAt=Date.now();return}
+  if(me&&$("mp")){if(st.un&&Date.now()-st.hideAt>30000)relock();loadInbox();if(st.th)loadThread()}});
+window.addEventListener("storage",function(e){if(me&&e.key==="gwm_lock_"+me.id){st.lm=null;if($("mp"))drawList()}});
 sb.auth.getSession().then(function(s){me=s.data.session&&s.data.session.user;if(!me)return need();
   var u=Q.get("u"),t=Q.get("t");
   sb.rpc("chat_inbox").then(function(r){if(r.error)return fail(r.error);
-    shell();st.inbox=r.data||[];drawList();title();rtStart();
+    shell();st.inbox=r.data||[];st.lastInbox=Date.now();drawList();title();loadOut();rtStart();
     if(u)return openWith(u);
     if(t)return openThread(t,null)})});
 })();
