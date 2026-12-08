@@ -20,6 +20,7 @@ import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildPayload, buildQueuePayload } from "./digest.js";
 import { mark, logRun } from "./mark.js";
+import { createSender, isNative, tokenOf } from "./fcm.js";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -32,6 +33,20 @@ const SITE = "https://gowithdme.com";
 const TTL_SECONDS = 12 * 60 * 60;   // notifikasi yang tak sempat terkirim dalam 12 jam dibuang (basi)
 const BATCH = 10;                   // pengiriman paralel
 const MAX_FAILS = 5;                // gagal berturut-turut sebelum langganan dibuang
+
+// Aplikasi Android native (Capacitor): token FCM disimpan sebagai endpoint penanda; lihat fcm.js
+const fcm = createSender({ account: Deno.env.get("FCM_SERVICE_ACCOUNT") ?? "" });
+
+type Target = { endpoint: string; p256dh: string; auth: string };
+// Satu pintu kirim: Web Push untuk peramban, FCM untuk aplikasi native. Galat membawa statusCode (404/410 = langganan mati).
+async function deliver(s: Target, payload: Record<string, unknown>, opt: { ttl: number; high: boolean }) {
+  if (isNative(s.endpoint)) return fcm.send(tokenOf(s.endpoint), payload, { ttl: opt.ttl });
+  return webpush.sendNotification(
+    { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+    JSON.stringify(payload),
+    { TTL: opt.ttl, urgency: opt.high ? "high" : "normal" },
+  );
+}
 
 const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
 
@@ -60,11 +75,7 @@ async function run(dry: boolean) {
       if (!p) { ok.push(s.sub_id); return; }
       p.url = SITE + p.url;
       try {
-        await webpush.sendNotification(
-          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          JSON.stringify(p),
-          { TTL: TTL_SECONDS, urgency: "normal" },
-        );
+        await deliver(s, p, { ttl: TTL_SECONDS, high: false });
         ok.push(s.sub_id);
       } catch (e) {
         const code = (e as { statusCode?: number }).statusCode;
@@ -104,11 +115,7 @@ async function runQueue(mode: "status" | "saved") {
       if (!p) { s.queue_ids.forEach((id) => done.add(id)); return; }   // tak ada yang layak dikabarkan: tutup supaya tidak berulang
       p.url = SITE + p.url;
       try {
-        await webpush.sendNotification(
-          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          JSON.stringify(p),
-          { TTL: mode === "status" ? 24 * 60 * 60 : TTL_SECONDS, urgency: mode === "status" ? "high" : "normal" },
-        );
+        await deliver(s, p, { ttl: mode === "status" ? 24 * 60 * 60 : TTL_SECONDS, high: mode === "status" });
         sent++;
         s.queue_ids.forEach((id) => done.add(id));
       } catch (e) {
@@ -143,12 +150,12 @@ async function runTest(token: string) {
 
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
   const jam = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }).format(new Date());
-  const payload = JSON.stringify({ title: "[TEST] GoWithDME", body: "Uji notifikasi dari panel admin · " + jam + " WIB", url: SITE + "/id/event", tag: "gwm-test", image: SITE + "/assets/posters/5sos-jakarta-2026.jpg" });
+  const payload = ({ title: "[TEST] GoWithDME", body: "Uji notifikasi dari panel admin · " + jam + " WIB", url: SITE + "/id/event", tag: "gwm-test", image: SITE + "/assets/posters/5sos-jakarta-2026.jpg" });
   let sent = 0, dead = 0, failed = 0;
   const codes: number[] = [];
   for (const s of subs) {
     try {
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 300, urgency: "high" });
+      await deliver(s, payload, { ttl: 300, high: true });
       sent++;
     } catch (e) {
       const code = (e as { statusCode?: number }).statusCode ?? 0;

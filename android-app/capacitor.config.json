@@ -1,0 +1,14 @@
+{
+  "appId": "com.gowithdme.app",
+  "appName": "GoWithDME",
+  "webDir": "capacitor-www",
+  "server": {
+    "url": "https://gowithdme.com/",
+    "androidScheme": "https",
+    "allowNavigation": ["gowithdme.com", "*.gowithdme.com", "jhqkylnqvhrljpaknjcg.supabase.co"]
+  },
+  "android": { "backgroundColor": "#0E5A46" },
+  "plugins": {
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}

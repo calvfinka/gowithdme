@@ -1,0 +1,68 @@
+name: Android APK
+# Jalankan manual: tab Actions > Android APK > Run workflow. Hasil: berkas app-debug.apk di bagian Artifacts.
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Siapkan google-services.json
+        env:
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GS" ]; then printf '%s' "$GS" > google-services.json; fi
+          if [ ! -s google-services.json ]; then
+            echo "::error::google-services.json tidak ditemukan. Buat secret GOOGLE_SERVICES_JSON (isi seluruh berkas) atau taruh berkasnya di android-app/google-services.json"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          d = json.load(open("google-services.json"))
+          pk = [c["client_info"]["android_client_info"]["package_name"] for c in d["client"]]
+          assert "com.gowithdme.app" in pk, "package name di google-services.json bukan com.gowithdme.app: %s" % pk
+          print("google-services.json OK untuk project", d["project_info"]["project_id"])
+          PY
+
+      - run: npm install
+
+      - run: npx cap add android
+
+      - name: Ikon aplikasi (opsional, bila gagal pakai ikon bawaan)
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          cp ../assets/brand/gowithdme-logo-source-1024.png assets/icon-only.png
+          cp ../assets/brand/gowithdme-logo-source-1024.png assets/icon-foreground.png
+          npx @capacitor/assets generate --android --iconBackgroundColor '#0E5A46' --iconBackgroundColorDark '#0E5A46'
+
+      - run: npx cap sync android
+
+      - run: python3 ../tools/android_patch.py
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+
+      - name: Build APK
+        run: |
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gowithdme-apk
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

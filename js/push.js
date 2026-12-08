@@ -36,6 +36,7 @@ function mount(el,o){
   if(!el)return;
   var profile=(o&&o.profile)||{};
   if(!P||!window.sb||!P.keyBytes(C.VAPID_PUBLIC_KEY)){el.hidden=true;return}
+  var NAT=!!(window.IB_PushNative&&IB_PushNative.available());   /* aplikasi Android native: FCM, bukan Web Push */
   var st={phase:"loading",reason:"",saved:null,busy:false,city:P.canonCity(profile.city,GEO),radius:P.DEFAULT_RADIUS,cats:P.DEFAULT_CATS.slice()};
 
   function head(){return'<div class="pf-card-hd"><h2>'+esc(tr("pf_push_h"))+'</h2></div><p class="meta">'+esc(tr("pf_push_sub"))+'</p>'}
@@ -55,7 +56,7 @@ function mount(el,o){
       h+='<p class="pf-push-state" role="status">'+esc(tr(st.saved&&st.saved.radius_km?"pf_push_active_r":"pf_push_active",{city:st.saved&&st.saved.city||st.city,n:n}))+'</p>';
       h+='<div class="row"><button class="btn pri sm" type="button" data-p="save"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_save"))+'</button>'
         +'<button class="btn ghost sm" type="button" data-p="off"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_off"))+'</button></div>'
-        +'<div class="row"><button class="btn ghost sm" type="button" data-p="test"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_test"))+'</button></div>';
+        +(NAT?'':'<div class="row"><button class="btn ghost sm" type="button" data-p="test"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_test"))+'</button></div>');
     }else{
       h+='<div class="row"><button class="btn pri sm" type="button" data-p="on"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_on"))+'</button></div>';
     }
@@ -80,7 +81,37 @@ function mount(el,o){
     return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return{reg:reg,sub:s}})});
   }
 
+  function saveNative(){
+    read();
+    if(!st.city){toast(tr("pf_push_pick"));return}
+    if(!st.cats.length){toast(tr("pf_push_nocat"));return}
+    st.busy=true;render();
+    var N=IB_PushNative,old=N.endpoint();
+    N.register().then(function(tok){
+      var p=N.payload(tok,{city:st.city,radius:st.radius,categories:st.cats},GEO,LANG);
+      if(!p)throw new Error("payload");
+      return sb.rpc("push_save",p).then(function(r){
+        if(r.error)throw r.error;
+        if(old&&old!==p.p_endpoint)sb.rpc("push_remove",{p_endpoint:old}).then(function(){},function(){});
+        var was=st.phase==="on";
+        st.saved={city:p.p_city,radius_km:p.p_radius,categories:p.p_categories,cities:p.p_cities};
+        return sb.auth.getSession().then(function(x){
+          var u=x&&x.data&&x.data.session&&x.data.session.user;
+          if(u)N.remember(u.id,{city:p.p_city,radius:p.p_radius,categories:p.p_categories});
+        }).catch(function(){}).then(function(){st.phase="on";st.busy=false;render();toast(tr(was?"pf_push_saved":"pf_push_ok"))});
+      });
+    }).catch(function(e){
+      st.busy=false;
+      var m=e&&e.message;
+      if(m==="denied"){st.phase="blocked";st.reason="denied"}
+      else if(m==="dismissed"){st.phase="off";toast(tr("pf_push_dismissed"))}
+      render();
+      if(m!=="denied"&&m!=="dismissed")toast(tr("pf_push_err"));
+    });
+  }
+
   function save(){
+    if(NAT)return saveNative();
     read();
     if(!st.city){toast(tr("pf_push_pick"));return}
     if(!st.cats.length){toast(tr("pf_push_nocat"));return}
@@ -118,7 +149,16 @@ function mount(el,o){
     });
   }
 
+  function offNative(){
+    st.busy=true;render();
+    var N=IB_PushNative,ep=N.endpoint();
+    Promise.resolve(ep?sb.rpc("push_remove",{p_endpoint:ep}):null).catch(function(){}).then(function(){return N.unregister()}).then(function(){
+      N.forget();st.saved=null;st.phase="off";st.busy=false;render();toast(tr("pf_push_done"));
+    });
+  }
+
   function off(){
+    if(NAT)return offNative();
     st.busy=true;render();
     getSub().then(function(x){
       var ep=x.sub&&x.sub.endpoint;
@@ -148,6 +188,22 @@ function mount(el,o){
     if(b.dataset.p==="off")off();else if(b.dataset.p==="test")test();else save();
   };
 
+  function applyRow(row){
+    if(row){
+      st.saved=row;st.phase="on";
+      st.city=P.canonCity(row.city,GEO)||st.city;st.radius=P.radius(row.radius_km);st.cats=P.categories(row.categories);
+    }else st.phase="off";
+    render();
+  }
+
+  if(NAT){   /* aplikasi native: tanpa PushManager/Notification, status dibaca dari token yang tersimpan */
+    render();
+    var nep=IB_PushNative.endpoint();
+    Promise.resolve(nep?sb.from("push_subscriptions").select("city,radius_km,categories,cities").eq("endpoint",nep).maybeSingle()
+      .then(function(r){return r&&!r.error?r.data:null},function(){return null}):null).catch(function(){return null}).then(applyRow);
+    return;
+  }
+
   var sup=P.support(env());
   if(!sup.ok){st.phase="blocked";st.reason=sup.reason;render();return}
   render();
@@ -155,13 +211,7 @@ function mount(el,o){
     if(!x||!x.sub||Notification.permission!=="granted")return null;
     return sb.from("push_subscriptions").select("city,radius_km,categories,cities").eq("endpoint",x.sub.endpoint).maybeSingle()
       .then(function(r){return r&&!r.error?r.data:null},function(){return null});
-  }).catch(function(){return null}).then(function(row){
-    if(row){
-      st.saved=row;st.phase="on";
-      st.city=P.canonCity(row.city,GEO)||st.city;st.radius=P.radius(row.radius_km);st.cats=P.categories(row.categories);
-    }else st.phase="off";
-    render();
-  });
+  }).catch(function(){return null}).then(applyRow);
 }
 
 window.IB_Push={mount:mount};
