@@ -222,21 +222,30 @@ self.addEventListener("push", function (ev) {
   if (thread) opts.tag = "gwm-chat-" + thread;
   opts.actions = [{ action: "reply", title: en ? "Reply" : "Balas" }, { action: "open", title: en ? "View" : "Lihat" }];
   opts.data = { url: main, reply: d.reply ? safeTarget(d.reply) : reply, lines: text ? [text] : [], count: text ? 1 : 0 };
-  opts.renotify = true; opts.vibrate = [220, 90, 220]; opts.silent = false; opts.timestamp = Date.now(); /* bunyi + getar = Android boleh memunculkannya sebagai pop-up melayang */
+  opts.renotify = false; opts.vibrate = [220, 90, 220]; opts.silent = false; opts.timestamp = Date.now(); /* bunyi + getar = Android boleh memunculkannya sebagai pop-up melayang */
   try { if (self.navigator.setAppBadge && d.badge > 0) self.navigator.setAppBadge(d.badge).catch(function () {}); } catch (e) {}
-  var prev = (thread && text && self.registration.getNotifications)
-    ? Promise.resolve(self.registration.getNotifications({ tag: opts.tag })).then(function (l) { return l && l[0]; }).catch(function () { return null; })
-    : Promise.resolve(null);
+  /* Setiap pesan = notifikasi BARU (tag unik), bukan pembaruan notifikasi lama. Dengan tag yang sama Android menganggapnya "update"
+     dan sering tidak berbunyi/pop-up lagi selama notifikasi lama belum dibuka. Notifikasi lama dari percakapan yang sama ditutup
+     setelah yang baru tampil, jadi tetap satu notifikasi per orang. */
+  var mid = typeof d.mid === "string" && /^[\w-]{1,64}$/.test(d.mid) ? d.mid : String(Date.now());
+  if (thread) { opts.tag = "gwm-chat-" + thread + "-" + mid; opts.data.tid = thread; }
+  var prev = (thread && self.registration.getNotifications)
+    ? Promise.resolve(self.registration.getNotifications()).then(function (l) {
+        return (l || []).filter(function (n) { return n && ((n.data && n.data.tid === thread) || (n.tag && n.tag.indexOf("gwm-chat-" + thread) === 0)); });
+      }).catch(function () { return []; })
+    : Promise.resolve([]);
   ev.waitUntil(Promise.all([pageRings(), prev]).then(function (r) {
-    var old = r[1] && r[1].data;
-    if (old && old.lines && old.lines.length) { // gabung: pesan sebelumnya ikut tampil, judul memuat jumlahnya
+    var olds = r[1] || [], old = olds[olds.length - 1] && olds[olds.length - 1].data;
+    if (text && old && old.lines && old.lines.length) { // gabung: pesan sebelumnya ikut tampil, judul memuat jumlahnya
       opts.data.lines = old.lines.concat(text).slice(-5);
       opts.data.count = (old.count || old.lines.length) + 1;
       opts.body = opts.data.lines.join("\n");
       title = title + " (" + opts.data.count + ")";
     }
     if (r[0]) { opts.silent = true; delete opts.vibrate; opts.renotify = false; } /* halaman terbuka sudah berbunyi sendiri */
-    return self.registration.showNotification(title, opts);
+    return self.registration.showNotification(title, opts).then(function () {
+      olds.forEach(function (n) { try { if (n.close) n.close(); } catch (e) {} });
+    });
   }));
 });
 /* ---- Langganan tetap hidup walau aplikasi DITUTUP ----

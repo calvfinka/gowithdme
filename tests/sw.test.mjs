@@ -377,11 +377,12 @@ test("pesan: judul nama pengirim, isi pesan, foto pengirim, tombol Balas + Lihat
   assert.equal(n.t, "Pesan baru dari Dina");
   assert.equal(n.o.body, "Jadi berangkat jam 7?");
   assert.equal(n.o.icon, "https://gowithdme.com/a/dina.jpg");
-  assert.equal(n.o.tag, "gwm-chat-t-1");
+  assert.ok(/^gwm-chat-t-1-/.test(n.o.tag), "tag unik per pesan supaya selalu berbunyi");
   assert.equal(n.o.actions.map((a) => a.title).join(","), "Balas,Lihat");
   assert.equal(n.o.data.url, O + "/id/pesan?t=t-1");
   assert.equal(n.o.data.reply, O + "/id/pesan?t=t-1&balas=1");
-  assert.equal(n.o.renotify, true);
+  assert.equal(n.o.silent, false);
+  assert.ok(n.o.vibrate.length >= 3);
 });
 test("pesan: ikon non-https ditolak (jatuh ke logo), muatan lama tanpa name/text tetap tampil seperti dulu", async () => {
   const e = setup(() => mk("x"));
@@ -394,18 +395,21 @@ test("pesan: ikon non-https ditolak (jatuh ke logo), muatan lama tanpa name/text
   assert.equal(e2.state.notes[0].t, "Pesan baru");
   assert.equal(e2.state.notes[0].o.body, "2 pesan belum dibaca");
 });
-test("pesan: dua pesan dari percakapan yang sama digabung jadi satu notifikasi (tag sama, isi menumpuk)", async () => {
+test("pesan: dua pesan dari percakapan yang sama digabung jadi satu notifikasi (yang lama ditutup, isi menumpuk, yang baru berbunyi)", async () => {
   const e = setup(() => mk("x"));
   const shown = [];
-  const first = pushEv({ type: "chat", name: "Dina", text: "Halo", thread: "t-9", url: O + "/id/pesan?t=t-9" });
+  const first = pushEv({ type: "chat", name: "Dina", text: "Halo", thread: "t-9", mid: "m1", url: O + "/id/pesan?t=t-9" });
   e.handlers.push(first); await Promise.all(first.waits);
   shown.push(e.state.notes[0]);
   // simulasikan notifikasi pertama masih tampil: getNotifications mengembalikannya
-  e.state.getNotifs = [{ data: shown[0].o.data }];
-  const second = pushEv({ type: "chat", name: "Dina", text: "Udah sampai?", thread: "t-9", url: O + "/id/pesan?t=t-9" });
+  let closed = 0;
+  e.state.getNotifs = [{ data: shown[0].o.data, tag: shown[0].o.tag, close() { closed++; } }];
+  const second = pushEv({ type: "chat", name: "Dina", text: "Udah sampai?", thread: "t-9", mid: "m2", url: O + "/id/pesan?t=t-9" });
   e.handlers.push(second); await Promise.all(second.waits);
   const n = e.state.notes[e.state.notes.length - 1];
-  assert.equal(n.o.tag, "gwm-chat-t-9");
+  assert.notEqual(n.o.tag, shown[0].o.tag, "tag baru = notifikasi baru, bukan pembaruan senyap");
+  assert.equal(closed, 1);
+  assert.equal(n.o.silent, false);
   assert.equal(n.o.body, "Halo\nUdah sampai?");
   assert.equal(n.t, "Pesan baru dari Dina (2)");
 });
@@ -441,8 +445,7 @@ test("pesan dari server (tid, tanpa name/text): satu notifikasi per percakapan, 
   e.handlers.push(ev); await Promise.all(ev.waits);
   const n = e.state.notes[0];
   assert.equal(n.t, "Dina");
-  assert.equal(n.o.tag, "gwm-chat-aaaa-bbbb");
-  assert.equal(n.o.renotify, true);
+  assert.ok(/^gwm-chat-aaaa-bbbb-/.test(n.o.tag));
   assert.equal(n.o.silent, false);
   assert.ok(n.o.vibrate && n.o.vibrate.length >= 3);
 });

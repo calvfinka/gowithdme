@@ -12,14 +12,14 @@
    Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan.
    pushsubscriptionchange: peramban mengganti langganan -> buat ulang di sini, lalu minta halaman yang terbuka menyimpannya (js/push-sync.js; service worker tak punya sesi login). */
 "use strict";
-var VER = "202612081102";
+var VER = "202612081109";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
 var KEEP = [CORE, PAGES, STATIC, DATA, CDN];
 var LIMIT = {}; LIMIT[PAGES] = 40; LIMIT[STATIC] = 160; LIMIT[DATA] = 16;
 var SCOPE = self.registration.scope;
 var OFFLINE_KEY = SCOPE + "__offline";
 var OFFLINE_SRC = ["offline", "offline.html"];
-var PRE = {"pages":["","id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202612081102","css/adaptive.css?v=202612081102","css/naver.css?v=202612081102","css/dsk.css?v=202612081102","css/balance.css?v=202612081102","css/dsk-b.css?v=202612081102","css/polish.css?v=202612081102","css/portal-pro.css?v=202612081102","css/glass.css?v=202612081102","css/gwicons.css?v=202612081102","css/pwa-ui.css?v=202612081102","css/simple.css?v=202612081102","css/fit.css?v=202612081102","js/pwa-ui/detect.js?v=202612081102","js/pwa-ui/viewport.js?v=202612081102","js/theme.js?v=202612081102","js/pwa.js?v=202612081102","js/adaptive.js?v=202612081102","css/ads.css?v=202612081102","css/teman.css?v=202612081102","css/terbaru.css?v=202612081102","js/i18n.js?v=202612081102","js/config.js?v=202612081102","js/word-filter.js?v=202612081102","js/next-core.js?v=202612081102","js/lineup-core.js?v=202612081102","js/events-src.js?v=202612081102","js/supa.js?v=202612081102","js/probation-core.js?v=202612081102","js/regions.js?v=202612081102","js/geo-core.js?v=202612081102","js/ads-core.js?v=202612081102","js/ads.js?v=202612081102","js/share.js?v=202612081102","js/safety-core.js?v=202612081102","js/ajakan.js?v=202612081102","js/empty-core.js?v=202612081102","js/since-core.js?v=202612081102","js/city-core.js?v=202612081102","js/teman.js?v=202612081102","js/forum-event.js?v=202612081102","js/now.js?v=202612081102","js/gwm-bot.js?v=202612081102","js/home.js?v=202612081102","js/terbaru-core.js?v=202612081102","js/terbaru.js?v=202612081102","js/app.js?v=202612081102","js/ipgeo-core.js?v=202612081102","js/ipgeo.js?v=202612081102","js/pwa-ui/core.js?v=202612081102","js/pwa-ui/home.js?v=202612081102","js/portal-core.js?v=202612081102","js/monetize-core.js?v=202612081102","js/blogtab-core.js?v=202612081102","js/gunung-data.js?v=202612081102","js/search-index.js?v=202612081102","js/search.js?v=202612081102","js/navauth.js?v=202612081102","js/naver.js?v=202612081102","js/portal-pro.js?v=202612081102","js/track.js?v=202612081102","js/push-core.js?v=202612081102","js/push-sync.js?v=202612081102","js/saved-sync-core.js?v=202612081102","js/saved-sync.js?v=202612081102","js/pwa-ui/shell.js?v=202612081102","css/panel.css?v=202612081102","js/bantuan.js?v=202612081102","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
+var PRE = {"pages":["","id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202612081109","css/adaptive.css?v=202612081109","css/naver.css?v=202612081109","css/dsk.css?v=202612081109","css/balance.css?v=202612081109","css/dsk-b.css?v=202612081109","css/polish.css?v=202612081109","css/portal-pro.css?v=202612081109","css/glass.css?v=202612081109","css/gwicons.css?v=202612081109","css/pwa-ui.css?v=202612081109","css/simple.css?v=202612081109","css/fit.css?v=202612081109","js/pwa-ui/detect.js?v=202612081109","js/pwa-ui/viewport.js?v=202612081109","js/theme.js?v=202612081109","js/pwa.js?v=202612081109","js/adaptive.js?v=202612081109","css/ads.css?v=202612081109","css/teman.css?v=202612081109","css/terbaru.css?v=202612081109","js/i18n.js?v=202612081109","js/config.js?v=202612081109","js/word-filter.js?v=202612081109","js/next-core.js?v=202612081109","js/lineup-core.js?v=202612081109","js/events-src.js?v=202612081109","js/supa.js?v=202612081109","js/probation-core.js?v=202612081109","js/regions.js?v=202612081109","js/geo-core.js?v=202612081109","js/ads-core.js?v=202612081109","js/ads.js?v=202612081109","js/share.js?v=202612081109","js/safety-core.js?v=202612081109","js/ajakan.js?v=202612081109","js/empty-core.js?v=202612081109","js/since-core.js?v=202612081109","js/city-core.js?v=202612081109","js/teman.js?v=202612081109","js/forum-event.js?v=202612081109","js/now.js?v=202612081109","js/gwm-bot.js?v=202612081109","js/home.js?v=202612081109","js/terbaru-core.js?v=202612081109","js/terbaru.js?v=202612081109","js/app.js?v=202612081109","js/ipgeo-core.js?v=202612081109","js/ipgeo.js?v=202612081109","js/pwa-ui/core.js?v=202612081109","js/pwa-ui/home.js?v=202612081109","js/portal-core.js?v=202612081109","js/monetize-core.js?v=202612081109","js/blogtab-core.js?v=202612081109","js/gunung-data.js?v=202612081109","js/search-index.js?v=202612081109","js/search.js?v=202612081109","js/navauth.js?v=202612081109","js/naver.js?v=202612081109","js/portal-pro.js?v=202612081109","js/track.js?v=202612081109","js/push-core.js?v=202612081109","js/push-sync.js?v=202612081109","js/saved-sync-core.js?v=202612081109","js/saved-sync.js?v=202612081109","js/pwa-ui/shell.js?v=202612081109","css/panel.css?v=202612081109","js/bantuan.js?v=202612081109","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
 var LIB = /^https:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/@supabase\/supabase-js@\d+\.\d+\.\d+\//;
 var SKIP = /\/(?:admin|login)(?:\.html)?\/?$/;
 var ASSET = /\.(?:css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?)$/i;
@@ -222,21 +222,30 @@ self.addEventListener("push", function (ev) {
   if (thread) opts.tag = "gwm-chat-" + thread;
   opts.actions = [{ action: "reply", title: en ? "Reply" : "Balas" }, { action: "open", title: en ? "View" : "Lihat" }];
   opts.data = { url: main, reply: d.reply ? safeTarget(d.reply) : reply, lines: text ? [text] : [], count: text ? 1 : 0 };
-  opts.renotify = true; opts.vibrate = [220, 90, 220]; opts.silent = false; opts.timestamp = Date.now(); /* bunyi + getar = Android boleh memunculkannya sebagai pop-up melayang */
+  opts.renotify = false; opts.vibrate = [220, 90, 220]; opts.silent = false; opts.timestamp = Date.now(); /* bunyi + getar = Android boleh memunculkannya sebagai pop-up melayang */
   try { if (self.navigator.setAppBadge && d.badge > 0) self.navigator.setAppBadge(d.badge).catch(function () {}); } catch (e) {}
-  var prev = (thread && text && self.registration.getNotifications)
-    ? Promise.resolve(self.registration.getNotifications({ tag: opts.tag })).then(function (l) { return l && l[0]; }).catch(function () { return null; })
-    : Promise.resolve(null);
+  /* Setiap pesan = notifikasi BARU (tag unik), bukan pembaruan notifikasi lama. Dengan tag yang sama Android menganggapnya "update"
+     dan sering tidak berbunyi/pop-up lagi selama notifikasi lama belum dibuka. Notifikasi lama dari percakapan yang sama ditutup
+     setelah yang baru tampil, jadi tetap satu notifikasi per orang. */
+  var mid = typeof d.mid === "string" && /^[\w-]{1,64}$/.test(d.mid) ? d.mid : String(Date.now());
+  if (thread) { opts.tag = "gwm-chat-" + thread + "-" + mid; opts.data.tid = thread; }
+  var prev = (thread && self.registration.getNotifications)
+    ? Promise.resolve(self.registration.getNotifications()).then(function (l) {
+        return (l || []).filter(function (n) { return n && ((n.data && n.data.tid === thread) || (n.tag && n.tag.indexOf("gwm-chat-" + thread) === 0)); });
+      }).catch(function () { return []; })
+    : Promise.resolve([]);
   ev.waitUntil(Promise.all([pageRings(), prev]).then(function (r) {
-    var old = r[1] && r[1].data;
-    if (old && old.lines && old.lines.length) { // gabung: pesan sebelumnya ikut tampil, judul memuat jumlahnya
+    var olds = r[1] || [], old = olds[olds.length - 1] && olds[olds.length - 1].data;
+    if (text && old && old.lines && old.lines.length) { // gabung: pesan sebelumnya ikut tampil, judul memuat jumlahnya
       opts.data.lines = old.lines.concat(text).slice(-5);
       opts.data.count = (old.count || old.lines.length) + 1;
       opts.body = opts.data.lines.join("\n");
       title = title + " (" + opts.data.count + ")";
     }
     if (r[0]) { opts.silent = true; delete opts.vibrate; opts.renotify = false; } /* halaman terbuka sudah berbunyi sendiri */
-    return self.registration.showNotification(title, opts);
+    return self.registration.showNotification(title, opts).then(function () {
+      olds.forEach(function (n) { try { if (n.close) n.close(); } catch (e) {} });
+    });
   }));
 });
 /* ---- Langganan tetap hidup walau aplikasi DITUTUP ----
