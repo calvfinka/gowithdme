@@ -37,7 +37,7 @@ function setup(net) {
   };
   const self = {
     addEventListener: (t, f) => { handlers[t] = f; },
-    registration: { scope: O + "/", showNotification: async (t, o) => { state.notes.push({ t, o }); }, pushManager: { subscribe: async (o) => { if (state.subFail) throw new Error("denied"); state.subs.push(o); return { endpoint: "https://push.example/new" }; } } },
+    registration: { scope: O + "/", showNotification: async (t, o) => { state.notes.push({ t, o }); }, getNotifications: async () => state.getNotifs || [], pushManager: { subscribe: async (o) => { if (state.subFail) throw new Error("denied"); state.subs.push(o); return { endpoint: "https://push.example/new" }; } } },
     location: new URL(O + "/sw.js"),
     skipWaiting: async () => { state.skipped = true; },
     clients: {
@@ -350,4 +350,54 @@ test("pushsubscriptionchange: tanpa kunci lama / gagal berlangganan -> tidak mel
   e.handlers.pushsubscriptionchange({ oldSubscription: { options: { applicationServerKey: KEYB } }, waitUntil: (x) => waits.push(x) });
   await Promise.all(waits);
   assert.equal(log.length, 2);
+});
+
+// ---- Notifikasi pesan kaya: foto pengirim, isi pesan, tombol, penggabungan per percakapan ----
+test("pesan: judul nama pengirim, isi pesan, foto pengirim, tombol Balas + Lihat", async () => {
+  const e = setup(() => mk("x"));
+  const ev = pushEv({ type: "chat", name: "Dina", text: "Jadi berangkat jam 7?", icon: "https://gowithdme.com/a/dina.jpg", thread: "t-1", url: O + "/id/pesan?t=t-1", badge: 2 });
+  e.handlers.push(ev); await Promise.all(ev.waits);
+  const n = e.state.notes[0];
+  assert.equal(n.t, "Pesan baru dari Dina");
+  assert.equal(n.o.body, "Jadi berangkat jam 7?");
+  assert.equal(n.o.icon, "https://gowithdme.com/a/dina.jpg");
+  assert.equal(n.o.tag, "gwm-chat-t-1");
+  assert.equal(n.o.actions.map((a) => a.title).join(","), "Balas,Lihat");
+  assert.equal(n.o.data.url, O + "/id/pesan?t=t-1");
+  assert.equal(n.o.data.reply, O + "/id/pesan?t=t-1&balas=1");
+  assert.equal(n.o.renotify, true);
+});
+test("pesan: ikon non-https ditolak (jatuh ke logo), muatan lama tanpa name/text tetap tampil seperti dulu", async () => {
+  const e = setup(() => mk("x"));
+  const ev = pushEv({ type: "chat", name: "A", text: "hai", icon: "http://x/y.jpg", url: O + "/id/pesan" });
+  e.handlers.push(ev); await Promise.all(ev.waits);
+  assert.ok(/icon-192\.png$/.test(e.state.notes[0].o.icon));
+  const e2 = setup(() => mk("x"));
+  const ev2 = pushEv({ type: "chat", title: "Pesan baru", body: "2 pesan belum dibaca", url: O + "/id/pesan" });
+  e2.handlers.push(ev2); await Promise.all(ev2.waits);
+  assert.equal(e2.state.notes[0].t, "Pesan baru");
+  assert.equal(e2.state.notes[0].o.body, "2 pesan belum dibaca");
+});
+test("pesan: dua pesan dari percakapan yang sama digabung jadi satu notifikasi (tag sama, isi menumpuk)", async () => {
+  const e = setup(() => mk("x"));
+  const shown = [];
+  const first = pushEv({ type: "chat", name: "Dina", text: "Halo", thread: "t-9", url: O + "/id/pesan?t=t-9" });
+  e.handlers.push(first); await Promise.all(first.waits);
+  shown.push(e.state.notes[0]);
+  // simulasikan notifikasi pertama masih tampil: getNotifications mengembalikannya
+  e.state.getNotifs = [{ data: shown[0].o.data }];
+  const second = pushEv({ type: "chat", name: "Dina", text: "Udah sampai?", thread: "t-9", url: O + "/id/pesan?t=t-9" });
+  e.handlers.push(second); await Promise.all(second.waits);
+  const n = e.state.notes[e.state.notes.length - 1];
+  assert.equal(n.o.tag, "gwm-chat-t-9");
+  assert.equal(n.o.body, "Halo\nUdah sampai?");
+  assert.equal(n.t, "Pesan baru dari Dina (2)");
+});
+test("klik tombol Balas membuka percakapan (balas=1), klik biasa/Lihat membuka alamat utama", async () => {
+  for (const [action, want] of [["reply", O + "/id/pesan?t=t-1&balas=1"], ["open", O + "/id/pesan?t=t-1"], ["", O + "/id/pesan?t=t-1"]]) {
+    const e = setup(() => mk("x")); const waits = [];
+    e.handlers.notificationclick({ action, notification: { close() {}, data: { url: O + "/id/pesan?t=t-1", reply: O + "/id/pesan?t=t-1&balas=1" } }, waitUntil: (x) => waits.push(x) });
+    await Promise.all(waits);
+    assert.deepEqual(e.state.opened, [want], action);
+  }
 });

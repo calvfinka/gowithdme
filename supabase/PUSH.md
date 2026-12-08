@@ -125,3 +125,23 @@ select push_queue_kick('saved');            -- kirim sekarang
 Atau panggil langsung: `curl -X POST ".../functions/v1/push-digest?sync=1" -H "x-cron-secret: ..." -d '{"queue":"saved"}'` (atau `"status"`); hasilnya `{due, sent, dead, failed, closed}`.
 
 **Catatan:** iPhone/iPad tetap butuh situs di Layar Utama (iOS 16.4+). Ketukan notifikasi ini ikut terhitung di pengukuran lewat `?src=push`. Ide yang belum dikerjakan: artis favorit (belum ada tabel ikuti artis), ajakan barengan, pesan masuk, balasan forum.
+
+
+## Notifikasi pesan kaya (Sesi 4)
+
+Service worker (`src/sw.js` dan `sw.js`) sekarang bisa menampilkan notifikasi pesan seperti TikTok. Semua kolom di bawah OPSIONAL: bila server belum mengirimnya, tampilan lama (`title` + `body`) tetap dipakai persis seperti sebelumnya. Badge, bunyi/getar, dan pemblokiran tidak diubah.
+
+Muatan `type: "chat"` yang dikenali (dikirim oleh Edge Function `chat-push`):
+
+| Kolom | Isi | Efek |
+|---|---|---|
+| `name` | nama pengirim | judul menjadi "Pesan baru dari {name}" |
+| `text` | isi singkat pesan (maks 140 huruf; foto/suara: kirim "📷 Foto" / "🎤 Pesan suara") | isi notifikasi |
+| `icon` | alamat https foto pengirim | foto pengirim menggantikan logo; non-https diabaikan |
+| `thread` | id percakapan | tag `gwm-chat-{thread}`: pesan baru dari orang yang sama MENGGANTIKAN notifikasi lama dan isinya digabung (5 baris terakhir, judul memuat jumlah) |
+| `url` | `/id/pesan?t={thread}` | ketukan biasa dan tombol "Lihat" |
+| `reply` | (opsional) alamat tombol "Balas"; default `url` + `balas=1` | tombol "Balas" |
+| `lang` | `id` / `en` | label tombol (default mengikuti bahasa HP) |
+| `badge` | jumlah belum dibaca | (tidak berubah) |
+
+Tombol "Balas" dan "Lihat" tampil di Android Chrome / Samsung Internet. Peramban yang tidak mendukung tombol tetap menampilkan notifikasinya, tinggal diketuk.
