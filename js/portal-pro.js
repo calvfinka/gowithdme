@@ -735,45 +735,129 @@
   }
   window.IB_TopArtistsPro={build:taBuild,lastUpdate:taLastUpdate};
 
+  /* ---- Denyut Wilayah v2: filter periode, tren vs 7 hari lalu, artis & event terdekat per wilayah, sorotan kota sekitar.
+     Semua angka dari data event asli. Memakai pembantu tanggal kartu artis (taIn dkk.) tanpa mengubahnya. ---- */
+  var PU={scope:"aktif"};
+  function puMacro(e){var p=e&&e.city?PC.resolveProvince(e.city,REG):"";return p?PC.resolveMacroRegion(p,MAC):""}
+  function puTopArtist(evs,F){
+    var m={};
+    evs.forEach(function(e){var seen={};((F&&F.artists(e))||[]).forEach(function(a){
+      if(!a||!a.k||seen[a.k])return;seen[a.k]=1;(m[a.k]||(m[a.k]={label:a.label,n:0})).n++})});
+    var arr=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n||a.label.localeCompare(b.label)});
+    if(!arr.length||arr[0].n<2)return null;
+    return{label:arr[0].label,n:arr[0].n,ties:arr.filter(function(x){return x.n===arr[0].n}).length-1};
+  }
+  function puNext(evs,T){
+    function at(e){return e.event_date<T?T:e.event_date}
+    return evs.filter(function(e){return e&&e.event_date&&taEnd(e)>=T}).sort(function(a,b){
+      return at(a).localeCompare(at(b))||a.event_date.localeCompare(b.event_date)||String(a.title).localeCompare(String(b.title))})[0]||null;
+  }
+  /* inti hitungan (murni, tanpa DOM). "7 hari lalu" = hanya event yang sudah terdaftar saat itu dan masuk periode saat itu. */
+  function puBuild(all,F,T,scope,regionOf){
+    var cut=taAdd(T,-7),cur={},prev={},next={},hasPrev=false;
+    all.forEach(function(e){
+      if(!e)return;var m=regionOf(e);if(!m)return;
+      if(taIn(e,T,scope))(cur[m]||(cur[m]=[])).push(e);
+      if(taIn(e,cut,scope)&&!(taAdded(e)>cut)){prev[m]=(prev[m]||0)+1;hasPrev=true}
+      if(taEnd(e)>=T)(next[m]||(next[m]=[])).push(e);
+    });
+    return Object.keys(cur).map(function(m){
+      var n=cur[m].length;
+      return{macro:m,count:n,delta:hasPrev?n-(prev[m]||0):null,artist:puTopArtist(cur[m],F),next:puNext(next[m]||[],T)};
+    }).sort(function(a,b){return b.count-a.count||a.macro.localeCompare(b.macro)});
+  }
+  function puHighlight(ranked){
+    var has=ranked.filter(function(n){return n.events>0});
+    if(!has.length)return null;
+    var near=has.slice().sort(function(a,b){return a.distanceKm-b.distanceKm||b.events-a.events})[0];
+    var busy=has.slice().sort(function(a,b){return b.events-a.events||a.distanceKm-b.distanceKm})[0];
+    return{near:near,busy:busy,same:near.city===busy.city};
+  }
+  function puDate(e,T){var s=e.event_date;return s<T?taT("berlangsung","ongoing"):s===T?taT("hari ini","today"):taDay(s)}
+  function puTrend(d){
+    if(d===null)return"";
+    var k=d>0?"up":d<0?"down":"same",txt=d>0?"\u25B2 "+d:d<0?"\u25BC "+(-d):"\u2013";
+    var lab=d>0?taT("naik "+d+" event","up "+d):d<0?taT("turun "+(-d)+" event","down "+(-d)):taT("tetap","unchanged");
+    return'<span class="ta-tr '+k+'" title="'+esc(lab)+'" aria-label="'+esc(lab)+'">'+txt+'</span>';
+  }
+  function renderPulse(){
+    var bars=$("railPulseBars"),nearBox=$("railNearBox"),card=$("nvPulse");
+    if(!bars||!card||!PC||!window.IB_Api||!IB_Api.events)return;
+    var F=window.IB_Facets,all=IB_Api.events()||[],T=taFmtDay.format(new Date()),scope=PU.scope,loc=curLoc();
+    var cityOn=!!(loc.city&&loc.city!=="semua"),locSet=cityOn||!!loc.prov||!!loc.macro;
+    var chips=$("puFilter");
+    if(!chips){chips=d.createElement("div");chips.id="puFilter";chips.className="ta-filter";chips.setAttribute("role","group");chips.setAttribute("aria-label",taT("Filter periode","Period filter"));bars.parentNode.insertBefore(chips,bars)}
+    chips.innerHTML=[["30hari",taT("30 Hari Terakhir","Last 30 Days")],["minggu",taT("Minggu Ini","This Week")],["kota",taT("Kota Kamu","Your City")]].map(function(c){
+      return'<button type="button" data-pu="'+c[0]+'" aria-pressed="'+(scope===c[0])+'"'+(scope===c[0]?' class="on"':"")+'>'+esc(c[1])+'</button>'}).join("");
+    chips.onclick=function(e){var b=e.target.closest("[data-pu]");if(!b)return;var v=b.getAttribute("data-pu");PU.scope=PU.scope===v?"aktif":v;renderPulse()};
+
+    var base=all;
+    if(scope==="kota")base=locSet?PC.filterEventsByLocation(all,{city:cityOn?loc.city:"",prov:loc.prov||"",macro:loc.macro||"",radiusKm:cityOn?(loc.radiusKm>0?loc.radiusKm:50):0},REG,GEO,MAC):[];
+    var meta=card.querySelector("p.meta");
+    if(meta)meta.textContent={aktif:taT("Sebaran event aktif lintas pulau & akses cepat kota sekitar.","Active event density across regions and nearby city jumps."),
+      "30hari":taT("Sebaran event 30 hari terakhir, termasuk yang sudah selesai.","Events in the last 30 days, including finished ones."),
+      minggu:taT("Sebaran event pekan ini (Senin\u2013Minggu).","Events this week (Mon\u2013Sun)."),
+      kota:taT("Event aktif di sekitar lokasimu.","Active events around your location.")}[scope];
+    var rows=puBuild(base,F,T,scope,puMacro).slice(0,6),max=rows.length?rows[0].count:1;
+    var hot={aktif:taT("WILAYAH TERPANAS MINGGU INI","HOTTEST REGION THIS WEEK"),minggu:taT("WILAYAH TERPANAS MINGGU INI","HOTTEST REGION THIS WEEK"),
+      "30hari":taT("WILAYAH TERPANAS 30 HARI","HOTTEST REGION \u00b7 30 DAYS"),kota:""}[scope];
+    if(!rows.length){
+      bars.innerHTML=scope==="kota"&&!locSet?'<button type="button" class="ta-setloc" data-pu-loc="1">'+esc(taT("Atur lokasi","Set location"))+'</button>':
+        '<p class="meta">'+esc(taT("Belum ada event di periode ini.","No events in this period yet."))+'</p>';
+    }else bars.innerHTML=rows.map(function(r,i){
+      var a=r.artist,ev=r.next;
+      return'<div class="pu-it'+(i===0&&hot?" pu-hot":"")+'">'+(i===0&&hot?'<em class="pu-badge">\uD83D\uDD25 '+esc(hot)+'</em>':"")+
+        '<button type="button" class="pulse-row" data-rmacro="'+esc(r.macro)+'">'+
+          '<span class="pulse-lbl"><span>'+esc(r.macro)+'</span><span class="pu-num">'+puTrend(r.delta)+'<b class="mono">'+r.count+'</b></span></span>'+
+          '<span class="pulse-trk"><i style="width:'+Math.max(8,Math.round(r.count/max*100))+'%"></i></span></button>'+
+        (a?'<p class="pu-sub">'+esc(taT("Paling sering: ","Most often: "))+'<b>'+esc(a.label)+'</b> ('+a.n+'\u00d7)'+(a.ties?esc(taT(", seri dengan "+a.ties+" artis lain",", tied with "+a.ties+" more")):"")+'</p>':
+           '<p class="pu-sub">'+esc(taT("Belum ada artis yang tampil 2\u00d7","No artist appears twice yet"))+'</p>')+
+        (ev?'<a class="pu-next" href="'+esc(taEvHref(ev))+'">'+esc(taT("Event terdekat: ","Next event: "))+'<b>'+esc(ev.city+", "+puDate(ev,T))+'</b><span>'+esc(taT("Lihat","View"))+'</span></a>':"")+
+      '</div>';
+    }).join("");
+    bars.onclick=function(e){
+      if(e.target.closest("[data-pu-loc]")){var o=$("railLocOpen");if(o)o.click();return}
+      var b=e.target.closest("[data-rmacro]");if(!b)return;
+      if(IB_Api.setLocation)IB_Api.setLocation({city:"semua",prov:"",macro:b.dataset.rmacro,radiusKm:0});
+    };
+
+    var upd=$("puUpd");
+    if(!upd){upd=d.createElement("p");upd.id="puUpd";upd.className="ta-upd";card.appendChild(upd)}
+    var last=taLastUpdate(all);
+    upd.innerHTML='<i class="ta-dot" aria-hidden="true"></i>'+(last?esc(taT("Terakhir update: ","Last updated: ")+last)+' \u00b7 ':"")+esc(taT("\u25B2\u25BC jumlah event vs 7 hari lalu","\u25B2\u25BC event count vs 7 days ago"));
+
+    if(!nearBox)return;
+    var isSet=!!(cityOn&&GEO[loc.city]),ref=isSet?loc.city:(C.DEFAULT_CITY||"Bandung");
+    var period=all.filter(function(e){return e&&taIn(e,T,scope)}),live={};
+    activeEvents().forEach(function(e){if(e.city)live[e.city]=1});
+    var ranked=PC.rankNearbyByEvents(PC.getNearbyCities(ref,GEO,100),period);
+    if(!ranked.length){nearBox.hidden=true;return}
+    nearBox.hidden=false;
+    var h=puHighlight(ranked);
+    function pick(n,label){return'<button type="button" class="pu-pick" data-ncity="'+esc(n.city)+'"><em>'+esc(label)+'</em><b>'+esc(n.city)+'</b><small>'+n.distanceKm+' km \u00b7 '+esc(cnt(n.events,"event","event","events"))+'</small></button>'}
+    var picks=!h?"":h.same?pick(h.near,taT("KOTA TERDEKAT + PALING RAME","NEAREST + BUSIEST CITY")):
+      pick(h.near,taT("TERDEKAT YANG ADA EVENT","NEAREST WITH EVENTS"))+pick(h.busy,taT("PALING RAME","BUSIEST"));
+    var picked=h?[h.near.city,h.busy.city]:[];
+    var rest=ranked.filter(function(n){return picked.indexOf(n.city)<0}).slice(0,Math.max(0,6-(h?(h.same?1:2):0)));
+    var hint=isSet?"":' <button type="button" class="near-set" id="railNearSet">'+esc(trf("rail_near_set","lokasi belum diatur \u2013 atur","location not set \u2013 set it"))+'</button>';
+    nearBox.innerHTML='<h4>'+esc(tr("rail_near_h",{c:ref}))+hint+'</h4>'+(picks?'<div class="pu-picks">'+picks+'</div>':"")+'<div class="near-chips">'+rest.map(function(n){
+      var dist=' <small>'+n.distanceKm+' km';
+      if(n.events>0)return'<button type="button" data-ncity="'+esc(n.city)+'">'+esc(n.city)+dist+' \u00b7 '+esc(cnt(n.events,"event","event","events"))+'</small></button>';
+      if(live[n.city])return'<button type="button" data-ncity="'+esc(n.city)+'">'+esc(n.city)+dist+' \u00b7 '+esc(taT("tidak ada di periode ini","none in this period"))+'</small></button>';
+      return'<a class="pu-req" href="ajukan">'+esc(n.city)+dist+'</small><span>'+esc(taT("Belum ada event, yuk request di sini","No events yet, request one here"))+'</span></a>';
+    }).join("")+'</div>';
+    var setBtn=$("railNearSet");if(setBtn)setBtn.onclick=function(){var o=$("railLocOpen");if(o)o.click()};
+    nearBox.onclick=function(e){
+      var b=e.target.closest("[data-ncity]");if(!b)return;
+      if(IB_Api.setLocation)IB_Api.setLocation({city:b.dataset.ncity,prov:"",macro:"",radiusKm:50});
+    };
+  }
+  window.IB_PulsePro={build:puBuild,highlight:puHighlight};
+
   /* ---- Right Rail: Regional Pulse & Nearby Cities + Native Sponsor ---- */
   function renderRightRail(){
-    var bars=$("railPulseBars"),nearBox=$("railNearBox"),spBox=$("nvSponsorCard");
-    var evs=activeEvents();
-    if(bars&&PC){
-      var raw=PC.summarizeRegionDensity(evs,REG,MAC)||{};
-      var byM=raw.byMacro||{};
-      var sum=Object.keys(MAC).map(function(m){return{macro:m,count:byM[m]||0}}).sort(function(a,b){return b.count-a.count}).slice(0,6);
-      var max=Math.max(1,sum[0]?sum[0].count:1);
-      bars.innerHTML=sum.map(function(row){
-        var pct=row.count?Math.max(8,Math.round(row.count/max*100)):0;
-        return'<button type="button" class="pulse-row" data-rmacro="'+esc(row.macro)+'">'+
-          '<div class="pulse-lbl"><span>'+esc(row.macro)+'</span><b class="mono">'+row.count+'</b></div>'+
-          '<div class="pulse-trk"><i style="width:'+pct+'%"></i></div>'+
-        '</button>';
-      }).join("");
-      bars.onclick=function(e){
-        var b=e.target.closest("[data-rmacro]");if(!b)return;
-        if(window.IB_Api&&IB_Api.setLocation)IB_Api.setLocation({city:"semua",prov:"",macro:b.dataset.rmacro,radiusKm:0});
-      };
-    }
-    if(nearBox&&PC){
-      var loc=curLoc(),isSet=!!(loc.city&&loc.city!=="semua"&&GEO[loc.city]),ref=isSet?loc.city:(C.DEFAULT_CITY||"Bandung");
-      var near=PC.getNearbyCities(ref,GEO,100);
-      near=(PC.rankNearbyByEvents?PC.rankNearbyByEvents(near,evs):near).slice(0,6);
-      if(near.length){
-        nearBox.hidden=false;
-        var hint=isSet?"":' <button type="button" class="near-set" id="railNearSet">'+esc(trf("rail_near_set","lokasi belum diatur \u2013 atur","location not set \u2013 set it"))+'</button>';
-        nearBox.innerHTML='<h4>'+esc(tr("rail_near_h",{c:ref}))+hint+'</h4><div class="near-chips">'+near.map(function(n){
-          var has=n.events>0,ev=has?cnt(n.events,"event","event","events"):trf("rail_near_none","belum ada event","no events yet");
-          return'<button type="button"'+(has?"":' class="none"')+' data-ncity="'+esc(n.city)+'">'+esc(n.city)+' <small>'+n.distanceKm+' km \u00b7 '+esc(ev)+'</small></button>';
-        }).join("")+'</div>';
-        var setBtn=$("railNearSet");if(setBtn)setBtn.onclick=function(){var o=$("railLocOpen");if(o)o.click()};
-        nearBox.onclick=function(e){
-          var b=e.target.closest("[data-ncity]");if(!b)return;
-          if(window.IB_Api&&IB_Api.setLocation)IB_Api.setLocation({city:b.dataset.ncity,prov:"",macro:"",radiusKm:50});
-        };
-      }else nearBox.hidden=true;
-    }
+    var spBox=$("nvSponsorCard");
+    renderPulse();
     renderTopArtists();
     if(spBox&&spBox.getAttribute("data-ad-state")!=="ad"&&C.MONETIZE&&C.MONETIZE.NATIVE_SPONSOR){
       var sp=C.MONETIZE.NATIVE_SPONSOR;

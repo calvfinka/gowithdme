@@ -313,3 +313,24 @@ dialog.locd{width:min(860px,calc(95*var(--vw)));padding:0;background:var(--bg);c
 :root[data-theme="light"] .ta-tr.down{color:#c0392b;background:rgba(192,57,43,.12)}
 :root[data-theme="light"] .ta-dot{background:#0a7d4f}
 .ta-list .ta-sub b{font-size:inherit}
+
+/* Denyut Wilayah v2 */
+.pulse-bars .pulse-row{width:100%;color:inherit;font-family:inherit}
+.pulse-bars .pulse-lbl>span:first-child{min-width:0}
+.pulse-bars .pulse-trk{display:block}
+.pu-it{display:grid;gap:3px;min-width:0}
+.pu-hot{border:1px solid rgba(232,80,26,.45);background:rgba(232,80,26,.07);border-radius:10px;padding:8px}
+.pu-badge{justify-self:start;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#c2410c;border-radius:999px;padding:3px 8px}
+.pu-num{display:flex;align-items:center;gap:6px;flex:none}
+.pu-sub{margin:0;font-size:11.5px;color:var(--mute)}
+.pu-sub b{color:var(--ink)}
+.pu-next{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:32px;font-size:11.5px;color:var(--mute);text-decoration:none}
+.pu-next b{color:var(--brand)}
+.pu-next span{margin-left:auto;font-weight:700;color:var(--brand);text-decoration:underline}
+.pu-picks{display:grid;gap:6px;margin:0 0 6px}
+.pu-pick{display:grid;gap:2px;text-align:left;border:2px solid var(--brand);border-radius:10px;background:var(--side);color:var(--ink);font-family:inherit;padding:8px 10px;cursor:pointer}
+.pu-pick em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--brand)}
+.pu-pick b{font-size:15px}
+.pu-pick small{font-size:12px;color:var(--mute)}
+.near-chips .pu-req{display:block;width:100%;border:1px dashed var(--line);border-radius:8px;padding:6px 9px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none}
+.near-chips .pu-req span{display:block;color:var(--brand);text-decoration:underline}
