@@ -206,7 +206,7 @@ self.addEventListener("push", function (ev) {
     data: { url: safeTarget(d.url) }
   };
   var title = typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME";
-  if (d.type !== "chat") { ev.waitUntil(self.registration.showNotification(title, opts)); return; }
+  if (d.type !== "chat") { opts.vibrate = [200, 100, 200]; opts.timestamp = Date.now(); opts.renotify = true; ev.waitUntil(self.registration.showNotification(title, opts)); return; } /* getar = Android boleh memunculkannya sebagai pop-up melayang, bukan hanya di bayangan notifikasi */
   // Pesan baru: bunyi + getar bawaan HP. Bila halaman yang terlihat sudah membunyikan sendiri, notifikasinya senyap (tidak dobel).
   // Tampilan kaya (opsional, bila server mengirim name/text/icon/thread): foto pengirim, isi pesan, tombol Balas + Lihat,
   // dan pesan dari orang yang sama digabung jadi SATU notifikasi (tag per percakapan). Tanpa kolom itu, tampilan lama tetap dipakai.
@@ -295,13 +295,15 @@ self.addEventListener("notificationclick", function (ev) {
   ev.notification.close();
   var nd = ev.notification.data || {}; // tombol "Balas" membuka percakapan yang sama (balas=1); selain itu alamat utama
   var target = safeTarget(ev.action === "reply" && nd.reply ? nd.reply : nd.url);
+  function open() { return self.clients.openWindow(target); }
   ev.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) {
       var c = list[i];
       if (c.url && new URL(c.url).origin === self.location.origin && c.navigate && c.focus) {
-        return c.navigate(target).then(function (w) { return (w || c).focus(); }, function () { return self.clients.openWindow(target); });
+        // arahkan tab yang ada lalu fokus; gagal di mana pun -> buka jendela baru (jangan sampai ketukan tidak berbuat apa-apa)
+        return c.navigate(target).then(function (w) { return (w || c).focus(); }).catch(open);
       }
     }
-    return self.clients.openWindow(target);
-  }));
+    return open();
+  }).catch(open));
 });

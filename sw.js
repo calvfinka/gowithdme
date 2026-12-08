@@ -12,14 +12,14 @@
    Notifikasi (Web Push): event "push" menampilkan ringkasan konser baru dari supabase/functions/push-digest; mengetuknya membuka halaman tujuan.
    pushsubscriptionchange: peramban mengganti langganan -> buat ulang di sini, lalu minta halaman yang terbuka menyimpannya (js/push-sync.js; service worker tak punya sesi login). */
 "use strict";
-var VER = "202612081110";
+var VER = "202612081210";
 var CORE = "gwm-core-" + VER, PAGES = "gwm-pages-" + VER, STATIC = "gwm-static-" + VER, DATA = "gwm-data-" + VER, CDN = "gwm-cdn-v1";
 var KEEP = [CORE, PAGES, STATIC, DATA, CDN];
 var LIMIT = {}; LIMIT[PAGES] = 40; LIMIT[STATIC] = 160; LIMIT[DATA] = 16;
 var SCOPE = self.registration.scope;
 var OFFLINE_KEY = SCOPE + "__offline";
 var OFFLINE_SRC = ["offline", "offline.html"];
-var PRE = {"pages":["","id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202612081110","css/adaptive.css?v=202612081110","css/naver.css?v=202612081110","css/dsk.css?v=202612081110","css/balance.css?v=202612081110","css/dsk-b.css?v=202612081110","css/polish.css?v=202612081110","css/portal-pro.css?v=202612081110","css/glass.css?v=202612081110","css/gwicons.css?v=202612081110","css/pwa-ui.css?v=202612081110","css/simple.css?v=202612081110","css/fit.css?v=202612081110","js/pwa-ui/detect.js?v=202612081110","js/pwa-ui/viewport.js?v=202612081110","js/theme.js?v=202612081110","js/pwa.js?v=202612081110","js/adaptive.js?v=202612081110","css/ads.css?v=202612081110","css/teman.css?v=202612081110","css/terbaru.css?v=202612081110","js/i18n.js?v=202612081110","js/config.js?v=202612081110","js/word-filter.js?v=202612081110","js/next-core.js?v=202612081110","js/lineup-core.js?v=202612081110","js/events-src.js?v=202612081110","js/supa.js?v=202612081110","js/probation-core.js?v=202612081110","js/regions.js?v=202612081110","js/geo-core.js?v=202612081110","js/ads-core.js?v=202612081110","js/ads.js?v=202612081110","js/share.js?v=202612081110","js/safety-core.js?v=202612081110","js/ajakan.js?v=202612081110","js/empty-core.js?v=202612081110","js/since-core.js?v=202612081110","js/city-core.js?v=202612081110","js/teman.js?v=202612081110","js/forum-event.js?v=202612081110","js/now.js?v=202612081110","js/gwm-bot.js?v=202612081110","js/home.js?v=202612081110","js/terbaru-core.js?v=202612081110","js/terbaru.js?v=202612081110","js/app.js?v=202612081110","js/ipgeo-core.js?v=202612081110","js/ipgeo.js?v=202612081110","js/pwa-ui/core.js?v=202612081110","js/pwa-ui/home.js?v=202612081110","js/portal-core.js?v=202612081110","js/monetize-core.js?v=202612081110","js/blogtab-core.js?v=202612081110","js/gunung-data.js?v=202612081110","js/search-index.js?v=202612081110","js/search.js?v=202612081110","js/navauth.js?v=202612081110","js/naver.js?v=202612081110","js/portal-pro.js?v=202612081110","js/track.js?v=202612081110","js/push-core.js?v=202612081110","js/push-sync.js?v=202612081110","js/saved-sync-core.js?v=202612081110","js/saved-sync.js?v=202612081110","js/pwa-ui/shell.js?v=202612081110","css/panel.css?v=202612081110","js/bantuan.js?v=202612081110","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
+var PRE = {"pages":["","id/","id/event","id/gunung","id/bantuan","en/","en/event","en/gunung","en/bantuan"],"assets":["css/style.css?v=202612081210","css/adaptive.css?v=202612081210","css/naver.css?v=202612081210","css/dsk.css?v=202612081210","css/balance.css?v=202612081210","css/dsk-b.css?v=202612081210","css/polish.css?v=202612081210","css/portal-pro.css?v=202612081210","css/glass.css?v=202612081210","css/gwicons.css?v=202612081210","css/pwa-ui.css?v=202612081210","css/simple.css?v=202612081210","css/fit.css?v=202612081210","js/pwa-ui/detect.js?v=202612081210","js/pwa-ui/viewport.js?v=202612081210","js/theme.js?v=202612081210","js/pwa.js?v=202612081210","js/adaptive.js?v=202612081210","css/ads.css?v=202612081210","css/teman.css?v=202612081210","css/terbaru.css?v=202612081210","js/i18n.js?v=202612081210","js/config.js?v=202612081210","js/word-filter.js?v=202612081210","js/next-core.js?v=202612081210","js/lineup-core.js?v=202612081210","js/events-src.js?v=202612081210","js/supa.js?v=202612081210","js/probation-core.js?v=202612081210","js/regions.js?v=202612081210","js/geo-core.js?v=202612081210","js/ads-core.js?v=202612081210","js/ads.js?v=202612081210","js/share.js?v=202612081210","js/safety-core.js?v=202612081210","js/ajakan.js?v=202612081210","js/empty-core.js?v=202612081210","js/since-core.js?v=202612081210","js/city-core.js?v=202612081210","js/teman.js?v=202612081210","js/forum-event.js?v=202612081210","js/now.js?v=202612081210","js/gwm-bot.js?v=202612081210","js/home.js?v=202612081210","js/terbaru-core.js?v=202612081210","js/terbaru.js?v=202612081210","js/app.js?v=202612081210","js/ipgeo-core.js?v=202612081210","js/ipgeo.js?v=202612081210","js/pwa-ui/core.js?v=202612081210","js/pwa-ui/home.js?v=202612081210","js/portal-core.js?v=202612081210","js/monetize-core.js?v=202612081210","js/blogtab-core.js?v=202612081210","js/gunung-data.js?v=202612081210","js/search-index.js?v=202612081210","js/search.js?v=202612081210","js/navauth.js?v=202612081210","js/naver.js?v=202612081210","js/portal-pro.js?v=202612081210","js/track.js?v=202612081210","js/push-core.js?v=202612081210","js/push-sync.js?v=202612081210","js/saved-sync-core.js?v=202612081210","js/saved-sync.js?v=202612081210","js/pwa-ui/shell.js?v=202612081210","css/panel.css?v=202612081210","js/bantuan.js?v=202612081210","assets/favicon.svg"],"data":["data/events.json"]}; /*PRE*/
 var LIB = /^https:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/@supabase\/supabase-js@\d+\.\d+\.\d+\//;
 var SKIP = /\/(?:admin|login)(?:\.html)?\/?$/;
 var ASSET = /\.(?:css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?)$/i;
@@ -206,7 +206,7 @@ self.addEventListener("push", function (ev) {
     data: { url: safeTarget(d.url) }
   };
   var title = typeof d.title === "string" && d.title ? d.title.slice(0, 100) : "GoWithDME";
-  if (d.type !== "chat") { ev.waitUntil(self.registration.showNotification(title, opts)); return; }
+  if (d.type !== "chat") { opts.vibrate = [200, 100, 200]; opts.timestamp = Date.now(); opts.renotify = true; ev.waitUntil(self.registration.showNotification(title, opts)); return; } /* getar = Android boleh memunculkannya sebagai pop-up melayang, bukan hanya di bayangan notifikasi */
   // Pesan baru: bunyi + getar bawaan HP. Bila halaman yang terlihat sudah membunyikan sendiri, notifikasinya senyap (tidak dobel).
   // Tampilan kaya (opsional, bila server mengirim name/text/icon/thread): foto pengirim, isi pesan, tombol Balas + Lihat,
   // dan pesan dari orang yang sama digabung jadi SATU notifikasi (tag per percakapan). Tanpa kolom itu, tampilan lama tetap dipakai.
@@ -295,13 +295,15 @@ self.addEventListener("notificationclick", function (ev) {
   ev.notification.close();
   var nd = ev.notification.data || {}; // tombol "Balas" membuka percakapan yang sama (balas=1); selain itu alamat utama
   var target = safeTarget(ev.action === "reply" && nd.reply ? nd.reply : nd.url);
+  function open() { return self.clients.openWindow(target); }
   ev.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) {
       var c = list[i];
       if (c.url && new URL(c.url).origin === self.location.origin && c.navigate && c.focus) {
-        return c.navigate(target).then(function (w) { return (w || c).focus(); }, function () { return self.clients.openWindow(target); });
+        // arahkan tab yang ada lalu fokus; gagal di mana pun -> buka jendela baru (jangan sampai ketukan tidak berbuat apa-apa)
+        return c.navigate(target).then(function (w) { return (w || c).focus(); }).catch(open);
       }
     }
-    return self.clients.openWindow(target);
-  }));
+    return open();
+  }).catch(open));
 });

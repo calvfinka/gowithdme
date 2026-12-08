@@ -54,7 +54,8 @@ function mount(el,o){
       var n=(st.saved&&st.saved.cities||[]).length;
       h+='<p class="pf-push-state" role="status">'+esc(tr(st.saved&&st.saved.radius_km?"pf_push_active_r":"pf_push_active",{city:st.saved&&st.saved.city||st.city,n:n}))+'</p>';
       h+='<div class="row"><button class="btn pri sm" type="button" data-p="save"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_save"))+'</button>'
-        +'<button class="btn ghost sm" type="button" data-p="off"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_off"))+'</button></div>';
+        +'<button class="btn ghost sm" type="button" data-p="off"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_off"))+'</button></div>'
+        +'<div class="row"><button class="btn ghost sm" type="button" data-p="test"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_test"))+'</button></div>';
     }else{
       h+='<div class="row"><button class="btn pri sm" type="button" data-p="on"'+(st.busy?" disabled":"")+'>'+esc(tr("pf_push_on"))+'</button></div>';
     }
@@ -130,9 +131,21 @@ function mount(el,o){
     });
   }
 
+  /* Uji lokal: menampilkan notifikasi lewat service worker TANPA server. Membuktikan izin, service worker, ikon, bunyi/getar, dan ketukan -> buka halaman. */
+  function test(){
+    getSub().then(function(x){
+      var go=new URL("event?src=local",location.href).href;
+      return x.reg.showNotification(tr("pf_push_test_t"),{
+        body:tr("pf_push_test_b"),tag:"gwm-local-test",renotify:true,vibrate:[220,90,220],timestamp:Date.now(),
+        icon:new URL("../assets/icon-192.png",location.href).href,badge:new URL("../assets/badge-96.png",location.href).href,
+        data:{url:go}
+      });
+    }).then(function(){toast(tr("pf_push_test_ok"))},function(){toast(tr("pf_push_test_err"))});
+  }
+
   el.onclick=function(ev){
     var b=ev.target.closest("[data-p]");if(!b||st.busy)return;
-    if(b.dataset.p==="off")off();else save();
+    if(b.dataset.p==="off")off();else if(b.dataset.p==="test")test();else save();
   };
 
   var sup=P.support(env());

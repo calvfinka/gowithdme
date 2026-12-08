@@ -28,12 +28,35 @@ app.use((req, res, next) => {
   next();
 });
 
+// Digital Asset Links (TWA / PWABuilder Android) harus bisa dibuka di /.well-known/assetlinks.json
+app.use(
+  '/.well-known',
+  express.static(path.join(__dirname, '.well-known'), {
+    dotfiles: 'allow',
+    setHeaders(res) {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache');
+    },
+  })
+);
+
 app.use(
   express.static(__dirname, {
     extensions: ['html'],
     index: 'index.html',
     dotfiles: 'ignore',
     redirect: true,
+    setHeaders(res, filePath) {
+      if (filePath.endsWith('sw.js')) {
+        // service worker harus selalu segar dan boleh mengatur seluruh situs
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Service-Worker-Allowed', '/');
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      } else if (filePath.endsWith('manifest.webmanifest')) {
+        res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
   })
 );
 

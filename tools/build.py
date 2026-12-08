@@ -121,7 +121,7 @@ for l in LANGS:
 # Karena itu pengalih ikut memuat judul, deskripsi, dan tag OG/Twitter yang disalin dari halaman tujuannya (versi Indonesia),
 # sehingga tautan polos "gowithdme.com" tampil dengan gambar dan judul. Halaman formulir (NOINDEX) tetap polos + noindex.
 def _head_meta(p):
-    s=open(f"{ROOT}/id/{p}.html",encoding="utf-8").read()
+    s=open(f"{ROOT}/id/{p}.html",encoding="utf-8").read().split("</head>")[0]  # hanya <head>: <title> di dalam sprite SVG (_icons) bukan judul halaman
     tags=re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>',s,re.S)
     desc=re.search(r'<meta name="description" content="([^"]*)"',s)
     return "".join(tags),(desc.group(1) if desc else "")
@@ -145,6 +145,7 @@ for p in PAGES:
     body=(f'<main><img src="assets/favicon.svg" width="56" height="56" alt="GoWithDME"><h1>{ttl}</h1>'+(f"<p>{desc}</p>" if desc else "")+
           f'<nav><a class="pri" href="id/{t}">Bahasa Indonesia</a><a href="en/{t}">English</a></nav></main>')
     h=f'''<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0E5A46">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 {meta}{robots}{canon}
 <link rel="alternate" hreflang="id" href="{BASE}/id/{t}"><link rel="alternate" hreflang="en" href="{BASE}/en/{t}"><link rel="alternate" hreflang="x-default" href="{BASE}/id/{t}">
 <style>{STUB_CSS}</style>
