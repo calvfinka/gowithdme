@@ -4,7 +4,10 @@ if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathn
 window.IB_ARRIVAL={hash:location.hash,search:location.search};
 (function(){
   var C=window.IB_CONFIG||{};
-  window.sb=(window.supabase&&C.SUPABASE_URL&&C.SUPABASE_ANON_KEY)?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+  /* Kunci auth per-tab: bawaan supabase-js memakai Web Lock LINTAS-TAB, jadi satu tab yang menahan kunci (mis. tab latar dibekukan Chrome) membuat tab lain menunggu selamanya. Di sini tiap tab antre sendiri. */
+  var gwmLockQ=Promise.resolve();
+  function gwmLock(name,timeout,fn){var run=gwmLockQ.then(function(){return fn()},function(){return fn()});gwmLockQ=run.catch(function(){});return run}
+window.sb=(window.supabase&&C.SUPABASE_URL&&C.SUPABASE_ANON_KEY)?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{lock:gwmLock}}):null;
   var DUM=document.createElement("div");
   window.$=function(i){return document.getElementById(i)||DUM};
   window.esc=function(s){

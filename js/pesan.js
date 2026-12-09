@@ -140,7 +140,7 @@ function openThread(id,mode){var t=st.inbox.filter(function(x){return x.thread_i
   try{st.tch=sb.channel("typ-"+id,{config:{broadcast:{self:false}}}).on("broadcast",{event:"typ"},function(p){if(p&&p.payload&&p.payload.u!==me.id)typing()})
     .on("broadcast",{event:"uns"},function(){loadThread()}).on("broadcast",{event:"dis"},function(){loadInbox()}).on("broadcast",{event:"rx"},function(){loadRx()}).subscribe()}catch(e){}
   /* Realtime yang mengantar pesan; polling hanya cadangan (30 dtk bila Realtime hidup, 8 dtk bila tidak). */
-  st.pT=setInterval(function(){if(document.hidden)return;if(st.rtOk&&Date.now()-st.lastSync<30000)return;loadThread()},8000);
+  st.pT=setInterval(function(){if(st.rtOk&&Date.now()-st.lastSync<(document.hidden?90000:30000))return;loadThread()},8000);
   st.tick=setInterval(function(){left();idleChk()},1000);
   st.prT=setInterval(peerPoll,40000);peerPoll();
   var ta=$("mTxt");if(ta&&window.matchMedia&&matchMedia("(min-width:700px)").matches)ta.focus()}
@@ -162,9 +162,12 @@ function presTxt(t){return t.peer_online?tr("ms_online"):t.peer_seen?seenTxt(t.p
 function subline(){var s=$("mSub"),t=st.th;if(!s||!t)return;var p=!st.typing&&t.status==="accepted"&&!t.blocked?presTxt(t):"";
   s.textContent=st.typing?tr("ms_typing"):t.status==="request"?(t.started_by===me.id?tr("ms_wait_s"):tr("ms_req_s")):p;s.classList.toggle("ty",st.typing||(!!p&&!!t.peer_online))}
 /* Status online: ping tiap 45 dtk saat halaman terlihat; status lawan bicara dimuat bersama kotak masuk dan disegarkan tiap 40 dtk selama chat terbuka. Gagal = diam (SQL v4 belum dijalankan). */
-function ping(){if(!me||document.hidden)return;try{sb.rpc("chat_ping").then(function(){},function(){})}catch(e){}}
+function ping(){if(!me)return;
+  /* semua tab berbagi satu denyut: tab mana pun (juga tab latar) boleh mengirim, tapi tidak berlipat ganda */
+  try{var k="gwm_ping_"+me.id,n=Date.now();if(n-(+localStorage.getItem(k)||0)<30000)return;localStorage.setItem(k,String(n))}catch(e){}
+  try{sb.rpc("chat_ping").then(function(){},function(){})}catch(e){}}
 function markDlv(){clearTimeout(st.dlvT);st.dlvT=setTimeout(function(){st.dlvAt=Date.now();try{sb.rpc("chat_mark_delivered").then(function(){},function(){})}catch(e){}},300)}
-function peerPoll(){var t=st.th;if(!t||document.hidden||t.status!=="accepted"||t.blocked)return;var id=t.thread_id;
+function peerPoll(){var t=st.th;if(!t||t.status!=="accepted"||t.blocked)return;var id=t.thread_id;
   sb.rpc("chat_peer_status",{p_user:t.other_id}).then(function(r){if(r.error||!st.th||st.th.thread_id!==id)return;var x=r.data&&r.data[0];
     st.th.peer_online=x?!!x.online:null;st.th.peer_seen=x?x.last_seen:null;var it=st.inbox.filter(function(y){return y.thread_id===id})[0];if(it){it.peer_online=st.th.peer_online;it.peer_seen=st.th.peer_seen}subline()},function(){})}
 function togglePres(){var on=!st.pShow;sb.rpc("chat_presence_set",{p_show:on}).then(function(r){if(r.error)return toast(window.IB_ErrText?IB_ErrText(r.error):r.error.message);st.pShow=on;toast(tr(on?"ms_pres_on":"ms_pres_off"));loadInbox()})}
@@ -218,7 +221,7 @@ function ingest1(m){var items=$("mItems");if(!items||!st.th||m.thread_id!==st.th
   if(mine||st.stick)scrollBottom();else{var n=$("mNew");if(n)n.hidden=false}
   if(!mine){st.typing=false;subline();if(!document.hidden)markRead()}
   return true}
-function markRead(){clearTimeout(st.mrT);st.mrT=setTimeout(function(){var id=st.th&&st.th.thread_id;if(!id||lk(id))return;sb.rpc("chat_mark_read",{p_thread:id}).then(function(){loadInbox()})},250)}
+function markRead(){clearTimeout(st.mrT);st.mrT=setTimeout(function(){var id=st.th&&st.th.thread_id;if(!id||lk(id))return;sb.rpc("chat_mark_read",{p_thread:id}).then(function(){loadInbox();xsend()})},250)}
 function loadRx(){var th=st.th;if(!th||lk(th.thread_id))return;var id=th.thread_id;
   sb.rpc("chat_reactions_of",{p_thread:id}).then(function(r){if(st.th&&st.th.thread_id===id&&r.data)rxApply(r.data)})}
 function loadThread(){var th=st.th;if(!th||lk(th.thread_id))return;var id=th.thread_id,g=st.gen;
@@ -277,7 +280,7 @@ function deliver(o){o.state="sending";o.err="";paintOut(o);
      persistOut();paintOut(o)})}
 function sent(o,id){o.id=id;o.state="sent";
   if(st.th&&st.th.thread_id===o.tid&&st.th.status==="request"&&st.th.started_by===me.id)toast(tr("ms_sent_req"));
-  sb.from("chat_messages").select("*").eq("id",id).maybeSingle().then(function(r){if(r.data)ingest1(r.data);rmOut(o);loadInbox()},function(){rmOut(o);loadInbox()})}
+  sb.from("chat_messages").select("*").eq("id",id).maybeSingle().then(function(r){if(r.data)ingest1(r.data);rmOut(o);loadInbox();xsend()},function(){rmOut(o);loadInbox();xsend()})}
 function addOut(o){persistOut();paintOut(o);scrollBottom()}
 function send(){var t=$("mTxt");if(!t||!st.th||st.th.blocked)return;var v=t.value.trim();if(!v)return;
   if(window.IB_WordFilter){var wf=IB_WordFilter.enforce(v,{userId:me&&me.id,userLabel:(me&&(me.user_metadata&&me.user_metadata.full_name||me.email))||"Anggota",context:"chat_message"});if(!wf.ok)return toast(wf.message)}
@@ -501,8 +504,15 @@ root.addEventListener("drop",function(ev){if(!st.th||!ev.dataTransfer||!ev.dataT
 root.addEventListener("submit",function(ev){if(ev.target.id==="lkF"){ev.preventDefault();pwUnlock()}});
 ["pointerdown","keydown","touchstart"].forEach(function(n){root.addEventListener(n,function(){st.act=Date.now()},{passive:true,capture:true})});
 /* ---------- Realtime + awal ---------- */
-function rtStart(){var t,tx;
-  function onMsg(p){var n=p&&p.new;clearTimeout(t);t=setTimeout(loadInbox,350);if(p&&p.eventType==="INSERT"&&n&&n.sender_id!==me.id)markDlv();
+/* Antar tab: tab yang mengirim/menerima/membaca pesan memberi tahu tab lain milik akun yang sama, jadi tab lain ikut segar tanpa refresh
+   (juga saat koneksi realtime tab latar sedang diperlambat Chrome). */
+var xb=null,xT=null;
+function xsend(){try{if(xb)xb.postMessage({u:me&&me.id,t:Date.now()})}catch(e){}}
+function xsync(){clearTimeout(xT);xT=setTimeout(function(){if(!me||!$("mp"))return;loadInbox();if(st.th)loadThread();peerPoll()},250)}
+function xinit(){if(xb||!me)return;try{if(window.BroadcastChannel){xb=new BroadcastChannel("gwm-pesan-"+me.id);xb.onmessage=function(e){if(e&&e.data&&e.data.u===me.id)xsync()}}}catch(e){xb=null}
+  window.addEventListener("online",xsync);window.addEventListener("focus",xsync);window.addEventListener("pageshow",xsync)}
+function rtStart(){var t,tx;xinit();
+  function onMsg(p){var n=p&&p.new;if(!document.hidden)xsend();clearTimeout(t);t=setTimeout(loadInbox,350);if(p&&p.eventType==="INSERT"&&n&&n.sender_id!==me.id)markDlv();
     if(!n||!st.th||n.thread_id!==st.th.thread_id||lk(n.thread_id))return;
     if(n.expires_at&&new Date(n.expires_at)<=new Date()){dropNode(n.id);return}
     ingest1(n)}
@@ -511,7 +521,7 @@ function rtStart(){var t,tx;
     .subscribe(function(s){st.rtOk=s==="SUBSCRIBED";if(st.rtOk){loadInbox();if(st.th)loadThread()}})}catch(e){}
   /* Reaksi di kanal terpisah: bila schema_pesan_v3.sql belum dijalankan, pesan tetap realtime. */
   try{st.rxCh=sb.channel("pesan-rx-"+me.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_reactions"},onRx).on("postgres_changes",{event:"UPDATE",schema:"public",table:"chat_reactions"},onRx).subscribe()}catch(e){}
-  st.iI=setInterval(function(){if(!document.hidden&&(!st.rtOk||Date.now()-st.lastInbox>60000))loadInbox()},20000)}
+  st.iI=setInterval(function(){if(!st.rtOk||Date.now()-st.lastInbox>(document.hidden?120000:60000))loadInbox()},20000)}
 function route(mode){var t=new URLSearchParams(location.search).get("t");if(t)openThread(t,mode);else{closeThread()}}
 window.addEventListener("popstate",function(){if(me&&$("mp"))route(null)});
 document.addEventListener("visibilitychange",function(){if(document.hidden){st.hideAt=Date.now();return}

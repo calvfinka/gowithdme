@@ -52,7 +52,8 @@ function paint(n){
   mark(D.querySelector("#mm .mm-msg"),".nb","b","nb",n);mark(D.getElementById("pwChat"),".pw-count","b","pw-count",n);
   var i=D.querySelector(".mm-ico");if(i){if(n)i.dataset.m="1";else delete i.dataset.m}
   try{if(N.setAppBadge)(n?N.setAppBadge(n):N.clearAppBadge()).catch(function(){})}catch(e){}}
-function refresh(){if(me)sb.rpc("chat_unread").then(function(r){if(!r.error)paint(+r.data||0)},function(){})}
+var xb=null;try{if(W.BroadcastChannel){xb=new W.BroadcastChannel("gwm-badge");xb.onmessage=function(e){var d=e&&e.data;if(d&&d.u===me&&typeof d.n==="number")paint(d.n)}}}catch(e){xb=null}
+function refresh(){if(me)sb.rpc("chat_unread").then(function(r){if(!r.error){var n=+r.data||0;paint(n);try{if(xb)xb.postMessage({u:me,n:n})}catch(e){}}},function(){})}
 function soon(){clearTimeout(timer);timer=setTimeout(refresh,500)}
 /* ---- pesan masuk saat situs terbuka ---- */
 function viewing(tid){return!D.hidden&&D.hasFocus()&&/\/pesan(\.html)?$/.test(location.pathname)&&new URLSearchParams(location.search).get("t")===tid}
@@ -99,8 +100,9 @@ function start(uid){
   subscribe();setTimeout(askCard,2500);refresh();
   try{sb.channel("gwm-live-"+uid).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},function(p){incoming(p.new)})
     .on("postgres_changes",{event:"UPDATE",schema:"public",table:"chat_messages"},soon).subscribe()}catch(e){}
-  setInterval(function(){if(!D.hidden)refresh()},45000); /* pesan hilang setelah 10 menit: angka ikut turun */
+  var hz=0;setInterval(function(){if(!D.hidden||++hz%3===0)refresh()},45000); /* tab latar tetap ikut segar, lebih jarang */ /* pesan hilang setelah 10 menit: angka ikut turun */
   D.addEventListener("visibilitychange",function(){if(!D.hidden){refresh();subscribe()}});
+  try{W.addEventListener("online",refresh);W.addEventListener("focus",soon)}catch(e){}
   if("serviceWorker" in N)N.serviceWorker.addEventListener("message",function(e){var d=e.data||{};
     if(d.type==="gwm-chat-ping"&&e.ports[0])e.ports[0].postMessage(ready()&&!D.hidden);
     if(d.type==="gwm-push-changed")subscribe(true)})}
@@ -115,6 +117,7 @@ function boot(){
 function load(src,cb){var s=D.createElement("script");s.src=src;s.onload=cb;D.head.appendChild(s)}
 if(!token()){if(get(KEY))drop();return} /* sesi berakhir tanpa lewat tombol Keluar */
 if(W.sb)boot();
-else if(C.SUPABASE_URL){var make=function(){W.sb=W.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);boot()};
+else if(C.SUPABASE_URL){var gq=Promise.resolve(),gl=function(n,t,fn){var r=gq.then(function(){return fn()},function(){return fn()});gq=r.catch(function(){});return r};
+  var make=function(){W.sb=W.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{lock:gl}});boot()};
   W.supabase?make():load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",make)}
 })();

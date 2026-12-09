@@ -47,3 +47,7 @@ html.gwm-app:not(.gwm-zoomed) .mp.has-t .mp-main{height:100%;min-height:0;overfl
 html.gwm-app:not(.gwm-zoomed):has(.mp.has-t),html.gwm-app:not(.gwm-zoomed):has(.mp.has-t) body{overflow:hidden;overscroll-behavior:none}
 html.gwm-app:not(.gwm-zoomed) .mp-main .ms-h{padding-top:max(10px,env(safe-area-inset-top,0px))}
 html.gwm-app .mp .ms-bar textarea{font-size:16px}
+
+/* ---- Tanpa footer/bilah bawah di halaman pesan (layar penuh seperti WhatsApp), daftar maupun percakapan ---- */
+.pw-nav,.bnav,.totop{display:none!important}
+html.gwm-app body:has(.mp){padding-bottom:0}
