@@ -132,3 +132,12 @@ html.gwm-app .mp-sa [data-x="new"]{display:none}
 /* layar tinggi pendek (HP landscape): header & composer lebih rapat */
 @media(max-height:480px){.mp-main .ms-h{min-height:48px}#mComp{padding-top:4px;padding-bottom:4px}.mp-sh{padding-top:6px}.mp-chips{padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.mp-fab:active{transform:none}}
+
+/* v4: titik online, penanda "pesan hilang otomatis", dialog pengaturan */
+.mp-od{position:absolute;left:49px;top:44px;width:13px;height:13px;border-radius:50%;background:#22C55E;border:2px solid var(--bg);pointer-events:none}
+.mp-row.on .mp-od{border-color:var(--sel)}
+.mp-main .ms-dis{align-self:center;flex:none;display:inline-flex;align-items:center;gap:6px;margin:8px 12px 0;padding:5px 12px;border:0;border-radius:999px;background:var(--bg);box-shadow:var(--mp-sh);color:var(--mute);font:600 12px var(--f);cursor:pointer;max-width:calc(100% - 24px)}
+.mp-main .ms-dis .mi{width:13px;height:13px;color:var(--brand)}.mp-main .ms-dis span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-main #mDis:empty{display:none}
+.mp-dis .mp-ck{padding:9px 2px;cursor:pointer;font-size:14px}.mp-dis .mp-ck input{accent-color:var(--brand);width:18px;height:18px;margin:0}
+.mp-dis .aqf p{font-size:13px;color:var(--mute)}.mp-dis .row{margin-top:8px}

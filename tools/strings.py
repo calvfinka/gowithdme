@@ -446,6 +446,17 @@ S.update({  # keterangan ikon (versi untuk HTML) (tahan / arahkan kursor); dipak
 "tip_filter": ("Saring event: hari ini, pekan ini, dan lainnya", "Filter events: today, this week and more"),
 "tip_login": ("Masuk atau daftar untuk menyimpan dan mengajak teman", "Log in or sign up to save events and invite buddies"),
 })
+J.update({  # Pesan v4: hilang otomatis (opsional), status online, centang (juga ada cadangan di js/pesan.js)
+"ms_dis_t": ("Pesan hilang otomatis", "Disappearing messages"),
+"ms_dis_p": ("Berlaku untuk pesan baru di percakapan ini, untuk kedua pihak. Pesan yang sudah ada tidak berubah.", "Applies to new messages in this chat, for both people. Existing messages are not changed."),
+"ms_dis_0": ("Mati (pesan tersimpan)", "Off (messages are kept)"), "ms_dis_600": ("10 menit", "10 minutes"), "ms_dis_3600": ("1 jam", "1 hour"), "ms_dis_86400": ("24 jam", "24 hours"), "ms_dis_604800": ("7 hari", "7 days"),
+"ms_dis_on": ("Pesan hilang otomatis: {t}", "Disappearing messages: {t}"), "ms_dis_ok": ("Pengaturan disimpan.", "Setting saved."),
+"ms_empty_msgs": ("Belum ada pesan. Mulai dengan menyapa 👋", "No messages yet. Say hi 👋"),
+"ms_online": ("online", "online"), "ms_seen_today": ("terakhir dilihat hari ini {t}", "last seen today at {t}"), "ms_seen_yday": ("terakhir dilihat kemarin {t}", "last seen yesterday at {t}"), "ms_seen_on": ("terakhir dilihat {t}", "last seen {t}"),
+"ms_pres_hide": ("Sembunyikan status online", "Hide online status"), "ms_pres_show": ("Tampilkan status online", "Show online status"),
+"ms_pres_off": ("Status online disembunyikan. Kamu juga tidak bisa melihat status orang lain.", "Online status hidden. You also can't see other people's status."), "ms_pres_on": ("Status online ditampilkan.", "Online status shown."),
+"ms_d_d": (" hr", "d"), "ms_d_h": (" j", "h"), "ms_tk_sent": ("Terkirim", "Sent"), "ms_tk_dlv": ("Sampai", "Delivered"), "ms_tk_read": ("Dibaca", "Read"),
+})
 J.update({"pf_title": ("Profil — GoWithDME", "Profile — GoWithDME")})  # dipakai js/profil.js (gerbang tamu), bukan hanya <title>
 S.update({
 "pf_title": ("Profil — GoWithDME", "Profile — GoWithDME"),
@@ -595,7 +606,7 @@ _HP2 = {
 "fq20_q": ("Bagaimana cara kerja Komunitas?", "How does Community work?"),
 "fq20_a": ("Komunitas menampilkan papan kiriman per kota dan tautan grup WhatsApp, Telegram, atau Discord. Kalau kotamu belum dibuka, tekan Kabari saya untuk masuk daftar tunggu. Di kolom komunitas dilarang menaruh tautan, nomor telepon, atau menjual tiket; untuk kontak, pakai fitur ajakan.", "Community shows per-city post boards and links to WhatsApp, Telegram, or Discord groups. If your city isn't open yet, press Notify me to join the waitlist. Links, phone numbers, and ticket sales are not allowed in community posts; use the invite feature to get in touch."),
 "fq21_q": ("Bagaimana aturan fitur Pesan?", "What are the rules for Messages?"),
-"fq21_a": ("Pesan, gambar, dan voice note hilang 10 menit setelah dikirim, dengan lampiran maksimal 5 MB. Tautan dan nomor telepon dilarang. Sebelum permintaanmu diterima, kamu hanya bisa mengirim satu pesan teks. Pesan yang mengganggu bisa dilaporkan lewat tombol ⚑, dan penggunanya bisa diblokir.", "Messages, images, and voice notes disappear 10 minutes after sending, with attachments up to 5 MB. Links and phone numbers are not allowed. Until your request is accepted you can send only one text message. Disturbing messages can be reported with the ⚑ button, and the user can be blocked."),
+"fq21_a": ("Pesan, gambar, dan voice note tersimpan di percakapan (lampiran maksimal 5 MB, kuota file tersimpan 100 MB per orang). Kamu dan lawan bicara bisa menyalakan pesan hilang otomatis (10 menit sampai 7 hari) di menu percakapan. Tautan dan nomor telepon dilarang. Sebelum permintaanmu diterima, kamu hanya bisa mengirim satu pesan teks. Pesan yang mengganggu bisa dilaporkan lewat tombol ⚑, dan penggunanya bisa diblokir.", "Messages, images, and voice notes are kept in the chat (attachments up to 5 MB, 100 MB of stored files per person). You or the other person can turn on disappearing messages (10 minutes to 7 days) from the chat menu. Links and phone numbers are not allowed. Until your request is accepted you can send only one text message. Disturbing messages can be reported with the ⚑ button, and the user can be blocked."),
 "fq22_q": ("Bagaimana memasang promosi, Featured, atau sponsor?", "How do I place a promotion, Featured slot, or sponsorship?"),
 "fq22_a": ("Event biasa diajukan lewat Ajukan. Untuk penempatan Featured/Disorot, paket sponsor, atau partner, tulis ke email kami. Penempatan berbayar selalu diberi label yang jelas, dan kami berhak menolak materi yang menyesatkan.", "Regular events are submitted through Submit. For Featured placement, sponsorship packages, or partnerships, write to our email. Paid placements are always clearly labeled, and we may reject misleading material."),
 "fq23_q": ("Bisakah GoWithDME dipasang di HP dan dipakai offline?", "Can I install GoWithDME on my phone and use it offline?"),
@@ -669,7 +680,7 @@ J.update({
 # --- Sesi 3: pesan antar pengguna + header sadar-login ---
 S.update({
 "ms_title": ("Pesan — GoWithDME", "Messages — GoWithDME"),
-"ms_desc": ("Panel pesan: balas, reaksi, sematkan, dan cari percakapan. Pesan, gambar, dan voice note hilang dalam 10 menit.", "Send messages, images and voice notes between users. Everything disappears after 10 minutes."),
+"ms_desc": ("Panel pesan: balas, reaksi, sematkan, dan cari percakapan. Pesan hilang otomatis bersifat opsional.", "Send messages, images and voice notes between users. Disappearing messages are optional."),
 })
 J.update({
 "nav_profile": ("Profil", "Profile"), "msg_nav": ("Pesan", "Messages"), "sx_p_msgs": ("Pesan", "Messages"),
