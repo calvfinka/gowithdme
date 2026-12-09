@@ -116,7 +116,7 @@ html.gwm-app .mp.has-t{height:calc(100*var(--vh) - var(--pw-top) - 12px)}
 .mp-ck{display:flex;align-items:center;gap:8px;font-size:13px}
 @media(prefers-reduced-motion:no-preference){.mp-lki{animation:mplk .5s ease}@keyframes mplk{from{transform:scale(.85);opacity:0}}}
 /* HP: satu panel per layar */
-@media(max-width:819px){
+@media(max-width:699px){
   main.ms.page{padding:0;margin:0}
   .mp{grid-template-columns:minmax(0,1fr);border:0;border-radius:0;height:calc(100*var(--vh) - var(--bh) - 2px)}
   .mp-main{display:none;border-left:0}.mp.has-t .mp-main{display:flex}.mp.has-t .mp-side{display:none}

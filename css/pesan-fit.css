@@ -15,7 +15,7 @@
 .mp .ms-b.out .ms-m .ob{line-height:14px}
 
 /* ---- HP: lembar layar penuh untuk percakapan ---- */
-@media (max-width:819px){
+@media (max-width:699px){
   html:has(.mp.has-t),html:has(.mp.has-t) body{overflow:hidden;overscroll-behavior:none}
   body:has(.mp.has-t) :is(#top,.pw-top,.pw-nav,.bnav,.totop,.skip){display:none!important}
   body:has(.mp.has-t){padding-top:0;padding-bottom:0}
