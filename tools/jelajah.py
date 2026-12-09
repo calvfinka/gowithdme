@@ -3,7 +3,7 @@
 #  - Semua teks dihitung dari data event (jumlah, kategori, tanggal terdekat, harga yang tercantum). Tidak ada kalimat karangan.
 #  - Halaman tipis tidak dibuat (ambang di bawah). Kota yang pernah ramai tetap punya halaman supaya alamatnya stabil.
 #  - Fungsi plan() murni (tanpa berkas/jaringan) dan diuji di tests/jelajah.test.mjs.
-import os,re,json,html as _h,unicodedata
+import os,re,json,html as _h,unicodedata,datetime as _dt
 import seo
 import foot_seo as fs
 
@@ -58,7 +58,11 @@ def plan(EV,now):
             for k in months_of(e):
                 if k>=now[:7]: kombi.setdefault((s,k),[]).append(e)
     kombi={k:order(v) for k,v in kombi.items() if len(v)>=MIN_KOTA_BULAN}
-    return {"now":now,"kota":kota,"bulan":bulan,"kombi":kombi}
+    # arsip: event yang baru berlalu (<= 30 hari, sama dengan batas sitemap) dan tidak tampil di daftar kota mana pun -> tetap punya tautan masuk dari hub
+    shown={e["slug"] for c in kota.values() for e in c["up"]+c["past"]}
+    lim=(_dt.date.fromisoformat(now)-_dt.timedelta(days=30)).isoformat()
+    arsip=sorted([e for e in ev if lim<=end(e)<now and e["slug"] not in shown],key=lambda e:(end(e),e["title"]),reverse=True)
+    return {"now":now,"kota":kota,"bulan":bulan,"kombi":kombi,"arsip":arsip}
 
 # ---------- alamat ----------
 def u_kota(B,l,s): return f"{B}/{l}/kota/{s}"
@@ -69,10 +73,10 @@ def u_hub(B,l): return f"{B}/{l}/jelajah"
 # ---------- teks ----------
 T={"id":{"home":"Beranda","hub":"Jelajah","all":"Buka semua event di GoWithDME","upc":"Event mendatang","past":"Baru berlalu","c_other":"Kota lain","m_other":"Bulan lain",
          "by_m":"Menurut bulan","by_c":"Menurut kota","faq":"Tanya jawab","end":"selesai","ev":"event","none":"Belum ada event mendatang yang tercatat. Pantau halaman ini; daftar diperbarui otomatis.",
-         "note":"Cek ulang jadwal dan harga di kanal resmi penyelenggara sebelum membeli tiket.","browse":"Jelajah:","ev_city":"Event di {c}","all_m":"Semua event {m}","indonesia":"Indonesia"},
+         "note":"Cek ulang jadwal dan harga di kanal resmi penyelenggara sebelum membeli tiket.","browse":"Jelajah:","ev_city":"Event di {c}","all_m":"Semua event {m}","indonesia":"Indonesia","hub_all":"Jelajah semua event Indonesia"},
    "en":{"home":"Home","hub":"Browse","all":"Open all events on GoWithDME","upc":"Upcoming events","past":"Recently ended","c_other":"Other cities","m_other":"Other months",
          "by_m":"By month","by_c":"By city","faq":"FAQ","end":"ended","ev":"events","none":"No upcoming events are listed yet. Check back; this list updates automatically.",
-         "note":"Please re-check schedule and price on the organizer's official channel before buying tickets.","browse":"Browse:","ev_city":"Events in {c}","all_m":"All events in {m}","indonesia":"Indonesia"}}
+         "note":"Please re-check schedule and price on the organizer's official channel before buying tickets.","browse":"Browse:","ev_city":"Events in {c}","all_m":"All events in {m}","indonesia":"Indonesia","hub_all":"Browse all events"}}
 
 def title_of(l,e): return e.get("title_en") if l=="en" and e.get("title_en") else e["title"]
 
@@ -227,10 +231,11 @@ def _fg(l,kind,key,P,pre):
     elif kind=="kombi":
         s,k=key
         out=[kota(s)]+([bulan(k)] if k in M else [])
-        out+=[kombi(s,kk) for (ss,kk) in sorted(X) if ss==s and kk!=k][:2]
-        out+=[kombi(ss,k) for (ss,kk) in sorted(X) if kk==k and ss!=s][:2]
+        out+=[kombi(s,kk) for (ss,kk) in sorted(X) if ss==s and kk!=k][:(3 if l=="id" else 2)]
+        if l!="id": out+=[kombi(ss,k) for (ss,kk) in sorted(X) if kk==k and ss!=s][:2]  # ID: footer hanya yang nyambung dengan kota ini
     else:  # hub
         out=[bulan(k) for k in sorted(M)[:4]]+[kota(ss) for ss,_ in sorted(K.items(),key=lambda x:(-len(x[1]["up"]),x[0]))[:4]]
+    if l=="id" and kind!="hub": out.append((t["hub_all"],f"{pre}jelajah"))  # tautan balik ke hub: tiap halaman SEO Indonesia punya jalur masuk dan keluar
     return out
 
 def event_foot(P,l,e,rel,pre="../"):
@@ -243,7 +248,10 @@ def event_foot(P,l,e,rel,pre="../"):
     if s in K:
         br.append((t["ev_city"].format(c=K[s]["name"]),f"{pre}kota/{s}"))
         if (s,k) in P["kombi"]: br.append((f"{K[s]['name']}, {ym_label(l,k)}",f"{pre}kota/{s}-{k}"))
+    if l=="id" and s in K:  # ID: bulan-bulan lain di kota yang sama (maks. 2) supaya footer tetap soal kota ini
+        br+=[(f"{K[s]['name']}, {ym_label(l,kk)}",f"{pre}kota/{s}-{kk}") for (ss,kk) in sorted(P["kombi"]) if ss==s and kk!=k][:2]
     if k in P["bulan"]: br.append((t["all_m"].format(m=ym_label(l,k)),f"{pre}bulan/{k}"))
+    if l=="id": br.append((t["hub_all"],f"{pre}jelajah"))
     return ev,br
 
 def _faq_html(c,l,qa): return (f'<h2>{T[l]["faq"]}</h2>'+"".join(f"<h3>{c.esc(q)}</h3><p>{c.esc(a)}</p>" for q,a in qa)) if qa else ""
@@ -305,6 +313,8 @@ def render(c,l,P,kind,key,now):
     if M: body+=f'<h2>{t["by_m"]}</h2>'+_chips([(f"{ym_label(l,k)} ({len(v)})",f"bulan/{k}") for k,v in sorted(M.items())])
     if K: body+=f'<h2>{t["by_c"]}</h2>'+_chips([(f"{v['name']} ({len(v['up'])})",f"kota/{ss}") for ss,v in sorted(K.items(),key=lambda x:(-len(x[1]["up"]),x[0]))])
     if X: body+=f'<h2>{t["browse"].rstrip(":")}</h2>'+_chips([(f"{K[ss]['name']}, {ym_label(l,k)}",f"kota/{ss}-{k}") for (ss,k),v in sorted(X.items(),key=lambda x:(-len(x[1]),x[0]))])
+    if l=="id" and P.get("arsip"):  # arsip singkat event yang baru berlalu: daftar tautan ringan (tanpa gambar)
+        body+='<h2>Arsip event yang baru berlalu</h2><ul class="l">'+"".join(f'<li><div><a href="e/{c.esc(e["slug"])}">{c.esc(title_of(l,e))}</a> <em>{t["end"]}</em><br><small>{c.esc(" · ".join(x for x in (_when(c,l,e),_where(e)) if x))}</small></div></li>' for e in P["arsip"])+"</ul>"
     crumbs=[]
     g=seo.webpage(B,l,"jelajah",url,ttl,intro,"CollectionPage",None,crumbs)
     return _page(c,l,url,alts(lambda x:u_hub(B,x)),ttl,intro,ttl,[],body,g,1,fg=_fg(l,"hub",None,P,""))

@@ -567,8 +567,12 @@ _dates=[(e.get("created_at") or "")[:10] for e in EV]+[(x.get("updated_at") or x
 _dates=[x for x in _dates if x]
 _LMTAG=f"<lastmod>{max(_dates)}</lastmod>" if _dates else ""
 open(ROOT+"/sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="sitemap.css"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+"".join(rows).replace("@@LM@@",_LMTAG)+"</urlset>\n")
+# ---- sitemap-id.xml: HANYA halaman Indonesia (/id/...): inti, jelajah, kota, bulan, detail event. Tanpa /en/ dan tanpa halaman noindex (pesan, login, dst.) ----
+_SMH='<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="sitemap.css"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+_idrows=[re.sub(r"<xhtml:link [^>]*/>","",r.replace("@@LM@@",_LMTAG)) for r in rows if r.startswith(f"<url><loc>{BASE}/id/")]
+open(ROOT+"/sitemap-id.xml","w",encoding="utf-8").write(_SMH+"".join(_idrows)+"</urlset>\n")
 pre=urlparse(BASE).path.rstrip("/")
-open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+"".join(f"Disallow: {pre}/{x}\n" for x in ("login","id/login","en/login","ajukan","id/ajukan","en/ajukan","profil","id/profil","en/profil","pesan","id/pesan","en/pesan","tiket","id/tiket","en/tiket"))+f"Sitemap: {BASE}/sitemap.xml\n")
+open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+"".join(f"Disallow: {pre}/{x}\n" for x in ("login","id/login","en/login","ajukan","id/ajukan","en/ajukan","profil","id/profil","en/profil","pesan","id/pesan","en/pesan","tiket","id/tiket","en/tiket"))+f"Sitemap: {BASE}/sitemap-id.xml\nSitemap: {BASE}/sitemap.xml\n")
 
 # ---- sw.js: service worker (offline + cepat). VER ikut build, jadi cache versi lama dibuang otomatis ----
 # cangkang offline: halaman utama dua bahasa + semua CSS/JS (dengan ?v= yang sama persis dengan yang diminta halaman) + data event.
@@ -589,3 +593,8 @@ print("selesai ->",BASE,"|",len(EV),"event statis,",len(POSTS),"tulisan blog")
 
 import runpy; runpy.run_path(f"{ROOT}/tools/canon_event.py")
 import pwa_static; print("pwa_static: halaman statis diperbarui:",pwa_static.run(ROOT))  # manifest + meta aplikasi + navigasi bawah untuk halaman event/kota/bulan
+import seo_id  # pengaman akhir halaman Indonesia: judul/deskripsi unik, canonical, footer relevan, tanpa footer di pesan, tautan tidak patah
+_r=seo_id.run(ROOT,BASE)
+print(f"seo_id: {_r['halaman']} halaman Indonesia | dibedakan/diperbaiki otomatis: {len(_r['diperbaiki'])} | masalah: {len(_r['masalah'])} | tanpa tautan masuk: {len(_r['yatim'])}")
+for _k in ("diperbaiki","masalah","yatim"):
+    for _x in _r[_k][:15]: print(f"  [{_k}] {_x}")
