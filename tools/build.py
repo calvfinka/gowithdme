@@ -453,13 +453,14 @@ def ev_page(l,e):
 {ev_head_links(l,e,u)}
 {ogm}
 <meta name="theme-color" content="#0E5A46"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<style>body{{font:16px/1.6 Inter,system-ui,sans-serif;margin:0;background:#f6f7f6;color:#14201b}}main{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}img{{max-width:100%;border-radius:14px;display:block}}h1{{font-size:1.6rem;line-height:1.25;margin:16px 0 4px}}.c{{color:#0E5A46;font-weight:600;font-size:.9rem}}dl{{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0}}dt{{font-weight:600}}dd{{margin:0}}.b{{display:inline-block;background:#0E5A46;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 6px 4px 0}}.b.l{{background:#fff;color:#0E5A46;border:1px solid #0E5A46}}small{{color:#5b6a63}}.end{{background:#fff3cd;color:#5c4400;padding:10px 14px;border-radius:10px}}h2{{font-size:1.15rem;margin:28px 0 6px}}h3{{font-size:1rem;margin:14px 0 0}}h3+p{{margin:2px 0 0}}main a:not(.b){{color:#0E5A46;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(14,90,70,.35)}}main a:not(.b):visited{{color:#0E5A46}}main a:not(.b):hover{{text-decoration-color:currentColor}}</style>
+<style>body{{font:16px/1.6 Inter,system-ui,sans-serif;margin:0;background:#f6f7f6;color:#14201b}}main{{max-width:720px;margin:0 auto;padding:20px 16px 48px}}img{{max-width:100%;border-radius:14px;display:block}}h1{{font-size:1.6rem;line-height:1.25;margin:16px 0 4px}}.c{{color:#0E5A46;font-weight:600;font-size:.9rem}}dl{{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0}}dt{{font-weight:600}}dd{{margin:0}}.b{{display:inline-block;background:#0E5A46;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 6px 4px 0}}.b.l{{background:#fff;color:#0E5A46;border:1px solid #0E5A46}}small{{color:#5b6a63}}.end{{background:#fff3cd;color:#5c4400;padding:10px 14px;border-radius:10px}}h2{{font-size:1.15rem;margin:28px 0 6px}}h3{{font-size:1rem;margin:14px 0 0}}h3+p{{margin:2px 0 0}}main a:not(.b){{color:#0E5A46;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(14,90,70,.35)}}main a:not(.b):visited{{color:#0E5A46}}main a:not(.b):hover{{text-decoration-color:currentColor}}{_fs.CSS}</style>
 {ldj(ld)}{ldj(faqld)}{ldj(crumb)}</head><body><main>
 <nav><a href="../">GoWithDME</a> › <a href="../event">{t["all"]}</a>{_jc}</nav>
 {f'<img src="{esc(pimg)}" alt="{esc(title)}" loading="eager">' if pimg else ""}{''.join(f'<img src="{esc(x)}" alt="{esc(title)}" loading="lazy">' for x in exs)}
 <div class="c">{esc(cat)}{(" · "+esc(e["genre"])) if e.get("genre") else ""}</div>
 <h1>{esc(title)}</h1>{banner}<dl>{dl}</dl><p>{esc(desc)}</p><p>{btn}</p>{rundown_html(l,e)}{routeh}{tipsh}{faq}{relh}{_jl_p}<p><small>{t["note"]}</small></p>
-</main></body></html>
+</main>
+{_fs_event(l,e,rel)}</body></html>
 """
 def _og_meta(e):
     sd=e["event_date"][:10]; ed=(e.get("end_date") or sd)[:10]
@@ -467,6 +468,11 @@ def _og_meta(e):
 _OG_BATAS=(_date.fromisoformat(_NOW)-_tdm(days=61)).isoformat()  # event berakhir > ~2 bulan: kartu og/ tidak dibuat lagi (halaman tetap, pakai gambar bawaan)
 OG_OK=gen_og.build([e for e in EV if (e.get("end_date") or e["event_date"])[:10]>=_OG_BATAS],ROOT,_og_meta)
 import jelajah as _jl
+import foot_seo as _fs  # footer ringkas halaman SEO (/e, /kota, /bulan, /jelajah)
+def _fs_event(l,e,rel):
+    # footer halaman /e/: event terkait (kota sama dulu) + tautan jelajah kota/bulan; tanpa grup kosong
+    ev,br=_jl.event_foot(JP,l,e,rel)
+    return _fs.render(l,"../","../../",ev,_fs.G[l]["rel"],[(_jl.T[l]["browse"].rstrip(":"),br)] if br else None)
 JP=_jl.plan(EV,_NOW)  # halaman kota/bulan yang memenuhi ambang; dipakai tautan di halaman event dan sitemap
 EVURLS=[]
 for l in LANGS:

@@ -5,6 +5,7 @@
 #  - Fungsi plan() murni (tanpa berkas/jaringan) dan diuji di tests/jelajah.test.mjs.
 import os,re,json,html as _h,unicodedata
 import seo
+import foot_seo as fs
 
 MIN_KOTA_MENDATANG=3   # kota punya halaman bila >=3 event mendatang ...
 MIN_KOTA_TOTAL=5       # ... atau >=5 event seluruhnya (arsip), supaya halaman tidak hilang-timbul tiap build
@@ -185,7 +186,7 @@ def _by_month(c,l,es,now,pre,up):
 
 def _chips(items): return '<p class="chips">'+"".join(f'<a href="{h}">{_h.escape(x)}</a>' for x,h in items)+"</p>"
 
-def _page(c,l,url,alts,title,desc,h1,crumbs,body,jsonld,depth):
+def _page(c,l,url,alts,title,desc,h1,crumbs,body,jsonld,depth,fg=None):
     B=c.base; up="../"*depth; o="en" if l=="id" else "id"
     img=f"{B}/assets/og-image{'' if l=='id' else '-en'}.png"
     home="../" if depth==2 else "./"
@@ -194,8 +195,8 @@ def _page(c,l,url,alts,title,desc,h1,crumbs,body,jsonld,depth):
             f'<title>{c.esc(title)} | GoWithDME</title><meta name="description" content="{c.esc(desc)}">\n'
             f'<link rel="canonical" href="{url}">'+"".join(f'<link rel="alternate" hreflang="{k}" href="{v}">' for k,v in alts)+"\n"
             +seo.og_block(B,l,url,c.esc(title),c.esc(desc),img)+seo.ROBOTS_META+"\n"
-            f'<meta name="theme-color" content="#0E5A46"><link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">\n<style>{CSS}</style>\n'
-            +seo.ldj({"@context":"https://schema.org","@graph":jsonld})+f'</head><body><main>\n<nav>{nav}</nav>\n<h1>{c.esc(h1)}</h1>\n{body}\n<p><small>{T[l]["note"]}</small></p>\n</main></body></html>\n')
+            f'<meta name="theme-color" content="#0E5A46"><link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">\n<style>{CSS}{fs.CSS}</style>\n'
+            +seo.ldj({"@context":"https://schema.org","@graph":jsonld})+f'</head><body><main>\n<nav>{nav}</nav>\n<h1>{c.esc(h1)}</h1>\n{body}\n<p><small>{T[l]["note"]}</small></p>\n</main>\n'+fs.render(l,"../" if depth==2 else "",up,fg)+'</body></html>\n')
 
 def _short(s,n=300):
     return s if len(s)<=n else s[:n].rsplit(" ",1)[0].rstrip(",;:")+"…"
@@ -208,6 +209,42 @@ def _graph(c,l,url,title,desc,crumbs,es,qa,now):
               "itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{B}/{l}/e/{e['slug']}","name":title_of(l,e)} for i,e in enumerate(lst[:MAX_LIST])]})
     if qa: g.append(seo.faq_node(url,qa))
     return g
+
+def _fg(l,kind,key,P,pre):
+    """Tautan kontekstual untuk footer (hanya yang nyambung dengan halaman). pre: awalan ke folder bahasa."""
+    t=T[l]; K=P["kota"]; M=P["bulan"]; X=P["kombi"]; out=[]
+    def kota(s): return (t["ev_city"].format(c=K[s]["name"]),f"{pre}kota/{s}")
+    def bulan(k): return (t["all_m"].format(m=ym_label(l,k)),f"{pre}bulan/{k}")
+    def kombi(s,k): return (f"{K[s]['name']}, {ym_label(l,k)}",f"{pre}kota/{s}-{k}")
+    if kind=="kota":
+        s=key; mk=sorted(k for (ss,k) in X if ss==s)
+        out=[kota(s)]+[kombi(s,k) for k in mk[:3]]
+        mb=[k for k in mk if k in M][:1]
+        out+=[bulan(k) for k in mb]
+    elif kind=="bulan":
+        k=key; ck=sorted(((ss,len(v)) for (ss,kk),v in X.items() if kk==k),key=lambda x:(-x[1],x[0]))
+        out=[bulan(k)]+[kombi(ss,k) for ss,_ in ck[:4]]
+    elif kind=="kombi":
+        s,k=key
+        out=[kota(s)]+([bulan(k)] if k in M else [])
+        out+=[kombi(s,kk) for (ss,kk) in sorted(X) if ss==s and kk!=k][:2]
+        out+=[kombi(ss,k) for (ss,kk) in sorted(X) if kk==k and ss!=s][:2]
+    else:  # hub
+        out=[bulan(k) for k in sorted(M)[:4]]+[kota(ss) for ss,_ in sorted(K.items(),key=lambda x:(-len(x[1]["up"]),x[0]))[:4]]
+    return out
+
+def event_foot(P,l,e,rel,pre="../"):
+    """Footer halaman event (/e/): (event terkait dengan kota sama didahulukan, tautan jelajah kota/bulan)."""
+    t=T[l]; K=P["kota"]; s=slug((e.get("city") or "").strip()); k=e["event_date"][:7]
+    same=[x for x,_ in rel if e.get("city") and x.get("city")==e.get("city")]
+    rest=[x for x,_ in rel if x not in same]
+    ev=[(title_of(l,x),x["slug"]) for x in (same+rest)[:4]]
+    br=[]
+    if s in K:
+        br.append((t["ev_city"].format(c=K[s]["name"]),f"{pre}kota/{s}"))
+        if (s,k) in P["kombi"]: br.append((f"{K[s]['name']}, {ym_label(l,k)}",f"{pre}kota/{s}-{k}"))
+    if k in P["bulan"]: br.append((t["all_m"].format(m=ym_label(l,k)),f"{pre}bulan/{k}"))
+    return ev,br
 
 def _faq_html(c,l,qa): return (f'<h2>{T[l]["faq"]}</h2>'+"".join(f"<h3>{c.esc(q)}</h3><p>{c.esc(a)}</p>" for q,a in qa)) if qa else ""
 
@@ -232,7 +269,7 @@ def render(c,l,P,kind,key,now):
         if oc: body+=f'<h2>{t["c_other"]}</h2>'+_chips([(v["name"]+(f" ({len(v['up'])})" if v["up"] else ""),ss) for ss,v in oc])
         body+=_faq_html(c,l,qa)
         crumbs=[(t["hub"],f"{B}/{l}/jelajah")]
-        return _page(c,l,url,alts(lambda x:u_kota(B,x,s)),ttl,_short(intro+" "+("Cek jadwal, harga, dan tiket di GoWithDME." if l=="id" else "Check schedule, prices, and tickets on GoWithDME.")),h1,[hub_c],body,_graph(c,l,url,ttl,intro,crumbs,es,qa,now),2)
+        return _page(c,l,url,alts(lambda x:u_kota(B,x,s)),ttl,_short(intro+" "+("Cek jadwal, harga, dan tiket di GoWithDME." if l=="id" else "Check schedule, prices, and tickets on GoWithDME.")),h1,[hub_c],body,_graph(c,l,url,ttl,intro,crumbs,es,qa,now),2,fg=_fg(l,"kota",s,P,"../"))
     if kind=="bulan":
         k=key; es=M[k]; ml=ym_label(l,k); url=u_bulan(B,l,k)
         intro,qa,_=facts(c,l,es,now,"bulan",t["indonesia"],ml)
@@ -245,7 +282,7 @@ def render(c,l,P,kind,key,now):
         if om: body+=f'<h2>{t["m_other"]}</h2>'+_chips([(f"{ym_label(l,kk)} ({len(M[kk])})",kk) for kk in om])
         body+=_faq_html(c,l,qa)
         crumbs=[(t["hub"],f"{B}/{l}/jelajah")]
-        return _page(c,l,url,alts(lambda x:u_bulan(B,x,k)),ttl,_short(intro+" "+("Cek jadwal, harga, dan tiket di GoWithDME." if l=="id" else "Check schedule, prices, and tickets on GoWithDME.")),h1,[hub_c],body,_graph(c,l,url,ttl,intro,crumbs,es,qa,now),2)
+        return _page(c,l,url,alts(lambda x:u_bulan(B,x,k)),ttl,_short(intro+" "+("Cek jadwal, harga, dan tiket di GoWithDME." if l=="id" else "Check schedule, prices, and tickets on GoWithDME.")),h1,[hub_c],body,_graph(c,l,url,ttl,intro,crumbs,es,qa,now),2,fg=_fg(l,"bulan",k,P,"../"))
     if kind=="kombi":
         s,k=key; es=X[key]; name=K[s]["name"]; ml=ym_label(l,k); url=u_kombi(B,l,s,k)
         intro,qa,_=facts(c,l,es,now,"kota",name,ml)
@@ -258,7 +295,7 @@ def render(c,l,P,kind,key,now):
         more+=[(f"{K[ss]['name']}, {ml}",f"{ss}-{k}") for (ss,kk) in sorted(X) if kk==k and ss!=s]
         body+=f'<h2>{t["browse"].rstrip(":")}</h2>'+_chips(more)+_faq_html(c,l,qa)
         crumbs=[(t["hub"],f"{B}/{l}/jelajah"),(name,u_kota(B,l,s))]
-        return _page(c,l,url,alts(lambda x:u_kombi(B,x,s,k)),ttl,_short(intro+" "+("Cek jadwal, harga, dan tiket di GoWithDME." if l=="id" else "Check schedule, prices, and tickets on GoWithDME.")),h1,[hub_c,(name,f"{s}")],body,_graph(c,l,url,ttl,intro,crumbs,es,qa,now),2)
+        return _page(c,l,url,alts(lambda x:u_kombi(B,x,s,k)),ttl,_short(intro+" "+("Cek jadwal, harga, dan tiket di GoWithDME." if l=="id" else "Check schedule, prices, and tickets on GoWithDME.")),h1,[hub_c,(name,f"{s}")],body,_graph(c,l,url,ttl,intro,crumbs,es,qa,now),2,fg=_fg(l,"kombi",(s,k),P,"../"))
     # hub
     url=u_hub(B,l)
     ttl=("Jelajah Event & Konser per Kota dan Bulan" if l=="id" else "Browse Events & Concerts by City and Month")
@@ -270,7 +307,7 @@ def render(c,l,P,kind,key,now):
     if X: body+=f'<h2>{t["browse"].rstrip(":")}</h2>'+_chips([(f"{K[ss]['name']}, {ym_label(l,k)}",f"kota/{ss}-{k}") for (ss,k),v in sorted(X.items(),key=lambda x:(-len(x[1]),x[0]))])
     crumbs=[]
     g=seo.webpage(B,l,"jelajah",url,ttl,intro,"CollectionPage",None,crumbs)
-    return _page(c,l,url,alts(lambda x:u_hub(B,x)),ttl,intro,ttl,[],body,g,1)
+    return _page(c,l,url,alts(lambda x:u_hub(B,x)),ttl,intro,ttl,[],body,g,1,fg=_fg(l,"hub",None,P,""))
 
 def event_links(P,l,e,B=""):
     """Tautan dari halaman event (ada di <bahasa>/e/): (remah roti kota, paragraf jelajah). Kosong bila kota tidak punya halaman."""
