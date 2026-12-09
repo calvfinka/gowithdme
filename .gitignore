@@ -6,3 +6,12 @@ cari-teman-*.zip
 node_modules
 tools/.og-cache/
 gowithdme-seo.zip
+# Arsip tidak boleh masuk repo (dijaga juga oleh tools/anti_zip.py)
+*.zip
+*.rar
+*.7z
+*.tar
+*.tgz
+*.tar.gz
+*.bz2
+*.xz

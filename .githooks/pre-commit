@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Aktifkan sekali di Codespaces:  git config core.hooksPath .githooks
+python3 tools/anti_zip.py --fix >/dev/null 2>&1 || true
+git diff --name-only --cached --diff-filter=A | grep -Ei '\.(zip|rar|7z|tar|tgz|gz|bz2|xz)$' >/dev/null && { echo "Commit dibatalkan: ada arsip. Sudah dibuang, jalankan git add -A lalu commit ulang."; exit 1; }
+exit 0

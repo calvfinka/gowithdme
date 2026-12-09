@@ -1,0 +1,26 @@
+# Penjaga repo: setiap push, buang arsip (zip dll.) dari repo supaya tidak ikut ter-deploy dan tidak menggembungkan ukuran.
+# Berkas isi-identik hanya dilaporkan di log (tidak dihapus). Manual: tab Actions > "Jaga repo" > Run workflow.
+name: Jaga repo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: jaga-repo, cancel-in-progress: false}
+jobs:
+  jaga:
+    # Hindari lingkaran: commit dari bot ini tidak memicu dirinya lagi.
+    if: github.actor != 'gwm-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Buang arsip dan laporkan duplikat
+        run: python3 tools/anti_zip.py --fix
+      - name: Commit bila ada arsip dibuang
+        run: |
+          git config user.name "gwm-bot"; git config user.email "gwm-bot@users.noreply.github.com"
+          if git diff --cached --quiet && git diff --quiet; then echo "bersih"; else git add -A; git commit -m "Buang arsip zip dari repo"; git pull --rebase --autostash; git push; fi

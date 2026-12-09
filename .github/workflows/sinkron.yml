@@ -29,6 +29,8 @@ jobs:
           python3 tools/gen_statistik.py || true
           export GWM_VER=$(git log -1 --format=%cd --date=format:%Y%m%d%H%M -- css js src tools assets)
           python3 tools/build.py
+      - name: Buang arsip (jaga repo)
+        run: python3 tools/anti_zip.py --fix
       - name: Commit jika berubah
         id: commit
         run: |

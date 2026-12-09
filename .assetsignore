@@ -19,3 +19,9 @@ package.json
 package-lock.json
 wrangler.jsonc
 android-app
+*.zip
+*.rar
+*.7z
+*.tar
+*.tgz
+*.gz
