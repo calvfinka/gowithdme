@@ -56,7 +56,7 @@ Format tulisan blog (mode Teks): `## Judul bagian`, `### Sub`, `- daftar`, `**te
 ## Otomasi (GitHub Actions)
 - **Sinkron konten** (`sinkron.yml`): jalan tiap jam, segera setelah event/blog terbit (pemicu database, lihat `supabase/auto_sinkron.sql`), atau manual. Mengambil event dan blog terbit dari Supabase, bangun ulang situs, commit bila berubah, minta Pages membangun ulang.
 - **Jaga aktif** (`jaga-aktif.yml`, harian 09:23 WIB): ping kecil ke Supabase agar proyek gratis tidak dijeda setelah 7 hari sepi; menyalakan ulang workflow terjadwal (GitHub mematikannya setelah 60 hari repo sepi); membuka issue bila Supabase tidak menjawab.
-- Rincian dan cara pantau: [`HEMAT-SUPABASE.md`](HEMAT-SUPABASE.md).
+- Rincian dan cara pantau: [`docs/HEMAT-SUPABASE.md`](docs/HEMAT-SUPABASE.md).
 
 ## Iklan & Lencana (dipasang dari admin.gowithdme.com)
 Admin membuka **Iklan & Lencana**, memilih tempat di peta bernomor, mengisi judul/teks/tautan https/jadwal/kota, lalu Simpan. Tampil di situs dalam ±5 menit. Selalu berlabel Iklan/Sponsor/Partner/Promo.
@@ -115,7 +115,7 @@ Untuk mengganti email: ubah `js/config.js`, ubah teks di `src/*.body.html` (Tent
 Catatan: `@phone.jurkon.my.id` di `js/auth.js` bukan email kontak, melainkan alamat internal untuk akun login nomor HP di Supabase. Jangan diubah selama masih ada akun yang memakainya.
 
 ## Dokumen lain
-`AUDIT.md` (audit dan daftar perbaikan), `HEMAT-SUPABASE.md` (jaga aktif dan hemat egress), `supabase/DAFTAR_KONSER_PER_KOTA.md`, `BACA-SAYA.txt`, `data/BACA-SAYA.txt`.
+`docs/AUDIT.md` (audit dan daftar perbaikan), `docs/HEMAT-SUPABASE.md` (jaga aktif dan hemat egress), `supabase/DAFTAR_KONSER_PER_KOTA.md`, `docs/BACA-SAYA.txt`, `data/BACA-SAYA.txt`.
 
 ## Offline dan pasang aplikasi (PWA)
 `src/sw.js` (template) dibuat menjadi `/sw.js` oleh `tools/build.py`; `js/pwa.js` mendaftarkannya dari semua halaman aplikasi dan blog; `offline.html` tampil bila halaman belum tersimpan dan tidak ada sinyal.
