@@ -151,7 +151,7 @@ bt("build: kedua bahasa punya himpunan halaman yang sama dan tidak kosong", () =
   assert.ok(list("id", "kota").length >= 3 && list("id", "bulan").length >= 1);
 });
 bt("build: tiap halaman punya canonical sendiri, hreflang lengkap, JSON-LD valid, dan ada di sitemap", () => {
-  const sm = read("sitemap.xml");
+  const sm = read("sitemap-semua.xml");  // daftar lengkap; sitemap.xml hanya homepage + 6 halaman utama
   for (const f of pages()) {
     const h = read(f); const l = f.slice(0, 2); const url = "https://gowithdme.com/" + f.replace(/\.html$/, "");
     assert.ok(h.includes(`<link rel="canonical" href="${url}">`), f + " canonical");
@@ -185,9 +185,10 @@ bt("build: halaman event menautkan ke kota/bulannya dan tautannya ada", () => {
   assert.ok(h.includes('href="../kota/bandung"') && h.includes('href="../bulan/2026-12"'));
   assert.ok(fs.existsSync(path.join(ROOT, "id/kota/bandung.html")) && fs.existsSync(path.join(ROOT, "id/bulan/2026-12.html")));
 });
-bt("build: footer semua halaman utama punya tautan Jelajah event", () => {
-  assert.ok(read("id/about.html").includes('<a href="jelajah">Jelajah event</a>'));
-  assert.ok(read("en/about.html").includes('<a href="jelajah">Browse events</a>'));
+bt("build: hub Jelajah event tetap tertaut (lewat Peta Situs di footer)", () => {
+  assert.ok(read("id/about.html").includes('<a href="sitemap">'));
+  assert.ok(/<a href="jelajah">/.test(read("id/sitemap.html")));
+  assert.ok(/<a href="jelajah">/.test(read("en/sitemap.html")));
 });
 bt("build: harga di JSON-LD event masuk akal (0 atau >=1000 rupiah), tidak lagi 25 untuk Rp25k", () => {
   let cek = 0;

@@ -1611,3 +1611,49 @@ _PW = {
 "onb_t": ("Satu langkah lagi, {n}", "One more step, {n}"),
 }
 S.update(_PW); J.update(_PW)
+
+# ---- Navigasi 6 halaman utama + judul halaman (disederhanakan agar Google memilih sitelinks) ----
+_N6S = {  # versi HTML (tanda & ditulis &amp;)
+"n6_masuk": ("Masuk", "Log in"), "n6_et": ("Event Terdekat", "Nearest Events"),
+"n6_psm": ("Paling Sering Manggung", "Most Frequent Performers"), "n6_kf": ("Konser &amp; Festival", "Concerts &amp; Festivals"),
+"n6_ng": ("Naik Gunung", "Hiking"), "n6_pe": ("Pasang Event", "Post an Event"),
+"n6_aria": ("Halaman utama", "Main pages"), "n6_cards_h": ("Mulai dari sini", "Start here"),
+"n6_d_masuk": ("Daftar atau masuk untuk menyimpan event dan cari teman.", "Sign up or log in to save events and find buddies."),
+"n6_d_et": ("Jadwal event terdekat, bisa disaring per kota.", "Upcoming events, filterable by city."),
+"n6_d_psm": ("Artis yang paling sering tampil di event Indonesia.", "Artists with the most shows in Indonesia."),
+"n6_d_kf": ("Konser dan festival musik terbaru.", "The latest concerts and music festivals."),
+"n6_d_ng": ("Open trip dan info naik gunung.", "Open trips and hiking info."),
+"n6_d_pe": ("Daftarkan event atau open trip kamu.", "List your event or open trip."),
+"n6_kat": ("Kategori", "Category"),
+"t_masuk": ("Masuk - GoWithDME", "Log in - GoWithDME"),
+"t_et": ("Event Terdekat di Bandung - GoWithDME", "Nearest Events in Bandung - GoWithDME"),
+"t_psm": ("Paling Sering Manggung - GoWithDME", "Most Frequent Performers - GoWithDME"),
+"t_kf": ("Konser &amp; Festival Terbaru - GoWithDME", "Latest Concerts &amp; Festivals - GoWithDME"),
+"t_ng": ("Naik Gunung - GoWithDME", "Hiking - GoWithDME"),
+"t_pe": ("Pasang Event - GoWithDME", "Post an Event - GoWithDME"),
+"d_masuk": ("Masuk atau daftar akun GoWithDME untuk menyimpan event, mencari teman nonton, dan bergabung di komunitas kotamu.", "Log in or sign up to GoWithDME to save events, find people to go with, and join your city's community."),
+"d_et": ("Event terdekat di Bandung dan kota lain: konser, festival, pameran, dan open trip. Saring menurut kota, waktu, dan harga.", "Nearest events in Bandung and other cities: concerts, festivals, expos and open trips. Filter by city, time and price."),
+"d_psm": ("Daftar artis yang paling sering manggung di konser dan festival Indonesia, lengkap dengan jumlah event dan jadwal terdekatnya.", "Artists who play the most concerts and festivals in Indonesia, with event counts and next shows."),
+"d_kf": ("Konser dan festival musik terbaru di Indonesia: jadwal, lokasi, line-up, dan harga tiket.", "Latest concerts and music festivals in Indonesia: dates, venues, line-ups and ticket prices."),
+"d_ng": ("Open trip dan jadwal naik gunung, daftar perlengkapan, dan kalkulator patungan biaya.", "Open trips and hiking schedules, packing checklist, and cost-split calculator."),
+"d_pe": ("Pasang event atau open trip kamu di GoWithDME agar ditemukan pencari konser, festival, dan pendakian.", "Post your event or open trip on GoWithDME so concert, festival and hiking fans can find it."),
+"et_h": ("Event Terdekat", "Nearest Events"), "et_p": ("Semua event aktif, urut dari yang paling dekat. Saring menurut kategori, kota, waktu, dan harga.", "All active events, soonest first. Filter by category, city, time and price."),
+"kf_h": ("Konser &amp; Festival Terbaru", "Latest Concerts &amp; Festivals"), "kf_p": ("Konser dan festival musik yang akan datang, urut dari yang paling dekat.", "Upcoming concerts and music festivals, soonest first."),
+"mx_h1": ("Masuk ke GoWithDME", "Log in to GoWithDME"),
+"mx_p": ("Satu akun untuk semua: simpan event favorit, cari teman nonton atau teman naik gunung, kirim pesan, dan ikut komunitas kotamu. Bisa masuk dengan email atau Google.", "One account for everything: save favorite events, find people to go with, send messages and join your city's community. Sign in with email or Google."),
+"mx_l1": ("Simpan event dan dapat pengingat", "Save events and get reminders"), "mx_l2": ("Buat atau balas ajakan barengan", "Create or answer meet-up invites"), "mx_l3": ("Kirim pesan dan ikut komunitas kota", "Message people and join city communities"),
+"mx_cta": ("Masuk / Daftar", "Log in / Sign up"), "mx_help": ("Butuh bantuan masuk? Lihat Bantuan", "Trouble logging in? See Help"),
+"pe_h1": ("Pasang Event di GoWithDME", "Post an Event on GoWithDME"),
+"pe_p": ("Punya konser, festival, pameran, atau open trip gunung? Daftarkan di GoWithDME supaya ditemukan orang yang sedang mencari acara dan teman berangkat. Setiap pengajuan ditinjau admin sebelum tayang.", "Running a concert, festival, expo or hiking open trip? List it on GoWithDME so people looking for events and travel buddies can find it. Every submission is reviewed by an admin before it goes live."),
+"pe_s_h": ("Cara pasang event", "How to post an event"),
+"pe_s1": ("Masuk ke akunmu", "Log in to your account"), "pe_s2": ("Isi nama event, tanggal, lokasi, harga, dan tautan resmi", "Fill in the event name, date, venue, price and official link"), "pe_s3": ("Kirim; admin meninjau dan event tayang setelah disetujui", "Submit; an admin reviews it and it goes live once approved"),
+"pe_cta": ("Ajukan event sekarang", "Submit an event now"), "pe_promo": ("Mau lebih banyak sorotan? Lihat promosi event", "Want more exposure? See event promotion"),
+"psm_h1": ("Paling Sering Manggung", "Most Frequent Performers"),
+"psm_p": ("Artis dan pengisi acara yang paling banyak muncul di konser dan festival yang tercatat di GoWithDME, diurutkan menurut jumlah event.", "Artists and performers who appear most often in concerts and festivals listed on GoWithDME, ranked by number of events."),
+"psm_n": ("event", "events"), "psm_next": ("berikutnya", "next"), "psm_none": ("Belum ada data artis.", "No artist data yet."),
+"psm_all": ("Lihat semua artis", "See all artists"),
+"sm_new_h": ("Halaman utama", "Main pages"),
+}
+S.update(_N6S)
+_N6J = {k:(v[0].replace("&amp;","&"),v[1].replace("&amp;","&")) for k,v in _N6S.items() if k.startswith("n6_")}
+J.update(_N6J)

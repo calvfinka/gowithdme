@@ -18,7 +18,14 @@ OWNER_SOCIAL=[("Blog","https://calvfinka.blogspot.com"),("GitHub","https://githu
 _ol={"id":"Sosial media","en":"Social"}
 S["owner_links"]=tuple((f'<p>{_ol[x]}: '+" · ".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in OWNER_SOCIAL)+"</p>") for x in ("id","en"))
 LANGS=["id","en"]; IDX={"id":0,"en":1}
-PAGES=["index","event","gunung","alat","alat-packing","alat-patungan","alat-waktu","alat-logistik","alat-suhu","alat-ransel","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket","sitemap"]
+PAGES=["index","event","gunung","alat","alat-packing","alat-patungan","alat-waktu","alat-logistik","alat-suhu","alat-ransel","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket","sitemap",
+       "masuk","event-terdekat","paling-sering-manggung","konser-festival","naik-gunung","pasang-event"]
+# 6 halaman utama (sitelinks). event-terdekat/konser-festival/naik-gunung dibangun dari src/event.html dan src/gunung.html dengan judul, deskripsi, dan mode sendiri.
+ALIAS={"event-terdekat":("event",{"ev_title":"t_et","ev_desc":"d_et","ev_h":"et_h","ev_p":"et_p"},'window.IB_MODE="all";window.IB_KEEPH1=1'),
+       "konser-festival":("event",{"ev_title":"t_kf","ev_desc":"d_kf","ev_h":"kf_h","ev_p":"kf_p"},'window.IB_MODE="all";window.IB_KAT="musik";window.IB_KEEPH1=1'),
+       "naik-gunung":("gunung",{"gn_title":"t_ng","gn_desc":"d_ng"},None)}
+CANON={"event":"event-terdekat","gunung":"naik-gunung"}  # halaman lama tetap jalan, tetapi canonical/hreflang/sitemap menunjuk ke alamat baru
+MAIN7=["index","masuk","event-terdekat","paling-sering-manggung","konser-festival","naik-gunung","pasang-event"]  # isi sitemap.xml
 # halaman /statistik hanya ada bila data/statistik.json berstatus aktif (sakelar 'publik' di Supabase); selain itu tidak dibangun dan file lamanya dihapus
 try: STAT_ON=bool(json.load(open(ROOT+"/data/statistik.json",encoding="utf-8")).get("aktif"))
 except Exception: STAT_ON=False
@@ -28,8 +35,9 @@ else:
         if os.path.exists(f"{ROOT}/{_f}"): os.remove(f"{ROOT}/{_f}")
 STAT_LINK='<a href="statistik"><span class="gwc"><svg class="gi k7" aria-hidden="true"><use href="#gw-statistik"/></svg></span>{{nv_stats}}</a>'
 NOINDEX=("login","ajukan","profil","pesan","tiket")  # halaman formulir: tidak diindeks, tanpa hreflang, tidak masuk sitemap
-APP=("index","event","gunung")  # halaman dengan sidebar, pencarian, jam, dan cuaca
+APP=("index","event","gunung","event-terdekat","konser-festival","naik-gunung")  # halaman dengan sidebar, pencarian, jam, dan cuaca
 def path(p): return "" if p=="index" else p
+def cpath(p): return path(CANON.get(p,p))
 def inc(h):
     # sisipkan potongan bersama: {{>nama}} -> src/_nama.html (boleh bersarang)
     while re.search(r"\{\{>(\w+)\}\}",h):
@@ -59,8 +67,10 @@ def plain(t): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>","",t).replace("&amp;","
 FAQN=max(int(k[2:-2]) for k in S if re.fullmatch(r"fq\d+_q",k))   # jumlah FAQ otomatis dari strings.py
 SX_PAGES=[
  ("home","./","sx_p_home","page","beranda home utama awal sedang berlangsung live"),
- ("events","event","sx_p_events","page","semua event acara kalender daftar all events calendar"),
- ("hike","gunung","sx_p_mtn","page","naik gunung pendakian hiking open trip checklist packing patungan kalkulator"),
+ ("events","event-terdekat","sx_p_events","page","semua event acara kalender daftar all events calendar"),
+ ("psm","paling-sering-manggung","n6_psm","page","artis penyanyi band paling sering manggung ranking performers most frequent"),
+ ("kf","konser-festival","n6_kf","page","konser festival musik terbaru concerts festivals latest"),
+ ("hike","naik-gunung","sx_p_mtn","page","naik gunung pendakian hiking open trip checklist packing patungan kalkulator"),
  ("tools","alat","alt_h","page","alat bantu pendakian hiking tools gunung kalkulator"),
  ("t_pack","alat-packing","nv_pack","page","checklist packing perlengkapan daftar barang bawaan naik gunung packing list"),
  ("t_split","alat-patungan","nv_split","page","patungan bagi biaya kalkulator open trip split cost iuran"),
@@ -99,15 +109,20 @@ for l in LANGS:
     o="en" if l=="id" else "id"
     os.makedirs(f"{ROOT}/{l}",exist_ok=True)
     for p in PAGES:
-        h=inc(open(f"{ROOT}/src/{p}.html",encoding="utf-8").read())
+        _src,_map,_mode=ALIAS.get(p,(p,{},None))
+        h=open(f"{ROOT}/src/{_src}.html",encoding="utf-8").read()
+        for _a,_b in _map.items(): h=h.replace("{{"+_a+"}}","{{"+_b+"}}")
+        if _mode:
+            _om=re.search(r'window\.IB_MODE="\w+"',h).group(0); h=h.replace(_om,_mode,1)
+        h=inc(h)
         h=h.replace("{{search}}",inc("{{>search}}"))
         h=h.replace("{{stat_link}}",STAT_LINK if STAT_ON else "")
         h=h.replace("{{pgshare}}",'<button class="mm-share" id="pgShare" type="button"><span class="gwc"><svg class="gi k4" aria-hidden="true"><use href="#gw-bagikan"/></svg></span>{{sh_aria}}</button>' if p in APP else "")
         if p in("privacy","terms","copyright","about"): h=h.replace("{{body}}",open(f"{ROOT}/src/{p}.{l}.body.html",encoding="utf-8").read())
         sw=f'<a class="lang" href="../{o}/{path(p)}" data-sw="{o}" hreflang="{o}" lang="{o}" aria-label="{S["lang_label"][IDX[l]]}">{o.upper()}</a>'
-        hl="" if p in NOINDEX else (f'<link rel="canonical" href="{BASE}/{l}/{path(p)}">'
-            +"".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/{path(p)}">' for x in LANGS)
-            +f'<link rel="alternate" hreflang="x-default" href="{BASE}/id/{path(p)}">')
+        hl="" if p in NOINDEX else (f'<link rel="canonical" href="{BASE}/{l}/{cpath(p)}">'
+            +"".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/{cpath(p)}">' for x in LANGS)
+            +f'<link rel="alternate" hreflang="x-default" href="{BASE}/id/{cpath(p)}">')
         h=h.replace("{{lang}}",l).replace("{{switch}}",sw).replace("{{hreflang}}",hl).replace("{{og_img}}",f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2")
         h=re.sub(r"\{\{(\w+)\}\}",lambda m:S[m.group(1)][IDX[l]],h)
         assert "{{" not in h,(l,p)
@@ -139,7 +154,7 @@ for p in PAGES:
     else:
         meta,desc=_head_meta(p)
         if "<title>" not in meta: meta="<title>GoWithDME</title>"+meta
-        robots,canon="",f'<link rel="canonical" href="{BASE}/id/{t}">'  # sinyal ke mesin pencari: yang diindeks adalah halaman /id/, tautan masuk ke akar ikut terhitung
+        robots,canon="",f'<link rel="canonical" href="{BASE}/id/{cpath(p)}">'  # sinyal ke mesin pencari: yang diindeks adalah halaman /id/, tautan masuk ke akar ikut terhitung
         if 'property="og:site_name"' not in meta: meta+='<meta property="og:site_name" content="GoWithDME"><meta property="og:type" content="website">'
     ttl=re.search(r"<title>(.*?)</title>",meta,re.S); ttl=(ttl.group(1) if ttl else "GoWithDME")
     body=(f'<main><img src="assets/favicon.svg" width="56" height="56" alt="GoWithDME"><h1>{ttl}</h1>'+(f"<p>{desc}</p>" if desc else "")+
@@ -147,7 +162,7 @@ for p in PAGES:
     h=f'''<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0E5A46">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 {meta}{robots}{canon}
-<link rel="alternate" hreflang="id" href="{BASE}/id/{t}"><link rel="alternate" hreflang="en" href="{BASE}/en/{t}"><link rel="alternate" hreflang="x-default" href="{BASE}/id/{t}">
+<link rel="alternate" hreflang="id" href="{BASE}/id/{cpath(p)}"><link rel="alternate" hreflang="en" href="{BASE}/en/{cpath(p)}"><link rel="alternate" hreflang="x-default" href="{BASE}/id/{cpath(p)}">
 <style>{STUB_CSS}</style>
 <script>(function(){{var l;try{{l=localStorage.getItem("ib_lang")}}catch(e){{}}
 if(l!=="id"&&l!=="en")l=/^id/i.test(navigator.language||"")?"id":"en";
@@ -508,6 +523,19 @@ for l in LANGS:
     _f=f"{ROOT}/{l}/sitemap.html"; _h_=open(_f,encoding="utf-8").read()
     assert "<!--SM_EVENTS-->" in _h_
     open(_f,"w",encoding="utf-8").write(_h_.replace("<!--SM_EVENTS-->",sitemap_events(l),1))
+# ---- Paling Sering Manggung: peringkat artis menurut jumlah event di data (penanda <!--PSM_LIST-->) ----
+def psm_html(l):
+    rk=sorted(ARTISTS.values(),key=lambda a:(-len(a["events"]),a["name"].lower()))[:50]
+    if not rk: return f"<p>{S['psm_none'][IDX[l]]}</p>"
+    out=[]
+    for a in rk:
+        nx=sorted([e for e in a["events"] if (e.get("end_date") or e["event_date"])[:10]>=_NOW],key=lambda e:e["event_date"])
+        extra=(f' · {S["psm_next"][IDX[l]]}: {esc(fdate(l,nx[0]["event_date"]))}' if nx else "")
+        out.append(f'<li><a href="{ARTIS_BASE}/{l}/{esc(a["slug"])}">{esc(a["name"])}</a> <small>{len(a["events"])} {S["psm_n"][IDX[l]]}{extra}</small></li>')
+    return "<ol>"+"".join(out)+"</ol>"
+for l in LANGS:
+    _f=f"{ROOT}/{l}/paling-sering-manggung.html"; _s=open(_f,encoding="utf-8").read(); assert "<!--PSM_LIST-->" in _s
+    open(_f,"w",encoding="utf-8").write(_s.replace("<!--PSM_LIST-->",psm_html(l),1))
 # ---- Tentang: tulisan terbaru dari blog (data/posts.json) ke penanda <!--AU_POSTS--> ----
 _AP=[]
 if os.path.exists(ROOT+"/data/posts.json"):
@@ -526,7 +554,7 @@ for l in LANGS:
         f=f"{ROOT}/{l}/{p}.html"; h=open(f,encoding="utf-8").read()
         tm=re.search(r"<title>(.*?)</title>",h,re.S); dm=re.search(r'<meta name="description" content="([^"]*)"',h)
         title=_h.unescape(tm.group(1)) if tm else "GoWithDME"; desc=_h.unescape(dm.group(1)) if dm else ""
-        pu=f"{BASE}/{l}/{path(p)}"; g=[]
+        pu=f"{BASE}/{l}/{cpath(p)}"; g=[]
         if p in ("index","about","copyright"): g+=seo.entity(BASE,l,OWNER_NAME,OWNER_SOCIAL,SEO_EMAIL,SEO_SAME)
         main=None
         if p=="bantuan":
@@ -544,7 +572,7 @@ for _f,_to in (("template.html","https://template.gowithdme.com/"),("id/template
       f'<meta http-equiv="refresh" content="0; url={_to}"></head><body><p>Halaman template sudah pindah ke <a href="{_to}">{_to}</a>.</p></body></html>\n')
 # ---- sitemap.xml dan robots.txt (ikut BASE, jadi tidak perlu diedit tangan saat pindah domain) ----
 from urllib.parse import urlparse
-pub=[p for p in PAGES if p not in NOINDEX]
+pub=[p for p in PAGES if p not in NOINDEX and p not in CANON]  # halaman lama (event, gunung) = duplikat canonical, tidak masuk sitemap
 def url(l,p): return f"{BASE}/{l}/{path(p)}"
 rows=[]
 for l in LANGS:
@@ -566,13 +594,20 @@ rows+=_jl.tulis(ROOT,JP,_jl.Ctx(ROOT,BASE,esc,fdate,CAT,price_num))  # hub /jela
 _dates=[(e.get("created_at") or "")[:10] for e in EV]+[(x.get("updated_at") or x.get("published_at") or "")[:10] for x in POSTS]
 _dates=[x for x in _dates if x]
 _LMTAG=f"<lastmod>{max(_dates)}</lastmod>" if _dates else ""
-open(ROOT+"/sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="sitemap.css"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+"".join(rows).replace("@@LM@@",_LMTAG)+"</urlset>\n")
+_SMX='<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="sitemap.css"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+# sitemap-semua.xml = daftar lengkap (halaman, event, kota, bulan); sitemap.xml = HANYA homepage + 6 halaman utama, prioritas tertinggi
+open(ROOT+"/sitemap-semua.xml","w",encoding="utf-8").write(_SMX+"".join(rows).replace("@@LM@@",_LMTAG)+"</urlset>\n")
+_m7=[]
+for p in MAIN7:
+    _alt="".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{url(x,p)}"/>' for x in LANGS)
+    for l in LANGS: _m7.append(f"<url><loc>{url(l,p)}</loc>{_LMTAG}<changefreq>daily</changefreq><priority>1.0</priority>{_alt}</url>")
+open(ROOT+"/sitemap.xml","w",encoding="utf-8").write(_SMX+"".join(_m7)+"</urlset>\n")
 # ---- sitemap-id.xml: HANYA halaman Indonesia (/id/...): inti, jelajah, kota, bulan, detail event. Tanpa /en/ dan tanpa halaman noindex (pesan, login, dst.) ----
 _SMH='<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="sitemap.css"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
 _idrows=[re.sub(r"<xhtml:link [^>]*/>","",r.replace("@@LM@@",_LMTAG)) for r in rows if r.startswith(f"<url><loc>{BASE}/id/")]
 open(ROOT+"/sitemap-id.xml","w",encoding="utf-8").write(_SMH+"".join(_idrows)+"</urlset>\n")
 pre=urlparse(BASE).path.rstrip("/")
-open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+"".join(f"Disallow: {pre}/{x}\n" for x in ("login","id/login","en/login","ajukan","id/ajukan","en/ajukan","profil","id/profil","en/profil","pesan","id/pesan","en/pesan","tiket","id/tiket","en/tiket"))+f"Sitemap: {BASE}/sitemap-id.xml\nSitemap: {BASE}/sitemap.xml\n")
+open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+"".join(f"Disallow: {pre}/{x}\n" for x in ("login","id/login","en/login","ajukan","id/ajukan","en/ajukan","profil","id/profil","en/profil","pesan","id/pesan","en/pesan","tiket","id/tiket","en/tiket"))+f"Sitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-id.xml\nSitemap: {BASE}/sitemap-semua.xml\n")
 
 # ---- sw.js: service worker (offline + cepat). VER ikut build, jadi cache versi lama dibuang otomatis ----
 # cangkang offline: halaman utama dua bahasa + semua CSS/JS (dengan ?v= yang sama persis dengan yang diminta halaman) + data event.
