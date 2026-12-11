@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-11T21:10:57.080743+00:00",
+    "data_hash": "4b3d3cdb7f13"
+  },
+  "data": {
+    "id": "d5449420-fabd-4a33-b7c7-f3ed995c6fe6",
+    "slug": "weird-genius-album-tour-fyne-jakarta-2026-12-31",
+    "title": "Weird Genius ALBUM. Tour - FYNE Jakarta (NYE)",
+    "title_en": "Weird Genius ALBUM. Tour - FYNE Jakarta (NYE)",
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "FYNE, Jakarta",
+    "event_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "price_label": "Harga belum diumumkan",
+    "description": "Weird Genius ALBUM. Tour menyapa Jakarta pada 31 Desember 2026 (malam tahun baru) di FYNE. Trio elektronik Reza Oktovian, Eka Gustiwana, dan Roy Leonard (RoyCDC) membawakan lagu-lagu dari album perdana mereka, ALBUM. (19 lagu, rilis 30 Oktober 2026), serta hit-hit mereka selama satu dekade. Informasi harga dan tiket belum diumumkan.",
+    "description_en": "Weird Genius ALBUM. Tour comes to Jakarta on 31 December 2026 (New Year's Eve) at FYNE. The electronic trio Reza Oktovian, Eka Gustiwana, and Roy Leonard (RoyCDC) perform songs from their debut album ALBUM. (19 tracks, released 30 October 2026) along with their hits from a decade of music. Ticket and price information has not been announced.",
+    "lineup": "Weird Genius",
+    "organizer": "Weird Genius",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/weird-genius-album-tour-fyne-jakarta-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/weird-genius-album-tour-fyne-jakarta-2026-12-31"
+  }
+}
