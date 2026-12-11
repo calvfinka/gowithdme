@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "6f7c54a3-9cbf-4989-9557-7b1ddb5e5810",
+    "slug": "big-bang-festival-2026-2027",
+    "title": "Big Bang Festival 2026-2027 (Ke-9)",
+    "title_en": "Big Bang Festival 2026-2027 (Ke-9)",
+    "category": "pameran",
+    "genre": "Bazar & Fashion",
+    "city": "Jakarta",
+    "venue": "JIExpo Kemayoran",
+    "event_date": "2026-12-25",
+    "end_date": "2027-01-05",
+    "price_label": "Presale 1: Rp195 rb (12 Day Pass)",
+    "description": "Pameran cuci gudang terbesar, edisi ke-9. Tiket Presale 1 berlaku 12 hari (25 Des 2026 - 5 Jan 2027) dan sudah termasuk akses pameran. Harga belum termasuk pajak dan platform fee. Diselenggarakan Expoindo, tiket resmi lewat bbo.",
+    "description_en": "The biggest clearance sale exhibition, 9th edition. Presale 1 tickets are valid for 12 days (25 Dec 2026 – 5 Jan 2027) and include exhibition access. Prices exclude tax and platform fee. Organized by Expoindo; official tickets through bbo.",
+    "lineup": null,
+    "organizer": "Expoindo",
+    "ticket_url": "https://bigbangfest.id/bbf-2026.html",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/big-bang-festival-2026-2027",
+    "url_en": "https://gowithdme.com/en/e/big-bang-festival-2026-2027"
+  }
+}

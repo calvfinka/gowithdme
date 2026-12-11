@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "1d580e05-3aad-43c9-8a31-bbe07b69c820",
+    "slug": "festival-musikal-indonesia-2026-tim",
+    "title": "Festival Musikal Indonesia 2026",
+    "title_en": null,
+    "category": "lainnya",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Taman Ismail Marzuki (TIM), Jakarta Pusat",
+    "event_date": "2026-11-26",
+    "end_date": "2026-11-29",
+    "price_label": "Mulai Dari Rp150.000-Rp540.000",
+    "description": "Program pentas musikal tahunan di Taman Ismail Marzuki, 26–29 November 2026. Cek jadwal pertunjukan dan harga tiket per judul di kanal resmi penyelenggara.",
+    "description_en": null,
+    "lineup": "(Pentas musikal)",
+    "organizer": null,
+    "ticket_url": "https://megatix.co.id/events/festival-musikal-indonesia-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/festival-musikal-indonesia-2026-tim",
+    "url_en": "https://gowithdme.com/en/e/festival-musikal-indonesia-2026-tim"
+  }
+}

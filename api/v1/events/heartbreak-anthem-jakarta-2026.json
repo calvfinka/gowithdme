@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "6314dfd4-1d73-4da2-a230-1789363bba07",
+    "slug": "heartbreak-anthem-jakarta-2026",
+    "title": "Heartbreak Anthem",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Karaoke / Pop",
+    "city": "Jakarta",
+    "venue": "Lobi Lobi, Fairgrounds SCBD Lot 14, Jakarta Selatan",
+    "event_date": "2026-11-19",
+    "end_date": "2026-11-20",
+    "price_label": "Rp189.000 – Rp249.000",
+    "description": "Malam karaoke bertema lagu patah hati, 19–20 November 2026 pukul 20.00–00.30 WIB di Lobi Lobi, SCBD. Presale Rp189.000, on the spot Rp249.000. Promotor Everywhere.id.",
+    "description_en": null,
+    "lineup": "(Karaoke night / tanpa line-up)",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M77HXEVHY8RN9KMKH8D4YANT",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/heartbreak-anthem-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/heartbreak-anthem-jakarta-2026"
+  }
+}

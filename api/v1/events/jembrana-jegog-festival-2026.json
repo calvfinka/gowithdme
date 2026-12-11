@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "30b73471-5d48-4e1c-a8d6-ee67227bf95d",
+    "slug": "jembrana-jegog-festival-2026",
+    "title": "Jembrana Jegog Festival 2026",
+    "title_en": null,
+    "category": "pameran",
+    "genre": null,
+    "city": "Jembrana",
+    "venue": "Anjungan Cerdas Jalan Nasional, Jembrana",
+    "event_date": "2026-11-01",
+    "end_date": "2026-11-30",
+    "price_label": null,
+    "description": "Festival jegog, musik tradisional bambu khas Jembrana. Dinas Pariwisata Bali mencatat festival ini sepanjang 1–30 November 2026, pukul 08.30–16.30 WITA; jadwal acara per hari belum diumumkan, cek ke penyelenggara sebelum berangkat.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://disparda.baliprov.go.id/event/jembrana-jegog-festival",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jembrana-jegog-festival-2026",
+    "url_en": "https://gowithdme.com/en/e/jembrana-jegog-festival-2026"
+  }
+}

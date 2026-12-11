@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "947847d4-241d-4c89-b788-3fd5b68adff6",
+    "slug": "musikalam-fest-2k26-bulungan",
+    "title": "Musikalam Fest 2K26",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Indie",
+    "city": "Bulungan",
+    "venue": "Kebun Raya Bundayati, Tanjung Selor, Kabupaten Bulungan",
+    "event_date": "2026-11-27",
+    "end_date": "2026-11-29",
+    "price_label": "Mulai Rp88.000",
+    "description": "Festival musik di Kebun Raya Bundayati, Tanjung Selor, Kalimantan Utara. Musik Alam Fest Adalah sebuah manifestasi kreatif dan gerakan kebudayaan yang lahir dari inisiatif kolektif anak muda yang tergabung dalam Aliansi Komunitas Kaltara. Esensi utama dari Musik Alam Fest adalah merayakan kekayaan etnik dan budaya Kaltara yang dibalut secara harmoni dalam sentuhan modernisasi, lewat eksplorasi musik dan pertunjukan seni visual, festival ini berhasil mentransformasikan tradisi lokal menjadi suguhan yang relevan bagi generasi muda tanpa kehilangan akarnya.\n\n\n\nMerayakan satu dekade (10 tahun) Festival ini telah konsisten tumbuh sebagai salah satu panggung kultural paling berpengaruh di Kalimantan Utara, yang menjembatani warisan leluhur dengan geliat zaman. Perayaan kali ini menghadirkan guest star dan tetap mengangkat nilai-nilai budaya dan UMKM lokal.",
+    "description_en": null,
+    "lineup": "Enau, Kidnep Flanella, Epitychia, Dinda's Project,",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/musikalam-fest-2k26/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/musikalam-fest-2k26-bulungan",
+    "url_en": "https://gowithdme.com/en/e/musikalam-fest-2k26-bulungan"
+  }
+}

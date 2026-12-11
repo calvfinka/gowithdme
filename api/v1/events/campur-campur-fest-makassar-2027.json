@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0f3c79f2-d9e3-44b0-ac6d-fdec2d3a2cbf",
+    "slug": "campur-campur-fest-makassar-2027",
+    "title": "Campur-Campur Fest",
+    "title_en": "Campur-Campur Fest",
+    "category": "konser",
+    "genre": null,
+    "city": "Makassar",
+    "venue": "Phinisi Point, Makassar",
+    "event_date": "2027-01-24",
+    "end_date": null,
+    "price_label": "Mulai Rp128.000",
+    "description": "Festival musik di Phinisi Point, Makassar. Tiket mulai Rp128.000 menurut penjual resmi.",
+    "description_en": "A music festival at Phinisi Point, Makassar. Tickets start at Rp128,000 according to the official seller.",
+    "lineup": "AFGAN",
+    "organizer": null,
+    "ticket_url": "https://campurcampurfest.my.id/daftar/campur-campur-fest-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/campur-campur-fest-makassar-2027",
+    "url_en": "https://gowithdme.com/en/e/campur-campur-fest-makassar-2027"
+  }
+}

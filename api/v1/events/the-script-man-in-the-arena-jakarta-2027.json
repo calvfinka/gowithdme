@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "1331caf1-d678-4722-b1fe-8c6d0f955c80",
+    "slug": "the-script-man-in-the-arena-jakarta-2027",
+    "title": "The Script – Man in the Arena Tour9 2027 Jakarta",
+    "title_en": "The Script – Man in the Arena Tour 2027 Jakarta",
+    "category": "konser",
+    "genre": "Pop rock",
+    "city": "Jakarta",
+    "venue": "Indonesia Arena, GBK Senayan",
+    "event_date": "2027-04-03",
+    "end_date": null,
+    "price_label": "Mulai Rp750.000 (Red) – Rp2.950.000 (Diamond VIP), belum termasuk pajak dan biaya platform",
+    "description": "The Script membawa Man in the Arena Tour 2027 ke Indonesia Arena, kawasan GBK Senayan, Jakarta, pada Sabtu, 3 April 2027. Band pop-rock asal Irlandia ini tampil bersama The Calling sebagai bintang tamu spesial, dengan tata panggung, suara, dan visual yang dirancang khusus untuk Indonesia Arena. Promotor: Color Asia Live. Tiket dijual lewat TipTip.id dan situs resmi thescriptjkt.com, dengan kategori berdiri (Festival, Golden Festival, Golden Festival Priority) dan duduk bernomor (Red, Bronze, Silver, Gold, Platinum, Diamond VIP).\n\nJAKARTA, 14 Agustus - Grup musik pencetak hit global ini akan menghadirkan “Man in the Arena Tour” di Indonesia Arena, GBK, pada 3 April 2027.\n\nBand pop-rock legendaris asal Irlandia, The Script, akan kembali menyapa penggemar mereka di Indonesia sebagai bagian dari tur dunia bertajuk “Man in the Arena Tour 2027”.\n\nKonser ini akan diselenggarakan di Indonesia Arena, kompleks Gelora Bung Karno (GBK), Jakarta, pada hari Sabtu, 3 April 2027.\n\nKembalinya The Script ke Jakarta akan terasa lebih istimewa dengan kehadiran band tamu yang akan turut tampil. Siapakah yang akan berbagi panggung dengan grup asal Irlandia ini? Nantikan pengumuman resminya segera!\n\nPenjualan tiket presale akan dimulai pada Jumat, 21 Agustus 2026, pukul 10.00 WIB, diikuti oleh penjualan umum pada Sabtu, 22 Agustus 2026, pukul 10.00 WIB.\n\nKonser ini juga menjadi ajang promosi untuk singel terbaru The Script, “Man in the Arena”. Para penggemar dapat menantikan pertunjukan berskala arena yang menampilkan lagu-lagu hit global The Script—seperti “Hall of Fame”, “Breakeven”, “The Man Who Can’t Be Moved”, dan “Superheroes”—serta lagu-lagu dari era baru mereka. Semua ini akan disajikan dengan tata panggung, sistem suara, dan desain visual berkelas dunia yang dirancang khusus untuk arena dalam ruangan terbesar di kompleks GBK.\n\nDavid Ananda, Managing Director Color Asia Live, mengungkapkan kebanggaannya dapat membawa kembali The Script ke Indonesia Arena—yang ia sebut sebagai arena dalam ruangan paling modern di kompleks GBK—sekaligus mendukung promosi singel terbaru mereka, “Man in the Arena”.\n\nThe Script memiliki basis penggemar yang sangat besar dan setia di Indonesia.  \"Kembalinya mereka tentu akan mengobati kerinduan para penggemar, menyusul kesuksesan rangkaian konser ‘Satellites World Tour’ di Jakarta dan Surabaya pada Februari 2025 yang telah menarik ribuan penggemar. Kami siap menghadirkan produksi visual, desain suara, serta pengalaman konser berkelas dunia bagi setiap penonton,\" tambah David Ananda.",
+    "description_en": "The Script bring their Man in the Arena Tour 2027 to Indonesia Arena at GBK Senayan, Jakarta, on Saturday, 3 April 2027, with The Calling as special guest. The show uses staging, sound, and visuals designed specifically for Indonesia Arena. Promoter: Color Asia Live. Tickets are sold via TipTip.id and the official site thescriptjkt.com, in standing (Festival, Golden Festival, Golden Festival Priority) and numbered-seat categories (Red, Bronze, Silver, Gold, Platinum, Diamond VIP).",
+    "lineup": "The Script, The Calling",
+    "organizer": "Color Asia Live",
+    "ticket_url": "https://tiptip.id/event/59bb31f2-be1a-4aee-81fa-0bd722812c84",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/the-script-man-in-the-arena-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/the-script-man-in-the-arena-jakarta-2027"
+  }
+}

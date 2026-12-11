@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "84d39da1-3361-4da7-b43b-5f4d35c1cfc5",
+    "slug": "java-jazz-festival-2027-nice-pik-2",
+    "title": "myBCA International Java Jazz Festival 2027",
+    "title_en": "myBCA International Java Jazz Festival 2027",
+    "category": "festival",
+    "genre": "Jazz",
+    "city": "Tangerang",
+    "venue": "NICE PIK 2",
+    "event_date": "2027-05-28",
+    "end_date": "2027-05-30",
+    "price_label": null,
+    "description": "Edisi 2027 myBCA International Java Jazz Festival dijadwalkan pada 28–30 Mei 2027 di NICE (Nusantara International Convention Exhibition), PIK 2, Tangerang. Lineup dan harga tiket belum diumumkan.",
+    "description_en": "The 2027 edition of the myBCA International Java Jazz Festival is scheduled for 28–30 May 2027 at NICE (Nusantara International Convention Exhibition), PIK 2, Tangerang. Lineup and ticket prices have not been announced yet.",
+    "lineup": null,
+    "organizer": "Java Festival Production",
+    "ticket_url": "https://www.javajazzfestival.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/java-jazz-festival-2027-nice-pik-2",
+    "url_en": "https://gowithdme.com/en/e/java-jazz-festival-2027-nice-pik-2"
+  }
+}

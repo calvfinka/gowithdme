@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "fa0f99da-4115-476a-bb0e-f44864b5bdca",
+    "slug": "cowboy-festival-jakarta-2026",
+    "title": "Cowboy Festival Jakarta 2026",
+    "title_en": "Cowboy Festival Jakarta 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Stadion Madya, Gelora Bung Karno, Jakarta",
+    "event_date": "2026-12-05",
+    "end_date": "2026-12-06",
+    "price_label": "Mulai Rp75.000",
+    "description": "Cowboy Festival hadir di Jakarta dua hari, 5-6 Desember 2026 di Stadion Madya, Gelora Bung Karno, dengan tema Desa Cowboy. Hari pertama (5 Desember) diisi Banda Neira, Lomba Sihir, JKT48, dan DNA x MC Parkz. Hari kedua (6 Desember) menampilkan Tulus, Hindia, .Feast, For Revenge, dan Bravy, dengan musisi lain yang masih akan menyusul. Tiket Presale 2 per hari: REG sendiri Rp100.000, REG berdua Rp85.000/orang, REG berempat Rp75.000/orang, VIP sendiri Rp175.000, VIP berdua Rp150.000/orang, VIP berempat Rp125.000/orang. Harga belum termasuk pajak dan admin fee. Tiket dijual lewat ADDTIX.ID.",
+    "description_en": "Cowboy Festival comes to Jakarta for two days, 5-6 December 2026, at Stadion Madya, Gelora Bung Karno, with a Desa Cowboy theme. Day 1 (5 Dec): Banda Neira, Lomba Sihir, JKT48 and DNA x MC Parkz. Day 2 (6 Dec): Tulus, Hindia, .Feast, For Revenge and Bravy, with more acts still to be announced. Presale 2 tickets per day: Regular solo Rp100,000, duo Rp85,000/person, group of four Rp75,000/person; VIP solo Rp175,000, duo Rp150,000/person, group of four Rp125,000/person. Prices exclude tax and admin fee. Tickets are sold via ADDTIX.ID.",
+    "lineup": "Day 1 (5 Des): Banda Neira, Lomba Sihir, JKT48, DNA x MC Parkz. Day 2 (6 Des): Tulus, Hindia, .Feast, For Revenge, Bravy. Dan masih ada musisi lainnya.",
+    "organizer": "SARGA.CO",
+    "ticket_url": "https://addtix.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/cowboy-festival-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/cowboy-festival-jakarta-2026"
+  }
+}

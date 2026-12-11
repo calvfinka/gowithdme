@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "20a56526-bec1-4230-bc72-c7a8143cfbde",
+    "slug": "ruang-berpesta-2027-purwokerto-2027-04-23",
+    "title": "Ruang Berpesta 2027 - Purwokerto",
+    "title_en": "Ruang Berpesta 2027 - Purwokerto",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Purwokerto",
+    "venue": "GOR Satria, Purwokerto",
+    "event_date": "2027-04-23",
+    "end_date": "2027-04-23",
+    "price_label": "Mulai Rp115.000",
+    "description": "Ruang Berpesta 2027 seri Purwokerto di GOR Satria (Gedung Olahraga Satria), Kabupaten Banyumas, 23 April 2027, pukul 15.00 sampai 23.59 WIB. Menghadirkan Dongker dan Perunggu, dengan 4 line-up lain yang belum diumumkan. Tiket Presale tersedia di Findtix.",
+    "description_en": "Ruang Berpesta 2027 Purwokerto series at GOR Satria (Satria Sports Hall), Banyumas Regency, 23 April 2027, 3:00 PM to 11:59 PM WIB. Featuring Dongker and Perunggu, with 4 more line-up acts yet to be announced. Presale tickets are available on Findtix.",
+    "lineup": "Dongker, Perunggu",
+    "organizer": "Catalyst Live Kreasi",
+    "ticket_url": "https://linktr.ee/ruangberpesta",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-berpesta-2027-purwokerto-2027-04-23",
+    "url_en": "https://gowithdme.com/en/e/ruang-berpesta-2027-purwokerto-2027-04-23"
+  }
+}

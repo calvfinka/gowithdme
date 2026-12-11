@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "2adf99f3-c671-47ec-893b-cf88720a0bae",
+    "slug": "festara-2026-book-fair-bandung-barat",
+    "title": "FESTARA 2026 Book Fair",
+    "title_en": null,
+    "category": "pameran",
+    "genre": null,
+    "city": "Bandung Barat",
+    "venue": "Bale Pare, Kota Baru Parahyangan, Kabupaten Bandung Barat",
+    "event_date": "2026-11-20",
+    "end_date": "2026-11-22",
+    "price_label": "Buku mulai Rp5.000",
+    "description": "Pameran dan bursa buku murah di Bale Pare, Kota Baru Parahyangan, Jumat–Minggu 20–22 November 2026 mulai pukul 09.00 WIB. Lebih dari 3.000 judul dari puluhan penerbit, harga buku mulai Rp5.000, ditambah diskusi buku, public talk, stand-up comedy (Big Dado), 20+ stan kuliner, lomba mewarnai dan tari tradisional, peluncuran buku, pertunjukan wayang, dan workshop aksara Sunda.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://www.instagram.com/festival.literasi.kbb/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/festara-2026-book-fair-bandung-barat",
+    "url_en": "https://gowithdme.com/en/e/festara-2026-book-fair-bandung-barat"
+  }
+}

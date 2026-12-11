@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "82100580-91bf-4157-9618-f7062c5f6724",
+    "slug": "boyz-ii-men-dewa19-jakarta-2026",
+    "title": "Boyz II Men & Dewa 19 Live in Jakarta",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop / R&B",
+    "city": "Jakarta",
+    "venue": "Istora Senayan, GBK Senayan, Jakarta Pusat",
+    "event_date": "2026-12-09",
+    "end_date": null,
+    "price_label": "Rp300.000-Rp7.500.000 (belum termasuk pajak & biaya)",
+    "description": "Konser kolaborasi Boyz II Men dan Dewa 19 (feat. Ari Lasso & Virzha) di Istora Senayan, GBK, Jakarta, Rabu 9 Desember 2026, pukul 18.00–22.00 WIB. Lokasi dipindah dari Indonesia Arena ke Istora Senayan; tiket yang sudah dibeli tetap berlaku. Tiket dijual lewat Loket.com dalam sembilan kategori, dari Pearl sampai VIP Box, belum termasuk pajak 10% dan biaya admin. Promotor: Rajawali Indonesia.",
+    "description_en": "A collaboration concert by Boyz II Men and Dewa 19 (feat. Ari Lasso & Virzha) at Istora Senayan, GBK, Jakarta, on Wednesday, 9 December 2026, 6:00–10:00 PM WIB. The venue has been moved from Indonesia Arena to Istora Senayan; tickets already purchased remain valid. Tickets are sold through Loket.com in nine categories, from Pearl to VIP Box, excluding 10% tax and admin fees. Promoter: Rajawali Indonesia.",
+    "lineup": "Boyz II Men, Dewa 19",
+    "organizer": "Rajawali Indonesia",
+    "ticket_url": "https://www.goodnewsfromindonesia.id/cerita-dari-kawan/acara/boyz-ii-men-dan-dewa19-satu-panggung-konser-eksklusif-di-jakarta-bikin-akhir-2026-makin-romantis",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/boyz-ii-men-dewa19-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/boyz-ii-men-dewa19-jakarta-2026"
+  }
+}

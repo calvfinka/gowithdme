@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "6f0b2d27-b004-4916-b73b-54399773a54a",
+    "slug": "hari-h-fest-malang-2026",
+    "title": "Hari H Fest",
+    "title_en": "Hari H Fest",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Malang",
+    "venue": "Stadion Kanjuruhan, Kabupaten Malang",
+    "event_date": "2026-12-13",
+    "end_date": "2026-12-13",
+    "price_label": "Mulai Rp90.000",
+    "description": "Festival musik Hari H Fest di Stadion Kanjuruhan, Minggu 13 Desember 2026. Produksi Fajar Project bersama Rumah Event Indonesia. Maksimal 20 tiket per transaksi; anak di bawah 8 tahun tidak diperkenankan masuk.",
+    "description_en": "The Hari H Fest music festival at Kanjuruhan Stadium, Sunday, 13 December 2026. Produced by Fajar Project with Rumah Event Indonesia. Maximum 20 tickets per transaction; children under 8 are not allowed to enter.",
+    "lineup": "Tipe-X\nRebellion Rose\nEndank Soekamti\nSuperiots\nBegundal Lowokwaru\nMCPR\nKopral Jono [1]",
+    "organizer": "Rumah Event Indonesia",
+    "ticket_url": "https://artatix.co.id/event/hari_h_fest",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/hari-h-fest-malang-2026",
+    "url_en": "https://gowithdme.com/en/e/hari-h-fest-malang-2026"
+  }
+}

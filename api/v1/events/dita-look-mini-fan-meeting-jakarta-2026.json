@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0a6f98d0-f302-4ab4-9a40-a6c40f1b5fae",
+    "slug": "dita-look-mini-fan-meeting-jakarta-2026",
+    "title": "Dita 'LOOK!' Mini Fan-Meeting in Jakarta",
+    "title_en": "Dita 'LOOK!' Mini Fan-Meeting in Jakarta",
+    "category": "meetup",
+    "genre": "Lainnya",
+    "city": "Jakarta",
+    "venue": "Glitz Inclusive, Kuningan City Mall, Jakarta Selatan",
+    "event_date": "2026-12-20",
+    "end_date": null,
+    "price_label": "Penjualan tiket segera diumumkan",
+    "description": "Dita Karang menggelar mini fan-meeting bertajuk \"LOOK!\" di Jakarta pada Minggu, 20 Desember 2026, pukul 16.00 WIB di Glitz Inclusive, Jakarta. Acara ini diumumkan oleh HIGHBREED Entertainment bersama OSOWA lewat akun X resmi mereka. Informasi penjualan tiket akan diumumkan menyusul, jadi pantau akun @weareHIGHBREED dan @dita_hq untuk kabar terbaru.",
+    "description_en": null,
+    "lineup": "Dita Karang",
+    "organizer": "HIGHBREED Entertainment x OSOWA",
+    "ticket_url": "https://www.instagram.com/highbreed.certified",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dita-look-mini-fan-meeting-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/dita-look-mini-fan-meeting-jakarta-2026"
+  }
+}

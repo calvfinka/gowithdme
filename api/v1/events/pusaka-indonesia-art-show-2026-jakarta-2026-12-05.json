@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "1c61030a-bdf2-4903-b21e-026c3e792cc5",
+    "slug": "pusaka-indonesia-art-show-2026-jakarta-2026-12-05",
+    "title": "Pusaka Indonesia Art Show 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Auditorium Abdulrahman Saleh, RRI Jakarta",
+    "event_date": "2026-12-05",
+    "end_date": null,
+    "price_label": "Mulai Rp75.000",
+    "description": "Pusaka Indonesia Art Show 2026 akan digelar pada 5 Desember 2026 di Auditorium Abdulrahman Saleh, RRI Jakarta. Acara ini menampilkan kolaborasi Wayang Orang Bharata serta penampil seperti Antea Turk dan Ohar Fandem Ariwey, mempersembahkan tarian, kidung, teater, gamelan, dan musik. Dengan tema Sastrajendra Hayuningrat Pangruwating Diyu, pertunjukan mengangkat warisan kebijaksanaan Nusantara, sejarah kebangsaan, dan kreativitas lintas generasi, menawarkan pengalaman budaya yang mendalam bagi penonton.",
+    "description_en": null,
+    "lineup": "Antea Turk, Ohar Fandem Ariwey",
+    "organizer": "Pusaka Indonesia",
+    "ticket_url": "https://rri.co.id/hiburan/2936651/enam-event-kesenian-di-jakarta-sepanjang-desember-2026-catat-tanggalnya",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pusaka-indonesia-art-show-2026-jakarta-2026-12-05",
+    "url_en": "https://gowithdme.com/en/e/pusaka-indonesia-art-show-2026-jakarta-2026-12-05"
+  }
+}

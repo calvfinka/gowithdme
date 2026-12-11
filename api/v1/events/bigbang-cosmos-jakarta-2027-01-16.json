@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "425a83d3-4132-4241-a21f-15ba7b8bcbc6",
+    "slug": "bigbang-cosmos-jakarta-2027-01-16",
+    "title": "BIGBANG 2026-2027 World Tour <XX : COSMOS> in Jakarta — Hari 1",
+    "title_en": "BIGBANG 2026-2027 World Tour <XX : COSMOS> in Jakarta — Day 1",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Jakarta International Stadium (JIS), Jakarta Utara",
+    "event_date": "2027-01-16",
+    "end_date": null,
+    "price_label": "Terjual habis (show 16 Jan)",
+    "description": "Show pertama BIGBANG di Jakarta, 16 Januari 2027. Menurut Katadata, tiket general sale terjual habis dalam sekitar 90 menit sehingga promotor menambah show kedua pada 17 Januari 2027 (lihat event terpisah). Tiket resmi hanya lewat Loket.com / bigbanginjakarta.com.",
+    "description_en": "BIGBANG first Jakarta show on 16 January 2027. Reported sold out in about 90 minutes, so a second show was added on 17 January. Official tickets only via Loket.com / bigbanginjakarta.com.",
+    "lineup": "BIGBANG (G-Dragon / Taeyang / Daesung)",
+    "organizer": "PK Entertainment",
+    "ticket_url": "https://bigbanginjakarta.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bigbang-cosmos-jakarta-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/bigbang-cosmos-jakarta-2027-01-16"
+  }
+}

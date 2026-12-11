@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "dcfb733c-7ee5-4664-a744-d990dc0757e6",
+    "slug": "ruang-bermusik-2027-tasikmalaya-2027-01-09",
+    "title": "Ruang Bermusik 2027 - Tasikmalaya",
+    "title_en": "Ruang Bermusik 2027 - Tasikmalaya",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Tasikmalaya",
+    "venue": "Lanud Wiriadinata, Tasikmalaya",
+    "event_date": "2027-01-09",
+    "end_date": "2027-01-09",
+    "price_label": "Mulai Rp150.000",
+    "description": "Ruang Bermusik 2027 di Lanud Wiriadinata, Tasikmalaya, 9 Januari 2027, dengan penampilan For Revenge. Bagian dari Perayaan Patah Hati Babak 2. Lineup lengkap, harga, dan tiket menyusul dari penyelenggara.",
+    "description_en": "Ruang Bermusik 2027 at Wiriadinata Air Force Base, Tasikmalaya, 9 January 2027, featuring For Revenge. Part of Perayaan Patah Hati Babak 2. The full line-up, prices, and tickets will follow from the organizer.",
+    "lineup": "For Revenge",
+    "organizer": "ruangbermusik.com",
+    "ticket_url": "https://snaptix.id/events/ruang-bermusik-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-bermusik-2027-tasikmalaya-2027-01-09",
+    "url_en": "https://gowithdme.com/en/e/ruang-bermusik-2027-tasikmalaya-2027-01-09"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "dc3dc977-cf5e-4b97-b78b-818d5623f089",
+    "slug": "nobar-naza-talkshow-resiliensi-di-balik-reruntuhan",
+    "title": "Nobar NAZA & Talkshow: Resiliensi di Balik Reruntuhan",
+    "title_en": null,
+    "category": "seminar",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "CGV fX Sudirman",
+    "event_date": "2026-11-21",
+    "end_date": null,
+    "price_label": "Mulai Dari IDR 35.000 - IDR 65.000",
+    "description": "Pemutaran film NAZA dan talk show bertema perjuangan perempuan dan anak-anak di tengah kejahatan perang. Acara mengajak peserta memahami dampak krisis kemanusiaan di Palestina dan mendorong kepedulian serta tindakan nyata.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://www.goersapp.com/events/schedules/nobar-naza-talkshow-resiliensi-di-balik-reruntuhan--nobarnaza/2026-11-21",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/nobar-naza-talkshow-resiliensi-di-balik-reruntuhan",
+    "url_en": "https://gowithdme.com/en/e/nobar-naza-talkshow-resiliensi-di-balik-reruntuhan"
+  }
+}

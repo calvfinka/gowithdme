@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0ee9c769-0755-45c8-bcbb-8c62b35a4a79",
+    "slug": "dpr-festival-2026-surabaya-2026-12-19",
+    "title": "DPR Festival 2026",
+    "title_en": "DPR Festival 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Surabaya",
+    "venue": "Surabaya Expo Center, Surabaya",
+    "event_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "price_label": "Mulai Rp159.000",
+    "description": "De Poppin Rhythm (DPR) Festival 2026 \"Home Sweet Home\" digelar dua hari, 19–20 Desember 2026, di Surabaya Expo Center. Penampil yang diumumkan antara lain For Revenge, Hindia, Nadin Amizah, Idgitaf, The Adams, FSTVLST, Dongker, dan Float. Tiket lewat Poptix; cek pembagian line-up per hari dan harga terbaru di Instagram @dprfestival.",
+    "description_en": "De Poppin Rhythm (DPR) Festival 2026 \"Home Sweet Home\" runs for two days, 19–20 December 2026, at Surabaya Expo Center. Announced performers include For Revenge, Hindia, Nadin Amizah, Idgitaf, The Adams, FSTVLST, Dongker and Float. Tickets via Poptix; check the daily line-up and latest prices on Instagram @dprfestival.",
+    "lineup": "For Revenge\nHindia\nNadin Amizah\nIdgitaf\nThe Adams\nStars and Rabbit\nJason Ranti\nrumahsakit\nFSTVLST\nDongker\nFloat\nBiru Baru\nAlkateri\nEleventwelfth\nThe Milo\nEleanor Whisper\nCrayon Case\nCOLORCODE\nNPD\n510\nThe Jansen",
+    "organizer": "Mahaya Creative",
+    "ticket_url": "https://poptix.id/ticketing/event/de-poppin-rhythm-festival-1787224265",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dpr-festival-2026-surabaya-2026-12-19",
+    "url_en": "https://gowithdme.com/en/e/dpr-festival-2026-surabaya-2026-12-19"
+  }
+}

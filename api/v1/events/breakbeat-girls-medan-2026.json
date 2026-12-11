@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "cdf20658-3e91-410a-8459-dc85fa27ea3a",
+    "slug": "breakbeat-girls-medan-2026",
+    "title": "Breakbeat Girls",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Electronic",
+    "city": "Medan",
+    "venue": "Helen's Medan",
+    "event_date": "2026-11-19",
+    "end_date": "2026-11-24",
+    "price_label": "Info menyusul",
+    "description": "Rangkaian malam electronic di Helen's Medan, 19–24 November 2026: Vika Chu pada 19 November dan Berlin pada 24 November. Harga dan jam tayang belum diumumkan.",
+    "description_en": null,
+    "lineup": "Vika Chu (19 Nov), Berlin (24 Nov)",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/konser/breakbeat-girls",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/breakbeat-girls-medan-2026",
+    "url_en": "https://gowithdme.com/en/e/breakbeat-girls-medan-2026"
+  }
+}

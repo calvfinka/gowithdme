@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "2d3c2c5a-b9a5-47ad-8df9-f85198ca91c1",
+    "slug": "hajatan-di-pontianak-2027-01-17",
+    "title": "HAJATAN di Pontianak",
+    "title_en": "HAJATAN di Pontianak",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Pontianak",
+    "venue": "Stadion Sultan Syarif Abdurrahman, Pontianak",
+    "event_date": "2027-01-17",
+    "end_date": null,
+    "price_label": "Rp330.000",
+    "description": "HAJATAN di Pontianak digelar Minggu, 17 Januari 2027, pukul 12.30-22.30 WIB di Stadion Sultan Syarif Abdurrahman. Ada musik dari musisi nasional, tenant kuliner, dan bazaar komunitas kreatif.\n\nTiket reguler Rp330.000 di Snaptix.",
+    "description_en": "HAJATAN di Pontianak takes place on Sunday, 17 January 2027, 12:30-22:30 WIB at Sultan Syarif Abdurrahman Stadium, with national musicians, food tenants and a creative community bazaar.\n\nRegular ticket Rp330,000 on Snaptix.",
+    "lineup": "Tulus\nNadin Amizah\nReality Club\nLomba Sihir\nFSTVLST",
+    "organizer": "NERALIVE",
+    "ticket_url": "https://snaptix.id/events/hjp",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/hajatan-di-pontianak-2027-01-17",
+    "url_en": "https://gowithdme.com/en/e/hajatan-di-pontianak-2027-01-17"
+  }
+}

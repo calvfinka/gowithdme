@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ce435003-6aca-459a-82cb-8d4c314406b9",
+    "slug": "pesta-juara-semarang-2026",
+    "title": "Pesta Juara Semarang",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Semarang",
+    "venue": "Stadion Diponegoro, Semarang",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-21",
+    "price_label": "Mulai Rp14.300",
+    "description": "Pesta Juara Semarang di Stadion Diponegoro, Sabtu 21 November 2026 pukul 15.00–22.30 WIB. Tiket GA mulai Rp14.300. Promotor Juarakan Hidupmu.",
+    "description_en": null,
+    "lineup": "Line-up menyusul",
+    "organizer": "Juara",
+    "ticket_url": "https://infokonser.id/out/tickets/01M74N71GCG4Y2K7PJCC97XV5H",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pesta-juara-semarang-2026",
+    "url_en": "https://gowithdme.com/en/e/pesta-juara-semarang-2026"
+  }
+}

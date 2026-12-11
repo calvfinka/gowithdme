@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "5108de6a-3454-4b83-b9a8-911838c78420",
+    "slug": "music-trivia-2000s-chart-hits-the-mp3-memory-test",
+    "title": "Music Trivia [2000s Chart Hits, THE MP3 MEMORY TEST]",
+    "title_en": null,
+    "category": "meetup",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Vagabond",
+    "event_date": "2026-11-20",
+    "end_date": null,
+    "price_label": "Mulai Rp150.000",
+    "description": "Kuis musik bertema lagu-lagu populer era 2000-an, mencakup genre pop, R&B, dance, dan pop rock. Peserta diajak menguji ingatan terhadap lagu-lagu hits dari era pemutar MP3 dan CD.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://www.goersapp.com/events/music-trivia-2000s-chart-hits-the-mp3-memory-test--8pgsas",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/music-trivia-2000s-chart-hits-the-mp3-memory-test",
+    "url_en": "https://gowithdme.com/en/e/music-trivia-2000s-chart-hits-the-mp3-memory-test"
+  }
+}

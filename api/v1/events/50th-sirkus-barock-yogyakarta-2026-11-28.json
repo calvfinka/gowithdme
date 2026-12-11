@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "9e53d57b-350a-4670-82b7-1a8c3ac9733a",
+    "slug": "50th-sirkus-barock-yogyakarta-2026-11-28",
+    "title": "50th Sirkus Barock",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Yogyakarta",
+    "venue": "Maguwoharjo International Stadium, Sleman",
+    "event_date": "2026-11-28",
+    "end_date": null,
+    "price_label": "Mulai Rp50.000",
+    "description": "Sirkus Barock merayakan 50 tahun berkarya lewat konser bertema \"Memandang Pertiwi\" dengan semangat \"Berani Kita Beda\", bersama HS di Yogyakarta. Tampil: Sirkus Barock sebagai headliner, Slank, Sukatani, dan Navicula. Waktu: 13.00 - 23.00 WIB. Batasan usia 18+. Tiket tidak dapat di-refund. Fasilitas: musholla, VIP lounge, area parkir, toilet, pos medis, dan food court.",
+    "description_en": null,
+    "lineup": "Sirkus Barock, Slank, Sukatani, Navicula",
+    "organizer": "Surya Kreasi Yogyakarta",
+    "ticket_url": "https://tuktix.id/event/50th-sirkus-barock-6af12251b7ff5",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/50th-sirkus-barock-yogyakarta-2026-11-28",
+    "url_en": "https://gowithdme.com/en/e/50th-sirkus-barock-yogyakarta-2026-11-28"
+  }
+}

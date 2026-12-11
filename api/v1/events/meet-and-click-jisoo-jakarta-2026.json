@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "03cefd49-d110-4e87-9ab7-94c5378a4e35",
+    "slug": "meet-and-click-jisoo-jakarta-2026",
+    "title": "MEET & CLICK JISOO (BLACKPINK) – Jakarta",
+    "title_en": null,
+    "category": "meetup",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Main Atrium Gandaria City, Jl. Sultan Iskandar Muda No. 8, Kebayoran Lama, Jakarta Selatan",
+    "event_date": "2026-11-28",
+    "end_date": null,
+    "price_label": "Lewat undian (beli merch CLICK JISOO)",
+    "description": "Jisoo BLACKPINK datang ke Jakarta lagi, kali ini lewat Meet & Click di Main Atrium Gandaria City, Jakarta Selatan, Sabtu 28 November 2026. Acara ini bagian dari CLICK JISOO Pop-Up Store (12–29 November 2026) yang digelar Blibli untuk merayakan rilisan ADDICTED dan CLICK, dan sengaja ditaruh menjelang penutupan sebagai kejutan untuk penggemar.\n\nYang perlu kamu tahu dulu: ini bukan konser dengan tiket yang dijual bebas. Akses ke area dekat panggung hanya lewat undian. Syaratnya jadi member Blibli Tiket Rewards, beli merchandise resmi CLICK JISOO di Blibli (online atau di Gandaria City) pada 9–26 November 2026, lalu ikut undian. Pemenang diumumkan setiap hari 18–26 November 2026 pukul 18.00 WIB, 15 orang per hari kerja dan 25 orang per akhir pekan.\n\nPenukaran wristband pemenang dilakukan 27 November 2026 pukul 10.00–22.00 WIB di CLICK JISOO Pop-Up Store, Main Atrium Gandaria City. Kalau diwakilkan, bawa surat kuasa bermeterai plus KTP asli pemenang dan perwakilan. Pada hari acara, barcode wristband dipindai dulu sebelum masuk area.\n\nMenurut kami, ini kesempatan yang jarang. Sebagian besar kunjungan artis K-Pop ke Indonesia berbentuk konser besar dengan ribuan penonton, sementara format mal seperti ini jauh lebih intim dan jaraknya lebih dekat. Kemungkinan ramai sekali, jadi jangan berharap bisa asal datang lalu masuk ke area depan.\n\nKami juga mau jujur soal undiannya: pemenang per hari jumlahnya terbatas, dan tiket ikut undian harus lewat pembelian merchandise. Jadi sebelum belanja, pikirkan dulu apakah barangnya memang kamu mau, jangan cuma demi peluang menang. Pembelian tidak menjamin menang, dan batas akhirnya 26 November, dua hari sebelum acara.\n\nKalau belum atau tidak dapat akses, jangan langsung patah semangat. Pop-up store tetap bisa dikunjungi gratis setiap hari pukul 10.00–22.00 WIB sampai 29 November 2026, dan suasana mal di hari acara biasanya tetap terasa. Datang lebih awal, bawa power bank, dan pakai pakaian yang nyaman karena kemungkinan harus berdiri lama.\n\nJam acara belum disebut di sumber yang kami temukan, jadi pantau akun Instagram resmi Blibli untuk kabar terbaru. Mau berangkat bareng atau cari teman antre? Pakai fitur Cari teman di GoWithDME, karena jalan bareng biasanya lebih aman dan lebih seru, apalagi pulang malam dari mal.",
+    "description_en": null,
+    "lineup": "Jisoo (BLACKPINK)",
+    "organizer": "Blibli",
+    "ticket_url": "https://www.blibli.com/promosi/jisoo-click",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/meet-and-click-jisoo-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/meet-and-click-jisoo-jakarta-2026"
+  }
+}

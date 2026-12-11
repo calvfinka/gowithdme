@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c786b642-0691-4dca-a9f0-3fb0e48e1217",
+    "slug": "ruang-berpesta-2027-sukabumi-2027-05-16",
+    "title": "Ruang Berpesta 2027 - Sukabumi",
+    "title_en": "Ruang Berpesta 2027 - Sukabumi",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Sukabumi",
+    "venue": "Stadion Suryakencana, Sukabumi",
+    "event_date": "2027-05-16",
+    "end_date": "2027-05-16",
+    "price_label": "Mulai Rp115.000",
+    "description": "Ruang Berpesta 2027 seri Sukabumi di Stadion Suryakencana, 16 Mei 2027, pukul 15.00 sampai 23.59 WIB. Menghadirkan Perunggu dan Dongker, dengan 4 line-up lain yang belum diumumkan. Tiket dijual lewat Findtix.",
+    "description_en": "Ruang Berpesta 2027 Sukabumi series at Suryakencana Stadium, 16 May 2027, 3:00 PM to 11:59 PM WIB. Featuring Perunggu and Dongker, with 4 more line-up acts yet to be announced. Tickets are sold through Findtix.",
+    "lineup": "Perunggu, Dongker",
+    "organizer": "Catalyst Live Kreasi",
+    "ticket_url": "https://linktr.ee/ruangberpesta",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-berpesta-2027-sukabumi-2027-05-16",
+    "url_en": "https://gowithdme.com/en/e/ruang-berpesta-2027-sukabumi-2027-05-16"
+  }
+}

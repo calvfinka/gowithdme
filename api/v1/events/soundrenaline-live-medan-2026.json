@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0e092dd0-0b4f-45cd-ab1f-a8c7d29daf83",
+    "slug": "soundrenaline-live-medan-2026",
+    "title": "Soundrenaline Live in Medan 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Medan",
+    "venue": "Lapangan Parkir Lotte Grosir, Medan",
+    "event_date": "2026-12-06",
+    "end_date": null,
+    "price_label": "Mulai dari Rp110.000",
+    "description": "Soundrenaline Live akan menjadi pengalaman konser satu panggung yang dikurasi, tempat nama-nama yang sudah dikenal bertemu dengan musik favorit Anda berikutnya. Berbeda dengan Soundrenaline Sana-Sini, yang menghubungkan audiens melalui berbagai pengalaman di lokasi yang berbeda, Soundrenaline Live menghadirkan semua orang dalam satu perjalanan musik yang utuh.",
+    "description_en": null,
+    "lineup": "Barasuara, Bernadya, The Adams, Inthesky Culture Fusion Set, Marsada Band, Psychotic Villager",
+    "organizer": "RESONINE",
+    "ticket_url": "https://www.goersapp.com/events/schedules/soundrenaline-live-medan-2026--sondrenalinelivemedan/2026-12-06",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/soundrenaline-live-medan-2026",
+    "url_en": "https://gowithdme.com/en/e/soundrenaline-live-medan-2026"
+  }
+}

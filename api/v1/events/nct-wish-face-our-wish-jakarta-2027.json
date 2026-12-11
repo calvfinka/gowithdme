@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b0d4101f-ab10-455b-a119-0f5379a2c2ab",
+    "slug": "nct-wish-face-our-wish-jakarta-2027",
+    "title": "NCT WISH – INTO THE WISH: Face Our WISH (Jakarta)",
+    "title_en": "NCT WISH – INTO THE WISH: Face Our WISH (Jakarta)",
+    "category": "konser",
+    "genre": null,
+    "city": "Tangerang",
+    "venue": "ICE BSD Hall 5",
+    "event_date": "2027-04-10",
+    "end_date": null,
+    "price_label": null,
+    "description": "NCT WISH kembali ke Jakarta lewat tur INTO THE WISH: Face Our WISH pada Sabtu, 10 April 2027 di Hall 5 Indonesia Convention Exhibition (ICE) BSD, Tangerang. Ini penampilan kedua mereka di venue yang sama setelah konser April 2026. Promotor: Dyandra Global Concert. Harga dan jadwal penjualan tiket belum diumumkan.\nMerayakan peringatan 10 tahun debut mereka, NCT 127 kembali hadir melalui tur dunia kelima mereka, NCT 127 5TH TOUR 'NEO CITY : JAKARTA - THE REDLINE', yang akan digelar di Indonesia Arena pada 3 Oktober 2026.\n\nTerinspirasi oleh konsep mencapai intensitas maksimum, 'THE REDLINE' menangkap energi eksplosif NCT 127 saat mereka melampaui batasan diri dan menyuguhkan penampilan penuh tenaga yang telah menjadi ciri khas mereka.\n\nMenjelang tur tersebut, NCT 127 dijadwalkan merilis album penuh ketujuh mereka pada 24 Agustus. Album ini menandai babak baru bagi grup tersebut—sebuah momen untuk merefleksikan satu dekade perjalanan musik mereka, sekaligus menatap masa depan dengan kepercayaan diri yang diperbarui dan sinergi yang jauh lebih kuat. Album ini menegaskan kembali identitas musik unik grup tersebut serta menampilkan evolusi yang telah membentuk karakter NCT 127 selama sepuluh tahun terakhir.\n\nSejak debut pada tahun 2016 lewat lagu \"Fire Truck,\" NCT 127 telah membangun identitas yang distingtif melalui berbagai lagu hit seperti \"Cherry Bomb,\" \"Kick It,\" \"2 Baddies,\" \"Fact Check,\" dan \"Walk.\" Dikenal luas berkat penampilan yang dinamis dan kehadiran panggung yang tak tertandingi, grup ini terus mengukuhkan statusnya sebagai salah satu grup papan atas di industri K-pop.",
+    "description_en": "NCT WISH return to Jakarta with the INTO THE WISH: Face Our WISH tour on Saturday, 10 April 2027 at Hall 5, Indonesia Convention Exhibition (ICE) BSD, Tangerang, their second show at the same venue after April 2026. Promoter: Dyandra Global Concert. Ticket prices and sale dates have not been announced yet.",
+    "lineup": "NCT WISH",
+    "organizer": "Dyandra Global Concert",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/nct-wish-face-our-wish-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/nct-wish-face-our-wish-jakarta-2027"
+  }
+}

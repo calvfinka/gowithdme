@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "7ba056c4-81dd-43d1-a456-991eb778aef5",
+    "slug": "bjorn-again-abba-forever-jakarta-2026",
+    "title": "Bjorn Again: ABBA Forever (Jakarta)",
+    "title_en": "Bjorn Again: ABBA Forever (Jakarta)",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "JIExpo Theatre, Kemayoran, Jakarta Pusat",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-12",
+    "price_label": "Rp550.000-Rp2.500.000",
+    "description": "Bjorn Again: The World's Best ABBA Show hadir di JIExpo Theatre, Kemayoran, Jakarta, Sabtu 12 Desember 2026. Grup tribute asal Australia ini membawakan lagu-lagu populer ABBA. Harga tiket Rp550.000 sampai Rp2.500.000 lewat Megatix; cek ketersediaan kategori sebelum membeli.",
+    "description_en": "Bjorn Again: The World's Best ABBA Show comes to JIExpo Theatre, Kemayoran, Jakarta on Saturday, 12 December 2026. The Australian tribute group performs ABBA's popular songs. Tickets range from Rp550,000 to Rp2,500,000 via Megatix; check category availability before buying.",
+    "lineup": "Bjorn Again",
+    "organizer": "Mad About Comedy",
+    "ticket_url": "https://megatix.co.id/events/bjorn-again-saturday-evening#",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bjorn-again-abba-forever-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/bjorn-again-abba-forever-jakarta-2026"
+  }
+}

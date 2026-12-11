@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "3e3885bf-fa84-4ed6-af03-a524ba379ed0",
+    "slug": "fisiphoria-14-semarang",
+    "title": "FISIPHORIA 14",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Semarang",
+    "venue": "PRPP Jawa Tengah, Semarang",
+    "event_date": "2026-11-22",
+    "end_date": "2026-11-22",
+    "price_label": "Mulai Rp41.414",
+    "description": "FISIPHORIA adalah festival musik tahunan yang diinisiasi oleh Fakultas Ilmu Sosial dan Ilmu Politik Universitas Diponegoro sebagai wadah selebrasi seni dan hiburan bagimasyarakat luas. Menghadirkan musisi-musisi nasionalberpengaruh di industri musik Indonesia, FISIPHORIA menjadi panggung yang memadukan kualitas, energi, dan pengalaman tak terlupakan.\n \nFestival musik FISIPHORIA 14 di PRPP Jawa Tengah, Minggu 22 November 2026, dengan The Adams, Ten2Five, SORE, Efek Rumah Kaca, dan Sal Priadi.",
+    "description_en": null,
+    "lineup": "The Adams, Ten2Five, SORE, Efek Rumah Kaca, Pamungkas, Sal Priadi, Pyong Pyong, WHIMSY",
+    "organizer": "Fakultas Ilmu Sosial dan Ilmu Politik Universitas Diponegoro (FISIP Undip)",
+    "ticket_url": "https://protix.id/fisiphoria/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/fisiphoria-14-semarang",
+    "url_en": "https://gowithdme.com/en/e/fisiphoria-14-semarang"
+  }
+}

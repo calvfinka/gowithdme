@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "f0b80cc4-c17c-4ef6-b23a-5e395ee26bb5",
+    "slug": "jakarta-art-festival-2026-jakarta-2026-12-24",
+    "title": "Jakarta Art Festival 2026",
+    "title_en": "Jakarta Art Festival 2026",
+    "category": "festival",
+    "genre": "Komunitas & Seni",
+    "city": "Jakarta",
+    "venue": "Bundaran Hotel Indonesia",
+    "event_date": "2026-12-24",
+    "end_date": "2026-12-27",
+    "price_label": "Info menyusul",
+    "description": "Jakarta Art Festival 2026 dijadwalkan 24–27 Desember 2026 di kawasan Bundaran Hotel Indonesia, Jakarta Pusat, sebagai bagian dari kalender Jakarta 5 Centuries. Festival ini mengangkat konsep \"one extra hour\" untuk berkumpul dan beraktivitas bersama. Pengisi acara yang diumumkan antara lain The Adams dan Littlefingers. Info tiket menyusul.",
+    "description_en": "Jakarta Art Festival 2026 is scheduled for 24–27 December 2026 around the Hotel Indonesia Roundabout, Central Jakarta, as part of the Jakarta 5 Centuries calendar. It is built around the \"one extra hour\" idea of gathering and doing things together. Announced performers include The Adams and Littlefingers. Ticket details to follow.",
+    "lineup": "The Adams\nLittlefingers",
+    "organizer": null,
+    "ticket_url": "https://rri.co.id/hiburan/2936651/enam-event-kesenian-di-jakarta-sepanjang-desember-2026-catat-tanggalnya",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jakarta-art-festival-2026-jakarta-2026-12-24",
+    "url_en": "https://gowithdme.com/en/e/jakarta-art-festival-2026-jakarta-2026-12-24"
+  }
+}

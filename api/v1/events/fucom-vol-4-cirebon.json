@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c497dc48-507b-4a61-93d5-ac2aae19659d",
+    "slug": "fucom-vol-4-cirebon",
+    "title": "Fucom Vol.4",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Cirebon",
+    "venue": "BPU Bagas Raya, Cirebon",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai Rp65.000",
+    "description": "Perayaan ulang tahun Jurusan Komunikasi dan Penyiaran Islam UIN Siber Syekh Nurjati, Sabtu 28 November 2026 pukul 15.30–23.00 WIB, dengan penampilan utama Aku Jeje.",
+    "description_en": null,
+    "lineup": "Aku Jeje",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H3F3MV734FYX5ZTDG27A",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/fucom-vol-4-cirebon",
+    "url_en": "https://gowithdme.com/en/e/fucom-vol-4-cirebon"
+  }
+}

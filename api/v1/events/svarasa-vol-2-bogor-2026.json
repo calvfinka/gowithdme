@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "d8287f83-5663-4402-b7b0-b2ad8026c241",
+    "slug": "svarasa-vol-2-bogor-2026",
+    "title": "Svarasa Vol 2",
+    "title_en": "Svarasa Vol 2",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bogor",
+    "venue": "Pandita Coffee and Camp, Bogor",
+    "event_date": "2026-12-27",
+    "end_date": "2026-12-27",
+    "price_label": "Mulai Rp89.000",
+    "description": "Svarasa Vol 2, acara musik di Pandita Coffee and Camp, Bogor, Minggu 27 Desember 2026. Tiket tersedia mulai Rp89.000.",
+    "description_en": "Svarasa Vol 2, a music event at Pandita Coffee and Camp, Bogor, Sunday, 27 December 2026. Tickets are available from Rp89,000.",
+    "lineup": "Enau",
+    "organizer": null,
+    "ticket_url": "https://artatix.co.id/event/svarasa_vol_2/ticket",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/svarasa-vol-2-bogor-2026",
+    "url_en": "https://gowithdme.com/en/e/svarasa-vol-2-bogor-2026"
+  }
+}

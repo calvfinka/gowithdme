@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "e584f951-bfff-4a42-80b2-0dec2bca39bc",
+    "slug": "malcolm-todd-do-that-again-jakarta-2026",
+    "title": "Malcolm Todd – Do That Again Tour Asia 2026 (Jakarta)",
+    "title_en": "Malcolm Todd – Do That Again Tour Asia 2026 (Jakarta)",
+    "category": "konser",
+    "genre": "Pop / R&B",
+    "city": "Jakarta",
+    "venue": "GBK Basketball Hall, Senayan, Jakarta Pusat",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-12",
+    "price_label": "Rp550.000",
+    "description": "Malcolm Todd, pelantun \"Sweet Boy\", membawa Do That Again Tour Asia 2026 ke Jakarta, Sabtu 12 Desember 2026. Jakarta untuk sebuah pertunjukan langsung yang intim. Dipersembahkan oleh LaLaLa Festival, gelaran di Jakarta ini akan menampilkan perpaduan khas Malcolm Todd—melodi yang penuh penjiwaan, R&B modern, serta bunyi-bunyian lintas genre—yang menyuguhkan pengalaman musik langsung yang imersif bagi para penggemar dari salah satu artis pendatang baru paling menarik saat ini.",
+    "description_en": "Malcolm Todd, the singer of \"Sweet Boy\", brings the Do That Again Tour Asia 2026 to Jakarta on Saturday, 12 December 2026, for an intimate live show. Presented by LaLaLa Festival, the Jakarta show will feature Malcolm Todd's signature mix of heartfelt melodies, modern R&B, and cross-genre sounds, delivering an immersive live music experience for fans of one of the most exciting new artists right now.",
+    "lineup": "Malcolm Todd",
+    "organizer": "Nyawa Live",
+    "ticket_url": "https://tiptip.id/event/82b3097d-f05e-48da-a81c-17833d50405e",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/malcolm-todd-do-that-again-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/malcolm-todd-do-that-again-jakarta-2026"
+  }
+}

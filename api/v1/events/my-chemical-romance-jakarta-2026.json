@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "4456bf61-5b0a-4d66-9519-5620a0240b0d",
+    "slug": "my-chemical-romance-jakarta-2026",
+    "title": "My Chemical Romance Live in Jakarta 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Emo / Alternative rock",
+    "city": "Jakarta",
+    "venue": "Jakarta International Stadium (JIS), Jakarta Utara",
+    "event_date": "2026-11-22",
+    "end_date": null,
+    "price_label": "Mulai Rp1.059.000",
+    "description": "Konser solo My Chemical Romance di Jakarta International Stadium (JIS), 22 November 2026. Band emo/alternative rock asal Amerika Serikat ini dikenal lewat Welcome to the Black Parade, Helena, dan I'm Not Okay (I Promise).",
+    "description_en": null,
+    "lineup": "My Chemical Romance",
+    "organizer": null,
+    "ticket_url": "https://mcrjakarta.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/my-chemical-romance-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/my-chemical-romance-jakarta-2026"
+  }
+}

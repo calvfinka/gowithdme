@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ca039a02-acd6-4531-a416-67e2e8d9fe86",
+    "slug": "rhetorica-2026-jakarta",
+    "title": "Rhetorica 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Krapela, Row 9, Jl. Bulungan 9, Jakarta Selatan",
+    "event_date": "2026-11-22",
+    "end_date": "2026-11-22",
+    "price_label": "Mulai Rp60.000",
+    "description": "Acara kreatif Dies Natalis Komunikasi UPN Veteran Jakarta, Minggu 22 November 2026 pukul 15.00–22.00 WIB: lomba jurnalistik, periklanan, dan PR, pameran seni, serta penampilan musik.",
+    "description_en": null,
+    "lineup": "(Showcase musik Commfest / line-up menyusul)",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H2YEFKDGEY03C6VSPH4C",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/rhetorica-2026-jakarta",
+    "url_en": "https://gowithdme.com/en/e/rhetorica-2026-jakarta"
+  }
+}

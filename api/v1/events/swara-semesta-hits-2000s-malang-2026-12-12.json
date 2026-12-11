@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "1d70949e-c557-4617-9369-db7a73003807",
+    "slug": "swara-semesta-hits-2000s-malang-2026-12-12",
+    "title": "Swara Semesta Hits 2000s Malang",
+    "title_en": "Swara Semesta Hits 2000s Malang",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Malang",
+    "venue": "Stadion Gajayana, Malang",
+    "event_date": "2026-12-12",
+    "end_date": null,
+    "price_label": "Mulai Rp209.000",
+    "description": "Swara Semesta HITS 2000s Malang adalah konser nostalgia lagu-lagu hits era 2000-an yang digelar Sabtu, 12 Desember 2026 di Stadion Gajayana, Malang. Tiket tersedia di DewaTiket.id. Sponsor: Gajah Baru.\n\nBintang tamu: Ungu, Kangen Band, Momo (Geisha), Bondan Prakoso, La Luna, dan Flanella.\n\nKategori tiket (Last Sale):\n- Special Area VVIP (Special Seating): Rp699.000\n- Tribun VIP (Seating): Rp359.000\n- VIP (Standing): Rp279.000\n- Tribun Ekonomi (Seating): Rp229.000\n- Festival (Standing): Rp209.000\n\nPenukaran tiket:\n- Day 1, Jumat 11 Desember 2026, pukul 10.00-21.00 WIB, Mall Olympic Garden lt. 2\n- Day 2, Sabtu 12 Desember 2026, pukul 10.00-18.00 WIB, halaman parkir Stadion Gajayana\n\nBack to the era. Back to the memories. Back to the hits!",
+    "description_en": "Swara Semesta HITS 2000s Malang is a nostalgia concert of 2000s Indonesian hits on Saturday, 12 December 2026 at Gajayana Stadium, Malang. Tickets are sold on DewaTiket.id. Sponsor: Gajah Baru.\n\nLine-up: Ungu, Kangen Band, Momo (Geisha), Bondan Prakoso, La Luna, and Flanella.\n\nTicket categories (Last Sale):\n- Special Area VVIP (Special Seating): Rp699,000\n- Tribun VIP (Seating): Rp359,000\n- VIP (Standing): Rp279,000\n- Tribun Ekonomi (Seating): Rp229,000\n- Festival (Standing): Rp209,000\n\nTicket exchange:\n- Day 1, Friday 11 December 2026, 10:00-21:00 WIB, Mall Olympic Garden 2nd floor\n- Day 2, Saturday 12 December 2026, 10:00-18:00 WIB, Gajayana Stadium parking lot\n\nBack to the era. Back to the memories. Back to the hits!",
+    "lineup": "Ungu\nKangen Band\nMomo (Geisha)\nBondan Prakoso\nLa Luna\nFlanella",
+    "organizer": "Maju Gemilang Production",
+    "ticket_url": "https://dewatiket.id/swara-semesta-hits2000s",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/swara-semesta-hits-2000s-malang-2026-12-12",
+    "url_en": "https://gowithdme.com/en/e/swara-semesta-hits-2000s-malang-2026-12-12"
+  }
+}

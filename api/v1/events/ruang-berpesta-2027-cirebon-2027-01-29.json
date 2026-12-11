@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c12463e1-f481-4c77-b2c8-ff6cfddc47a6",
+    "slug": "ruang-berpesta-2027-cirebon-2027-01-29",
+    "title": "Ruang Berpesta 2027 - Cirebon",
+    "title_en": "Ruang Berpesta 2027 - Cirebon",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Cirebon",
+    "venue": "Grage City Hub, Cirebon",
+    "event_date": "2027-01-29",
+    "end_date": "2027-01-29",
+    "price_label": "Mulai Rp115.000",
+    "description": "Ruang Berpesta 2027 seri Cirebon di Grage City Hub, 29 Januari 2027, pukul 15.00 sampai 23.59 WIB. Menghadirkan Perunggu, Dongker, Alkateri, dan The Jeblogs, ditambah special gift Super Girlies sebagai Indonesian Girl Band of All Time. Masih ada 2 line-up yang belum diumumkan. Tiket tersedia di yesPLIS.",
+    "description_en": "Ruang Berpesta 2027 Cirebon series at Grage City Hub, 29 January 2027, 3:00 PM to 11:59 PM WIB. Featuring Perunggu, Dongker, Alkateri, and The Jeblogs, plus a special gift appearance by Super Girlies as the Indonesian Girl Band of All Time. Two more line-up acts are yet to be announced. Tickets are available on yesPLIS.",
+    "lineup": "Perunggu, Dongker, Alkateri, The Jeblogs, Super Girlies",
+    "organizer": "Catalyst Live Kreasi",
+    "ticket_url": "https://linktr.ee/ruangberpesta",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-berpesta-2027-cirebon-2027-01-29",
+    "url_en": "https://gowithdme.com/en/e/ruang-berpesta-2027-cirebon-2027-01-29"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "52df48f2-c193-465b-9c8a-34e68c2443e4",
+    "slug": "showtime-bogor-2026",
+    "title": "SHOWTIME",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop / Indie / Rock",
+    "city": "Bogor",
+    "venue": "Fairway Cafe, Bogor",
+    "event_date": "2026-11-22",
+    "end_date": "2026-11-22",
+    "price_label": "Presale Rp85.000",
+    "description": "Pertunjukan lintas genre merayakan album kedua Bendaridesa [II], Minggu 22 November 2026 pukul 16.00–22.00 WIB di Fairway Cafe, Bogor, dengan belasan penampil. Promotor Funtasifest.",
+    "description_en": null,
+    "lineup": "BENDARIDESA, HLMN, OVERDEEP, Jagat Layung, Rood and The Monroe, The Kitty Story, Not For Child, Aparat Reggae Roots, Sinarjaya Berkaraoke, The Dulurs, ISA (Down For Life), NCOM (ft. Ibay), Eka Annash, Nana",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9FY7YN2GDDQ6XPEAZV53B",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/showtime-bogor-2026",
+    "url_en": "https://gowithdme.com/en/e/showtime-bogor-2026"
+  }
+}

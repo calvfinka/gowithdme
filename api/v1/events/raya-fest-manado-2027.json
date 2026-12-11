@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ee6a7eab-495f-4a35-922f-a6888587afff",
+    "slug": "raya-fest-manado-2027",
+    "title": "Raya Fest Manado",
+    "title_en": "Raya Fest Manado",
+    "category": "konser",
+    "genre": "Pop / Indie",
+    "city": "Manado",
+    "venue": "Pohon Kasih Megamas, Manado",
+    "event_date": "2027-01-30",
+    "end_date": null,
+    "price_label": "Mulai Rp100.000",
+    "description": "Festival musik dan hiburan di kawasan Megamas, Manado, pukul 14.00-23.00 WITA. Tiket kategori Festival Regular dan VIP; 50% keuntungan bersih disumbangkan untuk kegiatan amal. Promotor: Aseva Project.",
+    "description_en": "A music and entertainment festival in the Megamas area, Manado, 2:00–11:00 PM WITA. Tickets in Festival Regular and VIP categories; 50% of net profit is donated to charitable activities. Promoter: Aseva Project.",
+    "lineup": "Shanna Shannon, Ecko Show, Fresly Nikijuluw, The Lantis, Enau",
+    "organizer": "Aseva Project",
+    "ticket_url": "https://infokonser.id/out/tickets/01M6ZSHEBDNZM4W2BH8XEVPNFC",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/raya-fest-manado-2027",
+    "url_en": "https://gowithdme.com/en/e/raya-fest-manado-2027"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c03de04d-af4b-488b-993c-af19697bc349",
+    "slug": "ihr-piala-raja-hamengku-buwono-x-2026",
+    "title": "Indonesia's Horse Racing: Piala Raja Hamengku Buwono X 2026",
+    "title_en": "Indonesia's Horse Racing: Piala Raja Hamengku Buwono X 2026",
+    "category": "lainnya",
+    "genre": "Lainnya",
+    "city": "Yogyakarta",
+    "venue": "Lapangan Pacuan Kuda Sultan Agung, Bantul, DI Yogyakarta",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-13",
+    "price_label": "Rp75.000–Rp100.000",
+    "description": "Piala Raja Hamengku Buwono X adalah kejuaraan pacuan kuda nasional tahunan di Lapangan Pacuan Kuda Sultan Agung, Bantul, Yogyakarta, dan menjadi seri penutup rangkaian Indonesia's Horse Racing (IHR) 2026. Ajang ini memadukan tradisi kerajaan dengan olahraga modern: kuda-kuda dari berbagai provinsi berpacu memperebutkan piala raja, lengkap dengan suasana budaya Yogyakarta. Diselenggarakan SARGA.CO bersama PP PORDASI. Beli tiket resmi lewat link addtix; cek jadwal terbaru di akun resmi IHR.",
+    "description_en": "The Piala Raja Hamengku Buwono X is an annual national horse racing championship at the Sultan Agung Horse Racing Field, Bantul, Yogyakarta, and the closing round of the Indonesia's Horse Racing (IHR) 2026 series. The event blends royal tradition with modern sport: horses from various provinces race for the king's cup, set in the cultural atmosphere of Yogyakarta. Organized by SARGA.CO together with PP PORDASI. Buy official tickets through the addtix link; check the official IHR account for the latest schedule.",
+    "lineup": null,
+    "organizer": "SARGA.CO & PP PORDASI",
+    "ticket_url": "https://11052026.addtix.id/booking/ihr-piala-raja-hamengku-buwono-2026/access",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ihr-piala-raja-hamengku-buwono-x-2026",
+    "url_en": "https://gowithdme.com/en/e/ihr-piala-raja-hamengku-buwono-x-2026"
+  }
+}

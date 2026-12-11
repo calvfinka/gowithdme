@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b6cba2ca-836e-497c-9817-54a823f75e99",
+    "slug": "iu-world-tour-concert-jakarta-2027",
+    "title": "IU World Tour Concert 2027 – Jakarta",
+    "title_en": "IU World Tour Concert 2027 – Jakarta",
+    "category": "konser",
+    "genre": "Lainnya",
+    "city": "Jakarta",
+    "venue": "Jakarta International Stadium (JIS), Jakarta Utara",
+    "event_date": "2027-05-08",
+    "end_date": "2027-05-09",
+    "price_label": "Segera diumumkan",
+    "description": "IU menggelar konser dua hari di Jakarta International Stadium dalam rangkaian 2027 IU World Tour Concert, 8–9 Mei 2027 (diumumkan EDAM Entertainment, 22–23 November 2026). Promotor lokal, harga, dan jadwal penjualan tiket belum diumumkan.",
+    "description_en": "IU holds a two-day concert at Jakarta International Stadium as part of the 2027 IU World Tour Concert, 8–9 May 2027 (announced by EDAM Entertainment, 22–23 November 2026). The local promoter, prices, and ticket sales schedule have not been announced.",
+    "lineup": "IU",
+    "organizer": "iMe Indonesia",
+    "ticket_url": "https://www.edam-ent.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/iu-world-tour-concert-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/iu-world-tour-concert-jakarta-2027"
+  }
+}

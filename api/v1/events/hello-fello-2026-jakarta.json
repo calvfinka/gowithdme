@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ec362d11-cfc3-418b-86a8-01094fcc0268",
+    "slug": "hello-fello-2026-jakarta",
+    "title": "Hello Fello 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "GOR Soemantri, Plaza Festival, Jakarta",
+    "event_date": "2026-12-06",
+    "end_date": "2026-12-06",
+    "price_label": "Mulai Rp150.000-Rp510.000",
+    "description": "Hello Fello 2026 di GOR Soemantri, Plaza Festival, Jakarta, Sabtu 6 Desember 2026. Detail lineup dan harga tiket menyusul pengumuman resmi.",
+    "description_en": null,
+    "lineup": "Ada Band, Rumah Sakit, For Revenge, Danilla",
+    "organizer": "Fello",
+    "ticket_url": "https://tikethub.id/event/hello-fello-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/hello-fello-2026-jakarta",
+    "url_en": "https://gowithdme.com/en/e/hello-fello-2026-jakarta"
+  }
+}

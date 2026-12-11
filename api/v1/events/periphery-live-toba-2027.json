@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "2c7c0f37-607d-456c-8cd8-dc92b9c29acf",
+    "slug": "periphery-live-toba-2027",
+    "title": "Periphery Live in Indonesia",
+    "title_en": "Periphery Live in Indonesia",
+    "category": "konser",
+    "genre": "Metal",
+    "city": "Toba",
+    "venue": "Toba Dream, Kabupaten Toba",
+    "event_date": "2027-03-19",
+    "end_date": null,
+    "price_label": "Mulai Rp1.100.000",
+    "description": "Konser band progressive metal Periphery di Toba Dream, Sumatera Utara. Tiket mulai Rp1.100.000 menurut penjual resmi.",
+    "description_en": "A concert by progressive metal band Periphery at Toba Dream, North Sumatra. Tickets start at Rp1,100,000 according to the official seller.",
+    "lineup": "Periphery",
+    "organizer": null,
+    "ticket_url": "https://artatix.co.id/event/periphery_-_a_pale_white_dot_live_in_jakarta_2027/ticket",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/periphery-live-toba-2027",
+    "url_en": "https://gowithdme.com/en/e/periphery-live-toba-2027"
+  }
+}

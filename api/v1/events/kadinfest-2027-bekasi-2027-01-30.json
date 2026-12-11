@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ab8fff01-704a-45f5-b09e-705666bd4888",
+    "slug": "kadinfest-2027-bekasi-2027-01-30",
+    "title": "KADINFEST 2027",
+    "title_en": "KADINFEST 2027",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bekasi",
+    "venue": "Transera Waterpark, Bekasi",
+    "event_date": "2027-01-30",
+    "end_date": "2027-01-31",
+    "price_label": "Festival Rp200.000/hari · VIP Rp250.000/hari",
+    "description": "KADINFEST 2027 hadir di Planet Bekasi! Dua hari penuh musik, banyak musisi, satu panggung, di Transera Waterpark, Bekasi, 30–31 Januari 2027.\n\n                                                    LINE UP DAY 1 – Sabtu, 30 Januari 2027\n                                                    • Kotak\n                                                    • Tipe-X\n                                                    • Pasha Ungu\n                                                    • Kangen Band\n                                                    • Guest Star (masih rahasia)\n\n                                                    LINE UP DAY 2 – Minggu, 31 Januari 2027\n                                                    • Last Child\n                                                    • Slank\n                                                    • Vierratale\n                                                    • The Changcuters\n                                                    • Guest Star (masih rahasia)\n\n                                                    TIKET MASUK (berlaku per hari)\n                                                    • Festival: Rp200.000/day\n                                                    • VIP: Rp250.000/day\n                                                    Maksimal 10 tiket per transaksi. Tiket tersedia di kadinfest.id.\n\n                                                    Info terbaru di Instagram @kadinfestbekasi.",
+    "description_en": "KADINFEST 2027 comes to Planet Bekasi! Two full days of music, many musicians, one stage, at Transera Waterpark, Bekasi, 30–31 January 2027.\n\nLINE UP DAY 1 – Saturday, 30 January 2027: Kotak, Tipe-X, Pasha Ungu, Kangen Band, Guest Star (still a secret).\n\nLINE UP DAY 2 – Sunday, 31 January 2027: Last Child, Slank, Vierratale, The Changcuters, Guest Star (still a secret).\n\nADMISSION TICKETS (valid per day): Festival: Rp200,000/day. VIP: Rp250,000/day. Maximum 10 tickets per transaction. Tickets are available at kadinfest.id.\n\nLatest info on Instagram @kadinfestbekasi.",
+    "lineup": "Kotak, Tipe-X, Pasha Ungu, Kangen Band, Last Child, Slank, Vierratale, The Changcuters",
+    "organizer": "Kiandra Production",
+    "ticket_url": "https://kadinfest.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/kadinfest-2027-bekasi-2027-01-30",
+    "url_en": "https://gowithdme.com/en/e/kadinfest-2027-bekasi-2027-01-30"
+  }
+}

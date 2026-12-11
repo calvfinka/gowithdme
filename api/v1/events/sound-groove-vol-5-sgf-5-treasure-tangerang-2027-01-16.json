@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ea8d1019-7b39-4fcf-8c48-0b592d271017",
+    "slug": "sound-groove-vol-5-sgf-5-treasure-tangerang-2027-01-16",
+    "title": "Sound Groove Vol. 5: SGF 5 Treasure",
+    "title_en": "Sound Groove Vol. 5: SGF 5 Treasure",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Tangerang",
+    "venue": "Uptown Park Summarecon Mall Serpong",
+    "event_date": "2027-01-16",
+    "end_date": null,
+    "price_label": "Mulai  Rp.150.000",
+    "description": "Line up hampir semua terungkap\n\nWaktu yang terlalu singkat, tiket presale hampir habis terjual!\n\n16 Januari 2027 tersisa hitungan minggu, Uptown Park",
+    "description_en": null,
+    "lineup": ".Feast, Lomba Sihir, TULUS, IDGITAF, Rumah Sakit, The Panturas, Om Abidin",
+    "organizer": "Sound Groove Festival",
+    "ticket_url": "https://www.goersapp.com/events/schedules/sound-groove-festival-vol-5--soundgroovefestivalvol5/Sound%20Groove%20Festival%20Vol%204?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAad8t1paH5U2gmuu3LcS2_iPTz9JykLgJUdzTIqD5BNqnfelIokbibVc3aQETA_aem_TtsaLxBsybdDt0kFtKd8RA",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sound-groove-vol-5-sgf-5-treasure-tangerang-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/sound-groove-vol-5-sgf-5-treasure-tangerang-2027-01-16"
+  }
+}

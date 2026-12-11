@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ac989318-2b00-45ca-9b29-760624f5aa79",
+    "slug": "konser-40th-ria-resty-fauzy-semarang",
+    "title": "Konser 40th Berkarya Ria Resty Fauzy",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Semarang",
+    "venue": "Hotel Horison Ultima Sentraland Simpang Lima, Semarang",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-21",
+    "price_label": "Mulai Rp350.000",
+    "description": "Konser 40 tahun berkarya Ria Resty Fauzy, Sabtu 21 November 2026 pukul 16.00–23.00 WIB. Tiket berlaku satu orang dan sudah termasuk makan malam. Promotor R2F Production.",
+    "description_en": null,
+    "lineup": "Obbie Messakh, Ria Resty Fauzy, Julian Dekrita",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H4E4BV318J4T7FC3FW4C",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/konser-40th-ria-resty-fauzy-semarang",
+    "url_en": "https://gowithdme.com/en/e/konser-40th-ria-resty-fauzy-semarang"
+  }
+}

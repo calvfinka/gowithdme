@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "9595efa0-3f45-4fd6-967e-a8fe69202738",
+    "slug": "namnada-fest-2026-banyuwangi-2026-12-12",
+    "title": "Namnada Fest 2026",
+    "title_en": "Namnada Fest 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Banyuwangi",
+    "venue": "Boom Marina, Banyuwangi",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-12",
+    "price_label": "Mulai Rp185.000",
+    "description": "Namnada Fest 2026 digelar Sabtu, 12 Desember 2026 di Pantai Boom Marina, Banyuwangi, bersama Raim Laode, Bernadya, Barasuara, serta kolaborasi For Revenge x TP. Harga Presale 2 (ditutup 2 Desember): Rp185.000 (1 orang), Rp359.000 (2 orang), Rp709.000 (4 orang), belum termasuk pajak dan biaya admin. Tiket sudah termasuk akses kawasan Pantai Boom Marina. Cek harga terbaru di namnada.id.",
+    "description_en": "Namnada Fest 2026 takes place on Saturday, 12 December 2026 at Boom Marina Beach, Banyuwangi, with Raim Laode, Bernadya, Barasuara and a For Revenge x TP collaboration. Presale 2 prices (closed 2 December): Rp185,000 (1 person), Rp359,000 (2), Rp709,000 (4), excluding tax and admin fees. Tickets include entry to the Boom Marina area. Check namnada.id for current prices.",
+    "lineup": "Raim Laode\nBernadya\nBarasuara\nFor Revenge (× TP)",
+    "organizer": "T-Post ID",
+    "ticket_url": "https://namnada.id/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/namnada-fest-2026-banyuwangi-2026-12-12",
+    "url_en": "https://gowithdme.com/en/e/namnada-fest-2026-banyuwangi-2026-12-12"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "dc566564-44e2-4ea6-a7b7-23d5d0bacb95",
+    "slug": "capytal-2026-semarang",
+    "title": "Capytal 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Indie",
+    "city": "Semarang",
+    "venue": "PRPP Semarang",
+    "event_date": "2026-11-27",
+    "end_date": "2026-11-27",
+    "price_label": "Mulai Rp99.000",
+    "description": "Capytal 2026 bertema \"Melodies of us, memories for life\" digelar di PRPP Semarang, Jumat 27 November 2026, sebagai pesta perayaan ulang tahun komunitas akuntansi. Penampil: Reality Club, Bilal Indrajaya, Kelompok Penerbang Roket (membawakan single baru \"SUAP\" secara live untuk pertama kalinya di Semarang), dan The Sigit. Tiket lewat Protix; cek IG @capytal_2026 untuk jam pintu dan info terbaru.",
+    "description_en": null,
+    "lineup": "Reality Club, Bilal Indrajaya, Kelompok Penerbang Roket, The Sigit",
+    "organizer": null,
+    "ticket_url": "https://protix.id/capytal2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/capytal-2026-semarang",
+    "url_en": "https://gowithdme.com/en/e/capytal-2026-semarang"
+  }
+}

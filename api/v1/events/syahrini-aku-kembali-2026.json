@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "6a847299-aa8e-43f8-8af7-d2d1a5039625",
+    "slug": "syahrini-aku-kembali-2026",
+    "title": "Syahrini - Aku Kembali Live in Concert",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Tennis Indoor Senayan, Jakarta.",
+    "event_date": "2026-12-01",
+    "end_date": null,
+    "price_label": "Rp500 rb - Rp35 juta",
+    "description": "Konser tunggal Syahrini, Selasa 1 Desember 2026, 8 kategori tiket. Venue belum dikonfirmasi di sumber, isi sebelum terbit.",
+    "description_en": null,
+    "lineup": "Syahrini, Guest Star surprize",
+    "organizer": "Dino Hamid (promotor) / Enjoy Live Experience",
+    "ticket_url": "https://bbri.id/konsersyahrini26",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/syahrini-aku-kembali-2026",
+    "url_en": "https://gowithdme.com/en/e/syahrini-aku-kembali-2026"
+  }
+}

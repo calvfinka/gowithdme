@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "fa6c9e34-b79e-4886-afde-6b14f7aadd75",
+    "slug": "kapal-api-rame-rame-radio-cakra-festival-nu-katilu-bersama-ajm-empire-bandung-2027-01-24",
+    "title": "Kapal Api Rame-Rame Radio Cakra Festival Nu Katilu Bersama AJM Empire",
+    "title_en": "Kapal Api Rame-Rame Radio Cakra Festival Nu Katilu with AJM Empire",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "Lapangan Tegalega",
+    "event_date": "2027-01-24",
+    "end_date": null,
+    "price_label": "Gratis (Jalan Sehat Rp30.000)",
+    "description": "Kapal Api Rame-Rame Radio Cakra Festival Nu Katilu hadir bersama AJM Empire dalam rangka HUT ke-14 Radio Cakra 90.5 FM Bandung, Minggu 24 Januari 2027 pukul 06.00–22.00 WIB di Lapangan Tegallega, Bandung. Acara terbuka untuk umum dan gratis.\n\nRangkaian acara: Jalan Sehat Rame Rame (start 06.30 WIB), Zumba Rame Rame, Panggung Warung Koplo, Panggung Hits Persada, Meet and Greet Artis, dan Konser Tiga Warna. Dimeriahkan UNGU, Wika Salim, Rika Rafika, Bian Gindas, Bungsu Bandung, Novia Rozma, Yayan Jatnika, Imeymey, Rya Fitria KDI, Srimega, Nina Mincreung, Cheppy Zamani, Ari Batara, Ajang Nassar, Arief Kaka, Ikeu Kekey Marema, Rando Sembiring, Abinaya, Della Nalurita, Tika Diaz, Silvia Makarov, dan Lina Tespong.\n\nPeserta Jalan Sehat mendaftar lewat WhatsApp Mang Min 0811-2102-905 dengan biaya Rp30.000, sudah termasuk T-shirt dan kupon doorprize produk sponsor. Grand Prize Umroh + Kairo Mesir. Doorprize: uang tunai total Rp14 juta, sepeda listrik, smartphone, dan barang elektronik.",
+    "description_en": "Kapal Api Rame-Rame Radio Cakra Festival Nu Katilu, together with AJM Empire, celebrates the 14th anniversary of Radio Cakra 90.5 FM Bandung on Sunday, 24 January 2027, 06:00–22:00 WIB at Lapangan Tegallega, Bandung. Open to the public and free.\n\nProgram: Rame Rame Healthy Walk (starts 06:30 WIB), Rame Rame Zumba, Warung Koplo Stage, Hits Persada Stage, Artist Meet and Greet, and Tiga Warna Concert. Featuring UNGU, Wika Salim, Rika Rafika, Bian Gindas, Bungsu Bandung, Novia Rozma, Yayan Jatnika, Imeymey, Rya Fitria KDI, Srimega, Nina Mincreung, Cheppy Zamani, Ari Batara, Ajang Nassar, Arief Kaka, Ikeu Kekey Marema, Rando Sembiring, Abinaya, Della Nalurita, Tika Diaz, Silvia Makarov, and Lina Tespong.\n\nHealthy Walk participants register via WhatsApp (Mang Min, 0811-2102-905) for Rp30,000, including a T-shirt and sponsor-product doorprize coupon. Grand Prize: Umrah + Cairo, Egypt. Doorprizes: Rp14 million total cash, an electric bike, smartphones, and electronics.",
+    "lineup": "UNGU\nWIKA SALIM\nRIKA RAFIKA\nBIAN GINDAS\nBUNGSU BANDUNG\nNOVIA ROZMA\nYAYAN JATNIKA\nImeymey\nRya Fitria KDI\nSrimega\nNina Mincreung\nCheppy Zamani\nAri Batara\nAjang Nassar\nArief Kaka\nIkeu Kekey Marema\nRando Sembiring\nAbinaya\nDella Nalurita\nTika Diaz\nSilvia Makarov\nLina Tespong",
+    "organizer": "Radio Cakra 90.5 FM Bandung & AJM Empire",
+    "ticket_url": "https://linktr.ee/radiocakrabandungfm?utm_source=linktree_profile_share&ltsid=b8d22b2a-f476-453d-9b56-aee727f24701",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/kapal-api-rame-rame-radio-cakra-festival-nu-katilu-bersama-ajm-empire-bandung-2027-01-24",
+    "url_en": "https://gowithdme.com/en/e/kapal-api-rame-rame-radio-cakra-festival-nu-katilu-bersama-ajm-empire-bandung-2027-01-24"
+  }
+}

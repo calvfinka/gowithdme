@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "2ad85fe5-f722-4bc9-933d-8706cd688aba",
+    "slug": "toto-50th-anniversary-jakarta-2027",
+    "title": "TOTO 50th Anniversary Tour 2027 – Live in Jakarta",
+    "title_en": "TOTO 50th Anniversary Tour 2027 – Live in Jakarta",
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Jakarta",
+    "venue": "Beach City International Stadium, Ancol, Jakarta Utara",
+    "event_date": "2027-04-02",
+    "end_date": "2027-04-02",
+    "price_label": "Rp950.000 – Rp4.500.000 (belum termasuk pajak & biaya)",
+    "description": "Band rock peraih Grammy TOTO merayakan 50 tahun berkarya di Beach City International Stadium, Jumat 2 April 2027, dengan Steve Lukather dan Joseph Williams. Promotor: Color Asia Live. Penjualan umum dibuka Senin 30 November 2026 pukul 11.59 WIB lewat TOTOJKT.com; tujuh kategori tiket dari Festival Rp950.000 sampai Super VVIP Rp4.500.000 (belum termasuk pajak, biaya admin, dan biaya platform). Pemegang tiket mendapat akses masuk gratis ke kawasan Ancol.",
+    "description_en": "Grammy-winning rock band TOTO celebrates 50 years of their career at Beach City International Stadium, Friday, 2 April 2027, with Steve Lukather and Joseph Williams. Promoter: Color Asia Live. General sales opened Monday, 30 November 2026 at 11:59 AM WIB via TOTOJKT.com; seven ticket categories from Festival Rp950,000 to Super VVIP Rp4,500,000 (excluding tax, admin fees, and platform fees). Ticket holders get free entry to the Ancol area.",
+    "lineup": "TOTO (Steve Lukather / Joseph Williams)",
+    "organizer": "Color Asia Live",
+    "ticket_url": "https://totojkt.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/toto-50th-anniversary-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/toto-50th-anniversary-jakarta-2027"
+  }
+}

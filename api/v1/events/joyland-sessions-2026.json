@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "347a8392-2e00-4fb9-bf01-bdb376a48612",
+    "slug": "joyland-sessions-2026",
+    "title": "Joyland Sessions 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "GBK Senayan",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-29",
+    "price_label": "Rp588.000 – Rp1.188.000 (2-day pass)",
+    "description": "Sabtu-Minggu, 28-29 November 2026. Line-up dan harga belum dicek, lengkapi sebelum terbit.",
+    "description_en": null,
+    "lineup": "Caribou\n\nSlowdive\n\nIchiko Aoba\n\nDOMi & JD BECK\n\nFazerdaze\n\nChanpan\n\nCho Co Pa Co Cho Co Quin Quin\n\nJPBS\n\nAlkateri\n\nAsken\n\nEfek Rumah Kaca\n\nFalaci\n\nFloat\n\nLittlefingers\n\nLove As Punishment",
+    "organizer": "Plainsong Live",
+    "ticket_url": "https://widget.loket.com/widget/yteutlzqhvd8arjoy",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/joyland-sessions-2026",
+    "url_en": "https://gowithdme.com/en/e/joyland-sessions-2026"
+  }
+}

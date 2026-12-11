@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "735897af-6705-49ef-b0df-3d2a179ab2e5",
+    "slug": "westlife-anniversary-tour-jakarta-2027",
+    "title": "Westlife — The Anniversary World Tour (Jakarta)",
+    "title_en": "Westlife — The Anniversary World Tour (Jakarta)",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Stadion Utama Gelora Bung Karno (GBK), Senayan, Jakarta",
+    "event_date": "2027-01-23",
+    "end_date": null,
+    "price_label": "Rp850.000 – Rp2.750.000 (belum termasuk pajak & biaya)",
+    "description": "Westlife 25: The Anniversary World Tour. Harga per kursi bernomor (belum termasuk pajak pemerintah, biaya platform, dan admin): VIP Rp2.750.000; CAT 1 A&B Rp2.500.000; CAT 2 Rp2.250.000; CAT 3 Rp1.850.000; CAT 4 Rp1.450.000; CAT 5 Rp1.250.000; CAT 6 Rp850.000. Penjualan resmi lewat WestlifeStadiumShowJKT.com.",
+    "description_en": "Westlife 25: The Anniversary World Tour at GBK. Numbered seats from Rp850,000 (CAT 6) to Rp2,750,000 (VIP), excluding tax and fees. Official sales via WestlifeStadiumShowJKT.com.",
+    "lineup": "Westlife",
+    "organizer": "Folagopro, Sound Rhythm, IRSX",
+    "ticket_url": "https://widget.loket.com/widget/ytuxagivpgcfvkxta",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/westlife-anniversary-tour-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/westlife-anniversary-tour-jakarta-2027"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c8627915-2432-4c2e-a5de-fa0b55fa818d",
+    "slug": "sound-out-loud-2026-malang",
+    "title": "Sound Out Loud 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Malang",
+    "venue": "Stadion Gajayana, Malang",
+    "event_date": "2026-12-06",
+    "end_date": "2026-12-06",
+    "price_label": "Festival Rp149.000 · Premium Rp279.000 · Platinum Rp999.000",
+    "description": "Sound Out Loud Magnumotion Ground hadir di Stadion Gajayana, Malang, Minggu 6 Desember 2026. Main stage dibuka pukul 16.00 WIB dengan Dewa 19 ft. Marcello Tahitoe (Ello) sebagai penampil utama pukul 21.05, bersama Pee Wee Gaskins, Morfem, Ghea Indrawari, dan Beijing Connection x The Polar Bears. Tiket Festival Rp149.000, Premium Festival Rp279.000, Platinum Seating Rp999.000; tiket juga tersedia di ruangevent. 18+.",
+    "description_en": null,
+    "lineup": "Dewa 19 (ft. Marcello Tahitoe / Ello), Pee Wee Gaskins, Morfem, Ghea Indrawari, Beijing Connection (x The Polar Bears)",
+    "organizer": "Sound Out Loud",
+    "ticket_url": "https://www.instagram.com/soundouuutloud/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sound-out-loud-2026-malang",
+    "url_en": "https://gowithdme.com/en/e/sound-out-loud-2026-malang"
+  }
+}

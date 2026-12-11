@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b83b0c8d-d39a-483e-a219-112312fdeec2",
+    "slug": "maroon-5-jakarta-2027",
+    "title": "Maroon 5 Live in Jakarta 2027",
+    "title_en": "Maroon 5 Live in Jakarta 2027",
+    "category": "konser",
+    "genre": "Pop rock",
+    "city": "Jakarta",
+    "venue": "Jakarta International Stadium (JIS), Jakarta Utara",
+    "event_date": "2027-02-05",
+    "end_date": null,
+    "price_label": "Mulai sekitar Rp1,2 juta (cek situs resmi)",
+    "description": "Maroon 5 di JIS, 5 Februari 2027. Penjualan umum dibuka 29 Agustus 2026 lewat maroon5Jakarta2027.com. Harga mulai sekitar Rp1,2 juta menurut pemberitaan IDN Times; rincian kategori tidak ada di sumber yang kami baca, jadi cek situs resmi.",
+    "description_en": "Maroon 5 at JIS on 5 February 2027. General sale opened 29 August 2026 via maroon5Jakarta2027.com. Prices reportedly start around Rp1.2 million; check the official site for categories.",
+    "lineup": "Maroon 5",
+    "organizer": "TEM Presents x Live Nation Asia",
+    "ticket_url": "https://maroon5jakarta2027.com/#list-tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/maroon-5-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/maroon-5-jakarta-2027"
+  }
+}

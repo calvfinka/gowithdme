@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0b62532c-b73f-427d-a5d7-b99f21d2a476",
+    "slug": "sing-along-festival-2027-01-09",
+    "title": "Sing Along Festival",
+    "title_en": "Sing Along Festival",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Surabaya",
+    "venue": "Surabaya Expo Center",
+    "event_date": "2027-01-09",
+    "end_date": "2027-01-09",
+    "price_label": "Mulai Rp85.000",
+    "description": "Sing Along Festival di Surabaya Expo Center, 9 Januari 2027, dengan Lomba Sihir, 510, dan The Jeblogs.\n\nFeel the Vibe. Sing Together Sing A Long Fest 2027 hadir sebagai ruang ekspresi anak muda yang seru, bebas, dan penuh warna. Bukan sekadar konser, tapi festival musik yang menghadirkan pengalaman lengkap dari sing along bareng idola, kulineran, hingga berburu foto dan merchandise eksklusif.",
+    "description_en": "Sing Along Festival at Surabaya Expo Center, 9 January 2027, featuring Lomba Sihir, 510, and The Jeblogs.",
+    "lineup": "Lomba Sihir, 510, The Jeblogs",
+    "organizer": "Subculture Agression",
+    "ticket_url": "https://findtix.id/event/01a08aff-2b07-7af3-887f-f8ad0d87e9bf/checkout",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sing-along-festival-2027-01-09",
+    "url_en": "https://gowithdme.com/en/e/sing-along-festival-2027-01-09"
+  }
+}

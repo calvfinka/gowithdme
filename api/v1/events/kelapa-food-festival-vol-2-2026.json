@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "cee7bef9-4625-476f-ae46-b29a3e5bd329",
+    "slug": "kelapa-food-festival-vol-2-2026",
+    "title": "Kelapa Food Festival Vol. 2",
+    "title_en": "Kelapa Food Festival Vol. 2",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Bangka Barat",
+    "venue": "Eks Lapangan Bola Kelapa, Kabupaten Bangka Barat",
+    "event_date": "2026-12-22",
+    "end_date": "2026-12-26",
+    "price_label": "Mulai Rp70.000",
+    "description": "Kelapa Food Festival Vol. 2 adalah festival kuliner dengan panggung musik, 22–26 Desember 2026 di Eks Lapangan Bola Kelapa, Kabupaten Bangka Barat. Malam puncak 26 Desember menampilkan Last Child, DMX on 7, Gen Ambyar, dan DJ Big Mouse. Tiket mulai Rp70.000 lewat Yesplis.",
+    "description_en": "Kelapa Food Festival Vol. 2 is a food festival with a music stage, 22–26 December 2026 at the former Kelapa football field, West Bangka. The closing night on 26 December features Last Child, DMX on 7, Gen Ambyar and DJ Big Mouse. Tickets start at Rp70,000 via Yesplis.",
+    "lineup": "Day 1 (22 Des): Yeni Musik\nDay 2 (23 Des): Duo Anggel (feat. Zhakira Musik)\nDay 3 (24 Des): Versi Musik\nDay 4 (25 Des): Argha Musik (feat. Hans Cemol)\nDay 5 (26 Des - Malam Puncak): LAST CHILD, DMX on 7, Gen Ambyar, DJ Big Mouse",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/kelapa-food-festival-vol-2/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/kelapa-food-festival-vol-2-2026",
+    "url_en": "https://gowithdme.com/en/e/kelapa-food-festival-vol-2-2026"
+  }
+}

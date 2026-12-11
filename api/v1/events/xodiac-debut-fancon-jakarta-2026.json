@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ca0d3fd4-9f7a-4a57-80c0-0a3ffa03e243",
+    "slug": "xodiac-debut-fancon-jakarta-2026",
+    "title": "XODIAC Debut Fancon in Indonesia [X: IN TO YOU]",
+    "title_en": null,
+    "category": "meetup",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "The Kasablanka Hall, Jakarta Selatan",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai Dari Rp200k-Rp2700k",
+    "description": "Fancon perdana grup K-pop XODIAC (fandom X-BLISS) di Indonesia, Sabtu 28 November 2026 di The Kasablanka Hall, dua sesi: 13.00 dan 18.30 WIB. Selain penampilan musik, tiap kategori tiket punya benefit berbeda mulai dari soundcheck, hi-touch, sampai group photo. Zayyan, member asal Indonesia, ikut tampil.",
+    "description_en": null,
+    "lineup": "XODIAC (termasuk Zayyan asal Indonesia)",
+    "organizer": null,
+    "ticket_url": "https://www.ticket2u.id/event/52582/xodiac-debut-fancon-in-indonesia",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/xodiac-debut-fancon-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/xodiac-debut-fancon-jakarta-2026"
+  }
+}

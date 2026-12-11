@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "1d7b0092-2d00-4eb3-a446-5c9b6e9b06a0",
+    "slug": "bodjong-festival-2026-alste-heritage-fun-run-walk",
+    "title": "Bodjong Festival 2026 – ALSTE Heritage Fun Run & Walk",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Semarang",
+    "venue": "Kota Lama Semarang (Hotel Kotta Semarang)",
+    "event_date": "2026-11-29",
+    "end_date": "2026-11-29",
+    "price_label": "Gratis (daftar via Protix)",
+    "description": "ALSTE Heritage Fun Run & Walk, rangkaian utama Bodjong Festival 2026 yang diselenggarakan ALSTE Indonesia, Minggu 29 November 2026 pukul 05.00–11.00 WIB di kawasan Kota Lama Semarang (Hotel Kotta Semarang). Mengusung semangat \"Move, Reconnect, Celebrate\": fun run dan fun walk menyusuri kawasan bersejarah, ditambah hiburan musik, Zumba, aktivitas komunitas, dan gerakan peduli lingkungan \"Move for Good\". Pendaftaran gratis lewat Protix.",
+    "description_en": null,
+    "lineup": "Pertelon Koplo (band), Sela Good (MC & penyanyi), Nella (MC), Zin Willy (instruktur Zumba)",
+    "organizer": "ALSTE Indonesia",
+    "ticket_url": "https://protix.id/BodjongFestival26",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bodjong-festival-2026-alste-heritage-fun-run-walk",
+    "url_en": "https://gowithdme.com/en/e/bodjong-festival-2026-alste-heritage-fun-run-walk"
+  }
+}

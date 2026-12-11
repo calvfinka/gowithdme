@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "84bc5c96-06c2-455c-af13-e0e57191834f",
+    "slug": "poser-2026-cirebon-2026-12-12",
+    "title": "POSER 2026",
+    "title_en": "POSER 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Cirebon",
+    "venue": "Grage City Hub, Cirebon",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-12",
+    "price_label": "Mulai Rp100.000 · Festival Rp209.000 · VIP Rp279.000",
+    "description": "POSER 2026 (Party On Stage Experience) adalah perayaan akhir tahun bersama Hindia, .Feast, Lomba Sihir, dan Guyon Waton di Grage City Hub, Cirebon, 12 Desember 2026. Tiket Normal Bundling tersedia untuk kategori Festival dan VIP (sendiri, berdua, berempat): makin ramai, makin murah. Tiket di snaptix.id atau WhatsApp 0889-7185-2427.",
+    "description_en": "POSER 2026 (Party On Stage Experience) is a year-end celebration with Hindia, .Feast, Lomba Sihir, and Guyon Waton at Grage City Hub, Cirebon, 12 December 2026. Normal Bundling tickets are available for the Festival and VIP categories (solo, for two, or for four): the bigger the group, the cheaper the price. Tickets at snaptix.id or WhatsApp 0889-7185-2427.",
+    "lineup": "Hindia, .Feast, Lomba Sihir, Guyon Waton",
+    "organizer": "Party On Stage Experience (POSER)",
+    "ticket_url": "https://snaptix.id/events/party-on-stage-experience-poser-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/poser-2026-cirebon-2026-12-12",
+    "url_en": "https://gowithdme.com/en/e/poser-2026-cirebon-2026-12-12"
+  }
+}

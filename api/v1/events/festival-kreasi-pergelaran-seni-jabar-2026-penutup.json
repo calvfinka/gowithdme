@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "433ba472-e9c2-49ad-8088-906fcd0f3652",
+    "slug": "festival-kreasi-pergelaran-seni-jabar-2026-penutup",
+    "title": "Festival Kreasi Pergelaran Seni Jawa Barat 2026 – Penutup",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Seni Pertunjukan",
+    "city": "Bandung",
+    "venue": "Teater Tertutup Taman Budaya Jawa Barat (Dago Tea House), Jl. Bukit Dago Selatan, Bandung",
+    "event_date": "2026-11-24",
+    "end_date": "2026-11-24",
+    "price_label": "Gratis",
+    "description": "Jadwal terakhir Festival Kreasi Pergelaran Seni Jawa Barat 2026, Selasa 24 November 2026 (sekitar pukul 15.00 WIB, cek kanal Disparbud Jabar). Perwakilan 27 kabupaten/kota di Jawa Barat tampil bergiliran membawakan karya seni kreasi tentang cerita, sejarah, legenda, atau mitos daerah masing-masing. Terbuka untuk umum dan gratis.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Disparbud Provinsi Jawa Barat",
+    "ticket_url": "https://www.infobdg.com/festival-kreasi-pergelaran-seni-jabar-2026-taman-budaya/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/festival-kreasi-pergelaran-seni-jabar-2026-penutup",
+    "url_en": "https://gowithdme.com/en/e/festival-kreasi-pergelaran-seni-jabar-2026-penutup"
+  }
+}

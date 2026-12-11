@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "6d349ae9-1d7f-4d24-ac2a-e35074333bb1",
+    "slug": "tago-festival-gresik-2026",
+    "title": "TAGO Festival Gresik 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Gresik",
+    "venue": "GKB Convex, Kabupaten Gresik",
+    "event_date": "2026-11-21",
+    "end_date": null,
+    "price_label": "Mulai Rp90.000-Rp170.000",
+    "description": "Festival musik di GKB Convex, Gresik, Jawa Timur. Harga tiket belum diumumkan.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://www.tagmedia.id/event/56",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/tago-festival-gresik-2026",
+    "url_en": "https://gowithdme.com/en/e/tago-festival-gresik-2026"
+  }
+}

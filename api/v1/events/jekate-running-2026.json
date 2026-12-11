@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "3cdb19ce-541e-49ad-9c3a-2b8d3b696362",
+    "slug": "jekate-running-2026",
+    "title": "JEKATE Running 2026",
+    "title_en": "JEKATE Running 2026",
+    "category": "lainnya",
+    "genre": "Lainnya",
+    "city": "Jakarta",
+    "venue": "Kantor Wali Kota Jakarta Selatan, Jl. Prapanca",
+    "event_date": "2026-12-13",
+    "end_date": "2026-12-13",
+    "price_label": "Rp250.000 (5K) – Rp350.000 (10K)",
+    "description": "JEKATE Running 2026 by PAM JAYA digelar Minggu, 13 Desember 2026, kategori 5K dan 10K. Start dan finis di Kantor Wali Kota Jakarta Selatan, Jalan Prapanca, dengan rute melintasi Flyover Antasari. Pengambilan race pack 11–12 Desember, pukul 10.00–20.00 WIB di Mini Atrium Gandaria City lantai 2. Pendaftaran (5K Rp250.000, 10K Rp350.000) dijadwalkan ditutup 6 Desember.",
+    "description_en": "JEKATE Running 2026 by PAM JAYA is on Sunday, 13 December 2026, with 5K and 10K categories. Start and finish are at the South Jakarta Mayor's Office, Jalan Prapanca, with a route over the Antasari Flyover. Race pack collection is on 11–12 December, 10:00–20:00 WIB at Gandaria City Mini Atrium, 2nd floor. Registration (5K Rp250,000, 10K Rp350,000) was scheduled to close on 6 December.",
+    "lineup": "Kategori 5K dan 10K",
+    "organizer": "PAM JAYA",
+    "ticket_url": "https://jekaterunning.id/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jekate-running-2026",
+    "url_en": "https://gowithdme.com/en/e/jekate-running-2026"
+  }
+}

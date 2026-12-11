@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "e9f086fb-d1cb-4add-8cb3-2117a1aef503",
+    "slug": "enthufest-2026-depok",
+    "title": "ENTHUFEST 2026: Buku, Pesta, Cinta,...MUSIK!",
+    "title_en": "ENTHUFEST 2026: Buku, Pesta, Cinta,...MUSIK!",
+    "category": "konser",
+    "genre": "pop, indie",
+    "city": "Depok",
+    "venue": "Balairung Universitas Indonesia, Depok",
+    "event_date": "2026-12-18",
+    "end_date": "2026-12-18",
+    "price_label": "Mulai Rp120.000",
+    "description": "Enthufest 2026 kembali ke Balairung Universitas Indonesia, Jumat 18 Desember 2026 (15.00–23.59 WIB di halaman tiket; deskripsi penyelenggara menyebut mulai 16.00 WIB). Satu hari penuh musik dan pesta bersama Tulus, Sherina dalam special show bersama Dario Orchestra, Reality Club, The Adams, The Cottons, Pasming Based, Normatif, Karibata, Secret Hideaway, Baila, Noord, dan TINGZ!, dengan pengisi acara lain menyusul. Tiket mulai Rp120.000 lewat Yesplis. Anak usia 5 tahun ke atas wajib memiliki tiket. Tiket yang sudah dibeli tidak dapat dibatalkan, ditukar, dialihkan, atau direfund kecuali ditentukan lain oleh penyelenggara.",
+    "description_en": "Enthufest 2026 returns to the Balairung of Universitas Indonesia on Friday, 18 December 2026 (3:00–11:59 PM WIB on the ticket page; the organizer's description says it starts at 4:00 PM WIB). A full day of music and partying with Tulus, Sherina in a special show with Dario Orchestra, Reality Club, The Adams, The Cottons, Pasming Based, Normatif, Karibata, Secret Hideaway, Baila, Noord, and TINGZ!, with more performers to be announced. Tickets start at Rp120,000 via Yesplis. Children aged 5 and above must have a ticket. Purchased tickets cannot be cancelled, exchanged, transferred, or refunded unless the organizer states otherwise.",
+    "lineup": "Tulus, Sherina (Special Show bersama Dario Orchestra), Reality Club, The Adams, The Cottons, Pasming Based, Normatif, Karibata, Secret Hideaway, Baila, Noord, TINGZ!, dan masih banyak lagi",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/enthufest2026/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/enthufest-2026-depok",
+    "url_en": "https://gowithdme.com/en/e/enthufest-2026-depok"
+  }
+}

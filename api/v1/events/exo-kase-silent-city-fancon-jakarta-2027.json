@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "4389e4ad-a7a3-4bf4-af69-b5da11f298b0",
+    "slug": "exo-kase-silent-city-fancon-jakarta-2027",
+    "title": "EXO-KASE Fancon Tour \"SILENT CITY\" in Jakarta",
+    "title_en": "EXO-KASE Fancon Tour \"SILENT CITY\" in Jakarta",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Beach City International Stadium, Ancol",
+    "event_date": "2027-01-30",
+    "end_date": null,
+    "price_label": "Mulai Rp1.200.000-Rp.3.200.000",
+    "description": "Fancon tour perdana EXO-KASE, unit duo Kai dan Sehun EXO, bertajuk SILENT CITY. Jakarta menjadi kota keempat dalam tur Asia ini dan digelar pada Sabtu, 30 Januari 2027 di Beach City International Stadium, Ancol. Promotor: CK Star. Harga dan jadwal penjualan tiket belum diumumkan.\n\nEXO-L, bersiaplah menyambut babak baru bersama KAI dan SEHUN yang akan menghadirkan tur *fan concert* yang sangat dinantikan ke Jakarta! Nantikan malam yang luar biasa, penuh dengan musik, penampilan memukau, dan momen-momen istimewa bersama EXO-KASE dalam *EXO-KASE Fancon Tour - SILENT CITY in JAKARTA*.\n\nMenyusul pengumuman pembentukan unit baru mereka, EXO-KASE, artis asal Korea Selatan, KAI dan SEHUN, akan menyapa para penggemar di Indonesia melalui tur *fan concert* perdana mereka, *EXO-KASE Fancon Tour - SILENT CITY in JAKARTA*, yang akan digelar pada 30 Januari 2027 di Beach City International Stadium, Jakarta.\n\nSebagai anggota dari salah satu grup K-pop paling berpengaruh, EXO, KAI dan SEHUN masing-masing telah menorehkan karier yang gemilang berkat gaya seni yang khas, kehadiran panggung yang kuat, serta identitas musik mereka yang unik. Dengan pengalaman bertahun-tahun tampil di berbagai panggung dunia, keduanya terus memikat penonton global dan membangun ikatan yang erat dengan basis penggemar setia mereka, EXO-L.\n\n*SILENT CITY* menandai babak baru yang menarik bagi KAI dan SEHUN saat mereka bersatu sebagai EXO-KASE. *EXO-KASE Fancon Tour - SILENT CITY in JAKARTA* memberikan kesempatan istimewa bagi para penggemar untuk menyaksikan *chemistry* musik, pesona individu, serta penampilan dinamis mereka sebagai duo, sekaligus menciptakan kenangan baru bersama EXO-L di seluruh Asia.",
+    "description_en": "The first fan concert tour by EXO-KASE, the duo unit of EXO members Kai and Sehun, titled SILENT CITY. Jakarta is the fourth stop of the Asia tour, on Saturday, 30 January 2027 at Beach City International Stadium, Ancol. Promoter: CK Star. Ticket prices and sale dates have not been announced yet.",
+    "lineup": "EXO-KASE",
+    "organizer": "CK Star",
+    "ticket_url": "https://orion.loket.com/order/yw3fovq4l8vjwt5sv",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/exo-kase-silent-city-fancon-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/exo-kase-silent-city-fancon-jakarta-2027"
+  }
+}

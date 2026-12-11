@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "cd80c965-a58e-4b47-9a25-f384d2c7bad0",
+    "slug": "lokala-fest-2026-jakarta",
+    "title": "Lokala Fest 2026",
+    "title_en": "Lokala Fest 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Lapangan Buperta, Cibubur, Jakarta",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-27",
+    "price_label": "Day Pass Rp107.000 · 2 Day Pass Rp192.600",
+    "description": "Lokala Fest 2026 di Lapangan Buperta Cibubur, Jakarta, 26-27 Desember 2026. Festival nasional UMKM + musik. Day 1: The Changcuters, Kangen Band, Tipe-X, Mr. Jono & Joni, Dewi Perssik, Arlida Putri. Day 2: NDX A.K.A, Denny Caknan, Guyon Waton, Shaggydog, PAS Band x Bondan Prakoso. Tiket Early Entry mulai Rp107.000.",
+    "description_en": "Lokala Fest 2026 at Buperta Cibubur Field, Jakarta, 26–27 December 2026. A national SME (UMKM) festival plus music. Day 1: The Changcuters, Kangen Band, Tipe-X, Mr. Jono & Joni, Dewi Perssik, Arlida Putri. Day 2: NDX A.K.A, Denny Caknan, Guyon Waton, Shaggydog, PAS Band x Bondan Prakoso. Early Entry tickets start at Rp107,000.",
+    "lineup": "The Changcuters, Kangen Band, Tipe-X, Mr. Jono & Joni, Dewi Perssik, Arlida Putri, NDX A.K.A, Denny Caknan, Guyon Waton, Shaggydog, PAS Band (x Bondan Prakoso)",
+    "organizer": null,
+    "ticket_url": "https://cube-experience.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/lokala-fest-2026-jakarta",
+    "url_en": "https://gowithdme.com/en/e/lokala-fest-2026-jakarta"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "f96d7e2e-5008-4c05-9ae6-df0d05738a0e",
+    "slug": "pertamina-eco-runfest-2026-jakarta-2026-12-06",
+    "title": "Pertamina Eco RunFest 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Plaza Parkir Timur & Istora Senayan",
+    "event_date": "2026-12-06",
+    "end_date": null,
+    "price_label": "Rp250.000",
+    "description": "Pertamina Eco RunFest 2026 hadir di Plaza Parkir Timur dan Istora Senayan, Jakarta, pada 6 Desember 2026. Mengusung konsep lari dan festival musik ramah lingkungan, acara ini dimeriahkan oleh deretan musisi lintas generasi seperti Glenn Fredly & Chrisye by The Bakuucakar, The Changcuters, Andien, Afgan, Maliq & D'Essentials, serta banyak lagi. Rangkaian acara dimulai pukul 06.00 WIB, sementara Energizing Music Festival dibuka pukul 14.00 WIB. Tiket dapat dibeli melalui aplikasi MyPertamina dengan seluruh keuntungan disalurkan untuk misi lingkungan.",
+    "description_en": null,
+    "lineup": "The Changcuters, Andien, Afgan, Maliq & D'Essentials",
+    "organizer": "Pertamina",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pertamina-eco-runfest-2026-jakarta-2026-12-06",
+    "url_en": "https://gowithdme.com/en/e/pertamina-eco-runfest-2026-jakarta-2026-12-06"
+  }
+}

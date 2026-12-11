@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "bfa6bf93-b2de-4ec6-9349-283cae56ba1f",
+    "slug": "vtrn-soundwave-yogyakarta-2027-05-08",
+    "title": "VTRN Soundwave 2027 — Forbidden Love",
+    "title_en": "VTRN Soundwave 2027 — Forbidden Love",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Yogyakarta",
+    "venue": "Stadion Mandala krida",
+    "event_date": "2027-05-08",
+    "end_date": "2027-05-09",
+    "price_label": "Rp120.000-Rp200.000",
+    "description": "VTRN Soundwave 2027 bertema \"Forbidden Love\" digelar dua hari, Sabtu–Minggu, 8–9 Mei 2027, pukul 14.00 WIB di sebuah stadion Mandala krida di Yogyakarta.Diselenggarakan oleh Vecreative. Hari 1: GRRL GANG, Killing Me Inside Reunion, For Revenge Special Show, dan Meowning. Hari 2: The Jeblogs, Perunggu, 510, NOIRE, dan Threesixty. Lineup lain menyusul. Tiket Presale 1 tersedia di Tuktix: Day 1 Rp120.000, Day 2 Rp120.000, 2 Day Pass Rp200.000 (Early Bird sudah habis terjual).",
+    "description_en": "VTRN Soundwave 2027, themed \"Forbidden Love\", runs for two days on Saturday–Sunday, 8–9 May 2027, from 14:00 WIB at a stadium in Yogyakarta (exact venue yet to be announced). Organized by Vecreative. Day 1: GRRL GANG, Killing Me Inside Reunion, For Revenge Special Show, and Meowning. Day 2: The Jeblogs, Perunggu, 510, NOIRE, and Threesixty. More acts to be announced. Presale 1 tickets are available on Tuktix: Day 1 Rp120,000, Day 2 Rp120,000, 2-Day Pass Rp200,000 (Early Bird is sold out).",
+    "lineup": "Grrrl Gang\nKilling Me Inside Reunion\nFor Revenge\nMeowning\nThe Jeblogs\nPerunggu\n510\nNOIRE\nThreesixty",
+    "organizer": "Vecreative",
+    "ticket_url": "https://tuktix.id/event/vtrn-soundwave-6ab4b8b0a6812",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/vtrn-soundwave-yogyakarta-2027-05-08",
+    "url_en": "https://gowithdme.com/en/e/vtrn-soundwave-yogyakarta-2027-05-08"
+  }
+}

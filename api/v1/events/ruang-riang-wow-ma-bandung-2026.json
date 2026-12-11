@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "7a521307-f39f-4ffb-bb96-6ff3bcb05005",
+    "slug": "ruang-riang-wow-ma-bandung-2026",
+    "title": "Ruang Riang Intimate WOW MA Showcase – Bandung",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Bandung",
+    "venue": "TPANG The Social Fabriek, Bandung",
+    "event_date": "2026-11-27",
+    "end_date": "2026-11-27",
+    "price_label": "Mulai Rp82.000",
+    "description": "Seri kedua Ruang Riang Intimate WOW MA Showcase dari The Changcuters di Bandung, Jumat 27 November 2026 pukul 17.00–23.00 WIB. Merayakan album kedelapan WOW MA dalam format intim tanpa sekat. Tiket resmi hanya lewat artatix.co.id.",
+    "description_en": null,
+    "lineup": "The Changcuters",
+    "organizer": null,
+    "ticket_url": "https://artatix.co.id/event/RuangRiang_showcase_TheChangcuters2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-riang-wow-ma-bandung-2026",
+    "url_en": "https://gowithdme.com/en/e/ruang-riang-wow-ma-bandung-2026"
+  }
+}

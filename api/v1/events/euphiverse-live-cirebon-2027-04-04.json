@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "8467a3cb-5a97-4132-a303-b929d96fcfcd",
+    "slug": "euphiverse-live-cirebon-2027-04-04",
+    "title": "Euphiverse Live Cirebon 2027",
+    "title_en": "Euphiverse Live Cirebon 2027",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Cirebon",
+    "venue": "Venue diumumkan menyusul (Cirebon)",
+    "event_date": "2027-04-04",
+    "end_date": null,
+    "price_label": "Presale 1: Rp420.000 / 4 tiket",
+    "description": "Euphiverse Live Cirebon 2027 (Road to Euphoria Life Festival 2027) digelar Minggu, 4 April 2027, pukul 13.00-23.30 WIB di Cirebon.\n\nBintang tamu: Ajeng Febria, Lavora, NDX AKA, dan artis lainnya yang menyusul.\n\nTiket tersedia di Snaptix.",
+    "description_en": "Euphiverse Live Cirebon 2027 (Road to Euphoria Life Festival 2027) takes place on Sunday, 4 April 2027, 13:00-23:30 WIB in Cirebon.\n\nLine-up: Ajeng Febria, Lavora, NDX AKA, with more artists to be announced.\n\nTickets are sold on Snaptix.",
+    "lineup": "Ajeng Febria\nLavora\nNDX AKA",
+    "organizer": "euphiverse.id",
+    "ticket_url": "https://snaptix.id/events/euphiverse-live-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/euphiverse-live-cirebon-2027-04-04",
+    "url_en": "https://gowithdme.com/en/e/euphiverse-live-cirebon-2027-04-04"
+  }
+}

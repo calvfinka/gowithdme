@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "1b066f40-9f15-454c-9325-2d8f7da62f59",
+    "slug": "pekan-amal-tzu-chi-bandung-2026",
+    "title": "Pekan Amal Tzu Chi Bandung 2026",
+    "title_en": null,
+    "category": "lainnya",
+    "genre": "Bazar Amal",
+    "city": "Bandung",
+    "venue": "Tzu Chi Bandung, Jl. Jend. Sudirman No. 628, Bandung",
+    "event_date": "2026-11-22",
+    "end_date": "2026-11-22",
+    "price_label": "Info menyusul (kupon bazar)",
+    "description": "Bazar amal Tzu Chi Bandung, Minggu 22 November 2026 pukul 09.00–16.00 WIB (yoga mulai 07.30). Ada bazar kuliner vegetarian dan produk food/non-food, seminar parenting \"Winning in Parenting without Losing our Kids\" (10.00–12.00), seminar kecantikan \"Love Your Skin Again\", lomba dan wisuda sempoa, serta kids zone. Seluruh hasil penjualan untuk kegiatan sosial Tzu Chi Bandung. Info: (022) 20565200.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Yayasan Buddha Tzu Chi Indonesia – Perwakilan Bandung",
+    "ticket_url": "https://www.instagram.com/tzuchibandung/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pekan-amal-tzu-chi-bandung-2026",
+    "url_en": "https://gowithdme.com/en/e/pekan-amal-tzu-chi-bandung-2026"
+  }
+}

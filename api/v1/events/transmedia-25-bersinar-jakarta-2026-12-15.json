@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "49840b7b-ee12-4f3c-b6fc-42ed31662545",
+    "slug": "transmedia-25-bersinar-jakarta-2026-12-15",
+    "title": "Transmedia 25 Bersinar",
+    "title_en": "Transmedia 25 Bersinar",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Jakarta (siaran langsung Transmedia)",
+    "event_date": "2026-12-15",
+    "end_date": "2026-12-15",
+    "price_label": "Mulai Rp127.000",
+    "description": "Transmedia 25 Bersinar adalah perayaan 25 tahun Transmedia pada Selasa, 15 Desember 2026, dengan penampilan For Revenge, Raisa, Ayu Ting Ting, Rizky Febian, Mahalini, dan NCT WISH. Tiket tercatat mulai Rp127.000; pastikan lokasi dan cara pembelian di kanal resmi penyelenggara sebelum membeli.",
+    "description_en": "Transmedia 25 Bersinar celebrates Transmedia's 25th anniversary on Tuesday, 15 December 2026, with For Revenge, Raisa, Ayu Ting Ting, Rizky Febian, Mahalini and NCT WISH. Tickets are listed from Rp127,000; confirm the venue and how to buy on the organizer's official channels first.",
+    "lineup": "For Revenge, Raisa, Ayu Ting Ting, Rizky Febian, Mahalini, NCT WISH",
+    "organizer": "TRANS CORP",
+    "ticket_url": "https://www.transentertainment.com/transstudio/cibubur",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/transmedia-25-bersinar-jakarta-2026-12-15",
+    "url_en": "https://gowithdme.com/en/e/transmedia-25-bersinar-jakarta-2026-12-15"
+  }
+}

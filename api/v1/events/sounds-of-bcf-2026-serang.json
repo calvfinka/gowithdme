@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "d551bc44-5859-48ca-a51a-a5616da114eb",
+    "slug": "sounds-of-bcf-2026-serang",
+    "title": "Sounds of BCF 2026",
+    "title_en": "Sounds of BCF 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Serang",
+    "venue": "Stadion Maulana Yusuf, Serang",
+    "event_date": "2026-12-25",
+    "end_date": "2026-12-26",
+    "price_label": "Presale mulai Rp110.000",
+    "description": "Sounds of BCF 2026 (Bersama Ceria Fest), \"The Sound Grows With You\", hadir di Stadion Maulana Yusuf, Kota Serang, Banten, 25 sampai 26 Desember 2026.\n\nLINE UP DAY 1 – Jumat, 25 Desember 2026\n• Vierratale\n• Lomba Sihir\n• DJ Panda\n• Lavora\n• Tripping Jaya\n• The Jansen\n• Last Child\n\nLINE UP DAY 2 – Sabtu, 26 Desember 2026\n• For Revenge\n• Burgerkill\n• Whisnu Santika feat. Ari Lesmana\n• The Panturas\n• Alkateri\n• Rumah Sakit\n\nTiket presale dijual lewat situs resmi bcfticket.id. Info terbaru ada di Instagram @soundsofbcf dan @bantencreativefest.",
+    "description_en": "Sounds of BCF 2026 (Bersama Ceria Fest), \"The Sound Grows With You\", takes place at Maulana Yusuf Stadium, Serang City, Banten, 25 to 26 December 2026.\n\nLINE UP DAY 1 – Friday, 25 December 2026: Vierratale, Lomba Sihir, DJ Panda, Lavora, Tripping Jaya, The Jansen, Last Child.\n\nLINE UP DAY 2 – Saturday, 26 December 2026: For Revenge, Burgerkill, Whisnu Santika feat. Ari Lesmana, The Panturas, Alkateri, Rumah Sakit.\n\nPresale tickets are sold through the official site bcfticket.id. Latest info is on Instagram @soundsofbcf and @bantencreativefest.",
+    "lineup": "Vierratale, Lomba Sihir, DJ Panda, Lavora, Tripping Jaya, The Jansen, Last Child, For Revenge, Burgerkill, Whisnu Santika (feat. Ari Lesmana), The Panturas, Alkateri, Rumah Sakit",
+    "organizer": "Rumah Bersatu Nusantara",
+    "ticket_url": "https://bcfticket.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sounds-of-bcf-2026-serang",
+    "url_en": "https://gowithdme.com/en/e/sounds-of-bcf-2026-serang"
+  }
+}

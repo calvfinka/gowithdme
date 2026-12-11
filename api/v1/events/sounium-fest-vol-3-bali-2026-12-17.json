@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "75b7bda8-c1c1-4f61-a2ed-775c7b8c92e6",
+    "slug": "sounium-fest-vol-3-bali-2026-12-17",
+    "title": "Sounium Fest Vol. 3",
+    "title_en": "Sounium Fest Vol. 3",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bali",
+    "venue": "Lapangan Lagoon Nusa Dua, Bali",
+    "event_date": "2026-12-17",
+    "end_date": null,
+    "price_label": "Rp150.000",
+    "description": "Sounium Fest Vol. 3 digelar Kamis, 17 Desember 2026 di Lapangan Lagoon, Nusa Dua, Bali. Festival yang digagas komunitas anak muda Nusa Dua sejak 2023 ini menampilkan Mahalini, Perunggu, Not So Koplo feat. Yuri Agustin, Hasta, dan Ary Kencana. Tiket Regular 2 Rp150.000; cek ketersediaan di Instagram @souniumfest.",
+    "description_en": "Sounium Fest Vol. 3 is on Thursday, 17 December 2026 at Lagoon Field, Nusa Dua, Bali. Started by Nusa Dua youth communities in 2023, the festival features Mahalini, Perunggu, Not So Koplo feat. Yuri Agustin, Hasta and Ary Kencana. Regular 2 tickets are Rp150,000; check availability on Instagram @souniumfest.",
+    "lineup": "Mahalini\nPerunggu\nNot So Koplo feat. Yuri Agustin\nHasta\nAry Kencana",
+    "organizer": "Sounium Fest",
+    "ticket_url": "https://www.yesplis.com/event/sounium-fest-vol-3/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sounium-fest-vol-3-bali-2026-12-17",
+    "url_en": "https://gowithdme.com/en/e/sounium-fest-vol-3-bali-2026-12-17"
+  }
+}

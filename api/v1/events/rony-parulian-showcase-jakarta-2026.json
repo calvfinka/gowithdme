@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "3428f8ae-df3c-4cb1-98ba-58526361c5c2",
+    "slug": "rony-parulian-showcase-jakarta-2026",
+    "title": "Rony Parulian Showcase: Dunia dan Seisinya",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Bengkel Space, Jakarta Selatan",
+    "event_date": "2026-11-24",
+    "end_date": "2026-11-24",
+    "price_label": "Rp289.000 – Rp629.000",
+    "description": "Showcase album terbaru Rony Parulian dengan konsep ruangan bergaya bunker, Selasa 24 November 2026 pukul 18.00–22.00 WIB. Festival B Rp289.000, Festival A Rp349.000, Festival A VIP Rp629.000.",
+    "description_en": null,
+    "lineup": "Rony Parulian",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C2S2ZWST24GJR3CXHNGJBK",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/rony-parulian-showcase-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/rony-parulian-showcase-jakarta-2026"
+  }
+}

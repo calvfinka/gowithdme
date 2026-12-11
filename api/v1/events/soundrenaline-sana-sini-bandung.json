@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c3bef7a9-d3ce-49c4-86e0-e0fcfb9197ae",
+    "slug": "soundrenaline-sana-sini-bandung",
+    "title": "Soundrenaline Sana Sini Bandung",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "Laswi Heritage, Bandung",
+    "event_date": "2026-11-20",
+    "end_date": "2026-11-22",
+    "price_label": "Rp125.000-Rp350.000",
+    "description": "Festival musik tiga hari di Laswi Heritage, 20–22 November 2026, bagian dari rangkaian Soundrenaline Sana Sini yang sebelumnya singgah di empat kota. Menghadirkan penampil pop dan rock dengan tiga area panggung: The Stage, The Space, dan The Lab. Khusus usia 21 tahun ke atas.\n    Jadwal Day 1 (Jumat, 20 November) – The Stage, Festival Stage: Under The Big Bright Yellow Sun 17.00–17.45, Polyester Embassy 19.10–19.55, Float 20.40–21.25, MerDeFeu 21.40–22.10, DEWA 19 ft. ELLO 22.15–23.15, Tactile 23.15–23.45. Garden Stage: Ali 18.00–18.50, White Shoes & The Couples Company 19.55–20.40, Stars and Rabbit 21.25–22.10. Jadwal Day 2 dan Day 3 serta The Space dan The Lab menyusul; cek soundrenaline.id/bandung untuk pembaruan.",
+    "description_en": null,
+    "lineup": "Dewa 19 (feat. Ello), Efek Rumah Kaca, The Adams, The S.I.G.I.T, Feel Koplo, Mondo Gascaro, Polyester Embassy, Perunggu, White Chorus, Murphy Radio, Rub of Rub, Beijing Connection, Mahalini, Float, MerDeFeu, White Shoes & The Couples Company, Stars and Rabbit, Tactile, Ali, Under The Big Bright Yellow Sun, Alkateri, Buckskin Bugle, Dongtsay x Oasisbdg, HFDZKHR, HIMTEP, K3BI, La Luna, MORFEM, Namoy Budaya, PORIS",
+    "organizer": null,
+    "ticket_url": "https://bit.ly/soundrenalinebandung",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/soundrenaline-sana-sini-bandung",
+    "url_en": "https://gowithdme.com/en/e/soundrenaline-sana-sini-bandung"
+  }
+}

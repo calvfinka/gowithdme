@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0f41d2d1-eb99-4451-921b-3a469fc9f39d",
+    "slug": "new-comers-concert-2026-invenio-semarang",
+    "title": "New Comers Concert 2026 – INVENIO",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Lainnya",
+    "city": "Semarang",
+    "venue": "Conference Hall Lantai 5, Dekanat Fakultas Teknik, Universitas Diponegoro, Semarang",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Rp45.000 (free seating)",
+    "description": "Konser New Comers 2026 sebagai bagian dari agenda INVENIO bertajuk \"Find Your Way Home\", Sabtu 28 November 2026 mulai pukul 18.00 WIB di Conference Hall lantai 5 Dekanat Fakultas Teknik Universitas Diponegoro, Semarang. Tiket Rp45.000 kategori free seating (tanpa nomor kursi). Daftar penampil belum diumumkan di sumber.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "PSMT Universitas Diponegoro",
+    "ticket_url": "https://www.yesplis.com/event/new-comers-concert-2026-invenio",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/new-comers-concert-2026-invenio-semarang",
+    "url_en": "https://gowithdme.com/en/e/new-comers-concert-2026-invenio-semarang"
+  }
+}

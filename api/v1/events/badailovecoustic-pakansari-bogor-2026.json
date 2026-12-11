@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c96a93f0-48bb-4e30-8a3c-788bfc83a8d9",
+    "slug": "badailovecoustic-pakansari-bogor-2026",
+    "title": "Badailovecoustic with Interaksi Space Pakansari",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Akustik",
+    "city": "Bogor",
+    "venue": "Interaksi Space, Pakansari, Kab. Bogor",
+    "event_date": "2026-11-20",
+    "end_date": "2026-11-20",
+    "price_label": "Mulai Rp25.000",
+    "description": "Malam akustik lagu-lagu romantis bersama Badai, Jumat 20 November 2026 pukul 16.00–23.00 WIB di Interaksi Space, Pakansari.",
+    "description_en": null,
+    "lineup": "Badai",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9DWT9VT13XX6GRZ6QQMWD",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/badailovecoustic-pakansari-bogor-2026",
+    "url_en": "https://gowithdme.com/en/e/badailovecoustic-pakansari-bogor-2026"
+  }
+}

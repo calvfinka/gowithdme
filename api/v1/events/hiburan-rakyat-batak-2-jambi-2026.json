@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ef40a93a-2968-46de-8287-0302ba169b9e",
+    "slug": "hiburan-rakyat-batak-2-jambi-2026",
+    "title": "Hiburan Rakyat Batak #2",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Jambi",
+    "venue": "Ev Garden, Jambi",
+    "event_date": "2026-11-20",
+    "end_date": null,
+    "price_label": "Mulai Rp 275.000-Rp4500.000",
+    "description": "Pertunjukan hiburan rakyat Batak di Jambi, seri kedua. Harga tiket belum diumumkan.",
+    "description_en": null,
+    "lineup": "MARSADA BAND, VICTOR HUTABARAT",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/jambi-hiburan-rakyat-batak-2",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/hiburan-rakyat-batak-2-jambi-2026",
+    "url_en": "https://gowithdme.com/en/e/hiburan-rakyat-batak-2-jambi-2026"
+  }
+}

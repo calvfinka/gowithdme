@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c6b9d059-e245-4ff2-9164-7ab08d4e73f1",
+    "slug": "ancol-sunset-sound-hindia-feast-2026",
+    "title": "Ancol Sunset Sound: Hindia, .Feast & For Revenge",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Pantai Festival Ancol, Jakarta",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai Rp75.000-Rp175.000",
+    "description": "Konser tepi pantai Ancol Sunset Sound yang menampilkan Hindia, .Feast, dan For Revenge.\nAncol Sunset Sound kembali hadir pada 28 November 2026! Kali ini, panggung musik Ancol siap menghadirkan pengalaman konser dengan beragam suasana, mulai dari nostalgia, energi, hingga momen sing along yang sulit dilupakan",
+    "description_en": null,
+    "lineup": "Hindia, .Feast, For Revenge, Rangr, dan Magicpie Oasis Tribute",
+    "organizer": null,
+    "ticket_url": "https://ancol.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ancol-sunset-sound-hindia-feast-2026",
+    "url_en": "https://gowithdme.com/en/e/ancol-sunset-sound-hindia-feast-2026"
+  }
+}

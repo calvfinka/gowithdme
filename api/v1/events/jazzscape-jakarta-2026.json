@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "bf6c2b8a-d69a-4160-9a5a-21898a53af71",
+    "slug": "jazzscape-jakarta-2026",
+    "title": "Jazzscape",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Jazz",
+    "city": "Jakarta",
+    "venue": "Fried Club, Wijaya Grand Centre, Jakarta Selatan",
+    "event_date": "2026-11-20",
+    "end_date": "2026-11-20",
+    "price_label": "Rp200.000 – Rp250.000",
+    "description": "Malam jazz intim di Fried Club, Jumat 20 November 2026 pukul 20.00–23.55 WIB, ditutup jam session bersama Barry Likumahuwa & Band. Tiket Rp200.000, on the spot Rp250.000.",
+    "description_en": null,
+    "lineup": "Bubby Lewis, Yosua Hutagalung, Dimas Pradipta, Rainer James, Barry Likumahuwa & Band",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M7AENN0V0NWBN4Y500MJ4J8V",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jazzscape-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/jazzscape-jakarta-2026"
+  }
+}

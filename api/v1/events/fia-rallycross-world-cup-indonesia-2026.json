@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "db2a2098-2b79-4d1a-a9ed-c9f98e7e5679",
+    "slug": "fia-rallycross-world-cup-indonesia-2026",
+    "title": "FIA Rallycross World Cup Indonesia 2026",
+    "title_en": null,
+    "category": "lainnya",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Ancol Rallycross Circuit, Jakarta Utara",
+    "event_date": "2026-12-05",
+    "end_date": "2026-12-06",
+    "price_label": "Mulai Rp315.000",
+    "description": "Ajang balap FIA Rallycross World Cup di Ancol Rallycross Circuit, 5–6 Desember 2026, dengan fasilitas layanan premium untuk penonton. Tiket mulai Rp315.000 menurut daftar harga yang dirilis (Okezone, 20 Okt 2026).",
+    "description_en": null,
+    "lineup": "(Balap rallycross internasional)",
+    "organizer": "Sarga.Co",
+    "ticket_url": "https://www.loket.com/event/fia-rallycross-world-cup-indonesia-2026_w52",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/fia-rallycross-world-cup-indonesia-2026",
+    "url_en": "https://gowithdme.com/en/e/fia-rallycross-world-cup-indonesia-2026"
+  }
+}

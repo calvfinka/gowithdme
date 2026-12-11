@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0db60da3-1b19-43aa-a704-b0d22e8c2795",
+    "slug": "namboru-fest-medan-2026",
+    "title": "Namboru Fest",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Medan",
+    "venue": "Gedung Gelanggang Mahasiswa Haji Anif UNIMED, Medan",
+    "event_date": "2026-12-03",
+    "end_date": null,
+    "price_label": "Mulai dari Rp50.000",
+    "description": "Acara musik kampus di Gelanggang Mahasiswa UNIMED, Medan. Harga tiket belum diumumkan.",
+    "description_en": null,
+    "lineup": "Marsada Band\nPunxgoaran\nGAOR\nTRISULA\nGENDANG KAMPONG\nPERCUSSION SOUL",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/namboru-fest-2026/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/namboru-fest-medan-2026",
+    "url_en": "https://gowithdme.com/en/e/namboru-fest-medan-2026"
+  }
+}

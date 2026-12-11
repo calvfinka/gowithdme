@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "8c051622-38d4-4541-b2d9-fa48899ffa8c",
+    "slug": "ethervols-madiun-2026",
+    "title": "ETHERVOLS",
+    "title_en": "ETHERVOLS",
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Madiun",
+    "venue": "Ngrowo Bening Edu Park, Jl. Abdurrahman Saleh, Madiun",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-26",
+    "price_label": "Mulai Rp45.000",
+    "description": "Acara musik senja akhir tahun oleh OSIS SMA Negeri 6 Madiun dengan The Jeblogs sebagai guest star, Sabtu 26 Desember 2026. Anak di bawah 12 tahun tidak diperkenankan masuk. Penyelenggara: OSIMA Production.",
+    "description_en": "A year-end sunset music event by the student council (OSIS) of SMA Negeri 6 Madiun with The Jeblogs as guest star, Saturday, 26 December 2026. Children under 12 are not allowed to enter. Organizer: OSIMA Production.",
+    "lineup": "The Jeblogs (guest star)",
+    "organizer": null,
+    "ticket_url": "https://artatix.co.id/event/ethervols",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ethervols-madiun-2026",
+    "url_en": "https://gowithdme.com/en/e/ethervols-madiun-2026"
+  }
+}

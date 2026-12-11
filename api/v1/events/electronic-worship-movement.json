@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "99323c86-9c45-4149-93f0-21cb896f2740",
+    "slug": "electronic-worship-movement",
+    "title": "Electronic Worship Movement",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Zeek Jakarta",
+    "event_date": "2026-11-24",
+    "end_date": null,
+    "price_label": "Mulai Rp59.000",
+    "description": "Praise Wave vol. 2 menghadirkan pengalaman ibadah dengan pilihan tiket Premium Reserved Seating dan Standing. Tiket mencakup merchandise khusus sesuai kategori.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://www.goersapp.com/events/schedules/electronic-worship-movement--electronicworshipmovement/2026-11-24",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/electronic-worship-movement",
+    "url_en": "https://gowithdme.com/en/e/electronic-worship-movement"
+  }
+}

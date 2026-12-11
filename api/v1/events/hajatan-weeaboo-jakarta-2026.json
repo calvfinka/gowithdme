@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ff684641-16cf-40cf-a4fc-2a3329c27392",
+    "slug": "hajatan-weeaboo-jakarta-2026",
+    "title": "Hajatan Weeaboo – Festival Budaya Jepang dan Konser Musik",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Plaza Multifungsi Jakarta International Velodrome, Jakarta Timur",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai dari Rp100.000",
+    "description": "Festival budaya Jepang dipadu konser musik di Plaza Multifungsi Jakarta International Velodrome, Rawamangun, Sabtu 28 November 2026. Harga tiket dan line-up lengkap belum diumumkan di sumber; pantau kanal resmi penyelenggara.",
+    "description_en": null,
+    "lineup": "J-Rocks, Kohisekai, MinervaLand, Gochikara",
+    "organizer": "Rizki Ronin",
+    "ticket_url": "https://ticket.titikdengar.com/event/hajatan-weeaboo",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/hajatan-weeaboo-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/hajatan-weeaboo-jakarta-2026"
+  }
+}

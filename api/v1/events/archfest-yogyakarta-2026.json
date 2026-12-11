@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "33d3a4bb-fbfb-4bec-ae5f-5b2baf59ae8b",
+    "slug": "archfest-yogyakarta-2026",
+    "title": "ARCHFEST 2026",
+    "title_en": "ARCHFEST 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Yogyakarta",
+    "venue": "Yogyakarta (lokasi menyusul)",
+    "event_date": "2026-12-13",
+    "end_date": "2026-12-13",
+    "price_label": "Mulai Rp22.000",
+    "description": "ARCHFEST 2026 adalah malam musik dan hiburan dalam rangka Dies Natalis HMTG Pangea UPN Veteran Yogyakarta, Minggu 13 Desember 2026 pukul 16.00–23.00 WIB, dengan penampilan THE KNCK. Tiket mulai Rp22.000 lewat Artatix. Lokasi acara menyusul, jadi cek pengumuman penyelenggara.",
+    "description_en": "ARCHFEST 2026 is a night of music and entertainment for the anniversary of HMTG Pangea, UPN Veteran Yogyakarta, on Sunday, 13 December 2026, 16:00–23:00 WIB, featuring THE KNCK. Tickets start at Rp22,000 via Artatix. The venue is to be announced, so check the organizer's updates.",
+    "lineup": "THE KNCK",
+    "organizer": "HMTG Pangea UPN Veteran Yogyakarta",
+    "ticket_url": "https://artatix.co.id/event/archfest",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/archfest-yogyakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/archfest-yogyakarta-2026"
+  }
+}

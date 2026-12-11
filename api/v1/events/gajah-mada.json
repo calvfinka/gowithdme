@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "17a5b9e9-28b7-49ef-b8f4-c480452f78bf",
+    "slug": "gajah-mada",
+    "title": "Gajah Mada",
+    "title_en": null,
+    "category": "lainnya",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Gedung Kesenian Miss Tjitjih",
+    "event_date": "2026-11-22",
+    "end_date": null,
+    "price_label": "Mulai Rp85.000",
+    "description": "Pertunjukan tentang Gajah Mada, Patih Majapahit, yang berjuang menyelamatkan kerajaan dari kehancuran dan pemberontakan. Ancaman terbesar justru muncul dari dalam kubunya sendiri melalui pengkhianatan yang didorong kecemburuan, asmara, dan ambisi kekuasaan.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://www.goersapp.com/events/gajah-mada--gajahmada",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/gajah-mada",
+    "url_en": "https://gowithdme.com/en/e/gajah-mada"
+  }
+}

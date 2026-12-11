@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "89ba4f9a-644e-494c-a0eb-7f6384547b60",
+    "slug": "menyambut-sob-2027-pangkal-pinang",
+    "title": "Menyambut SOB 2027",
+    "title_en": "Menyambut SOB 2027",
+    "category": "konser",
+    "genre": null,
+    "city": "Pangkal Pinang",
+    "venue": "Pangkal Pinang (venue menyusul)",
+    "event_date": "2027-01-29",
+    "end_date": null,
+    "price_label": "Mulai Rp101.000",
+    "description": "Acara musik pembuka rangkaian Sounds of Babel 2027 di Pangkal Pinang. Venue dan harga belum diumumkan.",
+    "description_en": "A music event opening the Sounds of Babel 2027 series in Pangkal Pinang. The venue and prices have not been announced.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/menyambut-sob-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/menyambut-sob-2027-pangkal-pinang",
+    "url_en": "https://gowithdme.com/en/e/menyambut-sob-2027-pangkal-pinang"
+  }
+}

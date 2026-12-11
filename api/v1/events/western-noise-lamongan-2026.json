@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "5c4664a2-614e-4eeb-8d47-85837ee96a4a",
+    "slug": "western-noise-lamongan-2026",
+    "title": "WESTERN NOISE (BLVS Vol. 1)",
+    "title_en": "WESTERN NOISE (BLVS Vol. 1)",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Lamongan",
+    "venue": "GOR Sport Center Lamongan",
+    "event_date": "2026-12-13",
+    "end_date": "2026-12-13",
+    "price_label": "Mulai Rp70.000",
+    "description": "Acara musik BLVS Vol. 1 bertema pergerakan dan kebisingan yang disatukan oleh perbedaan, wadah berekspresi dan solidaritas. Minggu 13 Desember 2026 pukul 13.00–21.00 WIB. Penyelenggara: Curva Boys 1967.",
+    "description_en": "BLVS Vol. 1 is a music event themed around movement and noise united by differences, a place for expression and solidarity. Sunday, 13 December 2026, 1:00–9:00 PM WIB. Organizer: Curva Boys 1967.",
+    "lineup": "Line-up menyusul",
+    "organizer": "C CURVA BOYS 1967",
+    "ticket_url": "https://artatix.co.id/event/western_noise",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/western-noise-lamongan-2026",
+    "url_en": "https://gowithdme.com/en/e/western-noise-lamongan-2026"
+  }
+}

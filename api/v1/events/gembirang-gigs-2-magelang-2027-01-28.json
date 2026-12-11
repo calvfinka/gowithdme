@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "515266ea-595d-40e4-81c7-f0b0861623dc",
+    "slug": "gembirang-gigs-2-magelang-2027-01-28",
+    "title": "GEMBIRANG-GIGS#2",
+    "title_en": "GEMBIRANG-GIGS#2",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Magelang",
+    "venue": "Lapangan Aim Artos, Kota Magelang, Jawa Tengah",
+    "event_date": "2027-01-28",
+    "end_date": null,
+    "price_label": "Mulai Rp60.000",
+    "description": "GEMBIRANG-GIGS#2 adalah event musik gigs dari Gembira Creative, komunitas kolektif Magelang yang ingin memberi nuansa baru bagi Magelang dan sekitarnya. Digelar Kamis, 28 Januari 2027 pukul 14.00-23.00 WIB di Lapangan Aim Artos, Magelang. Tiket tersedia di Artatix.\n\nKategori tiket:\n- Early Bird (sudah lewat): Loyalty Rp60.000, Early Bird Rp79.000\n- Presale 1 (sudah lewat): Single Rp99.000, Couple Rp90.000\n- Presale 2: Single Rp120.000, Couple Rp115.000 (hampir habis), Berempat Rp110.000 (hampir habis)",
+    "description_en": null,
+    "lineup": "Perunggu\nDongker\nColorcode\nWeekenders Service Crew\nSkandal\nThe Skit\nZannetive\nMusuffer\nPerana\nJapa Mantra\nHorse Shoe",
+    "organizer": "Gembira Creative",
+    "ticket_url": "https://artatix.co.id/event/gembirang-gigs2",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/gembirang-gigs-2-magelang-2027-01-28",
+    "url_en": "https://gowithdme.com/en/e/gembirang-gigs-2-magelang-2027-01-28"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "74529710-d9d6-40d1-9fc0-ef877b9b9cde",
+    "slug": "pameran-industri-halal-yogyakarta-2026-12-18",
+    "title": "Pameran Industri Halal",
+    "title_en": null,
+    "category": "pameran",
+    "genre": null,
+    "city": "Yogyakarta",
+    "venue": "Jogja Expo Center Grand Bima Hall",
+    "event_date": "2026-12-04",
+    "end_date": "2026-12-06",
+    "price_label": "Gratis",
+    "description": "Pameran Industri Halal 2026 akan digelar pada 18 Desember 2026 di Jogja Expo Center, Yogyakarta. Acara ini mempertemukan pelaku UMKM, brand, buyer, investor, komunitas, dan mitra global dalam satu platform untuk mempromosikan produk halal. Pengunjung dapat mengeksplorasi berbagai stand yang menampilkan inovasi, tren, serta peluang bisnis di sektor halal. Waktu operasional pameran dimulai pukul 08.00 hingga 21.00 WIB, memberikan ruang yang luas bagi interaksi dan networking. Informasi tiket belum diumumkan secara resmi, sehingga calon pengunjung disarankan memantau pembaruan dari penyelenggara.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Indonesia International Halal Festival",
+    "ticket_url": "https://www.mediatix.id/events/jogja-halal-fest-3-2026#tiket",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pameran-industri-halal-yogyakarta-2026-12-18",
+    "url_en": "https://gowithdme.com/en/e/pameran-industri-halal-yogyakarta-2026-12-18"
+  }
+}

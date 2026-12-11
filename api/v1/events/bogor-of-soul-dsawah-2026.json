@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "eee2cf91-0950-4c50-95d9-0a4c54ede3d0",
+    "slug": "bogor-of-soul-dsawah-2026",
+    "title": "Bogor of Soul",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Bogor",
+    "venue": "D'Sawah Resort, Resto & Rekreasi, Bogor",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai Rp25.000",
+    "description": "Bogor of Soul (Feel The Rhythm, Enjoy The Nature): konser santai dengan nuansa alam di D'Sawah Resort, Resto & Rekreasi, Sabtu 28 November 2026, menampilkan Sunset dan ICHI TALENTA.",
+    "description_en": null,
+    "lineup": "Sunset, ICHI TALENTA",
+    "organizer": null,
+    "ticket_url": "https://artatix.co.id/event/bogor_of_soul_feel_the_rhytemenjoy_the_nature_",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bogor-of-soul-dsawah-2026",
+    "url_en": "https://gowithdme.com/en/e/bogor-of-soul-dsawah-2026"
+  }
+}

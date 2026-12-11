@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "d5de0b1e-cbfe-4ee3-b1fd-6d5b418f590c",
+    "slug": "sayapmas-fest-vol-2",
+    "title": "Sayapmas Fest Vol 2",
+    "title_en": "Sayapmas Fest Vol 2",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Malang",
+    "venue": "Area Stadion Kanjuruhan, Malang",
+    "event_date": "2026-12-11",
+    "end_date": "2026-12-11",
+    "price_label": "Mulai Rp85.000",
+    "description": "Festival musik Sayapmas edisi kedua di area Stadion Kanjuruhan, Jumat 11 Desember 2026 pukul 10.00–23.00 WIB. Produksi Fajar Project bersama Rumah Event Indonesia. Anak di bawah 12 tahun tidak diperkenankan masuk.",
+    "description_en": "The second edition of the Sayapmas music festival at the Kanjuruhan Stadium area, Friday, 11 December 2026, 10:00 AM–11:00 PM WIB. Produced by Fajar Project with Rumah Event Indonesia. Children under 12 are not allowed to enter.",
+    "lineup": "Denny Caknan\nAftershine\nNdarboy Genk\nLavora\nEndank Soekamti\nTipe-X\nSuperiots\nMCPR\nMr. Jono & Joni\nLala Widy\nJihanaudy",
+    "organizer": "Fajar Project, Rumah Event Indonesia",
+    "ticket_url": "https://artatix.co.id/event/sayapmas_fest_vol_2",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sayapmas-fest-vol-2",
+    "url_en": "https://gowithdme.com/en/e/sayapmas-fest-vol-2"
+  }
+}

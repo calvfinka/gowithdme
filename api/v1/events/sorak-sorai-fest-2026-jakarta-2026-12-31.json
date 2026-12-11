@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "04f520ac-2dd3-4fca-b024-8fbe284c6b10",
+    "slug": "sorak-sorai-fest-2026-jakarta-2026-12-31",
+    "title": "Sorak Sorai Fest 2026",
+    "title_en": "Sorak Sorai Fest 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Taman Mini Indonesia Indah, Jakarta",
+    "event_date": "2026-12-31",
+    "end_date": "2027-01-02",
+    "price_label": "Mulai Rp75.000",
+    "description": "SEJARAH SSF (SORAK SORAI FEST)\nSorak Sorai Fest lahir dari inisiatif Gebyar Komunikasi sebagai promotor yang percaya pada kekuatan kreasi anak muda. Dari sebuah gagasan sederhana yang tercipta kurang dari satu minggu, dan hanya dalam waktu kurang dari tiga bulan, berhasil merangkai sebuah festival musik yang akhirnya menjadi ruang perayaan bersama, ruang dimana mengakhiri dan mengawali Tahun dengan sesuatu yang otentik.\n\nSorak Sorai Fest bukan sekedar panggung hiburan, tapi juga hadir wujud mimpi generasi muda untuk menghadirkan sesuatu yang segar tanpa melupakan akar budaya. Di tengah dentuman musik, ada pesan yang ingin dijaga: bahwa budaya Indonesia begitu indah, dan musik bisa menjadi cara paling dekat untuk merayakan serta melestarikannya, dan kami siap untuk sorak soraikan indonesia. Mari Mari - Sorak Sorai!",
+    "description_en": "HISTORY OF SSF (SORAK SORAI FEST)\nSorak Sorai Fest was born from an initiative by Gebyar Komunikasi, a promoter that believes in the power of young people's creativity. From a simple idea conceived in less than a week, and in less than three months, it came together as a music festival that became a space for shared celebration, a place to end and begin the year with something authentic.\n\nSorak Sorai Fest is not just an entertainment stage; it is also the embodiment of young people's dream to bring something fresh without forgetting their cultural roots. Amid the pounding music, there is a message to keep alive: that Indonesian culture is beautiful, and music can be the closest way to celebrate and preserve it, and we are ready to cheer for Indonesia. Come on, Sorak Sorai!",
+    "lineup": "For Revenge, NDX A.K.A., Naykilla, Aldi Taher, Harra",
+    "organizer": "Gebyar Komunikasi",
+    "ticket_url": "https://www.soraksoraifest.com/tiket",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sorak-sorai-fest-2026-jakarta-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/sorak-sorai-fest-2026-jakarta-2026-12-31"
+  }
+}

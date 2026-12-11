@@ -1,0 +1,6 @@
+# Dipakai bila situs dilayani Cloudflare Pages/Workers. GitHub Pages sudah mengirim CORS terbuka sendiri dan mengabaikan berkas ini.
+/api/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff

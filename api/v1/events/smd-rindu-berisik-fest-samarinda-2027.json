@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ade52cc9-fd2c-4d16-8f42-6a01044c997f",
+    "slug": "smd-rindu-berisik-fest-samarinda-2027",
+    "title": "SMD - Rindu Berisik Fest.",
+    "title_en": "SMD - Rindu Berisik Fest.",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Samarinda",
+    "venue": "Lap. Parkir GOR Kadrie Oening, Samarinda",
+    "event_date": "2027-04-03",
+    "end_date": null,
+    "price_label": "Mulai Rp179.000",
+    "description": "Seri Rindu Berisik Festival di Samarinda. Harga tiket belum diumumkan.",
+    "description_en": "A Rindu Berisik Festival series in Samarinda. Ticket prices have not been announced.",
+    "lineup": "PAMUNGKAS, INDAHKUS, The Jeblogs, 2MINGGU",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/rindu-berisik-festival-samarinda",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/smd-rindu-berisik-fest-samarinda-2027",
+    "url_en": "https://gowithdme.com/en/e/smd-rindu-berisik-fest-samarinda-2027"
+  }
+}

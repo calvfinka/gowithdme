@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b7ac4e23-e93a-4674-ae3a-fce24764035a",
+    "slug": "n-flying-live-surabaya-2027",
+    "title": "N.Flying LIVE \"&CON5 : into REM\" — Surabaya",
+    "title_en": "N.Flying LIVE \"&CON5 : into REM\" — Surabaya",
+    "category": "konser",
+    "genre": "Pop rock",
+    "city": "Surabaya",
+    "venue": "Jawa Pos Arena, Surabaya",
+    "event_date": "2027-01-08",
+    "end_date": null,
+    "price_label": "Rp1.200.000 – Rp3.200.000 (belum termasuk pajak & biaya)",
+    "description": "Konser N.Flying di Surabaya. Harga (belum termasuk pajak & biaya admin): COCKPIT dan CLOUD 9 Rp3.200.000; RUNWAY Soundcheck dan Hi-touch Rp2.800.000; SKYLINE Rp1.900.000; HORIZON Rp1.200.000. Penjualan dibuka 9 November 2026 pukul 14.00 WIB di nflyingsurabaya2027.com. Catatan: artikel sumber menulis tanggal \"8 Januari 2026\" yang tampak salah ketik untuk 2027 — pastikan tanggal di situs resmi.",
+    "description_en": "N.Flying live in Surabaya. COCKPIT/CLOUD 9 Rp3,200,000; RUNWAY Rp2,800,000; SKYLINE Rp1,900,000; HORIZON Rp1,200,000, excluding tax and fees. Sales opened 9 Nov 2026 at nflyingsurabaya2027.com. The source article gives \"8 January 2026\", likely a typo for 2027 — confirm on the official site.",
+    "lineup": "N.Flying",
+    "organizer": "Karalas Live (PT Bintang Terangi Dunia)",
+    "ticket_url": "https://orion.loket.com/order/b1f7f8e91a69dd01abcec5d359c00a05",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/n-flying-live-surabaya-2027",
+    "url_en": "https://gowithdme.com/en/e/n-flying-live-surabaya-2027"
+  }
+}

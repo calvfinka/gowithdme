@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "a2eb7749-6c9f-4ad0-9cc1-992fea473ad0",
+    "slug": "bigbang-jakarta-2027-jakarta-2027-01-16",
+    "title": "BIGBANG Jakarta 2027",
+    "title_en": "BIGBANG Jakarta 2027",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Jakarta International Stadium",
+    "event_date": "2027-01-16",
+    "end_date": null,
+    "price_label": "Rp1.550.000-Rp6.500.000",
+    "description": "BIGBANG Jakarta 2027 akan diselenggarakan pada 16 Januari 2027 di Jakarta International Stadium, Jakarta. Dipromotori oleh PK Entertainment, konser ini menyediakan sepuluh kategori tiket dengan rentang harga mulai dari Rp1.550.000 hingga Rp6.500.000. Informasi lebih lanjut dan pembelian tiket resmi dapat diakses melalui laman bigbanginjakarta.com.",
+    "description_en": "BIGBANG Jakarta 2027 will be held on 16 January 2027 at Jakarta International Stadium, Jakarta. Promoted by PK Entertainment, the concert offers ten ticket categories with prices from Rp1,550,000 to Rp6,500,000. More information and official ticket purchases are available at bigbanginjakarta.com.",
+    "lineup": "BIGBANG",
+    "organizer": "PK Entertainment",
+    "ticket_url": "https://okebajo.com/2026/09/17/bigbang-jakarta-2027-harga-tiket-jadwal-denah-jis",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bigbang-jakarta-2027-jakarta-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/bigbang-jakarta-2027-jakarta-2027-01-16"
+  }
+}

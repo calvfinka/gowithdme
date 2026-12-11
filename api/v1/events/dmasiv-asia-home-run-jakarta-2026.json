@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "55486a20-69d7-47d2-bf9d-691634748c0d",
+    "slug": "dmasiv-asia-home-run-jakarta-2026",
+    "title": "D'MASIV Asia Home Run – Jakarta",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Tennis Indoor Senayan, Jakarta Pusat",
+    "event_date": "2026-12-05",
+    "end_date": "2026-12-05",
+    "price_label": "Rp325.000-Rp1.000.000",
+    "description": "Konser penutup tur D'MASIV Asia Home Run (Taipei, Hong Kong, Singapura, Kuala Lumpur, lalu Jakarta) di Tennis Indoor Senayan, Sabtu 5 Desember 2026. Jadi konser pertama D'MASIV sebagai band independen; rencananya 20–23 lagu dari berbagai album dibawakan di tiap kota. Promotor tur: Antara Suara. Penjualan tiket dibuka sejak 7 September 2026; harga belum tercatat di sumber, cek kanal resmi.",
+    "description_en": null,
+    "lineup": "D'MASIV",
+    "organizer": "RANS Entertainment",
+    "ticket_url": "https://widget.loket.com/widget/yuhpd2cnqbsfkikyb",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dmasiv-asia-home-run-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/dmasiv-asia-home-run-jakarta-2026"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "4ea31d79-44df-406d-9451-65c8ffc7c1b1",
+    "slug": "bts-arirang-jakarta-2026",
+    "title": "BTS World Tour ARIRANG in Jakarta",
+    "title_en": "BTS World Tour ARIRANG in Jakarta",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Stadion Utama Gelora Bung Karno (SUGBK)",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-29",
+    "price_label": "Rp1.800.000 – Rp4.500.000 (di luar pajak & biaya admin)",
+    "description": "Tiga hari konser: 26, 27, dan 29 Desember 2026 (tidak berurutan; 28 Des tidak ada konser). Info tiket lewat Weverse dan kanal resmi.",
+    "description_en": "Three concert days: 26, 27, and 29 December 2026 (not consecutive; there is no concert on 28 December). Ticket info through Weverse and official channels.",
+    "lineup": "BTS",
+    "organizer": "iMe Indonesia",
+    "ticket_url": "https://btsworldtourofficial.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bts-arirang-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/bts-arirang-jakarta-2026"
+  }
+}

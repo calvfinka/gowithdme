@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "25ecfff5-a83f-4673-8352-e40f14062873",
+    "slug": "dimash-dimensions-bogor-2026",
+    "title": "Dimash Qudaibergen – DIMENSIONS World Tour",
+    "title_en": "Dimash Qudaibergen – DIMENSIONS World Tour",
+    "category": "konser",
+    "genre": "Klasik / Vokal",
+    "city": "Bogor",
+    "venue": "Sentul International Convention Center (SICC), Kab. Bogor",
+    "event_date": "2026-12-12",
+    "end_date": null,
+    "price_label": "Rp850.000 – Rp8.700.000",
+    "description": "Konser solo perdana Dimash Qudaibergen di Indonesia (DIMENSIONS World Tour), 12 Desember 2026 di Sentul International Convention Center. Format all-seated, enam kategori tiket, harga belum termasuk pajak dan biaya platform.",
+    "description_en": "Dimash Qudaibergen's first solo concert in Indonesia (DIMENSIONS World Tour), 12 December 2026 at Sentul International Convention Center. All-seated format with six ticket categories; prices exclude tax and platform fees.",
+    "lineup": "Dimash Qudaibergen",
+    "organizer": "FolagoPro",
+    "ticket_url": "https://widget.loket.com/widget/yvyybrvzlmmsftzjq",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dimash-dimensions-bogor-2026",
+    "url_en": "https://gowithdme.com/en/e/dimash-dimensions-bogor-2026"
+  }
+}

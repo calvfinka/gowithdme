@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "4b1b3593-88be-429a-8ebb-87ae1d9f8229",
+    "slug": "konser-gemerlap-2026",
+    "title": "Konser Gemerlap 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Bandung",
+    "venue": "Grha Sanusi Hardjadinata, Universitas Padjadjaran, Bandung",
+    "event_date": "2026-12-05",
+    "end_date": "2026-12-05",
+    "price_label": "Rp95.000 – Rp155.000",
+    "description": "Konser Crimson Panorama bertema kilas balik kenangan dan perayaan cinta, Sabtu 5 Desember 2026 pukul 17.00–22.00 WIB di Grha Sanusi Hardjadinata Unpad. Kategori tiket Eternity, Ode, Verity, dan Luminous. Penonton duduk di kursi masing-masing selama pertunjukan.",
+    "description_en": null,
+    "lineup": "Crimson Panorama",
+    "organizer": "Orkestra Universitas Padjadjaran",
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9DCDFEP7ZYZB4FJRK7CQ1",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/konser-gemerlap-2026",
+    "url_en": "https://gowithdme.com/en/e/konser-gemerlap-2026"
+  }
+}

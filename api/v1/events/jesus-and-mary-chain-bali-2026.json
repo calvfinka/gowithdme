@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "9781eb83-2b42-4578-9344-ccce79871bc5",
+    "slug": "jesus-and-mary-chain-bali-2026",
+    "title": "The Jesus and Mary Chain – Bali",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Rock / Alternative",
+    "city": "Denpasar",
+    "venue": "Black Sand Brewery, Denpasar",
+    "event_date": "2026-11-26",
+    "end_date": "2026-11-26",
+    "price_label": "Rp600.000",
+    "description": "Penampilan pertama The Jesus and Mary Chain di Indonesia, Bali, 26 November 2026 di Black Sand Brewery. Tiket Bali Rp600.000 lewat GoersApp; jam tayang menyusul dari promotor Noisewhore.",
+    "description_en": null,
+    "lineup": "The Jesus and Mary Chain",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9KGK15R74VE2A3N7KTQH0",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jesus-and-mary-chain-bali-2026",
+    "url_en": "https://gowithdme.com/en/e/jesus-and-mary-chain-bali-2026"
+  }
+}

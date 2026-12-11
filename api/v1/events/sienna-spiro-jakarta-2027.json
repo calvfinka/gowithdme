@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "5460b3d9-b7fd-49df-851d-34a4a0063492",
+    "slug": "sienna-spiro-jakarta-2027",
+    "title": "Sienna Spiro Live in Jakarta 2027",
+    "title_en": "Sienna Spiro Live in Jakarta 2027",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Bengkel Space, Jakarta Selatan",
+    "event_date": "2027-01-12",
+    "end_date": "2027-01-12",
+    "price_label": "Mulai Rp1.000.000",
+    "description": "Konser Sienna Spiro di Bengkel Space, Jakarta, Selasa 12 Januari 2027. SIENNA SPIRO adalah penyanyi-penulis lagu asal Inggris yang muncul sebagai salah satu suara baru paling memikat dalam ranah musik pop kontemporer, soul, dan jazz. Lahir pada 28 September 2005 di London, Inggris, ia dikenal karena warna vokal *contralto*-nya yang kaya serta penulisan lagu yang sarat akan emosi.\n\nSienna Spiro memulai perjalanan musiknya sejak usia dini; ia telah menulis lagu pada umur 10 tahun dan banyak mengambil inspirasi dari musisi legendaris seperti Etta James, Frank Sinatra, dan Amy Winehouse. Titik baliknya terjadi pada tahun 2021, saat ia mulai mengunggah penampilan vokalnya di TikTok. Video-video tersebut dengan cepat menarik perhatian, membangun basis penggemar yang kuat, sekaligus menjadikannya talenta viral yang patut disimak.\n\nIa resmi memulai karier rekamannya pada tahun 2024 lewat singel debut “Need Me”, yang kemudian diikuti oleh “MAYBE.” — lagu yang mengantarkannya masuk ke dalam UK Singles Chart untuk pertama kalinya. Pada Februari 2025, Spiro merilis EP debutnya, *Sink Now, Swim Later*, yang menampilkan perpaduan khas antara balada penuh penjiwaan (*soulful*) dan musik pop kontemporer.\n\nTerobosan globalnya tiba di penghujung tahun 2025 melalui lagu “Die On This Hill”, yang berhasil menembus posisi 10 besar di UK Singles Chart dan masuk ke dalam tangga lagu internasional, sekaligus mengukuhkan statusnya sebagai artis global yang sedang naik daun.",
+    "description_en": "A Sienna Spiro concert at Bengkel Space, Jakarta, Tuesday, 12 January 2027. SIENNA SPIRO is a British singer-songwriter who has emerged as one of the most captivating new voices in contemporary pop, soul, and jazz. Born on 28 September 2005 in London, England, she is known for her rich contralto voice and emotionally charged songwriting.\n\nSienna Spiro began her musical journey at an early age; she was writing songs at the age of 10 and draws heavy inspiration from legendary musicians such as Etta James, Frank Sinatra, and Amy Winehouse. Her turning point came in 2021, when she started posting her vocal performances on TikTok. The videos quickly drew attention, built a strong fan base, and made her a viral talent worth watching.\n\nShe officially began her recording career in 2024 with the debut single \"Need Me\", followed by \"MAYBE.\", the song that took her into the UK Singles Chart for the first time. In February 2025, Spiro released her debut EP, Sink Now, Swim Later, which showcases a distinctive blend of soulful ballads and contemporary pop.\n\nHer global breakthrough came at the end of 2025 with the song \"Die On This Hill\", which reached the top 10 of the UK Singles Chart and entered international charts, cementing her status as a rising global artist.",
+    "lineup": "Sienna Spiro",
+    "organizer": null,
+    "ticket_url": "https://widget.loket.com/widget/yuziqf219tdqllnlv",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sienna-spiro-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/sienna-spiro-jakarta-2027"
+  }
+}

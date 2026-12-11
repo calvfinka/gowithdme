@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "306163ad-79ff-4234-bb16-7ad71092d10a",
+    "slug": "bayfest-2026-langkat-2026-12-27",
+    "title": "BayFest 2026",
+    "title_en": "BayFest 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Langkat",
+    "venue": "Lapangan Petrolia, Pangkalan Brandan, Langkat",
+    "event_date": "2026-12-27",
+    "end_date": "2026-12-27",
+    "price_label": "Rp120.000",
+    "description": "BayFest 2026 di Lapangan Petrolia, Pangkalan Brandan, Langkat, 27 Desember 2026, dengan penampilan For Revenge. Bagian dari Perayaan Patah Hati Babak 2. Lineup lengkap, harga, dan tiket menyusul dari penyelenggara.",
+    "description_en": "BayFest 2026 at Petrolia Field, Pangkalan Brandan, Langkat, 27 December 2026, featuring For Revenge. Part of Perayaan Patah Hati Babak 2. The full line-up, prices, and tickets will follow from the organizer.",
+    "lineup": "For Revenge, Ari Lesmana, DJ Firza",
+    "organizer": "Organisasi Bayfest",
+    "ticket_url": "https://metix.id/events/bayfest",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bayfest-2026-langkat-2026-12-27",
+    "url_en": "https://gowithdme.com/en/e/bayfest-2026-langkat-2026-12-27"
+  }
+}

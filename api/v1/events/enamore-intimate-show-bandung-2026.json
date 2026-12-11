@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b36b0010-dfdf-40db-8949-8132533213e7",
+    "slug": "enamore-intimate-show-bandung-2026",
+    "title": "Enamore Intimate Show Bandung",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Indie / Alternatif",
+    "city": "Bandung",
+    "venue": "Spill N Bites, Jl. Purnawarman No.24-26, Bandung",
+    "event_date": "2026-11-29",
+    "end_date": "2026-11-29",
+    "price_label": "Mulai Rp75.000",
+    "description": "Setelah kurang lebih satu tahun absen, Enamore kembali berlabuh di Bandung lewat Enamore Intimate Show, Minggu 29 November 2026 di Spill N Bites, Purnawarman. Kolaborasi Fluxwave Media dan Devastated Page dengan sokongan kolektif Melodickids Movement ini menghadirkan panggung lintas subkultur bersama Withered Whispers (Bogor), Whydeep (Jakarta), See You On July, Savoury, Agité (Bandung), dan Havinhell (Yogyakarta). Enamore (Malang) juga akan membawa sesi talkshow khusus membahas album yang dirilis 2027. Tiket presale mulai Rp75.000 lewat Snaptix.",
+    "description_en": null,
+    "lineup": "Enamore, Withered Whispers, Whydeep, See You On July, Savoury, Agité, Havinhell",
+    "organizer": "Fluxwave Media x Devastated Page x Melodickids Movement",
+    "ticket_url": "https://snaptix.id/events/intimate-show",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/enamore-intimate-show-bandung-2026",
+    "url_en": "https://gowithdme.com/en/e/enamore-intimate-show-bandung-2026"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "376dbf19-239d-45bd-9c36-793ad3e5b99f",
+    "slug": "jogjajanan-2027-2027-05-22",
+    "title": "Jogjajanan 2027",
+    "title_en": "Jogjajanan 2027",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Yogyakarta",
+    "venue": "Lapangan Pancasila, Yogyakarta",
+    "event_date": "2027-05-22",
+    "end_date": "2027-05-22",
+    "price_label": "Mulai Rp130.000",
+    "description": "Jogjajanan 2027 di Lapangan Pancasila, Universitas Gadjah Mada, Yogyakarta, 22 Mei 2027, dengan Kahitna sebagai guest star. Presale 1 seharga Rp130 ribu lewat Yesplis. Bintang tamu lain akan diumumkan penyelenggara.",
+    "description_en": "Jogjajanan 2027 at Grha Sabha Pramana UGM, Yogyakarta, 22 May 2027, with Kahitna as guest star. More guests to be announced.",
+    "lineup": "Kahitna",
+    "organizer": "KEMSP",
+    "ticket_url": "https://www.yesplis.com/event/jogjajanan2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jogjajanan-2027-2027-05-22",
+    "url_en": "https://gowithdme.com/en/e/jogjajanan-2027-2027-05-22"
+  }
+}

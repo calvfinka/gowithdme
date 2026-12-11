@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ac1b6212-2af1-4cdb-9ca5-56de5a50496d",
+    "slug": "bercanda-bersama-2026-kotawaringin-barat",
+    "title": "Bercanda Bersama 2026",
+    "title_en": "Bercanda Bersama 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Kotawaringin Barat",
+    "venue": "Stadion Sampuraga Lama, Kabupaten Kotawaringin Barat",
+    "event_date": "2026-12-19",
+    "end_date": null,
+    "price_label": "Mulai Rp99.000",
+    "description": "Bercanda Bersama 2026 digelar Sabtu, 19 Desember 2026 di Stadion Sampuraga Lama, Pangkalan Bun, Kotawaringin Barat, Kalimantan Tengah. Penampil: Perunggu, Era Sembilan, dan Ari Lesmana bersama DJ Firza. Tiket mulai Rp99.000 lewat Yesplis; cek harga dan ketersediaan terbaru sebelum membeli.",
+    "description_en": "Bercanda Bersama 2026 is on Saturday, 19 December 2026 at the old Sampuraga Stadium, Pangkalan Bun, Kotawaringin Barat, Central Kalimantan. Performers: Perunggu, Era Sembilan, and Ari Lesmana with DJ Firza. Tickets start at Rp99,000 via Yesplis; check current prices and availability before buying.",
+    "lineup": "PERUNGGU, ERA SEMBILAN, Ari Lesmana (x DJ Firza)",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/bercandabersama2026/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bercanda-bersama-2026-kotawaringin-barat",
+    "url_en": "https://gowithdme.com/en/e/bercanda-bersama-2026-kotawaringin-barat"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "47a6b611-89ba-4685-8618-ff80910e3676",
+    "slug": "dewa19-padi-reborn-surabaya-2026",
+    "title": "Suroboyo Pride: Dewa 19 ft Virzha x Padi Reborn – When Legends Comeback to Surabaya",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Surabaya",
+    "venue": "Graha UNESA, Surabaya",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai Rp350.000",
+    "description": "Dua band rock asal Surabaya, Dewa 19 ft Virzha dan Padi Reborn, berbagi panggung dalam konser \"When Legends Comeback to Surabaya\" di Graha UNESA, Sabtu 28 November 2026. Gitaris asal Surabaya Dewa Budjana hadir sebagai bintang tamu. Kedua band menyiapkan lagu kolaborasi khusus yang hanya dibawakan di konser ini.\n\nWhen Legends Come Back to Surabaya\n\nAda lagu-lagu yang tidak pernah benar-benar usai. Ia hidup di setiap kenangan, mengiringi perjalanan waktu, dan selalu menemukan jalan untuk kembali menyapa hati.\n\nKini, malam yang telah lama dinantikan itu akhirnya tiba.\n\nWhen Legends Come Back to Surabaya menghadirkan dua nama besar yang telah menjadi bagian dari sejarah musik Indonesia, Dewa 19 Ft Virzha & Ello x Padi Reborn, serta Dewa Budjana dalam satu panggung megah yang akan menggema di Graha Unesa, Surabaya\n\nBersiaplah menyanyikan setiap bait lagu yang telah menemani berbagai fase kehidupan. Setiap nada akan menjadi perjalanan pulang menuju momen-momen yang tak terlupakan.\n\nLebih dari sekadar konser, When Legends Come Back to Surabaya adalah perayaan akan karya-karya yang telah melintasi generasi. Sebuah malam ketika ribuan suara menyatu, cahaya panggung menari bersama irama, dan kenangan lama bertemu dengan cerita-cerita baru.\n\nKarena legenda tidak pernah benar-benar pergi. Mereka hanya menunggu waktu yang tepat untuk kembali.\n\nWhen Legends Come Back to Surabaya\n\n\nTanggal : 28 November 2026\nLokasi : Graha Unesa, Surabaya\n\nDewa 19 Ft. Virzha & Ello x Padi Reborn & Dewa Budjana\n\nSatu malam. Dua legenda. Ribuan kenangan yang akan kembali hidup bersama.\n\n\nInformasi tambahan \n\nOpen Gate  : pukul 16.00 WIBShow Start : pukul 19.00 WIB",
+    "description_en": null,
+    "lineup": "Dewa 19 (ft. Virzha), Padi Reborn, Dewa Budjana (bintang tamu)",
+    "organizer": null,
+    "ticket_url": "https://dewatiket.id/when-legends-comeback-to-surabaya",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dewa19-padi-reborn-surabaya-2026",
+    "url_en": "https://gowithdme.com/en/e/dewa19-padi-reborn-surabaya-2026"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "dee068fd-4383-4cda-9bf1-db2a3b40017e",
+    "slug": "suara-musik-kita-purwokerto-2026-12-13",
+    "title": "Suara Musik Kita",
+    "title_en": "Suara Musik Kita",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Purwokerto",
+    "venue": "GOR Satria Purwokerto",
+    "event_date": "2026-12-13",
+    "end_date": null,
+    "price_label": "Mulai Rp150.000-Rp350.000",
+    "description": "Suara Musik Kita adalah festival musik baru yang digagas oleh Sabtu Minggu Kerja, yang mempertemukan banyak orang melalui bahasa universal, yaitu musik. Berlandaskan semangat kebersamaan dan pengalaman yang dirasakan bersama, Suara Musik Kita hadir lebih dari sekadar festival musik—ini adalah ruang bagi setiap orang untuk saling terhubung, bernyanyi bersama, merayakan momen, dan menciptakan kenangan tak terlupakan.\n\nBerangkat dari gagasan bahwa musik adalah milik semua orang, Suara Musik Kita merangkul beragam selera musik, latar belakang, dan komunitas dalam satu ruang yang sama. Mulai dari menyanyikan lagu-lagu favorit dengan lantang, menemukan musik baru, hingga menikmati energi dari pertunjukan langsung, setiap momen di dalamnya merupakan bagian dari sebuah cerita yang lebih besar.\n\nHadir pertama kali di Purwokerto, Suara Musik Kita bertujuan untuk menciptakan pengalaman bermusik yang berkesan sekaligus merayakan semangat dan energi komunitas lokal. Dengan mengusung semangat kebersamaan sebagai intinya, festival ini bukan sekadar tentang para penampil di atas panggung, melainkan juga tentang setiap suara dari penonton yang membuat pengalaman ini menjadi sungguh istimewa.\n\nLineup phase 2 Suara Musik Kita sudah diumumkan! Nadin Amizah, Hindia, dan .Feast akan tampil di GOR Satria Purwokerto pada Minggu, 13 Desember 2026. Penyelenggara menyebut masih ada kejutan lineup lainnya yang akan diumumkan.\n\n                                                    Jam mulai: 12.00 WIB (menurut listing infokonser.id, cek ulang ke penyelenggara).\n                                                    Tiket: tersedia di TixLane dan YesPlis. Harga dan ketersediaan kategori mengikuti kuota, cek langsung di halaman pemesanan.\n\n                                                    Pantau info terbaru di Instagram @suaramusikkita.",
+    "description_en": "Suara Musik Kita is a new music festival initiated by Sabtu Minggu Kerja that brings many people together through the universal language of music. Built on a spirit of togetherness and shared experience, Suara Musik Kita is more than a music festival: it is a space for everyone to connect, sing along, celebrate moments, and create unforgettable memories.\n\nStarting from the idea that music belongs to everyone, Suara Musik Kita embraces diverse musical tastes, backgrounds, and communities in one place. From singing favorite songs at the top of your lungs, to discovering new music, to enjoying the energy of a live show, every moment is part of a bigger story.\n\nMaking its debut in Purwokerto, Suara Musik Kita aims to create a memorable musical experience while celebrating the spirit and energy of the local community. With togetherness at its core, the festival is not only about the performers on stage but also about every voice in the audience that makes the experience truly special.\n\nThe phase 2 line-up has been announced! Nadin Amizah, Hindia, and .Feast will perform at GOR Satria Purwokerto on Sunday, 13 December 2026. The organizer says more line-up surprises are still to be announced.\n\nStart time: 12:00 PM WIB (according to the infokonser.id listing; please confirm with the organizer). Tickets: available on TixLane and YesPlis. Prices and category availability depend on quota, so check the booking page directly.\n\nFollow the latest updates on Instagram @suaramusikkita.",
+    "lineup": "Nadin Amizah, Hindia, .Feast",
+    "organizer": "Suara Musik Kita, Sabtu Minggu Kerja",
+    "ticket_url": "https://tixlane.id/event/suara-musik-kita-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/suara-musik-kita-purwokerto-2026-12-13",
+    "url_en": "https://gowithdme.com/en/e/suara-musik-kita-purwokerto-2026-12-13"
+  }
+}

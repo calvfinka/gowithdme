@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "27c805d1-5b6e-43a3-8748-92db538ad726",
+    "slug": "pandawa-beach-festival-2026",
+    "title": "Pandawa Beach Festival 2026",
+    "title_en": "Pandawa Beach Festival 2026",
+    "category": "festival",
+    "genre": "Komunitas & Seni",
+    "city": "Badung",
+    "venue": "Pantai Pandawa, Badung, Bali",
+    "event_date": "2026-12-25",
+    "end_date": "2026-12-25",
+    "price_label": "Info menyusul",
+    "description": "Bersiaplah menyambut perayaan akhir tahun yang penuh penampilan budaya:\nPANDAWA FESTIVAL XV \n“Jaladhi Mangala Jivani”\n\nSebuah persembahan rasa dan selebrasi kebudayaan yang akan menemani penghujung tahunmu di Pantai Pandawa.\n\nFestival di Pantai Pandawa, Badung, pada 25 Desember 2026 dengan panggung dan berbagai kegiatan untuk pengunjung di musim liburan akhir tahun. Termasuk dalam Bali Calendar of Events 2026. Rincian acara dan tiket belum diumumkan; cek kanal resmi Dinas Pariwisata Bali.",
+    "description_en": "Get ready for a year-end celebration full of cultural performances: PANDAWA FESTIVAL XV \"Jaladhi Mangala Jivani\", a celebration of taste and culture that will accompany the end of your year at Pandawa Beach.\n\nA festival at Pandawa Beach, Badung, on 25 December 2026, with a stage and various activities for visitors during the year-end holiday season. Part of the Bali Calendar of Events 2026. Event details and tickets have not been announced; check the official channels of the Bali Tourism Office.",
+    "lineup": null,
+    "organizer": "Desa Adat Kutuh",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pandawa-beach-festival-2026",
+    "url_en": "https://gowithdme.com/en/e/pandawa-beach-festival-2026"
+  }
+}

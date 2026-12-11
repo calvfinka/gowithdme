@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "80f7b237-6b3e-4631-a49c-a9312dab0c43",
+    "slug": "tiba-tiba-ada-lhokseumawe-2027",
+    "title": "Tiba Tiba Ada",
+    "title_en": "Tiba Tiba Ada",
+    "category": "konser",
+    "genre": null,
+    "city": "Lhokseumawe",
+    "venue": "Lapangan Jenderal Sudirman, Lhokseumawe",
+    "event_date": "2027-01-09",
+    "end_date": null,
+    "price_label": "Mulai Rp.145.000",
+    "description": "Acara musik di Lapangan Jenderal Sudirman, Lhokseumawe, Aceh. Harga tiket belum diumumkan. Tanggal di sumber sempat berbeda antarhalaman, cek ulang sebelum tayang.",
+    "description_en": "A music event at Jenderal Sudirman Field, Lhokseumawe, Aceh. Ticket prices have not been announced. The date differed between pages at the source, so please double-check before publishing.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/konser/tiba-tiba-ada",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/tiba-tiba-ada-lhokseumawe-2027",
+    "url_en": "https://gowithdme.com/en/e/tiba-tiba-ada-lhokseumawe-2027"
+  }
+}

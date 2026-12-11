@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "4410f5ff-2cfa-4902-9cf5-36d36bb970b8",
+    "slug": "dwp-2026",
+    "title": "Djakarta Warehouse Project (DWP) 2026",
+    "title_en": "Djakarta Warehouse Project (DWP) 2026",
+    "category": "konser",
+    "genre": "EDM",
+    "city": "Jakarta",
+    "venue": "JIExpo Kemayoran",
+    "event_date": "2026-12-11",
+    "end_date": "2026-12-13",
+    "price_label": "Mulai Rp1.700.000 (3-day pass)",
+    "description": "Djakarta Warehouse Project (DWP) 2026 adalah festival musik elektronik tiga hari oleh Ismaya Live, 11–13 Desember 2026 di JIExpo Kemayoran, Jakarta. Line-up tercatat: Alok, Afrojack, R3HAB, Axwell, Sebastian Ingrosso, Dimitri Vegas, dan Dimension. Tiket 3-day pass mulai Rp1.700.000 lewat dwpfest.com. Line-up dan venue bisa berubah, cek kanal resmi sebelum membeli.",
+    "description_en": "Djakarta Warehouse Project (DWP) 2026 is a three-day electronic music festival by Ismaya Live, 11–13 December 2026 at JIExpo Kemayoran, Jakarta. Confirmed line-up: Alok, Afrojack, R3HAB, Axwell, Sebastian Ingrosso, Dimitri Vegas, and Dimension. 3-day passes start at Rp1,700,000 via dwpfest.com. The line-up and venue may change, so check the official channels before buying.",
+    "lineup": "Alok, Afrojack, R3HAB, Axwell, Sebastian Ingrosso, Dimitri Vegas, Dimension",
+    "organizer": "Ismaya Live",
+    "ticket_url": "https://dwpfest.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dwp-2026",
+    "url_en": "https://gowithdme.com/en/e/dwp-2026"
+  }
+}

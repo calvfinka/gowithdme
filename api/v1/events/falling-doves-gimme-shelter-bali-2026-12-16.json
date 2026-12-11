@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "fbefd226-ce07-445a-b022-741de74f89a3",
+    "slug": "falling-doves-gimme-shelter-bali-2026-12-16",
+    "title": "Falling Doves — Gimme Shelter, Bali (16 Des)",
+    "title_en": "Falling Doves — Gimme Shelter, Bali (16 Dec)",
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Badung",
+    "venue": "Gimme Shelter, Mengwi, Badung, Bali",
+    "event_date": "2026-12-16",
+    "end_date": null,
+    "price_label": "Cek di venue",
+    "description": "Penampilan Falling Doves di Gimme Shelter, Mengwi (Bali) pada 16 Desember 2026, tercantum di Songkick dan JamBase. Harga dan penjualan tiket tidak tercantum di sumber — konfirmasi ke venue sebelum datang.",
+    "description_en": "Falling Doves at Gimme Shelter, Mengwi (Bali) on 16 December 2026, listed on Songkick and JamBase. Price not listed; confirm with the venue.",
+    "lineup": "Falling Doves",
+    "organizer": null,
+    "ticket_url": "https://www.songkick.com/concerts/43499886-falling-doves-at-gimme-shelter",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/falling-doves-gimme-shelter-bali-2026-12-16",
+    "url_en": "https://gowithdme.com/en/e/falling-doves-gimme-shelter-bali-2026-12-16"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "347be036-a472-4da6-8c49-cc95037a2303",
+    "slug": "long-time-no-fest-2026-polewali-mandar-2026-12-12",
+    "title": "Long Time No Fest 2026",
+    "title_en": "Long Time No Fest 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Polewali Mandar",
+    "venue": "Lap. Tennis Outdoor Sport Center, Polewali Mandar",
+    "event_date": "2026-12-12",
+    "end_date": null,
+    "price_label": "Mulai dari Rp80.000",
+    "description": "Long Time No Fest 2026 (presented by WAW Festival) digelar Sabtu, 12 Desember 2026, pukul 15.00–23.30 WITA di Lap. Tennis Outdoor Sport Center, Polewali Mandar, Sulawesi Barat. Festival musik yang dibangun dari semangat musik, komunitas, dan reuni ini menghadirkan Dul Jaelani ft. Axl Ramanda, The Jansen, Yukii, Fais Palintan, Kirv, Aelea, Justrafli, Herodotvs, Kaze, Stake, dan Fun From Hate. Diselenggarakan oleh DC Live Works. Tiket mulai Rp80.000 di yesplis.com.",
+    "description_en": "Long Time No Fest 2026 (presented by WAW Festival) takes place on Saturday, 12 December 2026, 3:00–11:30 PM WITA at the Outdoor Tennis Court, Sport Center, Polewali Mandar, West Sulawesi. Built on a spirit of music, community, and reunion, the festival features Dul Jaelani ft. Axl Ramanda, The Jansen, Yukii, Fais Palintan, Kirv, Aelea, Justrafli, Herodotvs, Kaze, Stake, and Fun From Hate. Organized by DC Live Works. Tickets start at Rp80,000 at yesplis.com.",
+    "lineup": "Dul Jaelani (ft. Axl Ramanda)\nThe Jansen\nYukii\nFais Palintan\nKirv\nAelea\nJustrafli\nHerodotvs\nKaze\nStake\nFun From Hate",
+    "organizer": "DCLIVEWORKS",
+    "ticket_url": "https://www.yesplis.com/event/long-time-no-fest-2026/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/long-time-no-fest-2026-polewali-mandar-2026-12-12",
+    "url_en": "https://gowithdme.com/en/e/long-time-no-fest-2026-polewali-mandar-2026-12-12"
+  }
+}

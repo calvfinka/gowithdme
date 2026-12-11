@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "32915200-8f8e-4aeb-8929-1aa7efaa1171",
+    "slug": "swara-lokaria-padang-2026",
+    "title": "Swara Lokaria",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Padang",
+    "venue": "Fabriek Padang, Padang",
+    "event_date": "2026-12-04",
+    "end_date": "2026-12-06",
+    "price_label": "Mulai Rp50.000-Rp125.000",
+    "description": "Acara musik tiga hari di Fabriek Padang. Tiket mulai Rp50.000 menurut penjual resmi.",
+    "description_en": null,
+    "lineup": "Misanthropic, Flaas",
+    "organizer": "swaraskena",
+    "ticket_url": "https://artatix.co.id/event/swara_lokaria/ticket",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/swara-lokaria-padang-2026",
+    "url_en": "https://gowithdme.com/en/e/swara-lokaria-padang-2026"
+  }
+}

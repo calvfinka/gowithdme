@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "53b4a838-d72d-4f75-a38a-3714fb1ce52b",
+    "slug": "swarafest-cerita-penuh-makna-samarinda-2027",
+    "title": "SwaraFest: Cerita Penuh Makna",
+    "title_en": "SwaraFest: Cerita Penuh Makna",
+    "category": "konser",
+    "genre": null,
+    "city": "Samarinda",
+    "venue": "Lap. Parkir GOR Kadrie Oening, Sempaja, Samarinda",
+    "event_date": "2027-01-31",
+    "end_date": null,
+    "price_label": "Rp130.000-Rp300.000",
+    "description": "Festival musik di Samarinda. Harga tiket belum diumumkan.",
+    "description_en": "A music festival in Samarinda. Ticket prices have not been announced.",
+    "lineup": "Sal Priadi",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/swarafest-cerita-penuh-makna",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/swarafest-cerita-penuh-makna-samarinda-2027",
+    "url_en": "https://gowithdme.com/en/e/swarafest-cerita-penuh-makna-samarinda-2027"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b39a32cf-f082-4cd3-ba6c-4f61eb4f5231",
+    "slug": "cirebon-bernyanyi-vol-4",
+    "title": "Cirebon Bernyanyi Vol. 4 \"Bahagia Itu Kita\"",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Cirebon",
+    "venue": "Grand Ballroom Ciremai, Hotel Swissbell Cirebon",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-21",
+    "price_label": "Mulai Rp50.000",
+    "description": "Acara nyanyi bersama keluarga bertema kebersamaan dan syukur, Sabtu 21 November 2026 pukul 16.00–21.00 WIB, lengkap latihan seksi suara dan rekaman langsung. Voucher KELKCB1 untuk pembelian minimal 5 tiket.",
+    "description_en": null,
+    "lineup": "Aviwkila",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H3XVV76CFSNA393WNN3S",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/cirebon-bernyanyi-vol-4",
+    "url_en": "https://gowithdme.com/en/e/cirebon-bernyanyi-vol-4"
+  }
+}

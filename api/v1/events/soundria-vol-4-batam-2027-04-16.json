@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "907527bc-bf85-4e66-9ecd-4a71944dade7",
+    "slug": "soundria-vol-4-batam-2027-04-16",
+    "title": "SOUNDRIA VOL 4 : Cerita Kita Berlanjut Disini",
+    "title_en": "SOUNDRIA VOL 4 : Cerita Kita Berlanjut Disini",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Batam",
+    "venue": "Lap. Parkir Temenggung Abdul Jamal, Batam",
+    "event_date": "2027-04-16",
+    "end_date": "2027-04-17",
+    "price_label": null,
+    "description": "SOUNDRIA VOL 4 : Cerita Kita Berlanjut Disini adalah festival musik dua hari yang digelar Jumat, 16 April 2027 pukul 15.00 hingga Sabtu, 17 April 2027 pukul 23.00 WIB di Lapangan Parkir Sport Hall Temenggung Abdul Jamal, Kabil, Nongsa, Batam. Promotor: PT Come Home Indonesia.\n\nDua panggung: Soundria Stage dan District Stage. Line-up yang sudah diumumkan: Perunggu, Barasuara, Nidji, Naufal Syachreza, Rumah Sakit, Grrrl Gang, Dongker, dan Kelompok Penerbang Roket, dengan sekitar 15 nama lagi yang akan diumumkan.\n\nKategori tiket: 2 Day Pass, Day 1 Pass (16 April), dan Day 2 Pass (17 April). Area venue terdiri dari VIP, FOH, dan Festival.",
+    "description_en": null,
+    "lineup": "Perunggu\nBarasuara\nNidji\nNaufal Syachreza\nRumah Sakit\nGrrrl Gang\nDongker\nKelompok Penerbang Roket",
+    "organizer": "PT Come Home Indonesia",
+    "ticket_url": "https://megatix.co.id/events/soundria-vol-4?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaeiTLny4WeErWp9sfLuKDpQVGmRCGTjiuDcEHLfa-E67bqZmCtsCsADzbESqA_aem_V7zO5in64DfMhzz_QuxjGQ&utm_id=97760_v0_s00_e0_tv3",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/soundria-vol-4-batam-2027-04-16",
+    "url_en": "https://gowithdme.com/en/e/soundria-vol-4-batam-2027-04-16"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "4cb09a1b-d3a6-45f4-a5e4-70939cc478f3",
+    "slug": "pestaphoria-2026-indragiri-hulu",
+    "title": "Pestaphoria 2026",
+    "title_en": "Pestaphoria 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Indragiri Hulu",
+    "venue": "Stadion Narasinga Rengat, Kabupaten Indragiri Hulu",
+    "event_date": "2026-12-12",
+    "end_date": null,
+    "price_label": "Mulai Rp90.000",
+    "description": "Pestaphoria 2026 digelar Sabtu, 12 Desember 2026 mulai pukul 17.00 WIB di Stadion Narasinga Rengat, Kabupaten Indragiri Hulu, Riau, menampilkan Last Child dan Feel Koplo. Tiket reguler Rp90.000; cek ketersediaan dan harga terbaru di halaman penjual tiket.",
+    "description_en": "Pestaphoria 2026 takes place on Saturday, 12 December 2026 from 17:00 WIB at Narasinga Stadium, Rengat, Indragiri Hulu, Riau, featuring Last Child and Feel Koplo. Regular tickets are Rp90,000; check the ticket seller for availability and current prices.",
+    "lineup": "LAST CHILD, FEEL KOPLO",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/pestaphoria2026/tickets",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pestaphoria-2026-indragiri-hulu",
+    "url_en": "https://gowithdme.com/en/e/pestaphoria-2026-indragiri-hulu"
+  }
+}

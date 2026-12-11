@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "d40f95f5-6969-45d7-89dc-44bf3703be3b",
+    "slug": "enhypen-blood-saga-jakarta-2027",
+    "title": "ENHYPEN World Tour \"Blood Saga\" in Jakarta",
+    "title_en": "ENHYPEN World Tour \"Blood Saga\" in Jakarta",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Jakarta International Stadium (JIS), Jakarta Utara",
+    "event_date": "2027-01-23",
+    "end_date": null,
+    "price_label": "Rp1.450.000 – Rp3.650.000 (belum termasuk pajak & biaya)",
+    "description": "ENHYPEN \"Blood Saga\" di Jakarta. Harga (belum termasuk pajak pemerintah 10%, biaya platform 6%, dan biaya admin): VIP A&B standing Rp3.650.000; CAT 1 Rp3.450.000; CAT 2 Rp3.250.000; CAT 3 Rp2.950.000; CAT 4 Rp2.750.000; CAT 5 Rp2.250.000; CAT 6 Rp1.850.000; CAT 7 Rp1.450.000. Tiket hanya lewat kanal resmi Loket.com / enhypeninjakarta.com.",
+    "description_en": "ENHYPEN \"Blood Saga\" in Jakarta. From Rp1,450,000 (CAT 7) to Rp3,650,000 (VIP standing), excluding tax and fees. Official tickets only via Loket.com / enhypeninjakarta.com.",
+    "lineup": "ENHYPEN",
+    "organizer": "PK Entertainment",
+    "ticket_url": "https://enhypeninjakarta.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/enhypen-blood-saga-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/enhypen-blood-saga-jakarta-2027"
+  }
+}

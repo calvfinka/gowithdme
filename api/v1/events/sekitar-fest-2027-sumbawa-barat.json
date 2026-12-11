@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ddd94c93-fb1f-4581-a7c7-56ab1d4aa5db",
+    "slug": "sekitar-fest-2027-sumbawa-barat",
+    "title": "Sekitar Fest 2027",
+    "title_en": "Sekitar Fest 2027",
+    "category": "festival",
+    "genre": "Pop",
+    "city": "Sumbawa Barat",
+    "venue": "Kuang, Kecamatan Taliwang, Kabupaten Sumbawa Barat",
+    "event_date": "2027-01-23",
+    "end_date": null,
+    "price_label": "Early Bird General Rp100.000 · Early Bird VIP Standing Rp200.000",
+    "description": "Festival musik di Kuang, Taliwang, Sumbawa Barat, 23 Januari 2027, dengan tema \"One Stage, One Culture, One Earth\". Penyelenggara sedang membuka voting artis lewat kolom komentar Instagram @sekitarfest, dan nama yang paling banyak disebut bisa masuk panggung. Nama di poster voting: For Revenge, Perunggu, Raim Laode, Hindia, Bernadya, Pamungkas, Rizky Febian, dan SO7. Daftar ini kandidat, bukan lineup final. Tiket: tersedia dua tipe Early Bird di Pytixs, yaitu General Rp100.000 dan VIP Standing Rp200.000. Tiket tidak dapat direfund, jadi pastikan tanggal, jumlah, dan tipe tiket sebelum membayar. Persiapan: pantau Instagram @sekitarfest untuk lineup, jam acara, dan aturan masuk; karena lokasinya di luar kota besar, atur transportasi dan penginapan lebih awal.",
+    "description_en": "A music festival in Kuang, Taliwang, West Sumbawa, on 23 January 2027, themed \"One Stage, One Culture, One Earth\". The organizer is running an artist vote through the comments on Instagram @sekitarfest, and the most-mentioned names may get on stage. Names on the voting poster: For Revenge, Perunggu, Raim Laode, Hindia, Bernadya, Pamungkas, Rizky Febian, and SO7. This list is candidates only, not the final line-up. Tickets: two Early Bird types are available on Pytixs, General Rp100,000 and VIP Standing Rp200,000. Tickets are non-refundable, so confirm the date, quantity, and ticket type before paying. Preparation: follow Instagram @sekitarfest for the line-up, schedule, and entry rules; because the location is outside a major city, arrange transport and accommodation early.",
+    "lineup": "For Revenge, Perunggu, Raim Laode, Hindia, Bernadya, Pamungkas, Rizky Febian, SO7",
+    "organizer": "Aseva Project",
+    "ticket_url": "https://pytixs.com/id/event/sekitar-fest-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sekitar-fest-2027-sumbawa-barat",
+    "url_en": "https://gowithdme.com/en/e/sekitar-fest-2027-sumbawa-barat"
+  }
+}

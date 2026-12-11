@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "50f389ec-b70b-4b2d-91be-52c85d6503c0",
+    "slug": "ngayogjazz-2026",
+    "title": "Ngayogjazz 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Jazz",
+    "city": "Sleman",
+    "venue": "Karangtanjung, Pandowoharjo, Sleman",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-21",
+    "price_label": "Gratis",
+    "description": "Festival jazz tahunan yang digelar di desa, Sabtu 21 November 2026 di Karangtanjung, Pandowoharjo, Sleman, dengan 17 penampil. Terbuka untuk umum tanpa tiket.",
+    "description_en": null,
+    "lineup": "Simakdialog, Tohpati & Friends, Iga Mawarni, Fanny Soegi, Bravesboy Jazz Version, Endah Laras, Kua Etnika, Simone Prattico & The Java Collective (feat. Sri Hanuraga)",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/konser/ngayogjazz-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ngayogjazz-2026",
+    "url_en": "https://gowithdme.com/en/e/ngayogjazz-2026"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "e44041aa-eb27-4ba6-be18-e9d4dd53b644",
+    "slug": "november-summerfest-2026-lamongan",
+    "title": "November Summerfest 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Metal",
+    "city": "Lamongan",
+    "venue": "Sport Center Lamongan (GOR), Lamongan",
+    "event_date": "2026-11-22",
+    "end_date": "2026-11-22",
+    "price_label": "Mulai Rp70.000",
+    "description": "Festival metal underground oleh komunitas Lamongan Metal Madness, Minggu 22 November 2026 pukul 13.00–21.00 WIB; kembali ke GOR yang sama setelah 14 tahun. Promotor Vision Ground.",
+    "description_en": null,
+    "lineup": "Line-up menyusul",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H5GZRC8V3ZMH91VQXTYV",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/november-summerfest-2026-lamongan",
+    "url_en": "https://gowithdme.com/en/e/november-summerfest-2026-lamongan"
+  }
+}

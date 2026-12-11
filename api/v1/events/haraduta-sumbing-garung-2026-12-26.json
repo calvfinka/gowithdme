@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "70db0c13-9af5-4368-8aab-7d0e5be06b2c",
+    "slug": "haraduta-sumbing-garung-2026-12-26",
+    "title": "Open Trip Gunung Sumbing via Garung — 26-27 Desember 2026 (HARADUTA)",
+    "title_en": "Open Trip Mount Sumbing via Garung — 26-27 December 2026 (HARADUTA)",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Wonosobo",
+    "venue": "Basecamp Garung / Gajah Mungkur, Wonosobo, Jawa Tengah",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-27",
+    "price_label": "Rp600.000 / orang",
+    "description": "Open trip Gunung Sumbing dari Basecamp Garung/Gajah Mungkur oleh HARADUTA Tour & Travel. Rp600.000/orang. Kumpul di Basecamp Garung hari pertama pukul 06.00-07.00; ojek dari basecamp ke Pos 1 (PP), lalu jalan kaki ke area camp, summit di hari kedua. Termasuk: asuransi, simaksi, tiket masuk & asuransi taman nasional, ojek basecamp-Pos 1 PP, menginap di rumah warga, tenda & matras (kapasitas 3 orang), alat masak & makan, makan sesuai program, guide & crew bersertifikat APGI, porter. Tidak termasuk: transport dari domisili, kebutuhan & obat pribadi, tips guide (sukarela).",
+    "description_en": "Sumbing via Garung by HARADUTA Tour & Travel, Rp600,000 per person. Includes insurance, permits, ojek to Post 1 and back, homestay, tent and mattress, meals, APGI-certified guide/crew and porter. Transport to the meeting point not included.",
+    "lineup": null,
+    "organizer": "HARADUTA Tour & Travel",
+    "ticket_url": "https://haraduta.com/open-trip/49708/gunung-sumbing-26-27-desember-2026/",
+    "mountain": "Gunung Sumbing",
+    "altitude_mdpl": 3371,
+    "difficulty": "sulit",
+    "duration": "2H1M",
+    "url": "https://gowithdme.com/id/e/haraduta-sumbing-garung-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/haraduta-sumbing-garung-2026-12-26"
+  }
+}

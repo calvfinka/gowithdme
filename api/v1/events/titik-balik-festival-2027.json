@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "48b14742-b6f2-4104-827d-d57ca80ea147",
+    "slug": "titik-balik-festival-2027",
+    "title": "TITIK BALIK FESTIVAL 2027",
+    "title_en": "TITIK BALIK FESTIVAL 2027",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Malang",
+    "venue": "Graha Cakrawala Universitas Negeri Malang, Malang",
+    "event_date": "2027-01-30",
+    "end_date": "2027-01-30",
+    "price_label": "Mulai Rp450.000",
+    "description": "Konser bertema Apa Titik Balikmu? dengan set list era awal 2000-an, ditujukan bagi generasi milenial ke atas. Sabtu 30 Januari 2027 pukul 15.00–23.00 WIB. Kategori VIP Standing dan Festival Tribun.",
+    "description_en": "A concert themed \"What's Your Turning Point?\" with an early-2000s set list, aimed at millennials and older. Saturday, 30 January 2027, 3:00–11:00 PM WIB. VIP Standing and Festival Tribune categories.",
+    "lineup": "Reza Artamevia, Element Band, Kahitna, Astrid",
+    "organizer": null,
+    "ticket_url": "https://artatix.co.id/event/titikbalik2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/titik-balik-festival-2027",
+    "url_en": "https://gowithdme.com/en/e/titik-balik-festival-2027"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "e5e792fa-8417-4cab-870a-ca654b2d2a0a",
+    "slug": "riang-dan-ceria-bengkulu-2026",
+    "title": "Riang dan Ceria Bengkulu 2026",
+    "title_en": "Riang dan Ceria Bengkulu 2026",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Bengkulu",
+    "venue": "Lapangan Sport Center Pantai Panjang, Bengkulu",
+    "event_date": "2026-12-12",
+    "end_date": null,
+    "price_label": "Mulai Rp75.000",
+    "description": "Riang dan Ceria Bengkulu 2026 digelar Sabtu, 12 Desember 2026 di Lapangan Sport Center Pantai Panjang, Kota Bengkulu, menampilkan Enau, Perunggu, Robstee, dan Vierratale. Tiket mulai Rp75.000 lewat Artatix; cek harga dan ketersediaan terbaru sebelum membeli.",
+    "description_en": "Riang dan Ceria Bengkulu 2026 takes place on Saturday, 12 December 2026 at the Pantai Panjang Sport Center Field, Bengkulu, featuring Enau, Perunggu, Robstee and Vierratale. Tickets start at Rp75,000 via Artatix; check current prices and availability before buying.",
+    "lineup": "Enau\n\nPerunggu\n\nRobstee\n\nVierratale",
+    "organizer": "R RdC Jambi",
+    "ticket_url": "https://artatix.co.id/event/riang_dan_ceria_bengkulu_2026/ticket",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/riang-dan-ceria-bengkulu-2026",
+    "url_en": "https://gowithdme.com/en/e/riang-dan-ceria-bengkulu-2026"
+  }
+}

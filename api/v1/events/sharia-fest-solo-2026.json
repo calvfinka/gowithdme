@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "ba59f345-028b-4479-84ca-8f08ed40f6b5",
+    "slug": "sharia-fest-solo-2026",
+    "title": "Sharia Fest",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Solo",
+    "venue": "Lapangan Utama UIN Raden Mas Said Surakarta",
+    "event_date": "2026-11-20",
+    "end_date": "2026-11-20",
+    "price_label": "Mulai Rp55.000",
+    "description": "Festival musik DEMA Fakultas Syariah UIN Raden Mas Said, Jumat 20 November 2026 pukul 16.00–23.00 WIB. Satu tiket untuk satu orang; tiket resmi lewat artatix.co.id.",
+    "description_en": null,
+    "lineup": "Line-up menyusul",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H7TT9MKH3AFX4QHP8MHN",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sharia-fest-solo-2026",
+    "url_en": "https://gowithdme.com/en/e/sharia-fest-solo-2026"
+  }
+}

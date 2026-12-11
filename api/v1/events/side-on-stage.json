@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "56d558f6-d7ff-43c2-934e-daa7d8517086",
+    "slug": "side-on-stage",
+    "title": "Side On Stage First Chapter",
+    "title_en": "Side On Stage First Chapter",
+    "category": "konser",
+    "genre": "Indie",
+    "city": "Bandung",
+    "venue": "TPANG Social Fabriek, Bandung",
+    "event_date": "2026-12-13",
+    "end_date": "2026-12-13",
+    "price_label": "Mulai Rp55.000",
+    "description": "Gelaran perdana Side On Stage sebagai ruang bagi musisi dan kreator menampilkan karya, Minggu 13 Desember 2026 pukul 14.00–23.00 WIB di TPANG Social Fabriek. Tiket mulai Rp55.000; satu tiket berlaku untuk satu orang.",
+    "description_en": "The first edition of Side On Stage, a space for musicians and creators to showcase their work, on Sunday, 13 December 2026, 2:00–11:00 PM WIB at TPANG Social Fabriek. Tickets start at Rp55,000; one ticket admits one person.",
+    "lineup": "Sukatani, Dt09, Kale, GUU, School Off Clown, Seekaam, Clinophile, Residual Energi",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9G7YTYVK47PAMB17YC2A9",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/side-on-stage",
+    "url_en": "https://gowithdme.com/en/e/side-on-stage"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "dff41fa9-5aab-40ff-838f-6457882bd1dc",
+    "slug": "festival-perang-topat-2026",
+    "title": "Festival Perang Topat 2026",
+    "title_en": "Festival Perang Topat 2026",
+    "category": "pameran",
+    "genre": null,
+    "city": "Lombok Barat",
+    "venue": "Pura Lingsar, Lingsar, Lombok Barat",
+    "event_date": "2026-12-27",
+    "end_date": null,
+    "price_label": "Free",
+    "description": "Tradisi dan festival budaya Perang Topat di Lingsar, Lombok Barat, tercantum dalam Calendar of Event NTB 2026. Harga masuk belum diumumkan.",
+    "description_en": "The Perang Topat tradition and cultural festival in Lingsar, West Lombok, listed in the NTB 2026 Calendar of Events. Admission price has not been announced.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://rri.co.id/mataram/wisata/2296823/ntb-luncurkan-69-event-pariwisata-sepanjang-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/festival-perang-topat-2026",
+    "url_en": "https://gowithdme.com/en/e/festival-perang-topat-2026"
+  }
+}

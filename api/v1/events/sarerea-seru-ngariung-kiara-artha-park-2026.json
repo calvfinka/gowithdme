@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "d0a1c041-57cc-4b22-b222-95f8cff1eddc",
+    "slug": "sarerea-seru-ngariung-kiara-artha-park-2026",
+    "title": "Sarerea Seru Ngariung – K-Pop in Public & Live DJ",
+    "title_en": null,
+    "category": "festival",
+    "genre": "K-Pop & Komunitas",
+    "city": "Bandung",
+    "venue": "Kiara Artha Park, Jl. Banten, Bandung",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-22",
+    "price_label": "Tiket masuk taman Rp10.000",
+    "description": "Akhir pekan ngariung di Kiara Artha Park. Sabtu 21 November: Zumba bersama Zin Ibest dan Bandung Workout Community (16.00 WIB) serta live music Dark Valley Music (18.00 WIB). Minggu 22 November: K-Pop in Public bersama XP Team (09.00 WIB) dan Live DJ & Karaoke bersama Cathris East (17.00 WIB). Acara gratis; pengunjung hanya membayar tiket masuk taman Rp10.000.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Kiara Artha Park",
+    "ticket_url": "https://www.instagram.com/kiaraarthapark/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sarerea-seru-ngariung-kiara-artha-park-2026",
+    "url_en": "https://gowithdme.com/en/e/sarerea-seru-ngariung-kiara-artha-park-2026"
+  }
+}

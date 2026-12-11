@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b771eb2b-cf5e-4116-a9cc-5b4cae2e63a3",
+    "slug": "amerta-rasa-2026",
+    "title": "Amerta Rasa 2026",
+    "title_en": "Amerta Rasa 2026",
+    "category": "pameran",
+    "genre": null,
+    "city": "Bandung",
+    "venue": "Gedung Ahmad Sanusi, Universitas Pendidikan Indonesia, Bandung",
+    "event_date": "2026-12-15",
+    "end_date": "2026-12-15",
+    "price_label": "Mulai Dari Rp25k - Rp35k",
+    "description": "Acara mahasiswa Pendidikan Tata Boga UPI angkatan 2024, Selasa 15 Desember 2026 mulai 08.30 WIB: pameran hidangan, food show, live cooking demo bersama Chef Rudy, talkshow gastronomi, peluncuran buku resep, talent show, dan guest star.",
+    "description_en": "An event by the 2024 cohort of UPI's Culinary Education students, Tuesday, 15 December 2026 from 8:30 AM WIB: a dish exhibition, food show, live cooking demo with Chef Rudy, gastronomy talk show, recipe book launch, talent show, and guest star.",
+    "lineup": null,
+    "organizer": "UPI TATA BOGA",
+    "ticket_url": "https://ksrupi.blogspot.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/amerta-rasa-2026",
+    "url_en": "https://gowithdme.com/en/e/amerta-rasa-2026"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "9864a73c-bd2d-4e18-8737-213c2bf4b94d",
+    "slug": "pesta-warna-nada-vol-2-bekasi-2026",
+    "title": "Pesta Warna Nada Vol.2",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bekasi",
+    "venue": "Transera Waterpark Bekasi",
+    "event_date": "2026-11-29",
+    "end_date": "2026-11-29",
+    "price_label": "Mulai dari Rp190.000",
+    "description": "Pesta Warna Nada edisi kedua di Transera Waterpark Bekasi, Minggu 29 November 2026. Tentang Pengalaman Ini Pesta Warna Nada adalah Festival Musik Warna Menyenangkan untuk merayakan semua orang yang percaya bahwa pahlawan bisa datang dari mana saja. Itu ditemukan dalam momen sehari-hari, pada orang-orang di sekitar Anda, dan dalam cara Anda menjalani hidup. Melalui rangkaian kegiatan yang menyenangkan, kreatif, dan inspiratif, Pesta Warna Nada hadir untuk mengingatkan kita bahwa setiap orang memiliki warna kehidupannya masing-masing.",
+    "description_en": null,
+    "lineup": "Bernadya\n\nBiru Baru\n\nFSTVLST\n\nHananto\n\nHIVI!\n\nJauza Kamilla\n\nReality Club\n\nRumah Sakit\n\nThe Adams\n\nThe Panturas\n\nTiara Andini\n\nTipe-X",
+    "organizer": "Muda Jago Project",
+    "ticket_url": "https://snaptix.id/events/pesta-warna-nada",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pesta-warna-nada-vol-2-bekasi-2026",
+    "url_en": "https://gowithdme.com/en/e/pesta-warna-nada-vol-2-bekasi-2026"
+  }
+}

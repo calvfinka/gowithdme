@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "236081ab-07d0-443d-abd0-4f4c1b89ae29",
+    "slug": "bandung-bernyanyi-vol17",
+    "title": "Bandung Bernyanyi Vol.17",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Lainnya",
+    "city": "Bandung",
+    "venue": "NuArt Sculpture Park, Bandung",
+    "event_date": "2026-11-22",
+    "end_date": "2026-11-22",
+    "price_label": "Rp100.000",
+    "description": "Bernyanyi bersama paduan suara di tengah karya patung NuArt Sculpture Park dengan tema Melukis Nada, Merangkai Harmoni. Minggu 22 November 2026, pukul 10.00–13.30 WIB (registrasi 09.00). Kontribusi Rp100.000 sudah termasuk tiket masuk NuArt, merchandise, buku lirik, dan snack box.",
+    "description_en": null,
+    "lineup": "Bandung Bernyanyi (paduan suara bersama peserta)",
+    "organizer": null,
+    "ticket_url": "https://wa.me/6281228748420",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bandung-bernyanyi-vol17",
+    "url_en": "https://gowithdme.com/en/e/bandung-bernyanyi-vol17"
+  }
+}

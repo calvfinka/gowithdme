@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "db613ebf-ef33-4d18-b3d3-fb31f621664e",
+    "slug": "gaikindo-auto-week-2026-bandung",
+    "title": "Gaikindo Auto Week 2026 – Bandung",
+    "title_en": null,
+    "category": "pameran",
+    "genre": null,
+    "city": "Bandung",
+    "venue": "Summarecon Mall Bandung",
+    "event_date": "2026-11-25",
+    "end_date": "2026-11-29",
+    "price_label": "Mulai Rp40.000-Rp70.000",
+    "description": "Gaikindo Auto Week (GAW) 2026 di Summarecon Mall Bandung, 25–29 November 2026. Pameran otomotif akhir tahun dengan penawaran khusus, test drive, dan aktivitas keluarga. Seri regional dengan 10 merek peserta.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "GAIKINDO (Gabungan Industri Kendaraan Bermotor Indonesia)",
+    "ticket_url": "https://www.auto360.id/ticket/?event=permata_bank_gaikindo_autoweek_2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/gaikindo-auto-week-2026-bandung",
+    "url_en": "https://gowithdme.com/en/e/gaikindo-auto-week-2026-bandung"
+  }
+}

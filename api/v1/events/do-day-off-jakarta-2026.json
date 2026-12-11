@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c9cccb7a-d0f4-4ef3-8c86-28aa411e042a",
+    "slug": "do-day-off-jakarta-2026",
+    "title": "D.O. (EXO) – DAY OFF Jakarta",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop / R&B",
+    "city": "Jakarta",
+    "venue": "Istora Senayan",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-22",
+    "price_label": "Rp1.350.000 – Rp3.500.000",
+    "description": "Konser solo D.O. (EXO) bertajuk DAY OFF, dua hari di Istora Senayan, 21–22 November 2026. Kategori tiket: CAT 1–4 dan Special Day Package. Harga belum termasuk pajak dan biaya layanan.",
+    "description_en": null,
+    "lineup": "D.O. (Doh Kyung-soo)",
+    "organizer": null,
+    "ticket_url": "https://dohkyungsoojakarta2026.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/do-day-off-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/do-day-off-jakarta-2026"
+  }
+}

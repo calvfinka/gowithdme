@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "e7d7669d-aa4f-4ce3-977e-0961a1d8c872",
+    "slug": "java-beat-fest-solo-2026",
+    "title": "Java Beat Fest",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop / Dangdut",
+    "city": "Solo",
+    "venue": "Pura Mangkunegaran, Surakarta",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai Rp79.000",
+    "description": "Festival pop dan dangdut di Pura Mangkunegaran, Sabtu 28 November 2026 pukul 16.00–23.00 WIB. Satu tiket untuk satu orang, maksimal 5 tiket per transaksi.",
+    "description_en": null,
+    "lineup": "Denny Caknan, Guyon Waton, Mr. Jono & Joni, Aftershine",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M56M8Q5TKC8G85WP1XDQFNV0",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/java-beat-fest-solo-2026",
+    "url_en": "https://gowithdme.com/en/e/java-beat-fest-solo-2026"
+  }
+}

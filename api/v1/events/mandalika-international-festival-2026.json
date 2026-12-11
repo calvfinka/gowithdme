@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "8dd2ef2d-3660-430b-9a40-d28f2400e4bb",
+    "slug": "mandalika-international-festival-2026",
+    "title": "Mandalika International Festival 2026",
+    "title_en": "Mandalika International Festival 2026",
+    "category": "pameran",
+    "genre": null,
+    "city": "Lombok Tengah",
+    "venue": "Kawasan Mandalika, Lombok Tengah",
+    "event_date": "2026-12-10",
+    "end_date": "2026-12-13",
+    "price_label": "Gratis",
+    "description": "Mandalika International Festival (MIF) 2026, edisi ke-5 bertema \"Mandalika Wonderful Indonesia\", digelar 10–13 Desember 2026 di KEK Mandalika, Lombok Tengah. Acara ini memadukan seni budaya, sains, teknologi, dan pemberdayaan ekonomi lokal, dengan puncak Mandalika International Conference dan Grand Show pada 11–12 Desember. Jadwal ini pindahan dari rencana semula 22–25 Oktober.",
+    "description_en": "Mandalika International Festival (MIF) 2026, the 5th edition themed \"Mandalika Wonderful Indonesia\", runs 10–13 December 2026 in the Mandalika Special Economic Zone, Central Lombok. It combines arts and culture, science, technology and local economic empowerment, peaking with the Mandalika International Conference and Grand Show on 11–12 December. It was moved from the original 22–25 October dates.",
+    "lineup": null,
+    "organizer": "Mandalika International Festival Event Management",
+    "ticket_url": "https://lomboktravelutions.com/kalender-event-lombok-2026/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/mandalika-international-festival-2026",
+    "url_en": "https://gowithdme.com/en/e/mandalika-international-festival-2026"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "d9ee80da-3d0d-4ed9-ba73-2b762b97d981",
+    "slug": "semarang-10k-2026",
+    "title": "Semarang 10K 2026",
+    "title_en": "Semarang 10K 2026",
+    "category": "lainnya",
+    "genre": null,
+    "city": "Semarang",
+    "venue": "Balai Kota Semarang, Jl. Pemuda, Semarang",
+    "event_date": "2026-12-13",
+    "end_date": "2026-12-13",
+    "price_label": "Rp212.500 – Rp425.000",
+    "description": "Semarang 10K 2026, Minggu 13 Desember 2026 dengan start dan finis di Balai Kota Semarang. Ini seri keempat sekaligus penutup The Ultimate 10K Series 2026 (setelah Bandoeng, Suroboyo, dan Tangerang) dan penyelenggaraan ke-7 Semarang 10K, dengan target sekitar 3.500 pelari. Peserta mendapat finisher medal, goodie bag, dan kaus event. Cek kanal resmi The Ultimate 10K Series untuk kategori dan harga pendaftaran.",
+    "description_en": "Semarang 10K 2026, Sunday, 13 December 2026, with the start and finish at Semarang City Hall. This is the fourth and final race of The Ultimate 10K Series 2026 (after Bandoeng, Suroboyo, and Tangerang) and the 7th edition of Semarang 10K, with a target of about 3,500 runners. Participants receive a finisher medal, goodie bag, and event shirt. Check the official The Ultimate 10K Series channels for categories and registration fees.",
+    "lineup": null,
+    "organizer": "Race Management",
+    "ticket_url": "https://semarang10k.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/semarang-10k-2026",
+    "url_en": "https://gowithdme.com/en/e/semarang-10k-2026"
+  }
+}

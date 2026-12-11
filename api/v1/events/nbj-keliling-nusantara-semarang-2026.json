@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c18bb5da-11aa-453a-9fb8-52397fc26f57",
+    "slug": "nbj-keliling-nusantara-semarang-2026",
+    "title": "NBJ Keliling Nusantara: Semarang",
+    "title_en": null,
+    "category": "lainnya",
+    "genre": "Lainnya",
+    "city": "Semarang",
+    "venue": "Panggung Budaya, Taman Indonesia Kaya, Jl. Menteri Supeno No. 11A, Semarang",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Gratis (RSVP) – kuota habis",
+    "description": "Acara bernyanyi bersama Nyanyi Bareng Jakarta (NBJ) edisi Semarang, Sabtu 28 November 2026 pukul 18.30–21.30 WIB di Panggung Budaya, Taman Indonesia Kaya. Membawakan medley lagu daerah Nusantara seperti Soleram, Sajojo, Gundul-gundul Pacul, Ampar-ampar Pisang, dan Rasa Sayange. Masuk gratis lewat RSVP (kategori Wanita dan Pria dipisah demi harmoni suara) di Loket; kuota terbatas dan per 23 November RSVP tercatat habis. Registrasi di lokasi mulai 17.30 WIB, dress code \"Semarangan\" (batik atau busana warna-warni).",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Komunitas Nyanyi Bareng Jakarta",
+    "ticket_url": "https://www.loket.com/event/nbj-keliling-nusantara-semarang_wJL",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/nbj-keliling-nusantara-semarang-2026",
+    "url_en": "https://gowithdme.com/en/e/nbj-keliling-nusantara-semarang-2026"
+  }
+}

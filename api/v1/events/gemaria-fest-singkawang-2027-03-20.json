@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c9192645-ba2c-4555-a5e4-b6d182df6444",
+    "slug": "gemaria-fest-singkawang-2027-03-20",
+    "title": "Gemaria Fest 2027 Singkawang",
+    "title_en": "Gemaria Fest 2027 Singkawang",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Singkawang",
+    "venue": "Stadion Kridasana, Singkawang",
+    "event_date": "2027-03-20",
+    "end_date": null,
+    "price_label": "Mulai Rp219.000",
+    "description": "Gemaria Fest 2027 Singkawang Chapter adalah festival musik, budaya, komunitas, dan pariwisata pada Sabtu, 20 Maret 2027, pukul 14.00-23.00 WIB di Stadion Kridasana, Singkawang.\n\nKategori tiket Presale 1:\n- Festival: Rp219.000\n- Tribun: Rp239.000\n- VIP: Rp329.000\n\nKetersediaan tiket dapat berubah, cek di Snaptix.",
+    "description_en": "Gemaria Fest 2027 Singkawang Chapter is a music, culture, community and tourism festival on Saturday, 20 March 2027, 14:00-23:00 WIB at Kridasana Stadium, Singkawang.\n\nPresale 1 tickets:\n- Festival: Rp219,000\n- Tribun: Rp239,000\n- VIP: Rp329,000\n\nAvailability may change, check Snaptix.",
+    "lineup": "Dewa 19 feat. Ello\nMr. Jono & Joni",
+    "organizer": "CV Majaswara Promosindo",
+    "ticket_url": "https://snaptix.id/events/gemaria-fest-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/gemaria-fest-singkawang-2027-03-20",
+    "url_en": "https://gowithdme.com/en/e/gemaria-fest-singkawang-2027-03-20"
+  }
+}

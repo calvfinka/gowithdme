@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c3d3d34f-e2a6-4474-9ae6-2038280f48f6",
+    "slug": "konser-nasyid-nostalgia",
+    "title": "Konser Nasyid Nostalgia",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Lainnya",
+    "city": "Bandung",
+    "venue": "Sabuga, Bandung",
+    "event_date": "2026-11-29",
+    "end_date": "2026-11-29",
+    "price_label": "Mulai dari Rp200.000-Rp750.000",
+    "description": "Konser nostalgia nasyid di Sabuga Bandung, Minggu 29 November 2026 mulai pukul 09.00 WIB, bersama grup nasyid Malaysia The Rayhan dan grup Indonesia Snada, Shoutul Harokah, serta Edcoustic. Diselenggarakan oleh Trust Entertainment.",
+    "description_en": null,
+    "lineup": "The Rayhan, Snada, Shoutul Harokah, Edcoustic",
+    "organizer": "TRUST Entertainment",
+    "ticket_url": "https://infokonser.id/out/tickets/01M6P1ENRYG94550EFTA96KS7R",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/konser-nasyid-nostalgia",
+    "url_en": "https://gowithdme.com/en/e/konser-nasyid-nostalgia"
+  }
+}

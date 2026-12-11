@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c44210c1-3205-40a8-afe3-d58110a5cff2",
+    "slug": "richie-ren-jakarta-2026",
+    "title": "Richie Ren Live in Jakarta",
+    "title_en": "Richie Ren Live in Jakarta",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Indonesia Arena",
+    "event_date": "2026-12-19",
+    "end_date": null,
+    "price_label": "Rp1.250.000-Rp4.450.000",
+    "description": "Ikon Mandopop Richie Ren menggelar konser 《齐迹2026》 Jakarta Concert di Indonesia Arena, Senayan, Sabtu 19 Desember 2026 mulai pukul 19.00 WIB. Harga tiket Rp1.250.000 sampai Rp4.450.000. Tiket resmi hanya dijual lewat richierenjakarta2026.com.",
+    "description_en": "Mandopop icon Richie Ren performs his 《齐迹2026》 Jakarta Concert at Indonesia Arena, Senayan, on Saturday, 19 December 2026 from 19:00 WIB. Tickets range from Rp1,250,000 to Rp4,450,000. Official tickets are sold only at richierenjakarta2026.com.",
+    "lineup": "Richie Ren",
+    "organizer": "GME International, Sunny Side Up & YSP Genuine Parts",
+    "ticket_url": "https://richierenjakarta2026.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/richie-ren-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/richie-ren-jakarta-2026"
+  }
+}

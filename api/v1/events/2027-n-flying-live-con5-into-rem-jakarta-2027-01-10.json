@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0584a188-d388-4b35-b90e-5661af7e231b",
+    "slug": "2027-n-flying-live-con5-into-rem-jakarta-2027-01-10",
+    "title": "2027 N.Flying LIVE & CON5 'into REM'",
+    "title_en": "2027 N.Flying LIVE & CON5 'into REM'",
+    "category": "konser",
+    "genre": "Lainnya",
+    "city": "Jakarta",
+    "venue": "GBK Basket Hall Senayan",
+    "event_date": "2027-01-10",
+    "end_date": null,
+    "price_label": "Rp1.400.000-Rp3.400.000",
+    "description": "2027 N.Flying LIVE & CON5 'into REM' akan diselenggarakan pada 10 Januari 2027 di GBK Basket Hall Senayan, Jakarta. Dipromotori oleh karalaslive, konser ini menghadirkan N.Flying dengan harga tiket mulai dari Rp1.400.000 hingga Rp3.400.000. Tersedia berbagai fan benefits seperti group photo, soundcheck, hi-touch, hingga signed poster dan polaroid. Tiket dapat dibeli melalui Loket.com.",
+    "description_en": "2027 N.Flying LIVE & CON5 'into REM' will be held on 10 January 2027 at GBK Basket Hall Senayan, Jakarta. Promoted by karalaslive, the concert features N.Flying, with ticket prices from Rp1,400,000 to Rp3,400,000. Various fan benefits are available, including group photo, soundcheck, hi-touch, signed posters, and polaroids. Tickets can be purchased through Loket.com.",
+    "lineup": "N.Flying",
+    "organizer": "karalaslive",
+    "ticket_url": "https://orion.loket.com/order/yvffgjmi11wwmwdib",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/2027-n-flying-live-con5-into-rem-jakarta-2027-01-10",
+    "url_en": "https://gowithdme.com/en/e/2027-n-flying-live-con5-into-rem-jakarta-2027-01-10"
+  }
+}

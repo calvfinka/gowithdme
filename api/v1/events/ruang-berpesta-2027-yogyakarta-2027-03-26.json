@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "7ee141f1-df14-4ae1-92f4-0323fab76717",
+    "slug": "ruang-berpesta-2027-yogyakarta-2027-03-26",
+    "title": "Ruang Berpesta 2027 - Yogyakarta",
+    "title_en": "Ruang Berpesta 2027 - Yogyakarta",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Yogyakarta",
+    "venue": "Stadion Maguwoharjo, Yogyakarta",
+    "event_date": "2027-03-26",
+    "end_date": "2027-03-27",
+    "price_label": "Mulai Rp100.000",
+    "description": "Ruang Berpesta 2027 seri Yogyakarta di Stadion Maguwoharjo, Sleman, 26 sampai 27 Maret 2027, pukul 11.00 sampai 23.59 WIB. Day 1: Perunggu, The Jeblogs, Rumah Sakit. Day 2: Dongker, Banda Neira, For Revenge, Naykilla. Masih banyak line-up yang belum diumumkan. Tiket dijual lewat Findtix; kategori Early Check In wajib tiba di venue sebelum pukul 15.00 WIB, sedangkan kategori Festival datang dalam waktu normal.",
+    "description_en": "Ruang Berpesta 2027 Yogyakarta series at Maguwoharjo Stadium, Sleman, 26 to 27 March 2027, 11:00 AM to 11:59 PM WIB. Day 1: Perunggu, The Jeblogs, Rumah Sakit. Day 2: Dongker, Banda Neira, For Revenge, Naykilla. Many more line-up acts are yet to be announced. Tickets are sold through Findtix; the Early Check In category must arrive at the venue before 3:00 PM WIB, while the Festival category arrives at normal time.",
+    "lineup": "Perunggu, The Jeblogs, Rumah Sakit, Dongker, Banda Neira, For Revenge, Naykilla",
+    "organizer": "Catalyst Live Kreasi",
+    "ticket_url": "https://linktr.ee/ruangberpesta",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-berpesta-2027-yogyakarta-2027-03-26",
+    "url_en": "https://gowithdme.com/en/e/ruang-berpesta-2027-yogyakarta-2027-03-26"
+  }
+}

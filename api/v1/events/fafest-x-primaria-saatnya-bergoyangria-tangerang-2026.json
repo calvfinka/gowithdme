@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "0b41e3f4-16e4-448b-bead-5e09c205cfc1",
+    "slug": "fafest-x-primaria-saatnya-bergoyangria-tangerang-2026",
+    "title": "Fafest x Primaria: Saatnya Bergoyangria",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Tangerang",
+    "venue": "Mall BaleKota Tangerang",
+    "event_date": "2026-12-06",
+    "end_date": "2026-12-06",
+    "price_label": "Festival Rp185.000 · VIP Rp250.000 (tiket Normal)",
+    "description": "Fafest x Primaria \"Saatnya Bergoyangria\" di Mall BaleKota Tangerang, Minggu 6 Desember 2026. Lineup: NDX A.K.A, Ajeng Febria, Aftershine, Lavora, Temu Party, Sugar Killaz, Pegawai Musik Sipil (PMS), Spontan Music, Lilo, dan BMKG. Tiket Normal Festival Rp185.000 dan Normal VIP Rp250.000 (belum termasuk biaya layanan jika ada); kategori Early Bird dan Presale sudah sold out. Tiket tersedia di Artatix, info admin 0821 1386 101.",
+    "description_en": null,
+    "lineup": "NDX A.K.A, Ajeng Febria, Aftershine, Lavora, Temu Party, Sugar Killaz, Pegawai Musik Sipil (PMS), Spontan Music, Lilo, BMKG",
+    "organizer": "Sunny Future Project",
+    "ticket_url": "https://artatix.co.id/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/fafest-x-primaria-saatnya-bergoyangria-tangerang-2026",
+    "url_en": "https://gowithdme.com/en/e/fafest-x-primaria-saatnya-bergoyangria-tangerang-2026"
+  }
+}

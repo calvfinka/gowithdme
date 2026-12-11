@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "83603555-f549-42c2-97a6-66f85a112cc6",
+    "slug": "pikcation-year-end-2026-jakarta",
+    "title": "PIKcation: Year End 2026",
+    "title_en": "PIKcation: Year End 2026",
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "PIK: Pantjoran, Kota Belanda, IDD, By The Sea, Greenbelt, Batavia, Aloha, Land's End",
+    "event_date": "2026-12-19",
+    "end_date": "2027-01-10",
+    "price_label": "Belum diumumkan",
+    "description": "Rangkaian acara akhir tahun di kawasan PIK bertema Festive Days, Endless Play, 19 Desember 2026-10 Januari 2027: Christmas Carol, Pagoda Waterfall Pyro (Pantjoran), Enggrang Circus (Kota Belanda), Snow Activation (IDD), Santa Parade (By The Sea), Lampion Terapung (Greenbelt), dan Rhythm of The Waves (Batavia PIK). Jadwal per acara, harga, dan countdown malam tahun baru belum dirilis.",
+    "description_en": "A series of year-end events in the PIK area themed Festive Days, Endless Play, 19 December 2026 to 10 January 2027: Christmas Carol, Pagoda Waterfall Pyro (Pantjoran), Enggrang Circus (Kota Belanda), Snow Activation (IDD), Santa Parade (By The Sea), Floating Lanterns (Greenbelt), and Rhythm of The Waves (Batavia PIK). The schedule for each event, prices, and the New Year's Eve countdown have not been released.",
+    "lineup": null,
+    "organizer": "PIK (Pantai Indah Kapuk)",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pikcation-year-end-2026-jakarta",
+    "url_en": "https://gowithdme.com/en/e/pikcation-year-end-2026-jakarta"
+  }
+}

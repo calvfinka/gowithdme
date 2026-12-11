@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "78a784d8-eb33-4fee-825b-76ad327f54f4",
+    "slug": "pestasic-2027-cirebon-2027-01-31",
+    "title": "Pestasic 2027",
+    "title_en": "Pestasic 2027",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Cirebon",
+    "venue": "Grage City Hub, Cirebon",
+    "event_date": "2027-01-31",
+    "end_date": null,
+    "price_label": "Mulai dari Rp135.000-Rp225.000",
+    "description": "Pestasic 2027 hadir di Grage City Hub Cirebon pada 31 Januari 2027 menghadirkan festival musik seru dengan deretan penampil menarik seperti Endank Soekamti, Guyon Waton, Anggis Devaki, Aldi Taher, serta Faris Adam & Timuran. Ajak teman dan pasangan untuk menikmati keseruan konser ini bersama-sama.",
+    "description_en": "Pestasic 2027 comes to Grage City Hub Cirebon on 31 January 2027 with an exciting music festival featuring performers such as Endank Soekamti, Guyon Waton, Anggis Devaki, Aldi Taher, and Faris Adam & Timuran. Bring your friends and partner to enjoy the concert together.",
+    "lineup": "Endank Soekamti\nGuyon Waton\nAnggis Devaki\nAldi Taher\nFaris Adam & Timuran",
+    "organizer": "PT. Procrea Bersama Indonesia",
+    "ticket_url": "https://tunaipay.com/events/pestasic",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pestasic-2027-cirebon-2027-01-31",
+    "url_en": "https://gowithdme.com/en/e/pestasic-2027-cirebon-2027-01-31"
+  }
+}

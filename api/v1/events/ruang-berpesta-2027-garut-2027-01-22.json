@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "bd2290ea-e19a-49e5-8acb-438218b20abb",
+    "slug": "ruang-berpesta-2027-garut-2027-01-22",
+    "title": "Ruang Berpesta 2027 - Garut",
+    "title_en": "Ruang Berpesta 2027 - Garut",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Garut",
+    "venue": "Gor Adiwijaya, Garut",
+    "event_date": "2027-01-22",
+    "end_date": "2027-01-22",
+    "price_label": "Mulai Rp135.000",
+    "description": "Ruang Berpesta 2027 seri Garut di Gor Adiwijaya, 22 Januari 2027, pukul 15.00 sampai 23.59 WIB. Menghadirkan Perunggu, Naykilla, The Jeblogs, dan Rumah Sakit, dengan bonus penampilan spesial Super Girlies. Masih ada 2 line-up yang belum diumumkan. Tiket tersedia di yesPLIS.",
+    "description_en": "Ruang Berpesta 2027 Garut series at Gor Adiwijaya, 22 January 2027, 3:00 PM to 11:59 PM WIB. Featuring Perunggu, Naykilla, The Jeblogs, and Rumah Sakit, with a special bonus performance by Super Girlies. Two more line-up acts are yet to be announced. Tickets are available on yesPLIS.",
+    "lineup": "Perunggu, Naykilla, The Jeblogs, Rumah Sakit, Super Girlies",
+    "organizer": "Catalyst Live Kreasi",
+    "ticket_url": "https://linktr.ee/ruangberpesta",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-berpesta-2027-garut-2027-01-22",
+    "url_en": "https://gowithdme.com/en/e/ruang-berpesta-2027-garut-2027-01-22"
+  }
+}

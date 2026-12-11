@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "f33da4d4-4f8f-4c21-b78e-ed96fd562473",
+    "slug": "simple-plan-jakarta-2026",
+    "title": "Simple Plan – Bigger Than You Think! Tour (Jakarta)",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop-punk",
+    "city": "Jakarta",
+    "venue": "Tennis Indoor Senayan",
+    "event_date": "2026-11-27",
+    "end_date": null,
+    "price_label": "Mulai Rp950.000",
+    "description": "Simple Plan membawa THE BIGGER THAN YOU THINK! TOUR, perayaan 25 tahun karier, ke Tennis Indoor Senayan, Jumat 27 November 2026. Setlist spesial berisi hits seperti Welcome to My Life, Perfect, dan I'm Just a Kid.",
+    "description_en": null,
+    "lineup": "Simple Plan, LØLØ (special guest)",
+    "organizer": "Akselarasi Entertainment",
+    "ticket_url": "https://www.indonesia.travel/gb/en/events/event-detail/simple-plan",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/simple-plan-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/simple-plan-jakarta-2026"
+  }
+}

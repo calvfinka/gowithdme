@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "181b2b6e-b024-4af0-bf45-5b5c24d6807f",
+    "slug": "ruang-berpesta-2027-kediri-2027-04-02",
+    "title": "Ruang Berpesta 2027 - Kediri",
+    "title_en": "Ruang Berpesta 2027 - Kediri",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Kediri",
+    "venue": "Taman Wisata Tirtoyoso Park, Kediri",
+    "event_date": "2027-04-02",
+    "end_date": "2027-04-02",
+    "price_label": "Mulai Rp115.000 · Normal Festival Rp135.000 · Normal VIP Rp195.000",
+    "description": "Ruang Berpesta 2027 seri Kediri, 2 April 2027, pukul 15.00 sampai 23.59 WIB. Menghadirkan For Revenge, Perunggu, dan Rumah Sakit. Line-up lain akan diumumkan penyelenggara. Tiket dijual lewat Findtix.",
+    "description_en": "Ruang Berpesta 2027 Kediri series, 2 April 2027, 3:00 PM to 11:59 PM WIB. Featuring For Revenge, Perunggu, and Rumah Sakit. Other line-up acts will be announced by the organizer. Tickets are sold through Findtix.",
+    "lineup": "For Revenge, Perunggu, Rumah Sakit",
+    "organizer": "Catalyst Live Kreasi",
+    "ticket_url": "https://linktr.ee/ruangberpesta",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ruang-berpesta-2027-kediri-2027-04-02",
+    "url_en": "https://gowithdme.com/en/e/ruang-berpesta-2027-kediri-2027-04-02"
+  }
+}

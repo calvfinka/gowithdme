@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "c1a1ffb2-3625-4c82-935c-bc2518d265e7",
+    "slug": "lomba-sihir-konser-ujung-dunia-jakarta-2026",
+    "title": "Lomba Sihir: Konser Ujung Dunia",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop / Indie",
+    "city": "Jakarta",
+    "venue": "GBK Basketball Hall, Senayan, Jakarta Pusat",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-21",
+    "price_label": "Rp350.000 – Rp650.000",
+    "description": "Konser tunggal perdana Lomba Sihir (Hindia, Natasha Udu, Rayhan Noor, Enrico Octaviano, Tristan Juliano) merayakan lima tahun berkarya. Sabtu 21 November 2026 pukul 19.00–21.00 WIB di GBK Basketball Hall, Senayan, kapasitas 3.500 penonton, promotor Northstar Entertainment. Kategori: Festival Rp450.000, Tribune A Rp650.000, Tribune B Rp400.000, Tribune B Group Rp350.000 (harga per orang). Per 13 Nov 2026 tiket Festival dinyatakan habis; Tribune B dan paket dua orang masih tersedia, cek lombasihiryes.com.",
+    "description_en": "Lomba Sihir's first headline concert (Hindia, Natasha Udu, Rayhan Noor, Enrico Octaviano, Tristan Juliano) celebrating five years together. Saturday 21 November 2026, 19:00–21:00 WIB at GBK Basketball Hall, Senayan, 3,500 capacity, promoted by Northstar Entertainment. Tickets: Festival Rp450,000, Tribune A Rp650,000, Tribune B Rp400,000, Tribune B Group Rp350,000 (per person). As of 13 Nov 2026 Festival tickets are sold out; Tribune B and two-person packages were still available, check lombasihiryes.com.",
+    "lineup": "Lomba Sihir",
+    "organizer": null,
+    "ticket_url": "https://lombasihiryes.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/lomba-sihir-konser-ujung-dunia-jakarta-2026",
+    "url_en": "https://gowithdme.com/en/e/lomba-sihir-konser-ujung-dunia-jakarta-2026"
+  }
+}

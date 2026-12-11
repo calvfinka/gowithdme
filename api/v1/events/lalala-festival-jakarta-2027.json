@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "6e8d4d33-59d4-42ad-9612-a0acf570eebf",
+    "slug": "lalala-festival-jakarta-2027",
+    "title": "LaLaLa Festival 2027 — Jakarta (ICE BSD)",
+    "title_en": "LaLaLa Festival 2027 — Jakarta (ICE BSD)",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Tangerang",
+    "venue": "ICE BSD City, Tangerang",
+    "event_date": "2027-01-17",
+    "end_date": null,
+    "price_label": "Rp1.350.000 – Rp2.500.000 (presale; VVIP grup 6 orang Rp28.000.000)",
+    "description": "LaLaLa Festival 2027 seri Jakarta, 17 Januari 2027 di ICE BSD City, Tangerang (bagian dari tur tiga kota: Manila 14 Jan, Jakarta 17 Jan, Bangkok 20 Jan). Harga presale (belum termasuk pajak & biaya): Early Entry (masuk sebelum 17.00 WIB) Rp1.350.000; General Admission Rp1.500.000; VIP standing Rp2.500.000; VVIP grup enam orang Rp28.000.000. Lineup baru tahap pertama.",
+    "description_en": "LaLaLa Festival 2027, Jakarta leg on 17 January 2027 at ICE BSD City, Tangerang. Presale: Early Entry Rp1,350,000; GA Rp1,500,000; VIP Rp2,500,000; VVIP group of six Rp28,000,000, excluding taxes and fees. Phase-1 lineup only.",
+    "lineup": "Olivia Dean, Jungle, St Vincent (tahap 1)",
+    "organizer": null,
+    "ticket_url": "https://lalalafest.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/lalala-festival-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/lalala-festival-jakarta-2027"
+  }
+}

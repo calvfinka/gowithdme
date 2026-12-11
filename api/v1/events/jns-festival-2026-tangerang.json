@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b34d0bdc-a2f6-4283-8a46-620603e95309",
+    "slug": "jns-festival-2026-tangerang",
+    "title": "JNS Festival 2026 - Tangerang",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Tangerang",
+    "venue": "Lapangan Parkir Utara Mal Ciputra, Tangerang",
+    "event_date": "2026-12-05",
+    "end_date": null,
+    "price_label": "Mulai Rp99.000",
+    "description": "JNS Festival 2026 hadir di Tangerang pada Sabtu, 5 Desember 2026, di Lapangan Parkir Utara Mal Ciputra, Tangerang. Gerbang dibuka pukul 14.00 WIB dan acara berlangsung hingga sekitar 23.00 WIB. Line-up: Hananto, Enau, Float (special set \"3 Hari Untuk Selamanya\"), 510, Biru Baru, Morfem, For Revenge, Perunggu, dan Dongker. Tiket mulai Rp99.000 lewat Goers. Festival ini memadukan musik, bazar, dan area interaktif, diselenggarakan oleh SADE Entertainment.",
+    "description_en": null,
+    "lineup": "Perunggu, For Revenge, Dongker, 510, Hananto, Morfem, Enau, Float, dan Biru Baru",
+    "organizer": "SADE Entertaiment",
+    "ticket_url": "https://www.goersapp.com/events/schedules/jns-festival-2026-tangerang--jnsfest2026tangerang",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jns-festival-2026-tangerang",
+    "url_en": "https://gowithdme.com/en/e/jns-festival-2026-tangerang"
+  }
+}

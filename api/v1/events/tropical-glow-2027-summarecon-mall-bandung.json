@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "b5eefd1c-4936-4a96-b187-b945052f5f57",
+    "slug": "tropical-glow-2027-summarecon-mall-bandung",
+    "title": "Tropical Glow 2027 - New Year's Eve Celebration Bandung",
+    "title_en": "Tropical Glow 2027 - New Year's Eve Celebration Bandung",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "Sawarga Courtyard, Summarecon Mall Bandung, Gedebage, Bandung",
+    "event_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "price_label": "Mulai dari Rp80.000",
+    "description": "Tropical Glow 2027: Malam Tahun Baru di Summarecon Mall Bandung\nRayakan malam pergantian tahun dengan suasana tropis di Sawarga Courtyard, Summarecon Mall Bandung. Ada penampilan artis, DJ, dan GJF Jazz Session yang lebih santai. Puncaknya pesta kembang api yang menerangi langit Bandung tepat saat tahun berganti ke 2027.\nAjak teman, keluarga, atau pasangan, dan jangan lupa pakai outfit pantai sesuai dress code.",
+    "description_en": "Tropical Glow 2027: New Year's Eve at Summarecon Mall Bandung\nCelebrate the turn of the year in a tropical atmosphere at Sawarga Courtyard, Summarecon Mall Bandung. Expect artist performances, DJs, and a more relaxed GJF Jazz Session. The highlight is a fireworks party lighting up the Bandung sky right as the year changes to 2027.\nBring friends, family, or your partner, and don't forget to wear beach outfits according to the dress code.",
+    "lineup": "Idgitaf, SAL, Wirgang, Edrea, (Gedebage Jazz Festival / Jazz Session with Ruang Putih), Dance After",
+    "organizer": null,
+    "ticket_url": "https://www.loket.com/event/tropicalglow",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/tropical-glow-2027-summarecon-mall-bandung",
+    "url_en": "https://gowithdme.com/en/e/tropical-glow-2027-summarecon-mall-bandung"
+  }
+}

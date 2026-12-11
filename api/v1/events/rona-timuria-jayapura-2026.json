@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "531850ea-0b17-4068-b687-d52775ec3511",
+    "slug": "rona-timuria-jayapura-2026",
+    "title": "Rona Timuria",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival musik",
+    "city": "Jayapura",
+    "venue": "Ex Taman Hiburan PTC, Jayapura",
+    "event_date": "2026-11-21",
+    "end_date": "2026-11-22",
+    "price_label": "Mulai Rp99.900",
+    "description": "Festival musik dua hari di Jayapura, Papua, dengan tema Together, We Matter! Diisi musisi nasional dan lokal, komunitas, serta pelaku usaha lokal. Buka pukul 14.00 WIT. Satu tiket untuk satu orang; anak di atas 6 tahun wajib membeli tiket. Promotor: Eastves.",
+    "description_en": null,
+    "lineup": "AVE, B.H.C, MUNGARE, QIIBA, Martha Fakdawer, Amabel Odelia, Teddy Adhitya, Farrel Hilal, Soundwave",
+    "organizer": "Eastves (East Indonesian Creative Space & Networking)",
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H6PKKMT6CB93M103H593",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/rona-timuria-jayapura-2026",
+    "url_en": "https://gowithdme.com/en/e/rona-timuria-jayapura-2026"
+  }
+}

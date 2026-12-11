@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "a65489ac-b86b-4000-b2de-c2bc82da23b1",
+    "slug": "bali-rockin-blues-festival-2026",
+    "title": "Bali Rockin Blues Festival 2026",
+    "title_en": "Bali Rockin Blues Festival 2026",
+    "category": "festival",
+    "genre": "Rock",
+    "city": "Denpasar",
+    "venue": "Sanur, Denpasar",
+    "event_date": "2026-12-11",
+    "end_date": "2026-12-12",
+    "price_label": "Gratis",
+    "description": "Bali Rockin Blues Festival 2026 adalah festival musik rock dan blues di Sanur, Denpasar. Penampil yang tercatat: Bali Guitar MOB, BluesMates, The Hydra, Power Metal, Twentyten, Taksum, The Billy Blues, Jolling Kribo, Gugun (GBS), Ava Brewok, dan Suci Siren. Cek jadwal terbaru di akun resmi penyelenggara sebelum berangkat.",
+    "description_en": "Bali Rockin Blues Festival 2026 is a rock and blues music festival in Sanur, Denpasar. Listed performers: Bali Guitar MOB, BluesMates, The Hydra, Power Metal, Twentyten, Taksum, The Billy Blues, Jolling Kribo, Gugun (GBS), Ava Brewok and Suci Siren. Check the organizer's official account for the latest schedule before you go.",
+    "lineup": "Bali Guitar MOB, BluesMates, The Hydra, Power Metal, Twentyten, Taksum, The Billy Blues, Jolling Kribo, Gugun (GBS), Ava Brewok, dan Suci Siren",
+    "organizer": "Pregina Showbiz Bali",
+    "ticket_url": "https://lovebali.baliprov.go.id/article/detail/1768353645163/bali-calendar-of-events-2026:-celebrating-culture,-creativity,-and-quality-tourism-throughout-the-year",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bali-rockin-blues-festival-2026",
+    "url_en": "https://gowithdme.com/en/e/bali-rockin-blues-festival-2026"
+  }
+}

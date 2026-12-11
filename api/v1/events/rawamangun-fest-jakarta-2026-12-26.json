@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "3612c6c1-8101-4244-9ee6-3e9fa0fc0764",
+    "slug": "rawamangun-fest-jakarta-2026-12-26",
+    "title": "Rawamangun Fest",
+    "title_en": "Rawamangun Fest",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Jakarta International Velodrome, Jakarta Timur",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-27",
+    "price_label": "Mulai Rp150.000",
+    "description": "Rawamangun Festival 2026 adalah festival musik dan gaya hidup lintas generasi yang menghadirkan musisi-musisi terbaik Indonesia dalam satu perayaan musik, hiburan, dan kreativitas.\n\nFestival ini memadukan konsep festival musik dengan festival UMKM, sebagai ruang pertemuan berbagai generasi untuk menikmati musik, menjelajahi pengalaman baru, dan merayakan keberagaman budaya populer Indonesia. Penonton dari generasi muda hingga dewasa bertemu dengan penikmat kuliner, pelaku UMKM, dan komunitas kreatif dalam satu ekosistem festival.\n\nDigelar dua hari penuh, 26–27 Desember 2026, di Jakarta International Velodrome, Jakarta Timur. Hari 1 dibintangi Feel Koplo feat. Aldi Taher, Wali, YURA, Biru Baru, JavaJive, Reality Club, dan DGURU. Hari 2 dibintangi MALIQ & D'Essentials, The Changcuters, Sal Priadi, Kahitna, Bernadya, dan DGURU.\n\nTiket dijual lewat Loket dalam 7 kategori, mulai dari Rp150.000. Early Bird sudah ditutup, dan Pre-Sale hari Sabtu berakhir 21 November 2026.",
+    "description_en": "Rawamangun Festival 2026 is a cross-generational music and lifestyle festival featuring some of Indonesia's best musicians in one celebration of music, entertainment, and creativity.\n\nThe festival combines a music festival with an SME (UMKM) festival, as a meeting place for different generations to enjoy music, explore new experiences, and celebrate the diversity of Indonesian popular culture. Audiences from young people to adults meet food lovers, SME players, and creative communities in one festival ecosystem.\n\nHeld over two full days, 26–27 December 2026, at Jakarta International Velodrome, East Jakarta. Day 1 features Feel Koplo feat. Aldi Taher, Wali, YURA, Biru Baru, JavaJive, Reality Club, and DGURU. Day 2 features MALIQ & D'Essentials, The Changcuters, Sal Priadi, Kahitna, Bernadya, and DGURU.\n\nTickets are sold through Loket in 7 categories, starting from Rp150,000. Early Bird has closed, and the Saturday Pre-Sale ended on 21 November 2026.",
+    "lineup": "DGURU\nJavaJive\nBiru Baru\nYURA\nReality Club\nWali\nAldi Taher\nFeel Koplo\nMALIQ & D'Essentials\nBernadya\nSal Priadi\nKahitna\nThe Changcuters",
+    "organizer": "PT Bagus & Cantik Indonesia",
+    "ticket_url": "https://www.loket.com/event/rawamangun-festival-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/rawamangun-fest-jakarta-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/rawamangun-fest-jakarta-2026-12-26"
+  }
+}

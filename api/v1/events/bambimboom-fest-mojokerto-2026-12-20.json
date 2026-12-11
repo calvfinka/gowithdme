@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "dbcad2c1-dcd0-40fb-be6f-e3c93ea2ffe5",
+    "slug": "bambimboom-fest-mojokerto-2026-12-20",
+    "title": "Bambimboom Fest",
+    "title_en": "Bambimboom Fest",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Mojokerto",
+    "venue": "Lapangan Surodinawan, Mojokerto",
+    "event_date": "2026-12-20",
+    "end_date": "2026-12-20",
+    "price_label": "Mulai dari Rp119.000-Rp555.000",
+    "description": "Bambimboom Fest Vol. 2 hadir sebagai festival musik di Jawa Timur yang mempertemukan berbagai genre, musisi, dan penikmat musik dalam satu ruang yang sama. Bukan sekadar konser, ini tentang musik, energi, dan momen yang tercipta saat semua orang berkumpul. Dari sing along sampai lompat bareng di depan panggung, setiap sudut punya ceritanya sendiri. Siapkan diri buat menikmati keseruan Bambimboom Fest Vol. 2 bersama teman-temanmu. Sampai ketemu di depan panggung!",
+    "description_en": "Bambimboom Fest Vol. 2 is a music festival in East Java that brings together various genres, musicians, and music lovers in one place. It is more than a concert: it is about music, energy, and the moments created when everyone gathers. From singing along to jumping together in front of the stage, every corner has its own story. Get ready to enjoy Bambimboom Fest Vol. 2 with your friends. See you in front of the stage!",
+    "lineup": "Slank, Denny Caknan, Stand Here Alone, For Revenge",
+    "organizer": "bambimboomfest Organisasi",
+    "ticket_url": "https://evogate.id/events/bambimboom-vol-2",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bambimboom-fest-mojokerto-2026-12-20",
+    "url_en": "https://gowithdme.com/en/e/bambimboom-fest-mojokerto-2026-12-20"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "dae5de98-f1a7-415d-b1f0-a97314e7954c",
+    "slug": "bandung-fair-2026-laswi-heritage",
+    "title": "Bandung Fair 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": "UMKM & Komunitas",
+    "city": "Bandung",
+    "venue": "Laswi Heritage, Bandung",
+    "event_date": "2026-11-20",
+    "end_date": "2026-11-22",
+    "price_label": "Gratis (kuota terbatas)",
+    "description": "Tiga hari seru-seruan bareng UMKM, komunitas, dan pelaku kreatif Bandung di Laswi Heritage, Jumat–Minggu 20–22 November 2026. Ada Rame Rame Market (brand fashion lokal kurasi), Digitala, Jalaria, Rumaksa, Sawala Rasa, area komunitas, zona Bandung Utama Zero Waste, kuliner lokal, serta pertunjukan musik dan seni. Masuk gratis tetapi kuota terbatas: pesan tiket free entry lewat link di bio IG @bdgfair.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Dinas Koperasi dan UKM Kota Bandung",
+    "ticket_url": "https://www.instagram.com/bdgfair/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bandung-fair-2026-laswi-heritage",
+    "url_en": "https://gowithdme.com/en/e/bandung-fair-2026-laswi-heritage"
+  }
+}

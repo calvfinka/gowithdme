@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "5d026df8-c8f9-4b52-9859-331b7630260f",
+    "slug": "nadaria-vol-10-depok",
+    "title": "Nadaria Vol 10",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Depok",
+    "venue": "Pesona Square, Depok",
+    "event_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "price_label": "Mulai Rp60.000",
+    "description": "Edisi ke-10 festival tahunan mahasiswa Ilmu Komunikasi Universitas Pancasila bertema Growing Through Sound, Sabtu 28 November 2026 pukul 15.00–22.00 WIB.",
+    "description_en": null,
+    "lineup": "len2five, SORE, SOR ZaBand",
+    "organizer": "Mahasiswa Fakultas Ilmu Komunikasi Universitas Pancasila",
+    "ticket_url": "https://infokonser.id/out/tickets/01M6C9H0YAYTS7GPC7RWRZET8P",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/nadaria-vol-10-depok",
+    "url_en": "https://gowithdme.com/en/e/nadaria-vol-10-depok"
+  }
+}

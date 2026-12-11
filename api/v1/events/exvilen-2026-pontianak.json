@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "960111b7-a216-45f2-a244-fdbe2102afa1",
+    "slug": "exvilen-2026-pontianak",
+    "title": "EXVILEN 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Pontianak",
+    "venue": "Aula Merapi Politeknik Pontianak, Pontianak",
+    "event_date": "2026-11-28",
+    "end_date": null,
+    "price_label": "Mulai dari Rp149.000",
+    "description": "EXVILEN merupakan singkatan dari Expo Civil Engineering yang diselenggarakan setiap 2 (dua) tahun sekali di Jurusan Teknik Sipil Politeknik Negeri Pontianak. Kegiatan ini dilaksanakan sebagai wadah untuk memperkenalkan serta menampilkan hasil karya dan inovasi mahasiswa dalam bentuk pameran, perlombaan, kuliah umum, dan seminar. Selain itu, kegiatan ini juga bertujuan untuk mengembangkan minat dan bakat mahasiswa di lingkungan Jurusan Teknik Sipil, serta meningkatkan hubungan dan kerja sama antara mahasiswa, dosen, alumni, dan masyarakat luas.",
+    "description_en": null,
+    "lineup": "ARI LESMANA X DJ FIRZA WAK MAN LAS ! DJ GENAN",
+    "organizer": null,
+    "ticket_url": "https://www.yesplis.com/event/exvilen-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/exvilen-2026-pontianak",
+    "url_en": "https://gowithdme.com/en/e/exvilen-2026-pontianak"
+  }
+}

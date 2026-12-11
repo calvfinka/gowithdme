@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "8a5d365d-101a-401e-a2f0-89240f372319",
+    "slug": "buzz-youth-feast-5-2027-01-16",
+    "title": "Buzz Youth Feast #5",
+    "title_en": "Buzz Youth Feast #5",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Palembang",
+    "venue": "Stadion Gelora Sriwijaya, Palembang",
+    "event_date": "2027-01-16",
+    "end_date": "2027-01-16",
+    "price_label": "Mulai Rp115.000",
+    "description": "Buzz Youth Feast #5 di Stadion Gelora Sriwijaya, Palembang, 16 Januari 2027, dengan Sheila on 7, Kahitna, Vierratale, Maliq & D'Essentials, Pamungkas, dan Perunggu.",
+    "description_en": "Buzz Youth Feast #5 at Stadion Gelora Sriwijaya, Palembang, 16 January 2027, featuring Sheila on 7, Kahitna, Vierratale, Maliq & D'Essentials, Pamungkas, and Perunggu.",
+    "lineup": "Sheila on 7, Kahitna, Vierratale, Maliq & D'Essentials, Pamungkas, Perunggu",
+    "organizer": "Hectic Creative",
+    "ticket_url": "https://artatix.co.id/event/palembuzzyouthfest5bang/ticket",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/buzz-youth-feast-5-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/buzz-youth-feast-5-2027-01-16"
+  }
+}

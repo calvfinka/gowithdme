@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "7258f581-6752-4810-92be-f670133521b6",
+    "slug": "music-in-paradise-2027-2027-05-22",
+    "title": "Music in Paradise 2027",
+    "title_en": "Music in Paradise 2027",
+    "category": "festival",
+    "genre": null,
+    "city": "Badung",
+    "venue": "Inter Continental Bali Resort, Jimbaran",
+    "event_date": "2027-05-22",
+    "end_date": "2027-05-29",
+    "price_label": null,
+    "description": "Festival musik dan budaya Music in Paradise 2027 di InterContinental Bali Resort, 22-29 Mei 2027, dengan Birds of Tokyo dan The Rubens dari Australia.",
+    "description_en": "Music in Paradise 2027, a music and culture festival at InterContinental Bali Resort, 22-29 May 2027, featuring Australian acts Birds of Tokyo and The Rubens.",
+    "lineup": "Birds of Tokyo, The Rubens, Pete Murray",
+    "organizer": "musicin.paradise",
+    "ticket_url": "https://www.ihg.com/intercontinental/hotels/us/en/bali/dpsha/hoteldetail",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/music-in-paradise-2027-2027-05-22",
+    "url_en": "https://gowithdme.com/en/e/music-in-paradise-2027-2027-05-22"
+  }
+}

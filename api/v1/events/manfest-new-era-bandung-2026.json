@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "a14fd09b-4769-4889-92e5-8192541d4007",
+    "slug": "manfest-new-era-bandung-2026",
+    "title": "MANFEST New Era",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "Auditorium Universitas Logistik dan Bisnis Internasional, Bandung",
+    "event_date": "2026-12-05",
+    "end_date": "2026-12-05",
+    "price_label": "Rp35.000 – Rp50.000",
+    "description": "Festival bertema Jepang yang memadukan talkshow, kompetisi coswalk, bazar, dan penampilan musik, Sabtu 5 Desember 2026 pukul 08.00–18.00 WIB. Tiket kategori Reguler Rp35.000, Coswalk Rp40.000, dan On the spot Rp50.000.",
+    "description_en": null,
+    "lineup": "Gochikara, Kazu Hyun, Harvest, Thousand Sunny, DJ Alexandria",
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/out/tickets/01M6N355DXYBFWA6RZYCJDSY3F",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/manfest-new-era-bandung-2026",
+    "url_en": "https://gowithdme.com/en/e/manfest-new-era-bandung-2026"
+  }
+}

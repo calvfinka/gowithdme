@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-10T12:27:01.103916+00:00",
+    "data_hash": "57b4b77550f6"
+  },
+  "data": {
+    "id": "a94b772e-34db-4ce9-9567-ce488bd2ce38",
+    "slug": "nyanyianfest-majalengka-2026",
+    "title": "Nyanyianfest Majalengka 2026",
+    "title_en": "Nyanyianfest Majalengka 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Majalengka",
+    "venue": "Lapangan Sepak Bola Yonif 321 Tenjolayar, Majalengka",
+    "event_date": "2026-12-13",
+    "end_date": "2026-12-13",
+    "price_label": "Mulai Rp100.000",
+    "description": "Nyanyianfest Majalengka 2026 adalah festival musik untuk bernyanyi bersama, Minggu 13 Desember 2026 pukul 14.00–23.00 WIB, menampilkan Perunggu, For Revenge, Threesixty, Lavora, Yayan Jatnika, GJLS feat. Orkes Pensil Alis, dan Radioska. Tiket mulai Rp100.000 lewat Artatix, belum termasuk biaya layanan.",
+    "description_en": "Nyanyianfest Majalengka 2026 is a sing-along music festival on Sunday, 13 December 2026, 14:00–23:00 WIB, featuring Perunggu, For Revenge, Threesixty, Lavora, Yayan Jatnika, GJLS feat. Orkes Pensil Alis and Radioska. Tickets start at Rp100,000 via Artatix, excluding service fees.",
+    "lineup": "Perunggu\nFor Revenge\nThreesixty\nLavora\nYayan Jatnika\nGJLS (feat. Orkes Pensil Alis)\nRadioska",
+    "organizer": "JAFPRO",
+    "ticket_url": "https://artatix.co.id/event/nyanyian_fest_majalengka_2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/nyanyianfest-majalengka-2026",
+    "url_en": "https://gowithdme.com/en/e/nyanyianfest-majalengka-2026"
+  }
+}
