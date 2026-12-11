@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-11T21:33:37.213214+00:00",
+    "data_hash": "a249cc6cf8c1"
+  },
+  "data": {
+    "id": "77d6f55f-ec0a-424b-aca2-6ab7dddf4744",
+    "slug": "homeland-2026-convention-hall-terminal-tirtonadi-2026-12-12",
+    "title": "Homeland 2026 - Submarine Club x Perintisdead",
+    "title_en": "Homeland 2026 - Submarine Club x Perintisdead",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Solo",
+    "venue": "Convention Hall Terminal Tirtonadi, Surakarta",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-12",
+    "price_label": "Presale Rp75.000, On the spot Rp100.000",
+    "description": "Homeland 2026 oleh Submarine Club dan Perintisdead digelar Sabtu, 12 Desember 2026 di Convention Hall Terminal Tirtonadi, Solo, mulai pukul 18.00 WIB sampai selesai. Dimeriahkan ESTVLST, The Cottons, Enamore, dan CTRL. Tiket presale Rp75.000 dan on the spot Rp100.000 (hanya di lokasi). Tiket via Artatix. Didukung Comforte Underoots.",
+    "description_en": "Homeland 2026 by Submarine Club and Perintisdead takes place on Saturday, 12 December 2026 at Convention Hall Terminal Tirtonadi, Solo, from 6 PM until late. Featuring ESTVLST, The Cottons, Enamore, and CTRL. Presale IDR 75,000; on the spot IDR 100,000 (at the door only). Tickets via Artatix. Supported by Comforte Underoots.",
+    "lineup": "ESTVLST, The Cottons, Enamore, CTRL",
+    "organizer": "Submarine Club x Perintisdead",
+    "ticket_url": "https://artatix.co.id/event/homeland",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/homeland-2026-convention-hall-terminal-tirtonadi-2026-12-12",
+    "url_en": "https://gowithdme.com/en/e/homeland-2026-convention-hall-terminal-tirtonadi-2026-12-12"
+  }
+}
