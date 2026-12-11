@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-11T21:05:35.543436+00:00",
+    "data_hash": "d067bdc7c4cb"
+  },
+  "data": {
+    "id": "5286b2b4-31c7-4e4c-8b43-a9b1e922b845",
+    "slug": "post-order-party-yogyakarta-2027-01-29",
+    "title": "Post Order Party Yogyakarta",
+    "title_en": "Post Order Party Yogyakarta",
+    "category": "konser",
+    "genre": null,
+    "city": "Yogyakarta",
+    "venue": "GOR Kebangsaan, Yogyakarta",
+    "event_date": "2027-01-29",
+    "end_date": "2027-01-29",
+    "price_label": "Mulai Rp295.000",
+    "description": "Post Order Party adalah acara musik dance/elektronik yang dipersembahkan Sepuluh Dua Empat bersama Seraya Live dan Letralive Indonesia. Edisi Yogyakarta pada 29 Januari 2027 pukul 17.00-23.00 WIB menampilkan Hindia membawakan Post Order Set dalam format extended set bersama Falaci, Kenya, dan Prontaxan. Penjualan tiket dibuka 14 Desember 2026 melalui hindia1024.com (Artatix). Maksimal 4 tiket per kategori per identitas untuk setiap transaksi.",
+    "description_en": "Post Order Party is a dance/electronic music event presented by Sepuluh Dua Empat with Seraya Live and Letralive Indonesia. The Yogyakarta edition on 29 January 2027, 5:00-11:00 PM WIB, features Hindia performing the Post Order Set in an extended format alongside Falaci, Kenya, and Prontaxan. Ticket sales open 14 December 2026 via hindia1024.com (Artatix). Maximum 4 tickets per category per ID for each transaction.",
+    "lineup": "Hindia, Falaci, Kenya, Prontaxan",
+    "organizer": "Sepuluh Dua Empat, Seraya Live, Letralive Indonesia",
+    "ticket_url": "https://www.hindia1024.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/post-order-party-yogyakarta-2027-01-29",
+    "url_en": "https://gowithdme.com/en/e/post-order-party-yogyakarta-2027-01-29"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-11T21:05:35.543436+00:00",
+    "data_hash": "d067bdc7c4cb"
+  },
+  "data": {
+    "id": "70284fa8-7e7e-4112-b16c-226cf5bbad91",
+    "slug": "post-order-party-jakarta-2027-01-27",
+    "title": "Post Order Party Jakarta",
+    "title_en": "Post Order Party Jakarta",
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Jakarta (venue menyusul)",
+    "event_date": "2027-01-27",
+    "end_date": "2027-01-27",
+    "price_label": "Harga belum diumumkan (tiket dibuka 14 Des 2026)",
+    "description": "Post Order Party adalah acara musik dance/elektronik yang dipersembahkan Sepuluh Dua Empat bersama Seraya Live dan Letralive Indonesia. Edisi Jakarta pada 27 Januari 2027 menampilkan Hindia membawakan Post Order Set bersama Falaci, Esoterica Groove, dan Dipha Barus. Penjualan tiket dibuka 14 Desember 2026 melalui hindia1024.com. Venue dan harga belum diumumkan.",
+    "description_en": "Post Order Party is a dance/electronic music event presented by Sepuluh Dua Empat with Seraya Live and Letralive Indonesia. The Jakarta edition on 27 January 2027 features Hindia performing the Post Order Set alongside Falaci, Esoterica Groove, and Dipha Barus. Ticket sales open 14 December 2026 via hindia1024.com. The venue and prices have not been announced.",
+    "lineup": "Hindia, Falaci, Esoterica Groove, Dipha Barus",
+    "organizer": "Sepuluh Dua Empat, Seraya Live, Letralive Indonesia",
+    "ticket_url": "https://www.hindia1024.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/post-order-party-jakarta-2027-01-27",
+    "url_en": "https://gowithdme.com/en/e/post-order-party-jakarta-2027-01-27"
+  }
+}
