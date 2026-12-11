@@ -39,6 +39,8 @@ function ic(n){return'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">'+I
 function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},Math.max(2800,m.length*60))}
 function av(p){var u=p.avatar_url;return'<span class="pav" aria-hidden="true"'+(u?' style="background:center/cover url(\''+esc(u).replace(/\'/g,"%27")+'\')"':"")+'>'+(u?"":esc((p.nickname||"?").charAt(0).toUpperCase()))+'</span>'}
 function nm(p){return p.nickname||tr("k_user")}
+/* centang terverifikasi + label "Resmi" untuk akun resmi GoWithDME (id-nya dari RPC official_uid) */
+function vb(p){if(!p.verified)return"";var t=esc(tr("pf_b_verified"));return' <i class="pf-ck mp-vk" title="'+t+'" aria-label="'+t+'">✓</i>'+(st.off&&p.other_id===st.off?' <em class="mp-off">'+esc(tr("ms_official"))+"</em>":"")}
 function expAt(m){var t=Date.parse(m.expires_at);return isNaN(t)?Infinity:t}
 function ldur(s){return s>=86400?Math.floor(s/86400)+tr("ms_d_d"):s>=3600?Math.floor(s/3600)+tr("ms_d_h")+" "+Math.floor(s%3600/60)+"m":mmss(s)}
 function mmss(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
@@ -85,7 +87,8 @@ function shell(){
   placeholder()}
 function placeholder(){var m=$("mpMain");if(m)m.innerHTML='<div class="mp-ph"><span class="mp-phi">'+ic("chat")+'</span><p>'+esc(tr("ms_pick"))+'</p><button class="btn pri" data-x="new" type="button">'+esc(tr("ms_new"))+'</button></div>'}
 /* ---------- Kotak masuk ---------- */
-function loadInbox(cb){sb.rpc("chat_inbox").then(function(r){
+function loadOff(){if(st.off!==undefined)return;st.off=null;sb.rpc("official_uid").then(function(r){if(!r.error&&r.data){st.off=r.data;if(st.inbox.length){drawList();if(st.th)drawHead()}}})}
+function loadInbox(cb){loadOff();sb.rpc("chat_inbox").then(function(r){
   if(r.error){if(!$("mp"))return fail(r.error);return}
   st.inbox=r.data||[];st.lastInbox=Date.now();drawList();syncTh();title();if(Date.now()-st.dlvAt>20000&&st.inbox.some(function(x){return x.unread>0}))markDlv();if(cb)cb()})}
 /* Cari isi chat: hanya pesan teks yang masih aktif (10 menit). RLS membatasi ke percakapan milik sendiri; chat terkunci tidak ditampilkan. */
@@ -103,7 +106,7 @@ function prev(x){return x.last_kind==="image"?"🖼 "+esc(tr("ms_img")):x.last_k
 function row(x){var on=st.th&&st.th.thread_id===x.thread_id,L=hasLock(x.thread_id);
   var tk=!L&&x.last_mine&&x.last_kind?'<span class="mtk'+(x.last_read?" rd":"")+'">'+tkTxt(x.last_read,x.last_delivered)+'</span> ':"";
   return'<div class="mp-row'+(on?" on":"")+(x.unread?" unr":"")+'" data-t="'+x.thread_id+'" role="button" tabindex="0">'+av(x)+(!L&&x.peer_online?'<i class="mp-od" aria-hidden="true"></i>':"")+
-   '<span class="mp-rb"><span class="mp-rt"><b>'+esc(nm(x))+(x.verified?" ✓":"")+'</b><time>'+(x.last_at?esc(rel(x.last_at)):"")+'</time></span>'+
+   '<span class="mp-rb"><span class="mp-rt"><b>'+esc(nm(x))+vb(x)+'</b><time>'+(x.last_at?esc(rel(x.last_at)):"")+'</time></span>'+
    '<span class="mp-rp"><small>'+tk+(L?'<i>'+ic("lock")+' '+esc(tr("lk_row"))+'</i>':st.q&&st.hits[x.thread_id]&&(x.last_body||"").toLowerCase().indexOf(st.q.toLowerCase())<0?esc(st.hits[x.thread_id]):prev(x))+'</small><span class="mp-ri">'+(L?'<span class="mp-fl" title="'+esc(tr("lk_row"))+'">'+ic("lock")+'</span>':"")+(x.muted?'<span class="mp-fl" title="'+esc(tr("ms_muted"))+'">'+ic("mute")+'</span>':"")+(x.pinned?'<span class="mp-fl" title="'+esc(tr("ms_pinned"))+'">'+ic("pin")+'</span>':"")+(x.unread?'<em class="nb'+(x.muted?" mt":"")+'">'+x.unread+'</em>':"")+'</span></span></span>'+
    '<button class="mp-rm" data-x="rmenu" data-t="'+x.thread_id+'" type="button" aria-label="'+esc(tr("ms_more"))+'">'+ic("more")+'</button></div>'}
 function drawList(){var L=$("mpList"),C=$("mpChips");if(!L)return;var c=counts(),V=visible();
@@ -149,7 +152,7 @@ function bc(ev){try{if(st.tch)st.tch.send({type:"broadcast",event:ev,payload:{u:
 function typing(){st.typing=true;subline();clearTimeout(st.typTO);st.typTO=setTimeout(function(){st.typing=false;subline()},3500)}
 function drawHead(){var t=st.th,h=$("mHead");if(!h)return;
   h.innerHTML='<button class="ico-btn mp-back" data-x="back" type="button" aria-label="'+esc(tr("ms_back"))+'">'+ic("back")+'</button>'+
-   '<a class="ms-who" href="profil?u='+t.other_id+'">'+av(t)+'<span class="mp-wn"><b>'+esc(nm(t))+(t.verified?" ✓":"")+'</b><small id="mSub"></small></span></a>'+
+   '<a class="ms-who" href="profil?u='+t.other_id+'">'+av(t)+'<span class="mp-wn"><b>'+esc(nm(t))+vb(t)+'</b><small id="mSub"></small></span></a>'+
    '<button class="ico-btn" data-x="tmenu" type="button" aria-label="'+esc(tr("ms_more"))+'">'+ic("more")+'</button>';
   var dsb=$("mDis");if(dsb)dsb.innerHTML=t.disappear_s>0?'<button type="button" class="ms-dis" data-x="dis">'+ic("clock")+'<span>'+esc(tr("ms_dis_on",{t:tr("ms_dis_"+t.disappear_s)}))+'</span></button>':"";
   var r=$("mReq"),inc=isReq(t);

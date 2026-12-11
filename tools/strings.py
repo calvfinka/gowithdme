@@ -704,7 +704,7 @@ J.update({
 "ms_err": ("Terjadi kesalahan. Coba lagi.", "Something went wrong. Try again."),
 "ms_mic_deny": ("Mikrofon tidak tersedia atau izin ditolak.", "Microphone unavailable or permission denied."),
 "ms_need": ("Masuk untuk memakai pesan. Fitur ini hanya untuk pengguna yang sudah masuk.", "Log in to use messages. This feature is for logged-in users only."),
-"ms_login": ("Masuk", "Log in"), "ms_back": ("Kembali", "Back"), "ms_send": ("Kirim pesan", "Send message"), "ms_send_btn": ("Kirim", "Send"),
+"ms_official": ("Resmi", "Official"), "ms_login": ("Masuk", "Log in"), "ms_back": ("Kembali", "Back"), "ms_send": ("Kirim pesan", "Send message"), "ms_send_btn": ("Kirim", "Send"),
 "ms_sql": ("Fitur pesan belum aktif atau belum diperbarui: jalankan supabase/schema_pesan.sql, schema_pesan_v2.sql, dan schema_pesan_v3.sql di Supabase.", "Messaging is not enabled or not up to date: run supabase/schema_pesan.sql, schema_pesan_v2.sql and schema_pesan_v3.sql in Supabase."),
 })
 J.update({

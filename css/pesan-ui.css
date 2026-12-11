@@ -141,3 +141,7 @@ html.gwm-app .mp-sa [data-x="new"]{display:none}
 .mp-main #mDis:empty{display:none}
 .mp-dis .mp-ck{padding:9px 2px;cursor:pointer;font-size:14px}.mp-dis .mp-ck input{accent-color:var(--brand);width:18px;height:18px;margin:0}
 .mp-dis .aqf p{font-size:13px;color:var(--mute)}.mp-dis .row{margin-top:8px}
+
+/* centang verifikasi + label Resmi (akun resmi GoWithDME) */
+.mp-vk{width:16px;height:16px;font-size:10px;margin-left:3px;vertical-align:1px;flex:none}
+.mp-off{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font:700 10.5px/1.5 var(--f);font-style:normal;letter-spacing:.02em;vertical-align:1px}
