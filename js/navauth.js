@@ -10,34 +10,61 @@ try{
     }
   }
 }catch(e){}
-/* ---- Menu "Akun Saya": ikon tambahan + item akun (tanpa mengubah HTML tiap halaman) ---- */
+/* ---- Menu: tampilan LENGKAP setelah login. Sebelum login menu tetap seperti HTML bawaan (tidak disentuh di sini).
+   Hanya menambah item lewat JS; HTML halaman, judul, dan data sitelink tidak diubah. ---- */
 (function(){
 var acc=document.querySelector("#mm .mm-acc");if(!acc||acc.dataset.nvx)return;acc.dataset.nvx="1";
-var en=/^en/i.test(document.documentElement.lang||"");
-var L=en?{evt:"My events",out:"Log out"}:{evt:"Event saya",out:"Keluar"};
-/* ikon dua-warna, memakai kelas yang sama dengan ikon menu lain (iaw/iao/iaos/iabs) */
-if(!document.getElementById("ia-evt")){
-  var sp=document.createElementNS("http://www.w3.org/2000/svg","svg");
-  sp.setAttribute("width","0");sp.setAttribute("height","0");sp.setAttribute("aria-hidden","true");sp.style.position="absolute";
-  sp.innerHTML='<symbol id="ia-evt" viewBox="0 0 24 24"><rect class="iaw" x="3.5" y="5" width="17" height="16" rx="3"/><path class="iao" d="M3.5 8a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v2.5h-17z"/><path class="iaws" d="M8 2.8v3.4M16 2.8v3.4"/><path class="iabs" d="M12 13.5v5M9.5 16h5"/></symbol>'
-   +'<symbol id="ia-out" viewBox="0 0 24 24"><rect class="iaw" x="3.5" y="3" width="10" height="18" rx="2.5"/><path class="iaos" d="M10.5 12H21M17.5 8l3.5 4-3.5 4"/></symbol>';
-  document.body.appendChild(sp);
-}
-function item(href,icon,txt,cls){
-  var a=document.createElement("a");a.href=href;if(cls)a.className=cls;
-  a.innerHTML='<svg class="i" aria-hidden="true"><use href="#'+icon+'"/></svg>';
-  a.appendChild(document.createTextNode(txt));return a;
-}
-var share=acc.querySelector(".mm-share,#pgShare");
-function put(n){share?acc.insertBefore(n,share):acc.appendChild(n)}
-/* Tersimpan: dipindah dari "Jelajah" ke "Akun Saya" (favorit adalah data pribadi) */
-var sv=document.querySelector('#mm a[href="event?kat=tersimpan"]');if(sv)put(sv);
 var hasTok=false;
 try{for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){hasTok=true;break}}}catch(e){}
 if(!hasTok)return;
-put(item("ajukan#mineBox","ia-evt",L.evt,"mm-evt"));
-var out=item("./","ia-out",L.out,"mm-out");
-acc.appendChild(out);
+var en=/^en/i.test(document.documentElement.lang||"");
+var L=en
+  ?{msg:"Messages",sav:"Saved events",evt:"My events",out:"Log out",sec:"Community & services",friend:"Find a buddy",comm:"Community",tix:"Ticket transfer",help:"Help center"}
+  :{msg:"Pesan",sav:"Event Tersimpan",evt:"Event saya",out:"Keluar",sec:"Komunitas & Layanan",friend:"Cari Teman",comm:"Komunitas",tix:"Pindah Tiket",help:"Pusat Bantuan"};
+/* ikon bulat yang sama dengan item menu lain (sprite gw-* ada di setiap halaman) */
+function item(href,icon,tone,txt,cls){
+  var a=document.createElement("a");a.href=href;if(cls)a.className=cls;
+  a.innerHTML='<span class="gwc"><svg class="gi '+tone+'" aria-hidden="true"><use href="#'+icon+'"/></svg></span>';
+  a.appendChild(document.createTextNode(txt));return a;
+}
+var share=acc.querySelector(".mm-share,#pgShare");
+/* "Tersimpan" bila sudah ada di menu lain: pindahkan, jangan dobel */
+var sv=document.querySelector('#mm a[href="event?kat=tersimpan"]');
+if(!sv)sv=item("event?kat=tersimpan","gw-simpan","k5",L.sav,"mm-sav");else sv.classList.add("mm-sav");
+var items={
+  msg:item("pesan","gw-pesan","k4",L.msg,"mm-msg"),   /* kelas mm-msg: lencana pesan belum dibaca (navauth + chat-live) otomatis menempel */
+  sav:sv,
+  evt:item("ajukan#mineBox","gw-riwayat","k6",L.evt,"mm-evt")
+};
+var out=item("./","gw-keluar","k6",L.out,"mm-out");
+/* ikon Keluar: sprite sendiri (tidak ada di gw-*), dua-warna seperti ikon lain */
+if(!document.getElementById("gw-keluar")){
+  var sp=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  sp.setAttribute("width","0");sp.setAttribute("height","0");sp.setAttribute("aria-hidden","true");sp.style.position="absolute";
+  sp.innerHTML='<symbol id="gw-keluar" viewBox="0 0 24 24"><rect class="iaw" x="3.5" y="3" width="10" height="18" rx="2.5"/><path class="iaos" d="M10.5 12H21M17.5 8l3.5 4-3.5 4"/></symbol>';
+  document.body.appendChild(sp);
+}
+out.querySelector("svg").setAttribute("class","gi k6");
+/* urutan tetap, walau "Ajakan saya" (#ajMy, dibuat skrip lain) muncul belakangan */
+function order(){
+  var seq=[acc.querySelector(".mm-login"),acc.querySelector(".mm-me"),items.msg,items.sav,items.evt,document.getElementById("ajMy"),share,out];
+  var cur=[].slice.call(acc.children).filter(function(n){return n.tagName!=="H3"});
+  var want=seq.filter(Boolean),same=want.length===cur.length&&want.every(function(n,i){return cur[i]===n});
+  if(same)return;
+  want.forEach(function(n){acc.appendChild(n)});
+}
+order();
+try{new MutationObserver(function(){order()}).observe(acc,{childList:true})}catch(e){}
+/* bagian tambahan khusus yang sudah login */
+if(!document.getElementById("mmNvx")){
+  var sec=document.createElement("section");sec.id="mmNvx";
+  var h=document.createElement("h3");h.textContent=L.sec;sec.appendChild(h);
+  sec.appendChild(item("teman","gw-teman","k5",L.friend));
+  sec.appendChild(item("komunitas","gw-komunitas","k6",L.comm));
+  sec.appendChild(item("tiket","gw-tiket","k4",L.tix));
+  sec.appendChild(item("bantuan","gw-bantuan","k1",L.help));
+  acc.parentNode.insertBefore(sec,acc.nextSibling);
+}
 out.addEventListener("click",function(ev){
   ev.preventDefault();
   var go=function(){location.href="./"};
