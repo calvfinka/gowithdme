@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E5A46">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Akses WiFi Gratis - GoWithDME</title>
+<!-- Halaman TULISAN TANGAN (bukan hasil tools/build.py). Mengesahkan kode WiFi dari free.gowithdme.com setelah login di /id/login. -->
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--fg:#0d1110;--mut:#4b5a55;--pri:#0e5a46;--pri-ink:#fff;--acc:#e4501a;--line:#d5deda;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1110;--card:#161c1a;--fg:#eef3f1;--mut:#9fb0aa;--pri:#34d399;--pri-ink:#04130d;--acc:#ff7a45;--line:#2a3532;--err:#f2b8b5}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:20px;margin:6px 0 18px;color:var(--fg);text-decoration:none}
+.logo svg{width:34px;height:34px}.logo b{color:var(--acc);font-weight:inherit}
+main{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+h1{margin:0 0 6px;font-size:21px}p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.big{font-size:46px;line-height:1;margin:4px 0 10px}.ok .big{color:var(--pri)}.er .big{color:var(--err)}
+a.btn,button{display:block;width:100%;margin-top:10px;padding:13px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 15px inherit;text-decoration:none;cursor:pointer}
+a.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sp{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:8px auto 14px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.sp{animation:none}}
+[hidden]{display:none!important}
+</style></head><body>
+<a class="logo" href="./" aria-label="GoWithDME"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#0F5C48"/><path d="M23.35 11.75A8.5 8.5 0 1 0 24.5 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M16.5 16H24.5" fill="none" stroke="#E4501A" stroke-width="4" stroke-linecap="round"/></svg><span>GoWith<b>DME</b></span></a>
+<main id="box" aria-live="polite">
+ <div id="vLoad"><div class="sp"></div><h1>Menyambungkan WiFi…</h1><p>Sebentar ya.</p></div>
+ <div id="vOk" class="ok" hidden><div class="big">✓</div><h1>WiFi aktif</h1><p id="until"></p><p>Kamu tetap masuk di GoWithDME. Browser apa pun di HP ini bisa dipakai.</p><a class="btn pri" href="./">Buka GoWithDME</a><button id="bo" type="button">Putuskan WiFi sekarang</button></div>
+ <div id="vEnd" hidden><h1>Sesi WiFi diakhiri</h1><p>Untuk memakai internet lagi, buka situs apa saja lalu login.</p></div>
+ <div id="vEr" class="er" hidden><div class="big">!</div><h1 id="eh">Gagal tersambung</h1><p id="em"></p><a class="btn" href="./">Ke GoWithDME</a></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/config.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function show(v){["vLoad","vOk","vEnd","vEr"].forEach(function(x){$(x).hidden=x!==v})}
+function fail(h,m){$("eh").textContent=h;$("em").textContent=m;show("vEr")}
+var C=window.IB_CONFIG||{},code=new URLSearchParams(location.search).get("c")||"";
+if(!/^[A-Za-z0-9]{10,32}$/.test(code)){fail("Buka dari WiFi gratis","Halaman ini hanya dipakai setelah kamu dialihkan dari free.gowithdme.com. Sambungkan HP ke WiFi gratis, lalu buka situs apa saja.");return}
+if(!window.supabase||!C.SUPABASE_URL){fail("Gagal memuat","Koneksi bermasalah. Muat ulang halaman ini.");return}
+var sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+function toLogin(){
+  var k="wifi_try",n=0;try{n=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,String(n+1))}catch(e){}
+  if(n>=2){fail("Login belum berhasil","Coba lagi dari awal: buka situs apa saja di WiFi ini untuk kembali ke halaman login.");return}
+  location.replace("login?next="+encodeURIComponent("wifi?c="+code));
+}
+function msgFor(e){var r=((e&&e.message)||"").toLowerCase();
+  if(/not_authenticated/.test(r))return"login";
+  if(/rate_limited|too many/.test(r))return"Terlalu banyak percobaan. Tunggu semenit lalu coba lagi.";
+  if(/duplicate|unique/.test(r))return"Kode ini sudah dipakai. Kalau internet belum aktif, buka situs apa saja di WiFi ini untuk memuat ulang.";
+  if(/bad_code/.test(r))return"Kode tidak valid. Buka situs apa saja di WiFi ini untuk memuat ulang.";
+  return"Koneksi bermasalah. Coba lagi."}
+sb.auth.getSession().then(function(r){
+  if(!r.data.session)return toLogin();
+  return sb.rpc("wifi_authorize",{p_code:code}).then(function(x){
+    if(x.error){var m=msgFor(x.error);if(m==="login")return toLogin();return fail("Gagal tersambung",m)}
+    try{sessionStorage.removeItem("wifi_try")}catch(e){}
+    var d=new Date(x.data);
+    $("until").textContent="Aktif sampai "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+". Setelah itu, atau saat konek ulang, login lagi.";
+    show("vOk");
+  });
+},function(){fail("Gagal tersambung","Koneksi bermasalah. Coba lagi.")});
+$("bo").onclick=function(){sb.rpc("wifi_logout",{p_code:code}).then(function(){show("vEnd")})};
+})();
+</script>
+</body></html>
