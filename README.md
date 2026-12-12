@@ -1,4 +1,4 @@
-# GoWithDME — oleh Jurkon Studio
+# GoWithDME — oleh DME Studio
 
 Portal info konser, festival, dan naik gunung, plus cari teman jalan dan komunitas per kota. Situs statis di **GitHub Pages** dengan backend **Supabase** (paket gratis). Dua bahasa: Indonesia (`/id/`) dan Inggris (`/en/`).
 
