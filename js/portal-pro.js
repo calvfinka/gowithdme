@@ -632,14 +632,20 @@
     return w+", "+hm+" WIB";
   }
   function taPhotoUrl(label,F){var m=TA.photos||{};return m[F.slug(label)]||m[F.norm(label)]||""}
-  function taSavePhotos(m){try{localStorage.setItem("gwm_ta_ph",JSON.stringify({t:Date.now(),m:m}))}catch(e){}}
+  function taSavePhotos(m){try{localStorage.setItem("gwm_ta_ph2",JSON.stringify({t:Date.now(),m:m}))}catch(e){}}
   function taLoadPhotos(F){
     if(TA.photos||TA.photoReq)return;
-    try{var s=JSON.parse(localStorage.getItem("gwm_ta_ph")||"null");if(s&&s.m&&Date.now()-s.t<216e5){TA.photos=s.m;return}}catch(e){}
+    try{var s=JSON.parse(localStorage.getItem("gwm_ta_ph2")||"null");if(s&&s.m&&Date.now()-s.t<216e5){TA.photos=s.m;return}}catch(e){}
     if(!window.sb||!C.SUPABASE_URL)return;
     TA.photoReq=true;
     var base=C.SUPABASE_URL+"/storage/v1/object/public/artist-photos/";
-    Promise.resolve(window.sb.from("artist_photos").select("artist_id,storage_path,is_main").eq("status","approved").limit(300)).then(function(r){
+    /* Sama dengan halaman artis: foto dari link Spotify (artist_spotify_photo) lebih dulu, lalu foto unggahan yang disetujui. */
+    var pSp=Promise.resolve(window.sb.from("artist_spotify_photo").select("image_url,artists(slug,name,nama_panggung)").eq("status","ok").limit(1000)).then(function(r){
+      var m={};((r&&r.data)||[]).forEach(function(x){var a=[].concat(x.artists||[])[0];if(!a||!x.image_url)return;
+        [a.slug,a.name&&F.slug(a.name),a.nama_panggung&&F.slug(a.nama_panggung)].forEach(function(k){if(k&&!m[k])m[k]=x.image_url})});
+      return m;
+    },function(){return {}});
+    var pUp=Promise.resolve(window.sb.from("artist_photos").select("artist_id,storage_path,is_main").eq("status","approved").limit(300)).then(function(r){
       var rows=(r&&r.data)||[],ids=[],best={};
       rows.forEach(function(x){if(!x.artist_id||!x.storage_path)return;var b=best[x.artist_id];if(!b||(x.is_main&&!b.is_main))best[x.artist_id]=x;if(ids.indexOf(x.artist_id)<0)ids.push(x.artist_id)});
       if(!ids.length)return{};
@@ -650,15 +656,19 @@
           var url=base+String(p.storage_path).split("/").map(encodeURIComponent).join("/");
           [a.slug,a.name&&F.slug(a.name),a.nama_panggung&&F.slug(a.nama_panggung)].forEach(function(k){if(k&&!m[k])m[k]=url});
         });
-        taSavePhotos(m);return m;
+        return m;
       });
-    }).then(function(m){TA.photos=m||{};renderTopArtists()},function(){TA.photos={}});
+    },function(){return {}});
+    Promise.all([pSp,pUp]).then(function(v){
+      var m={},k;for(k in v[1])m[k]=v[1][k];for(k in v[0])m[k]=v[0][k];
+      taSavePhotos(m);TA.photos=m;renderTopArtists();
+    },function(){TA.photos={}});
   }
   function taInitials(s){var w=String(s).replace(/[^\w\s]/g,"").trim().split(/\s+/);return((w[0]||"?").charAt(0)+(w.length>1?w[1].charAt(0):"")).toUpperCase()}
   function taHue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
   function taAvatar(label,url){
     return'<span class="ta-av" style="background:hsl('+taHue(label)+',42%,36%)" aria-hidden="true"><i>'+esc(taInitials(label))+'</i>'+
-      (url?'<img src="'+esc(url)+'" alt="" loading="lazy" decoding="async">':"")+'</span>';
+      (url?'<img src="'+esc(url)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':"")+'</span>';
   }
   function taEvHref(e){return e.slug?("e/"+encodeURIComponent(e.slug)):("event?e="+encodeURIComponent(e.id))}
   function renderTopArtists(){
