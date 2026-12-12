@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
+    "data_hash": "d913094c50ee"
+  },
+  "data": {
+    "id": "e88e0098-dda1-4dae-a6a5-7a281df262b4",
+    "slug": "neverland-bandung-2027-03-21",
+    "title": "Neverland Bandung 2027",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": null,
+    "event_date": "2027-03-21",
+    "end_date": null,
+    "price_label": null,
+    "description": "Neverland Bandung hadir pada 21 Maret 2027 di Bandung dengan deretan artis: Denny Caknan, NDX AKA, Guyon Waton, Ajeng Febria, Aftershine, Lavora, dan Masdddho. Penyelenggara menyebut masih ada nama-nama baru yang akan menyusul. Tiket tersedia di Artatix.",
+    "description_en": null,
+    "lineup": "Denny Caknan, NDX AKA, Guyon Waton, Ajeng Febria, Aftershine, Lavora, Masdddho",
+    "organizer": "Neverland Project",
+    "ticket_url": "https://artatix.co.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/neverland-bandung-2027-03-21",
+    "url_en": "https://gowithdme.com/en/e/neverland-bandung-2027-03-21"
+  }
+}

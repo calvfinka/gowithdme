@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
+    "data_hash": "d913094c50ee"
+  },
+  "data": {
+    "id": "109f4c42-b2f0-40e2-b04a-de669bf2006d",
+    "slug": "show-me-vol-2-bekasi-2026-12-27",
+    "title": "Show Me! Vol. 2",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bekasi",
+    "venue": "District 29 Coffee, Bekasi",
+    "event_date": "2026-12-27",
+    "end_date": null,
+    "price_label": "Presale 1 Rp50.000",
+    "description": "Show Me! Vol. 2 digelar pada 27 Desember 2026 di District 29 Coffee, Bekasi. Lineup: Sunset (penampilan spesial dengan nuansa reggae), Anin, Birden Rosen, Fresh Air, Lesstime, Morning Sunshine, Rabr, Relationshit Music, Semut, Second Chance, dan Wild Waves.\n\nTiket Presale 1 Rp50.000, dibuka 7-13 Desember 2026 selama tiket masih tersedia. Harga Presale 2 dan on the spot belum diumumkan. Tiket dijual lewat JAS Tiket.\n\nInfo lebih lanjut: showme.experience@gmail.com.",
+    "description_en": null,
+    "lineup": "Sunset, Anin, Birden Rosen, Fresh Air, Lesstime, Morning Sunshine, Rabr, Relationshit Music, Semut, Second Chance, Wild Waves",
+    "organizer": "Show Me Experience",
+    "ticket_url": "https://jastiket.com/events/137",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/show-me-vol-2-bekasi-2026-12-27",
+    "url_en": "https://gowithdme.com/en/e/show-me-vol-2-bekasi-2026-12-27"
+  }
+}

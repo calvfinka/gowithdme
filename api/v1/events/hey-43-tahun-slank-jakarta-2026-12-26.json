@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
+    "data_hash": "d913094c50ee"
+  },
+  "data": {
+    "id": "810d0496-f8af-4f49-96e8-77d81ad28eac",
+    "slug": "hey-43-tahun-slank-jakarta-2026-12-26",
+    "title": "HEY… 43 Tahun Slank: Utopia Pulaubiru",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Jakarta",
+    "venue": "Eco Park Ancol, Jakarta",
+    "event_date": "2026-12-26",
+    "end_date": null,
+    "price_label": "Mulai Rp57.000",
+    "description": "Slank merayakan ulang tahun ke-43 lewat konser HEY… 43 Tahun Slank bertema Utopia Pulaubiru pada Sabtu 26 Desember 2026 di Eco Park Ancol, Jakarta. Konser ini bagian dari kolaborasi Slank dan HS (Berani Kita Beda). Harga tiket, jam acara, dan bintang tamu belum diumumkan. Detailnya dijanjikan lewat akun resmi Slank.",
+    "description_en": null,
+    "lineup": "Slank",
+    "organizer": "Berani Kita Beda Show",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/hey-43-tahun-slank-jakarta-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/hey-43-tahun-slank-jakarta-2026-12-26"
+  }
+}

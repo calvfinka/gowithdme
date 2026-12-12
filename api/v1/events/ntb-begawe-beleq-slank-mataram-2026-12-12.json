@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
+    "data_hash": "d913094c50ee"
+  },
+  "data": {
+    "id": "1bc581c8-9cee-4049-93ae-120cc7ea0010",
+    "slug": "ntb-begawe-beleq-slank-mataram-2026-12-12",
+    "title": "NTB Begawe Beleq: Slank Live in Concert",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Mataram",
+    "venue": "Kawasan Ex Bandara Selaparang, Mataram",
+    "event_date": "2026-12-12",
+    "end_date": null,
+    "price_label": "Sold",
+    "description": "NTB Begawe Beleq, bagian dari perayaan HUT ke-68 Nusa Tenggara Barat, digelar Sabtu 12 Desember 2026 pukul 16.00-22.00 WITA di kawasan eks Bandara Selaparang, Mataram. Slank tampil sebagai penampil utama bersama band lokal, dilengkapi bazar UMKM. Acara ini diselenggarakan Pemerintah Provinsi NTB. Sumber yang tersedia belum menyebut apakah acara gratis atau berbayar, jadi cek kanal resmi sebelum datang.",
+    "description_en": null,
+    "lineup": "Slank, band lokal NTB",
+    "organizer": "Pemerintah Provinsi NTB",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ntb-begawe-beleq-slank-mataram-2026-12-12",
+    "url_en": "https://gowithdme.com/en/e/ntb-begawe-beleq-slank-mataram-2026-12-12"
+  }
+}
