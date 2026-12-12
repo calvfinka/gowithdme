@@ -71,13 +71,16 @@ if($("fPass")){
           if(/same_password|different from the old/i.test(raw)){fe("ePwNew","pw_e_same");msg("");return}
           return msg(friendlyErr(r.error),"err")}
         done(has)})}
-    var go=has?sb.auth.signInWithPassword({email:m.user.email,password:c}).then(function(r){
+    var go=has?new Promise(function(ok){IB_CAPTCHA(btn,ok,function(){btn.disabled=false;msg("")})}).then(function(token){
+      return sb.auth.signInWithPassword({email:m.user.email,password:c,options:{captchaToken:token}})}).then(function(r){
+        if(r.error&&IB_CAPTCHA.isError(r.error)){btn.disabled=false;msg(IB_CAPTCHA.message,"err");return null}
         if(r.error){btn.disabled=false;msg("");fe("ePwCur","pw_e_cur_bad");$("pwCur").focus();return null}
         return save()}):save();
     go.catch(function(x){btn.disabled=false;msg(friendlyErr(x),"err")})};
   $("pwForgot").onclick=function(){var m=cur;if(!m)return;var b=this;b.disabled=true;
-    sb.auth.resetPasswordForEmail(m.user.email,{redirectTo:location.origin+location.pathname}).then(function(r){
-      b.disabled=false;msg(r.error?friendlyErr(r.error):tr("pw_reset_sent",{e:m.user.email}),r.error?"err":"ok")})}}
+    IB_CAPTCHA(b,function(token){
+    sb.auth.resetPasswordForEmail(m.user.email,{redirectTo:location.origin+location.pathname,captchaToken:token}).then(function(r){
+      b.disabled=false;msg(r.error?friendlyErr(r.error):tr("pw_reset_sent",{e:m.user.email}),r.error?"err":"ok")})},function(){b.disabled=false})}}
 /* ---- kartu kelengkapan akun ---- */
 var extra=null;
 function checklist(d){

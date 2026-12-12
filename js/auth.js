@@ -11,12 +11,12 @@ function goAfter(){var to=takeAfter();if(!to)return false;
   return true}
 function seg(m){mode=m;$("fLogin").hidden=m!=="login";$("fReg").hidden=m!=="reg";$("sLogin").classList.toggle("on",m==="login");$("sReg").classList.toggle("on",m==="reg");msg("")}
 $("sLogin").onclick=function(){seg("login")};$("sReg").onclick=function(){seg("reg")};
-$("fLogin").onsubmit=function(e){e.preventDefault();msg(tr("processing"));holding=true;setAfter();
-  sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPass").value}).then(function(r){
+$("fLogin").onsubmit=function(e){e.preventDefault();IB_CAPTCHA(this.querySelector('[type="submit"]'),function(token){msg(tr("processing"));holding=true;setAfter();
+  sb.auth.signInWithPassword({email:$("lEmail").value.trim(),password:$("lPass").value,options:{captchaToken:token}}).then(function(r){
     if(r.error){holding=false;takeAfter();
       if(/not confirmed/i.test(r.error.message||"")||r.error.code==="email_not_confirmed"){var em=$("lEmail").value.trim();msg("");savePending(em);showSent(em,tr("a_unconfirmed"),"err");return}
-      return msg(tr("a_bad"),"err")}
-    msg(tr("a_redirect"),"ok");logLocation(function(){holding=false;goAfter()})})};
+      return msg(IB_CAPTCHA.isError(r.error)?IB_CAPTCHA.message:tr("a_bad"),"err")}
+    msg(tr("a_redirect"),"ok");logLocation(function(){holding=false;goAfter()})})})};
 /* ---- Daftar akun: validasi per kolom, galat khusus, panel "cek email", dan masuk otomatis setelah konfirmasi ---- */
 var SC=window.IB_SignupCore,PEND="gwm_signup",ARR=SC.parseArrival((window.IB_ARRIVAL||{}).hash,(window.IB_ARRIVAL||{}).search),arrDone=false;
 var FIELDS={nick:["rNick","eNick"],email:["rEmail","eEmail"],pass:["rPass","ePass"],pass2:["rPass2","ePass2"],consent:["rConsent","eConsent"]};
@@ -56,16 +56,17 @@ $("fReg").onsubmit=function(e){e.preventDefault();clearReg();msg("");
     if(n>1)sum(tr("su_e_fix",{n:n}));
     return focusField(v.first)}
   if($("rPass2")&&$("rPass2").value!==$("rPass").value){fieldErr("pass2","su_e_pass2");return focusField("pass2")}
+  IB_CAPTCHA(btn,function(token){
   btn.disabled=true;msg(tr("processing"));setAfter(null);
-  sb.auth.signUp({email:email,password:$("rPass").value,options:{data:{nickname:nick},emailRedirectTo:redirectUrl()}}).then(function(r){
+  sb.auth.signUp({email:email,password:$("rPass").value,options:{data:{nickname:nick},emailRedirectTo:redirectUrl(),captchaToken:token}}).then(function(r){
     btn.disabled=false;msg("");
-    if(r.error){takeAfter();return signupFail(r.error)}
+    if(r.error){takeAfter();if(IB_CAPTCHA.isError(r.error))return sum(IB_CAPTCHA.message);return signupFail(r.error)}
     var us=r.data&&r.data.user;
     /* Supabase menjawab "sukses" untuk email yang sudah terdaftar, tetapi tanpa identities. */
     if(us&&us.identities&&us.identities.length===0){takeAfter();return signupFail({code:"user_already_exists"})}
     if(r.data&&r.data.session){msg(tr("a_created"),"ok");return}   /* konfirmasi email nonaktif: SIGNED_IN membawa ke akun */
     takeAfter();savePending(email);showSent(email)
-  }).catch(function(err){btn.disabled=false;takeAfter();signupFail(err)})};
+  }).catch(function(err){btn.disabled=false;takeAfter();signupFail(err)})})};
 
 /* Panel "cek email": kirim ulang dengan jeda 60 dtk, atau ganti alamat. */
 var reTimer=null;
@@ -76,11 +77,12 @@ function showSent(email,note,type){
   var G=$("guest");G.classList.add("su-on");$("suSent").hidden=false;$("suTo").textContent=tr("su_sent_p",{e:email});$("suTo").dataset.email=email;
   smsg(note||"",type);cooldown();$("suH").focus()}
 function hideSent(){clearInterval(reTimer);$("guest").classList.remove("su-on");$("suSent").hidden=true;smsg("")}
-$("suRe").onclick=function(){var em=$("suTo").dataset.email,b=this;if(!em)return;b.disabled=true;smsg(tr("processing"));
-  sb.auth.resend({type:"signup",email:em,options:{emailRedirectTo:redirectUrl()}}).then(function(r){
+$("suRe").onclick=function(){var em=$("suTo").dataset.email,b=this;if(!em)return;b.disabled=true;
+  IB_CAPTCHA(b,function(token){smsg(tr("processing"));
+  sb.auth.resend({type:"signup",email:em,options:{emailRedirectTo:redirectUrl(),captchaToken:token}}).then(function(r){
     if(r.error){b.disabled=false;return smsg(tr(SC.mapError(r.error).key),"err")}
     smsg(tr("su_resent"),"ok");cooldown()
-  }).catch(function(err){b.disabled=false;smsg(tr(SC.mapError(err).key),"err")})};
+  }).catch(function(err){b.disabled=false;smsg(tr(SC.mapError(err).key),"err")})},function(){b.disabled=false})};
 $("suChg").onclick=function(){var em=$("suTo").dataset.email||"";hideSent();takePending();seg("reg");$("rEmail").value=em;$("rEmail").focus()};
 
 /* Hasil tautan konfirmasi: galat (kedaluwarsa / sudah dipakai) ditampilkan dengan bahasa jelas; sukses -> langsung ke akun. */
@@ -153,14 +155,15 @@ if(ARR.error){
 });
 
 $("lForgot").onclick=function(){var em=$("lEmail").value.trim();if(!em)return msg(tr("a_needmail"),"err");
-  sb.auth.resetPasswordForEmail(em,{redirectTo:location.href}).then(function(r){msg(r.error?friendlyErr(r.error):tr("a_resetsent"),r.error?"err":"ok")})};
+  IB_CAPTCHA(this,function(token){
+  sb.auth.resetPasswordForEmail(em,{redirectTo:location.href,captchaToken:token}).then(function(r){msg(r.error?friendlyErr(r.error):tr("a_resetsent"),r.error?"err":"ok")})})};
 /* Login tanpa password: link sekali pakai ke email. */
 $("lMagic").onclick=function(){var em=$("lEmail").value.trim();if(!em)return msg(tr("a_needmail"),"err");
-  msg(tr("processing"));setAfter();var b=this;b.disabled=true;
-  sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href,shouldCreateUser:false}}).then(function(r){
+  var b=this;IB_CAPTCHA(b,function(token){msg(tr("processing"));setAfter();b.disabled=true;
+  sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href,shouldCreateUser:false,captchaToken:token}}).then(function(r){
     b.disabled=false;
     if(r.error){takeAfter();return msg(/signups? not allowed|not found/i.test(r.error.message||"")?tr("a_magic_none"):r.error.message,"err")}
-    msg(tr("a_magic_sent"),"ok")})};
+    msg(tr("a_magic_sent"),"ok")})})};
 /* Ganti email */
 $("fMail").onsubmit=function(e){e.preventDefault();var ne=$("nEmail").value.trim(),btn=this.querySelector('[type="submit"]');
   getMe().then(function(m){
