@@ -1,0 +1,136 @@
+/* Uji browser halaman /developers (Playwright). Supabase dipalsukan: tidak butuh internet atau akun.
+   Jalankan: node tests/developers-browser.cjs   (PW=/jalur/ke/playwright bila lokasinya beda; SHOTS=1 untuk simpan tangkapan layar ke tests/shots/) */
+const { chromium } = require(process.env.PW || "/opt/npm-tools/node_modules/playwright");
+const { spawn } = require("child_process"), path = require("path"), fs = require("fs");
+const root = path.join(__dirname, ".."), PORT = 8900 + Math.floor(Math.random() * 90);
+const KEY = "gwd_live_" + "ab12cd34".repeat(6);
+const iso = (d) => new Date(Date.now() + d * 864e5).toISOString();
+const APPS = [
+  { id: "a1", name: "Info Konser Bandung", site_url: "https://konser.example.id", status: "approved", scopes: ["events:read"], scopes_wanted: ["events:read"], rate_per_min: 60, daily_quota: 2000, review_note: null, created_at: iso(-5) },
+  { id: "a2", name: "Peta Gunung", site_url: "https://gunung.example.id", status: "pending", scopes: [], scopes_wanted: ["mountains:read"], rate_per_min: 60, daily_quota: 2000, review_note: null, created_at: iso(-1) },
+  { id: "a3", name: "<img src=x onerror=window.__xss=1>", site_url: null, status: "rejected", scopes: [], scopes_wanted: ["events:read"], rate_per_min: 60, daily_quota: 2000, review_note: "Tujuan kurang jelas.", created_at: iso(-9) },
+];
+const K1 = { id: "k1", app_id: "a1", key_prefix: "ab12cd34", created_at: iso(-4), expires_at: null, revoked_at: null, last_used_at: iso(-1) };
+const K2 = { id: "k2", app_id: "a1", key_prefix: "ee99ee99", created_at: iso(-3), expires_at: null, revoked_at: iso(-2), last_used_at: null };
+const K3 = { id: "k3", app_id: "a1", key_prefix: "ff00ff00", created_at: iso(-2), expires_at: null, revoked_at: null, last_used_at: null };
+const stub = `window.supabase={createClient:function(){
+ var M=window.__M||{};
+ function chain(table){var q={table:table,f:[]},one=false;
+  var o=new Proxy({},{get:function(t,k){
+   if(k==="then")return function(f,g){var rows=(M.tables&&M.tables[table])||[];(window.__q=window.__q||[]).push(q);return Promise.resolve({data:one?(rows[0]||null):rows,error:null}).then(f,g)};
+   if(k==="single"||k==="maybeSingle")return function(){one=true;return o};
+   if(k==="eq"||k==="in")return function(c,v){q.f.push([k,c,v]);return o};
+   return function(){return o}}});return o}
+ function R(d){return Promise.resolve({data:d,error:null})}
+ return{auth:{getSession:function(){return R({session:M.session?{user:{id:"u1",email:"budi@contoh.id"}}:null})},getUser:function(){return R({user:null})},onAuthStateChange:function(){return{data:{subscription:{unsubscribe:function(){}}}}},signOut:function(){return R(null)}},
+  from:chain,rpc:function(n,a){(window.__calls=window.__calls||[]).push({n:n,a:a});var r=M.rpc&&M.rpc[n];return Promise.resolve(r||{data:null,error:null})},
+  channel:function(){return{on:function(){return this},subscribe:function(){return this}}},removeChannel:function(){},storage:{from:function(){return chain("storage")}}}}};`;
+let fail = 0;
+const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail = 1; };
+
+(async () => {
+  const srv = spawn("python3", [path.join(root, "tools/serve.py"), String(PORT)], { stdio: "ignore" });
+  await new Promise((r) => setTimeout(r, 900));
+  const base = "http://localhost:" + PORT, b = await chromium.launch();
+  if (process.env.SHOTS) fs.mkdirSync(path.join(__dirname, "shots"), { recursive: true });
+
+  async function open(url, M, lang) {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, locale: lang || "id-ID" });
+    const pg = await ctx.newPage(), errs = [];
+    pg.on("pageerror", (e) => errs.push(e.message));
+    await pg.addInitScript((m) => { window.__M = m; }, M);
+    await pg.route("**/*", (r) => {
+      const u = r.request().url();
+      if (/supabase(\.min)?\.js|supabase-js/.test(u)) return r.fulfill({ contentType: "text/javascript", body: stub });
+      if (u.startsWith(base)) return r.continue();
+      return r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: "[]" });
+    });
+    await pg.goto(base + url, { waitUntil: "load" });
+    await pg.waitForTimeout(700);
+    return { pg, ctx, errs };
+  }
+  const calls = (pg) => pg.evaluate(() => window.__calls || []);
+  const vis = (pg, sel) => pg.evaluate((s) => { const e = document.querySelector(s); return !!e && !e.hidden && e.offsetParent !== null; }, sel);
+
+  // 1) Tamu: kartu masuk tampil, dasbor tersembunyi, tautan login membawa next
+  let t = await open("/id/developers", { session: false, tables: {} });
+  ok(await vis(t.pg, "#guest") && !(await vis(t.pg, "#wrap")), "Tamu: hanya kartu masuk yang tampil");
+  ok((await t.pg.getAttribute("#guest a.btn", "href")) === "login?next=developers", "Tamu: tombol masuk membawa ?next=developers");
+  ok(t.errs.length === 0, "Tamu: tanpa error JS " + t.errs.join("|"));
+  await t.ctx.close();
+
+  // 2) Masuk: daftar aplikasi, status, batas, kunci
+  const M = { session: true, tables: { profiles: [{ id: "u1", nickname: "Budi" }], api_apps: APPS, api_keys: [K1, K2] },
+    rpc: { api_key_issue: { data: KEY, error: null }, api_key_revoke: { data: true, error: null }, api_app_submit: { data: "a9", error: null } } };
+  t = await open("/id/developers", M);
+  ok(await vis(t.pg, "#wrap") && !(await vis(t.pg, "#guest")), "Masuk: dasbor tampil");
+  let html = await t.pg.innerHTML("#apps");
+  ok(html.includes("Info Konser Bandung") && html.includes("Disetujui") && html.includes("Menunggu tinjauan") && html.includes("Ditolak"), "Masuk: tiga aplikasi dengan status berbahasa Indonesia");
+  ok(html.includes("60 permintaan per menit") && /2\.000 per hari/.test(html), "Masuk: batas per menit dan harian tampil");
+  ok(html.includes("gwd_live_ab12cd34…") && html.includes("Aktif") && html.includes("Dicabut"), "Masuk: awalan kunci dan status Aktif/Dicabut");
+  ok(html.includes("Tujuan kurang jelas."), "Masuk: catatan penolakan tampil");
+  ok((await t.pg.evaluate(() => window.__xss)) === undefined && (await t.pg.locator("#apps img").count()) === 0, "XSS: nama aplikasi berisi HTML tampil sebagai teks");
+  ok((await t.pg.locator('#apps [data-a="issue"]').count()) === 1 && !(await t.pg.locator('#apps [data-a="issue"]').isDisabled()), "Masuk: tombol Buat kunci aktif untuk aplikasi disetujui (1 kunci aktif)");
+  ok((await t.pg.locator('#apps [data-a="revoke"]').count()) === 1, "Masuk: hanya kunci aktif punya tombol Cabut");
+  ok((await t.pg.inputValue("#d_email")) === "budi@contoh.id" && (await t.pg.inputValue("#d_cname")) === "Budi", "Form: email dan nama terisi dari akun");
+  const q = await t.pg.evaluate(() => window.__q.filter((x) => x.table === "api_apps")[0]);
+  ok(JSON.stringify(q.f).includes('"owner_id","u1"'), "Daftar aplikasi disaring dengan owner_id akun sendiri");
+  if (process.env.SHOTS) await t.pg.screenshot({ path: path.join(__dirname, "shots", "developers-id.png"), fullPage: true });
+
+  // 3) Buat kunci: tampil sekali, tidak tersimpan, hilang setelah ditutup
+  await t.pg.click('#apps [data-a="issue"]');
+  await t.pg.waitForSelector("dialog[open] input");
+  ok((await t.pg.inputValue("dialog[open] input")) === KEY, "Buat kunci: kunci polos tampil di dialog");
+  ok(JSON.stringify((await calls(t.pg)).filter((c) => c.n === "api_key_issue")) === JSON.stringify([{ n: "api_key_issue", a: { p_app: "a1" } }]), "Buat kunci: memanggil api_key_issue dengan p_app yang benar");
+  ok(!(await t.pg.evaluate(() => document.querySelector("#apps").innerHTML)).includes(KEY), "Buat kunci: kunci tidak ikut di daftar aplikasi");
+  await t.pg.click('dialog[open] [data-x="copy"]').catch(() => {});
+  await t.pg.click("dialog[open] button.pri");
+  await t.pg.waitForTimeout(400);
+  const leak = await t.pg.evaluate((k) => ({ dom: document.documentElement.outerHTML.includes(k), ls: JSON.stringify(localStorage).includes(k), ss: JSON.stringify(sessionStorage).includes(k), dlg: document.querySelectorAll("dialog.aqd").length }), KEY);
+  ok(!leak.dom && !leak.ls && !leak.ss && leak.dlg === 0, "Tutup dialog: kunci hilang dari DOM, localStorage, dan sessionStorage");
+  ok((await t.pg.locator('#apps [data-a="issue"]').count()) === 1, "Tutup dialog: daftar dimuat ulang");
+
+  // 4) Cabut kunci
+  await t.pg.click('#apps [data-a="revoke"]');
+  await t.pg.waitForSelector("dialog[open]");
+  await t.pg.click("dialog[open] button.pri");
+  await t.pg.waitForTimeout(400);
+  ok(JSON.stringify((await calls(t.pg)).filter((c) => c.n === "api_key_revoke")) === JSON.stringify([{ n: "api_key_revoke", a: { p_key: "k1" } }]), "Cabut: konfirmasi lalu api_key_revoke dengan p_key yang benar");
+
+  // 5) Form: validasi klien (tanpa RPC), lalu kirim benar
+  await t.pg.fill("#d_name", "Aplikasi Baru"); await t.pg.fill("#d_url", "https://baru.example.id");
+  await t.pg.fill("#d_purpose", "terlalu pendek"); await t.pg.fill("#d_est", "300"); await t.pg.fill("#d_chan", "08123456789");
+  await t.pg.check("#d_ok"); await t.pg.click("#d_send");
+  ok((await t.pg.textContent("#msg")).includes("minimal 40 karakter") && (await calls(t.pg)).filter((c) => c.n === "api_app_submit").length === 0, "Form: tujuan pendek ditolak di klien, RPC tidak dipanggil");
+  await t.pg.fill("#d_purpose", "Menampilkan jadwal konser terdekat di aplikasi komunitas kami.");
+  await t.pg.uncheck("#d_ok"); await t.pg.click("#d_send");
+  ok((await t.pg.textContent("#msg")).includes("Centang persetujuan"), "Form: tanpa centang persetujuan ditolak");
+  await t.pg.check("#d_ok"); await t.pg.click("#d_send"); await t.pg.waitForTimeout(500);
+  const sub = (await calls(t.pg)).filter((c) => c.n === "api_app_submit");
+  ok(sub.length === 1 && sub[0].a.p_name === "Aplikasi Baru" && sub[0].a.p_est_daily === 300 && sub[0].a.p_contact_email === "budi@contoh.id" && JSON.stringify(sub[0].a.p_scopes) === '["events:read"]' && sub[0].a.p_url === "https://baru.example.id", "Form: api_app_submit dipanggil dengan parameter benar (est angka, scope, email)");
+  ok((await t.pg.inputValue("#d_name")) === "", "Form: dikosongkan setelah berhasil");
+  ok(t.errs.length === 0, "Masuk: tanpa error JS " + t.errs.join("|"));
+  await t.ctx.close();
+
+  // 6) Dua kunci aktif: tombol Buat kunci nonaktif; galat RPC ditampilkan
+  t = await open("/id/developers", { session: true, tables: { profiles: [{ id: "u1", nickname: "Budi" }], api_apps: [APPS[0]], api_keys: [K1, K3] }, rpc: { api_app_submit: { data: null, error: { message: "Kamu sudah mengajukan aplikasi dengan nama itu." } } } });
+  ok(await t.pg.locator('#apps [data-a="issue"]').isDisabled() && (await t.pg.textContent("#apps")).includes("Sudah ada 2 kunci aktif"), "2 kunci aktif: tombol Buat kunci nonaktif dengan keterangan");
+  await t.pg.fill("#d_name", "Aplikasi Baru"); await t.pg.fill("#d_url", "https://baru.example.id");
+  await t.pg.fill("#d_purpose", "Menampilkan jadwal konser terdekat di aplikasi komunitas kami."); await t.pg.fill("#d_est", "300"); await t.pg.fill("#d_chan", "@budi_dev");
+  await t.pg.check("#d_ok"); await t.pg.click("#d_send"); await t.pg.waitForTimeout(400);
+  ok((await t.pg.textContent("#msg")).includes("sudah mengajukan aplikasi dengan nama itu"), "Galat dari database ditampilkan apa adanya");
+  await t.ctx.close();
+
+  // 7) Versi Inggris
+  t = await open("/en/developers", M, "en-GB");
+  html = await t.pg.innerHTML("#apps");
+  ok(html.includes("Approved") && html.includes("Awaiting review") && html.includes("Rejected") && html.includes("60 requests per minute"), "EN: status dan batas berbahasa Inggris");
+  ok((await t.pg.textContent("h1")) === "Developer API" && (await t.pg.textContent("#fApp button[type=submit]")) === "Submit app", "EN: judul dan tombol berbahasa Inggris");
+  ok(t.errs.length === 0, "EN: tanpa error JS " + t.errs.join("|"));
+  if (process.env.SHOTS) await t.pg.screenshot({ path: path.join(__dirname, "shots", "developers-en.png"), fullPage: true });
+  await t.ctx.close();
+
+  await b.close(); srv.kill();
+  console.log(fail ? "\nADA YANG GAGAL" : "\nSEMUA LULUS");
+  process.exit(fail);
+})().catch((e) => { console.error(e); process.exit(1); });

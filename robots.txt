@@ -15,6 +15,9 @@ Disallow: /en/pesan
 Disallow: /tiket
 Disallow: /id/tiket
 Disallow: /en/tiket
+Disallow: /developers
+Disallow: /id/developers
+Disallow: /en/developers
 Sitemap: https://gowithdme.com/sitemap.xml
 Sitemap: https://gowithdme.com/sitemap-id.xml
 Sitemap: https://gowithdme.com/sitemap-semua.xml

@@ -3,6 +3,7 @@
 import os,re,json,sys,time
 sys.path.insert(0,os.path.dirname(__file__))
 from strings import S,J,PROV_EN
+import strings_dev  # teks halaman /developers
 import gen_og  # kartu pratinjau /og/<slug>.jpg untuk og:image
 import seo  # data terstruktur (JSON-LD), robots, OG: dipakai di bagian "lapisan SEO" di bawah
 import gen_dsk  # css/dsk.css dan css/dsk-b.css (mode "situs desktop" di HP) dibuat dari css lain
@@ -19,7 +20,7 @@ _ol={"id":"Sosial media","en":"Social"}
 S["owner_links"]=tuple((f'<p>{_ol[x]}: '+" · ".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in OWNER_SOCIAL)+"</p>") for x in ("id","en"))
 LANGS=["id","en"]; IDX={"id":0,"en":1}
 PAGES=["index","event","gunung","alat","alat-packing","alat-patungan","alat-waktu","alat-logistik","alat-suhu","alat-ransel","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket","sitemap",
-       "masuk","event-terdekat","paling-sering-manggung","konser-festival","naik-gunung","pasang-event"]
+       "masuk","event-terdekat","paling-sering-manggung","konser-festival","naik-gunung","pasang-event","developers"]
 # 6 halaman utama (sitelinks). event-terdekat/konser-festival/naik-gunung dibangun dari src/event.html dan src/gunung.html dengan judul, deskripsi, dan mode sendiri.
 ALIAS={"event-terdekat":("event",{"ev_title":"t_et","ev_desc":"d_et","ev_h":"et_h","ev_p":"et_p"},'window.IB_MODE="all";window.IB_KEEPH1=1'),
        "konser-festival":("event",{"ev_title":"t_kf","ev_desc":"d_kf","ev_h":"kf_h","ev_p":"kf_p"},'window.IB_MODE="all";window.IB_KAT="musik";window.IB_KEEPH1=1'),
@@ -34,7 +35,7 @@ else:
     for _f in ("id/statistik.html","en/statistik.html","statistik.html"):
         if os.path.exists(f"{ROOT}/{_f}"): os.remove(f"{ROOT}/{_f}")
 STAT_LINK='<a href="statistik"><span class="gwc"><svg class="gi k7" aria-hidden="true"><use href="#gw-statistik"/></svg></span>{{nv_stats}}</a>'
-NOINDEX=("login","ajukan","profil","pesan","tiket")  # halaman formulir: tidak diindeks, tanpa hreflang, tidak masuk sitemap
+NOINDEX=("login","ajukan","profil","pesan","tiket","developers")  # halaman formulir: tidak diindeks, tanpa hreflang, tidak masuk sitemap
 APP=("index","event","gunung","event-terdekat","konser-festival","naik-gunung")  # halaman dengan sidebar, pencarian, jam, dan cuaca
 def path(p): return "" if p=="index" else p
 def cpath(p): return path(CANON.get(p,p))
@@ -607,7 +608,7 @@ _SMH='<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" h
 _idrows=[re.sub(r"<xhtml:link [^>]*/>","",r.replace("@@LM@@",_LMTAG)) for r in rows if r.startswith(f"<url><loc>{BASE}/id/")]
 open(ROOT+"/sitemap-id.xml","w",encoding="utf-8").write(_SMH+"".join(_idrows)+"</urlset>\n")
 pre=urlparse(BASE).path.rstrip("/")
-open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+"".join(f"Disallow: {pre}/{x}\n" for x in ("login","id/login","en/login","ajukan","id/ajukan","en/ajukan","profil","id/profil","en/profil","pesan","id/pesan","en/pesan","tiket","id/tiket","en/tiket"))+f"Sitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-id.xml\nSitemap: {BASE}/sitemap-semua.xml\n")
+open(ROOT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /\n"+"".join(f"Disallow: {pre}/{x}\n" for x in ("login","id/login","en/login","ajukan","id/ajukan","en/ajukan","profil","id/profil","en/profil","pesan","id/pesan","en/pesan","tiket","id/tiket","en/tiket","developers","id/developers","en/developers"))+f"Sitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-id.xml\nSitemap: {BASE}/sitemap-semua.xml\n")
 
 # ---- sw.js: service worker (offline + cepat). VER ikut build, jadi cache versi lama dibuang otomatis ----
 # cangkang offline: halaman utama dua bahasa + semua CSS/JS (dengan ?v= yang sama persis dengan yang diminta halaman) + data event.
