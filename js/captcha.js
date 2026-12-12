@@ -12,9 +12,41 @@
       s.onload=function(){res()};s.onerror=function(){lib=null;s.remove();rej()};
       document.head.appendChild(s)});
     return lib}
+  var slots={},WAIT=EN?"Verifying, one moment...":"Memverifikasi, tunggu sebentar...";
+  function options(extra){
+    var o={sitekey:(window.IB_CONFIG||{}).TURNSTILE_SITE_KEY,size:"flexible",language:EN?"en":"id",theme:document.documentElement.getAttribute("data-theme")||"auto"};
+    for(var k in extra)o[k]=extra[k];
+    return o}
+  /* Widget yang selalu terlihat di atas tombol form Masuk dan Daftar. */
+  function mount(form){
+    if(form.hidden||slots[form.id])return;
+    var box=document.createElement("div"),slot=slots[form.id]={token:null,job:null,id:null};
+    box.style.margin="10px 0";
+    form.querySelector('[type="submit"]').insertAdjacentElement("beforebegin",box);
+    function fail(){slot.token=null;var j=slot.job;slot.job=null;msg(FAIL,"err");if(j&&j.fail)j.fail()}
+    load().then(function(){
+      slot.id=window.turnstile.render(box,options({
+        callback:function(t){var j=slot.job;
+          if(!j){slot.token=t;return}
+          slot.job=null;j.ok(t);window.turnstile.reset(slot.id)},
+        "expired-callback":function(){slot.token=null},
+        "error-callback":function(){fail();return true},
+        "unsupported-callback":fail}))
+    }).catch(function(){delete slots[form.id];box.remove();fail()})}
+  if((window.IB_CONFIG||{}).TURNSTILE_SITE_KEY)["fLogin","fReg"].forEach(function(n){
+    var f=document.getElementById(n);if(!f)return;
+    mount(f);new MutationObserver(function(){mount(f)}).observe(f,{attributes:true,attributeFilter:["hidden"]})});
+
   window.IB_CAPTCHA=function(anchor,ok,fail){
     var key=(window.IB_CONFIG||{}).TURNSTILE_SITE_KEY;
     if(!key)return ok();
+    var form=anchor.closest("form"),slot=form&&slots[form.id];
+    if(slot){
+      if(slot.token){var t=slot.token;slot.token=null;ok(t);window.turnstile.reset(slot.id);return}
+      if(slot.job&&slot.job.fail)slot.job.fail();
+      slot.job={ok:ok,fail:fail};msg(WAIT);
+      if(slot.id!==null)window.turnstile.reset(slot.id);
+      return}
     if(current)current.end();   /* permintaan baru menggantikan yang lama */
     var box=document.createElement("div"),id=null,done=false;
     box.style.margin="10px 0";anchor.insertAdjacentElement("afterend",box);
