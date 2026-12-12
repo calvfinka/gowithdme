@@ -86,7 +86,7 @@ SX_PAGES=[
  ("contact","bantuan#kontak","sx_p_contact","page","kontak hubungi email whatsapp wa laporan lapor contact report"),
  ("terms","terms","sx_p_terms","page","syarat ketentuan aturan terms conditions rules"),
  ("privacy","privacy","sx_p_privacy","page","privasi kebijakan data pribadi pdp lokasi privacy policy personal data"),
- ("copyright","copyright","sx_p_copyright","page","hak cipta copyright ownership jurkon dmca takedown"),
+ ("copyright","copyright","sx_p_copyright","page","hak cipta copyright ownership dme studio dmca takedown"),
  ("about","about","sx_p_about","page","tentang about dme studio pemilik owner gwm"),
  ("login","login","sx_p_login","page","masuk login daftar register sign up akun google password lupa"),
  ("profile","profil","sx_p_profile","page","profil profile akun edit nama panggilan nickname kota bio foto pengunjung"),

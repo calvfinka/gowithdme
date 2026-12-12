@@ -21,8 +21,9 @@ CRUMB={"id":"Beranda","en":"Home"}
 
 def entity(BASE,l,owner,social,email,extra_same=()):
     org_id=f"{BASE}/#organization"; web_id=f"{BASE}/#website"; per_id=f"{BASE}/#founder"
+    studio={"@type":"Organization","@id":f"{BASE}/#dme-studio","name":"DME Studio"}
     return [
-      {"@type":"Organization","@id":org_id,"name":"GoWithDME","alternateName":ALT,"url":f"{BASE}/{l}/",
+      {"@type":"Organization","@id":org_id,"parentOrganization":studio,"name":"GoWithDME","alternateName":ALT,"url":f"{BASE}/{l}/",
        "description":DEF[l],"slogan":{"id":"Pergi sendiri? Cari teman jalan.","en":"Going solo? Find someone to go with."}[l],
        "logo":{"@type":"ImageObject","url":f"{BASE}/assets/icon-512.png","width":512,"height":512},
        "image":f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2",
@@ -31,7 +32,7 @@ def entity(BASE,l,owner,social,email,extra_same=()):
        "contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":email,"availableLanguage":["id","en"],"areaServed":"ID"}]},
       {"@type":"Person","@id":per_id,"name":owner,"jobTitle":"Founder","worksFor":{"@id":org_id},"sameAs":[u for _,u in social]},
       {"@type":"WebSite","@id":web_id,"name":"GoWithDME","alternateName":ALT,"url":f"{BASE}/{l}/","inLanguage":l,"description":DEF[l],
-       "publisher":{"@id":org_id},
+       "publisher":{"@id":org_id},"creator":{"@id":studio["@id"]},
        "potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":f"{BASE}/{l}/event?q={{search_term_string}}"},"query-input":"required name=search_term_string"}},
     ]
 
@@ -85,6 +86,7 @@ def llms_txt(BASE,owner,email,events,fmt_date,title_of,pages):
     L.append("- Content: concerts, festivals, expos, and hiking open trips, curated in one place with date, venue, price, line-up, and official ticket link.")
     L.append("- Features: event search, Dea AI (assistant for event questions), meet-up invites (find company to attend an event), per-city communities, hiking packing checklist and cost splitter.")
     L.append("- GoWithDME does NOT sell tickets, does NOT organize events, and is NOT a party to any transaction. Buy tickets only from the official seller or organizer.")
+    L.append("- Made by: DME Studio.")
     L.append(f"- Founder and operator: {owner}. Privacy policy follows Indonesia's Personal Data Protection Law (Law No. 27/2022).")
     L.append(f"- Contact: {email} (replies usually within 24 hours).")
     L.append("- Origin: the founder attended a music festival alone, felt lost in the crowd, and built GoWithDME so people can find companions.")

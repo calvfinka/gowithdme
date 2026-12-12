@@ -1277,7 +1277,7 @@ S.update(_TPL); J.update(_TPL)
 # ---- Footer mini (kunci ft_* terpisah supaya menu samping tidak ikut berubah) ----
 _FOOT = {"f_docs": ("Docs", "Docs"), "f_sitemap": ("Sitemap", "Sitemap"),
 "ft_terms": ("Syarat", "Terms &amp; Conditions"), "ft_privacy": ("Privasi", "Privacy Policy")}
-_FOOT["f_by"]=("Dibuat oleh","Made by")
+_FOOT["f_by"]=("Produk DME Studio ·","A DME Studio product ·")
 _FOOT["f_explore"]=("Jelajah event","Browse events")
 _FOOT["en_discord"]=("", '<style>.foot .foot-dc:hover{color:#5865F2}</style><a class="foot-ig foot-dc" href="https://discord.gg/jRhvn7bV" target="_blank" rel="noopener" aria-label="Discord GoWithDME" title="Discord"><svg class="bi" aria-hidden="true"><use href="#br-discord"/></svg></a>')  # ikon Discord di footer: hanya EN (ID kosong, halaman ID tidak berubah)
 S.update(_FOOT)

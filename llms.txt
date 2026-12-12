@@ -10,6 +10,7 @@ Also written: GoWithDME.com, Go With DME. Not affiliated with other brands with 
 - Content: concerts, festivals, expos, and hiking open trips, curated in one place with date, venue, price, line-up, and official ticket link.
 - Features: event search, Dea AI (assistant for event questions), meet-up invites (find company to attend an event), per-city communities, hiking packing checklist and cost splitter.
 - GoWithDME does NOT sell tickets, does NOT organize events, and is NOT a party to any transaction. Buy tickets only from the official seller or organizer.
+- Made by: DME Studio.
 - Founder and operator: Kalfin Agus Setiawan. Privacy policy follows Indonesia's Personal Data Protection Law (Law No. 27/2022).
 - Contact: halo@gowithdme.com (replies usually within 24 hours).
 - Origin: the founder attended a music festival alone, felt lost in the crowd, and built GoWithDME so people can find companions.
