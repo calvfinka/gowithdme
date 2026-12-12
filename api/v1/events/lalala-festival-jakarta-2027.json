@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "6e8d4d33-59d4-42ad-9612-a0acf570eebf",
@@ -26,10 +26,10 @@
     "event_date": "2027-01-17",
     "end_date": null,
     "price_label": "Rp1.350.000 – Rp2.500.000 (presale; VVIP grup 6 orang Rp28.000.000)",
-    "description": "LaLaLa Festival 2027 seri Jakarta, 17 Januari 2027 di ICE BSD City, Tangerang (bagian dari tur tiga kota: Manila 14 Jan, Jakarta 17 Jan, Bangkok 20 Jan). Harga presale (belum termasuk pajak & biaya): Early Entry (masuk sebelum 17.00 WIB) Rp1.350.000; General Admission Rp1.500.000; VIP standing Rp2.500.000; VVIP grup enam orang Rp28.000.000. Lineup baru tahap pertama.",
-    "description_en": "LaLaLa Festival 2027, Jakarta leg on 17 January 2027 at ICE BSD City, Tangerang. Presale: Early Entry Rp1,350,000; GA Rp1,500,000; VIP Rp2,500,000; VVIP group of six Rp28,000,000, excluding taxes and fees. Phase-1 lineup only.",
-    "lineup": "Olivia Dean, Jungle, St Vincent (tahap 1)",
-    "organizer": null,
+    "description": "LaLaLa Festival Jakarta 2027 adalah festival musik satu hari pada Minggu, 17 Januari 2027 di ICE BSD City, Tangerang, bagian dari rangkaian tiga kota bersama Manila (14 Januari) dan Bangkok (20 Januari). Olivia Dean menjadi headliner dengan set penuh, didampingi Jungle, St. Vincent, DYGL, Mali, Billyrrom, Rum Jungle, Marquise, Lightcraft, Kirara, KRLY, Tarasinta, Patras, dan Rimba. Tiket presale: Early Entry Rp1.350.000, General Admission Rp1.500.000, VIP standing Rp2.500.000, dan VVIP grup 6 orang Rp28.000.000, belum termasuk pajak dan biaya. Tiket dijual lewat Loket.",
+    "description_en": "LaLaLa Festival Jakarta 2027 is a one-day music festival on Sunday, 17 January 2027 at ICE BSD City, Tangerang, part of a three-city run with Manila (14 January) and Bangkok (20 January). Olivia Dean headlines with a full-length set, joined by Jungle, St. Vincent, DYGL, Mali, Billyrrom, Rum Jungle, Marquise, Lightcraft, Kirara, KRLY, Tarasinta, Patras and Rimba. Presale tickets: Early Entry Rp1,350,000, General Admission Rp1,500,000, VIP standing Rp2,500,000 and a six-person VVIP group Rp28,000,000, excluding tax and fees. Tickets are sold via Loket.",
+    "lineup": "Olivia Dean\nJungle\nSt. Vincent\nDYGL\nMali\nBillyrrom\nRum Jungle\nMarquise\nLightcraft\nKirara\nKRLY\nTarasinta\nPatras\nRimba",
+    "organizer": "LaLaLa Festival",
     "ticket_url": "https://lalalafest.com/",
     "mountain": null,
     "altitude_mdpl": null,

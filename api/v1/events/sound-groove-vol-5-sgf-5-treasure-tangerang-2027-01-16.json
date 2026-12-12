@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "ea8d1019-7b39-4fcf-8c48-0b592d271017",
@@ -25,12 +25,12 @@
     "venue": "Uptown Park Summarecon Mall Serpong",
     "event_date": "2027-01-16",
     "end_date": null,
-    "price_label": "Mulai  Rp.150.000",
-    "description": "Line up hampir semua terungkap\n\nWaktu yang terlalu singkat, tiket presale hampir habis terjual!\n\n16 Januari 2027 tersisa hitungan minggu, Uptown Park",
-    "description_en": null,
+    "price_label": "Mulai Rp150.000",
+    "description": "Sound Groove Festival Vol. 5 digelar Sabtu, 16 Januari 2027 pukul 13.00–23.00 WIB di Uptown Park, Summarecon Mall Serpong, Tangerang. Penampil yang diumumkan antara lain .Feast, The Panturas, Idgitaf, Lomba Sihir, dan Rumah Sakit. Tiket mulai Rp150.000 lewat Goers; cek ketersediaan dan line-up terbaru di akun resmi Sound Groove Festival.",
+    "description_en": "Sound Groove Festival Vol. 5 takes place on Saturday, 16 January 2027, 13:00–23:00 WIB at Uptown Park, Summarecon Mall Serpong, Tangerang. Announced performers include .Feast, The Panturas, Idgitaf, Lomba Sihir and Rumah Sakit. Tickets start at Rp150,000 via Goers; check availability and the latest line-up on the festival's official account.",
     "lineup": ".Feast, Lomba Sihir, TULUS, IDGITAF, Rumah Sakit, The Panturas, Om Abidin",
     "organizer": "Sound Groove Festival",
-    "ticket_url": "https://www.goersapp.com/events/schedules/sound-groove-festival-vol-5--soundgroovefestivalvol5/Sound%20Groove%20Festival%20Vol%204?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAad8t1paH5U2gmuu3LcS2_iPTz9JykLgJUdzTIqD5BNqnfelIokbibVc3aQETA_aem_TtsaLxBsybdDt0kFtKd8RA",
+    "ticket_url": "https://www.goersapp.com/events/sound-groove-festival-vol-5--soundgroovefestivalvol5",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,

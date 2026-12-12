@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "4ea31d79-44df-406d-9451-65c8ffc7c1b1",
@@ -26,8 +26,8 @@
     "event_date": "2026-12-26",
     "end_date": "2026-12-29",
     "price_label": "Rp1.800.000 – Rp4.500.000 (di luar pajak & biaya admin)",
-    "description": "Tiga hari konser: 26, 27, dan 29 Desember 2026 (tidak berurutan; 28 Des tidak ada konser). Info tiket lewat Weverse dan kanal resmi.",
-    "description_en": "Three concert days: 26, 27, and 29 December 2026 (not consecutive; there is no concert on 28 December). Ticket info through Weverse and official channels.",
+    "description": "BTS World Tour ARIRANG in Jakarta digelar tiga malam di Stadion Utama Gelora Bung Karno: 26, 27, dan 29 Desember 2026 (tidak ada konser pada 28 Desember). Harga tiket Rp1.800.000 sampai Rp4.500.000, belum termasuk pajak dan biaya admin. Penjualan dan info resmi lewat Weverse dan btsworldtourofficial.com.",
+    "description_en": "BTS World Tour ARIRANG in Jakarta runs for three nights at Gelora Bung Karno Main Stadium: 26, 27 and 29 December 2026 (no show on 28 December). Tickets range from Rp1,800,000 to Rp4,500,000, excluding tax and admin fees. Official sales and information via Weverse and btsworldtourofficial.com.",
     "lineup": "BTS",
     "organizer": "iMe Indonesia",
     "ticket_url": "https://btsworldtourofficial.com/",

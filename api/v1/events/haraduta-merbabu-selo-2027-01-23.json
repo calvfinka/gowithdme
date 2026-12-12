@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
+  },
+  "data": {
+    "id": "18c6fd78-beaa-41d9-bc15-c9ba52d942b4",
+    "slug": "haraduta-merbabu-selo-2027-01-23",
+    "title": "Open Trip Gunung Merbabu via Selo — 23-24 Januari 2027 (HARADUTA)",
+    "title_en": "Open Trip Mount Merbabu via Selo — 23-24 January 2027 (HARADUTA)",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Magelang",
+    "venue": "Basecamp Selo, Boyolali (titik kumpul Jakarta tersedia)",
+    "event_date": "2027-01-23",
+    "end_date": "2027-01-24",
+    "price_label": "Rp950.000 dari Jakarta · Rp600.000 dari Basecamp Selo (WNI)",
+    "description": "Open trip Merbabu via Basecamp Selo oleh HARADUTA Tour & Travel. Rp950.000/orang dari Jakarta (elf PP) atau Rp600.000/orang dari Basecamp Selo; hanya WNI. Termasuk simaksi, tiket & asuransi taman nasional, tenda, alat masak, makan sesuai program, guide & crew bersertifikat APGI, porter, P3K. Tidak termasuk transport ke titik kumpul, kebutuhan pribadi, tips guide. Minimal 12 peserta. DP 50%, pelunasan H-7; pembatalan sepihak tidak dikembalikan.",
+    "description_en": "Merbabu via Selo by HARADUTA. Rp950,000 from Jakarta or Rp600,000 from Selo basecamp; Indonesian citizens only. Includes permits, tent, meals, certified guide/crew, porter, first aid. Min. 12 participants.",
+    "lineup": null,
+    "organizer": "HARADUTA Tour & Travel",
+    "ticket_url": "https://haraduta.com/open-trip/35556/gunung-merbabu-23-24-januari-2027/",
+    "mountain": "Gunung Merbabu",
+    "altitude_mdpl": 3145,
+    "difficulty": "menengah",
+    "duration": "2H1M",
+    "url": "https://gowithdme.com/id/e/haraduta-merbabu-selo-2027-01-23",
+    "url_en": "https://gowithdme.com/en/e/haraduta-merbabu-selo-2027-01-23"
+  }
+}

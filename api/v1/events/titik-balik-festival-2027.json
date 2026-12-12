@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "48b14742-b6f2-4104-827d-d57ca80ea147",
@@ -26,10 +26,10 @@
     "event_date": "2027-01-30",
     "end_date": "2027-01-30",
     "price_label": "Mulai Rp450.000",
-    "description": "Konser bertema Apa Titik Balikmu? dengan set list era awal 2000-an, ditujukan bagi generasi milenial ke atas. Sabtu 30 Januari 2027 pukul 15.00–23.00 WIB. Kategori VIP Standing dan Festival Tribun.",
-    "description_en": "A concert themed \"What's Your Turning Point?\" with an early-2000s set list, aimed at millennials and older. Saturday, 30 January 2027, 3:00–11:00 PM WIB. VIP Standing and Festival Tribune categories.",
-    "lineup": "Reza Artamevia, Element Band, Kahitna, Astrid",
-    "organizer": null,
+    "description": "Titik Balik Festival 2027 adalah konser nostalgia musik era 2000-an bertema \"Apa Titik Balikmu?\" pada Sabtu, 30 Januari 2027 pukul 15.00–23.00 WIB di Graha Cakrawala Universitas Negeri Malang, dengan target sekitar 6.000 penonton. Penampil: Astrid, Reza Artamevia, Kahitna, dan Element. Penyelenggara: JC Entertainment bersama Luxar Creative. Tiket saat ini mulai Rp450.000 lewat Artatix (harga early bird Rp175.000 sudah tidak berlaku); kategori VIP Standing dan Festival Tribun.",
+    "description_en": "Titik Balik Festival 2027 is an early-2000s nostalgia concert themed \"Apa Titik Balikmu?\" (What's your turning point?) on Saturday, 30 January 2027, 15:00–23:00 WIB at Graha Cakrawala, Universitas Negeri Malang, aiming for about 6,000 attendees. Performers: Astrid, Reza Artamevia, Kahitna and Element. Organizers: JC Entertainment with Luxar Creative. Tickets now start at Rp450,000 via Artatix (the Rp175,000 early bird has ended); VIP Standing and Festival Tribune categories.",
+    "lineup": "Astrid\nReza Artamevia\nKahitna\nElement Band",
+    "organizer": "JC Entertainment & Luxar Creative",
     "ticket_url": "https://artatix.co.id/event/titikbalik2027",
     "mountain": null,
     "altitude_mdpl": null,

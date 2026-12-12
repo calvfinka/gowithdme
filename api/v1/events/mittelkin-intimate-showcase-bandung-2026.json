@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
+  },
+  "data": {
+    "id": "4b84ffe8-afa9-452b-80df-4aa3b5fd6793",
+    "slug": "mittelkin-intimate-showcase-bandung-2026",
+    "title": "Mittelkin & Friends: Intimate Indie Showcase Bandung",
+    "title_en": "Mittelkin & Friends: Intimate Indie Showcase Bandung",
+    "category": "konser",
+    "genre": "Indie",
+    "city": "Bandung",
+    "venue": "Ruang Kreatif Dago, Bandung",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-12",
+    "price_label": "Mulai Rp50.000",
+    "description": "Pertunjukan musik intim menampilkan unit indie asal Bogor, Mittelkin, membawakan materi album dan rilisan terbaru.",
+    "description_en": null,
+    "lineup": "Mittelkin",
+    "organizer": "Kolektif Indie Bandung",
+    "ticket_url": "https://instagram.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/mittelkin-intimate-showcase-bandung-2026",
+    "url_en": "https://gowithdme.com/en/e/mittelkin-intimate-showcase-bandung-2026"
+  }
+}

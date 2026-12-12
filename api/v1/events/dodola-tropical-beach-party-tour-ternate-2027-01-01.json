@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
+  },
+  "data": {
+    "id": "78ecabf5-2de7-4fdc-a9b7-b6ba50328425",
+    "slug": "dodola-tropical-beach-party-tour-ternate-2027-01-01",
+    "title": "Dodola Tropical Beach Party & Tour",
+    "title_en": "Dodola Tropical Beach Party & Tour",
+    "category": "konser",
+    "genre": null,
+    "city": "Ternate",
+    "venue": "Dodola Seaport & Beach, Ternate",
+    "event_date": "2027-01-01",
+    "end_date": "2027-01-02",
+    "price_label": "Mulai Rp1.000.000",
+    "description": "Dodola Tropical Beach Party & Tour berlangsung 1–2 Januari 2027 di Dodola Seaport & Beach, Maluku Utara. Tiket tercatat mulai Rp1.000.000. Informasi line-up, penyelenggara, dan detail paket belum ditemukan dari sumber kedua; cek akun resmi penyelenggara sebelum membeli.",
+    "description_en": "Dodola Tropical Beach Party & Tour runs 1–2 January 2027 at Dodola Seaport & Beach, North Maluku. Tickets are listed from Rp1,000,000. Line-up, organizer and package details could not be confirmed from a second source; check the organizer's official account before buying.",
+    "lineup": null,
+    "organizer": "GP Audio & Solution",
+    "ticket_url": "https://www.loket.com/event/dodola-tropical-beach-party-wjs",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dodola-tropical-beach-party-tour-ternate-2027-01-01",
+    "url_en": "https://gowithdme.com/en/e/dodola-tropical-beach-party-tour-ternate-2027-01-01"
+  }
+}

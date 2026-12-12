@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "8c051622-38d4-4541-b2d9-fa48899ffa8c",
@@ -29,7 +29,7 @@
     "description": "Acara musik senja akhir tahun oleh OSIS SMA Negeri 6 Madiun dengan The Jeblogs sebagai guest star, Sabtu 26 Desember 2026. Anak di bawah 12 tahun tidak diperkenankan masuk. Penyelenggara: OSIMA Production.",
     "description_en": "A year-end sunset music event by the student council (OSIS) of SMA Negeri 6 Madiun with The Jeblogs as guest star, Saturday, 26 December 2026. Children under 12 are not allowed to enter. Organizer: OSIMA Production.",
     "lineup": "The Jeblogs (guest star)",
-    "organizer": null,
+    "organizer": "OSIMA Production (OSIS SMAN 6 Madiun)",
     "ticket_url": "https://artatix.co.id/event/ethervols",
     "mountain": null,
     "altitude_mdpl": null,

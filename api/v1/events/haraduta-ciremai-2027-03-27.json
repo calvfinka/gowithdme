@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
+  },
+  "data": {
+    "id": "d7ef2c15-cc7a-4ad8-b663-ab13e3e505a0",
+    "slug": "haraduta-ciremai-2027-03-27",
+    "title": "Open Trip Gunung Ciremai — 27-28 Maret 2027 (HARADUTA)",
+    "title_en": "Open Trip Mount Ciremai — 27-28 March 2027 (HARADUTA)",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Kuningan",
+    "venue": "Basecamp Apuy / Palutungan / Sadarehe, Kuningan (jalur final dikonfirmasi penyelenggara)",
+    "event_date": "2027-03-27",
+    "end_date": "2027-03-28",
+    "price_label": "Rp650.000 / orang",
+    "description": "Open trip Gunung Ciremai oleh HARADUTA Tour & Travel (keberangkatan ke-148 untuk Ciremai). Rp650.000/orang. Halaman sumber belum menyebut jalur pasti (Apuy, Palutungan, atau Sadarehe) maupun rincian fasilitas, titik kumpul dan kuota — konfirmasi langsung ke penyelenggara sebelum mendaftar. Aturan pelunasan: dalam 10 hari sebelum keberangkatan (H-10) hanya menerima pembayaran penuh.",
+    "description_en": "Mount Ciremai by HARADUTA Tour & Travel (its 148th Ciremai departure), Rp650,000 per person. The source page does not state the exact route (Apuy, Palutungan or Sadarehe), inclusions or meeting point — confirm with the organizer. Within 10 days of departure only full payment is accepted.",
+    "lineup": null,
+    "organizer": "HARADUTA Tour & Travel",
+    "ticket_url": "https://haraduta.com/open-trip/35250/gunung-ciremai-27-28-maret-2027/booking",
+    "mountain": "Gunung Ciremai",
+    "altitude_mdpl": 3078,
+    "difficulty": "menengah",
+    "duration": "2H1M",
+    "url": "https://gowithdme.com/id/e/haraduta-ciremai-2027-03-27",
+    "url_en": "https://gowithdme.com/en/e/haraduta-ciremai-2027-03-27"
+  }
+}

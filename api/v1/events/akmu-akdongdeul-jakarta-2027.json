@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "3d7b6f36-fa7b-4824-923e-9d86a2719cc0",
@@ -25,12 +25,12 @@
     "venue": "The Kasablanka Hall, Jakarta Selatan",
     "event_date": "2027-01-23",
     "end_date": "2027-01-23",
-    "price_label": "Info menyusul",
-    "description": "Duo kakak-adik AKMU (Lee Chan-hyuk & Lee Su-hyun) membawa AKMU Asia Tour 2027 [AKDONGDEUL] ke Jakarta pada Sabtu 23 Januari 2027 di The Kasablanka Hall. Harga dan jadwal penjualan tiket belum diumumkan penyelenggara.",
-    "description_en": "The sibling duo AKMU (Lee Chan-hyuk & Lee Su-hyun) brings the AKMU Asia Tour 2027 [AKDONGDEUL] to Jakarta on Saturday, 23 January 2027 at The Kasablanka Hall. Ticket prices and the sales schedule have not been announced by the organizer.",
+    "price_label": "Rp1.800.000–Rp2.900.000",
+    "description": "AKMU Asia Tour 2027 [AKDONGDEUL] in Jakarta digelar Sabtu, 23 Januari 2027 pukul 19.00 WIB di The Kasablanka Hall, Jakarta Selatan, oleh Dream Factory Entertainment. Ini konser solo perdana duo Lee Chan-hyuk dan Lee Su-hyun di Jakarta. Harga tiket: Diamond Rp2.900.000, Platinum Rp2.400.000, Gold Rp1.800.000, dan Wheelchair Rp2.400.000, belum termasuk pajak 10% dan biaya platform. Tiket dijual lewat Loket.",
+    "description_en": "AKMU Asia Tour 2027 [AKDONGDEUL] in Jakarta is on Saturday, 23 January 2027 at 19:00 WIB at The Kasablanka Hall, South Jakarta, by Dream Factory Entertainment. It is the duo Lee Chan-hyuk and Lee Su-hyun's first solo concert in Jakarta. Tickets: Diamond Rp2,900,000, Platinum Rp2,400,000, Gold Rp1,800,000 and Wheelchair Rp2,400,000, excluding 10% tax and platform fees. Tickets are sold via Loket.",
     "lineup": "AKMU",
     "organizer": "Dream Factory Entertainment",
-    "ticket_url": null,
+    "ticket_url": "https://www.loket.com/event/akmu-asia-tour-2027-akdongdeul-in-jakarta_wJDg",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,

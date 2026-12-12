@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "cd726aaa-fe0c-4ed9-848d-b88f34caf58f",
@@ -26,10 +26,10 @@
     "event_date": "2026-12-31",
     "end_date": "2026-12-31",
     "price_label": "Early Bird Rp250.000",
-    "description": "ODYSSEY New Year Eve Concert di La Piazza Summarecon Mall Kelapa Gading, Rabu 31 Desember 2026 pukul 19.00 WIB. Lineup: Tulus, Raisa, Mr. Whooper, DJ Ayudhya + pesta kembang api. Tiket Early Bird Rp250.000 di Ticket Booth MKG 3 dan goersapp.com.",
-    "description_en": "ODYSSEY New Year Eve Concert at La Piazza, Summarecon Mall Kelapa Gading, Wednesday, 31 December 2026 at 7:00 PM WIB. Line-up: Tulus, Raisa, Mr. Whooper, DJ Ayudhya + fireworks party. Early Bird tickets Rp250,000 at the MKG 3 Ticket Booth and goersapp.com.",
+    "description": "ODYSSEY: New Year's Eve Concert digelar Kamis, 31 Desember 2026 mulai pukul 19.00 WIB di La Piazza, Summarecon Mall Kelapa Gading, Jakarta Utara, dengan Tulus, Raisa, Mr. Whooper, dan DJ Ayudhya, ditutup pesta kembang api saat pergantian tahun. Tiket Early Bird Rp250.000 tersedia sampai 13 Desember di goersapp.com dan Ticket Booth MKG 3.",
+    "description_en": "ODYSSEY: New Year's Eve Concert is on Thursday, 31 December 2026 from 19:00 WIB at La Piazza, Summarecon Mall Kelapa Gading, North Jakarta, with Tulus, Raisa, Mr. Whooper and DJ Ayudhya, ending with fireworks at midnight. Early Bird tickets at Rp250,000 are available until 13 December at goersapp.com and the MKG 3 ticket booth.",
     "lineup": "Tulus, Raisa, Mr. Whooper, DJ Ayudhya",
-    "organizer": null,
+    "organizer": "Summarecon Mall Kelapa Gading",
     "ticket_url": "https://goersapp.com/",
     "mountain": null,
     "altitude_mdpl": null,

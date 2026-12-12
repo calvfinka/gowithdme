@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
+  },
+  "data": {
+    "id": "e05bf1d2-2cf9-4eaa-a501-75806ac3b17f",
+    "slug": "barat-adventure-tasikmalaya-pendakian-bersama-2026",
+    "title": "Open Trip Pendakian & Camping - Barat Adventure Tasikmalaya",
+    "title_en": "Open Trip Hiking & Camping - Barat Adventure Tasikmalaya",
+    "category": "naikgunung",
+    "genre": "Pendakian",
+    "city": "Tasikmalaya",
+    "venue": "Meeting point Jakarta, Bandung, Garut, Tasik, Ciamis & Basecamp",
+    "event_date": "2026-12-04",
+    "end_date": "2027-01-01",
+    "price_label": "Rp450.000 - Rp800.000 / pax",
+    "description": "Jadwal open trip Desember 2026 oleh Barat Adventure. Tanggal keberangkatan camp 2H1M: 4-6, 11-13, 18-20, 25-27, 27-29, dan 30 Des-1 Jan. Destinasi, jalur & harga/pax: Gunung Prau via Wates Rp650.000 • Gunung Merbabu via Selo Rp800.000 • Gunung Merbabu via Thekelan Rp800.000 • Gunung Sindoro via Kledung Rp650.000 • Gunung Slamet via Bambangan Rp650.000 • Baduy Luar via Ciboleger Rp450.000 (one day trip). Meeting point: Jakarta, Bandung, Garut, Tasik, Ciamis, Basecamp; meeting point lain tanya admin. INCLUDE CAMP: transportasi PP; driver, BBM & tips supir; registrasi 2H1M; tenda; P3K standar; SKS (jika perlu); homestay/basecamp; makan 1x di basecamp; makan 2x di area camp; breakfast summit (roti); buah-buahan (semangka); welcome drink kopi/teh; alat masak & makan; tenda toilet; uang jaminan sampah; porter tenda; porter logistik; guide & sweeper; merchandise; dokumentasi bersama. INCLUDE TEKTOK: transportasi PP; driver, BBM & tips supir; registrasi; makan 1x; P3K standar; guide lokal; snack roti; air mineral; merchandise; tour leader; dokumentasi bersama. EXCLUDE: perlengkapan pribadi; air & cemilan pribadi; obat pribadi; ojek (opsional); semua yang tidak tercantum di include. Trip tektok lainnya & private trip bisa tanya admin. Info & booking: CP 0831 2926 1118 / IG @baratadventure_.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Barat Adventure Tasikmalaya",
+    "ticket_url": "https://instagram.com/baratadventure_",
+    "mountain": "Prau, Merbabu, Sindoro, Slamet & Baduy Luar",
+    "altitude_mdpl": null,
+    "difficulty": "menengah",
+    "duration": "Camp 2H1M / Tektok 1 hari",
+    "url": "https://gowithdme.com/id/e/barat-adventure-tasikmalaya-pendakian-bersama-2026",
+    "url_en": "https://gowithdme.com/en/e/barat-adventure-tasikmalaya-pendakian-bersama-2026"
+  }
+}

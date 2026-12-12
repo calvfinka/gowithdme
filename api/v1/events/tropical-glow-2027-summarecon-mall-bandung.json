@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-12T07:33:22.68704+00:00",
-    "data_hash": "d913094c50ee"
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
   },
   "data": {
     "id": "b5eefd1c-4936-4a96-b187-b945052f5f57",
@@ -29,7 +29,7 @@
     "description": "Tropical Glow 2027: Malam Tahun Baru di Summarecon Mall Bandung\nRayakan malam pergantian tahun dengan suasana tropis di Sawarga Courtyard, Summarecon Mall Bandung. Ada penampilan artis, DJ, dan GJF Jazz Session yang lebih santai. Puncaknya pesta kembang api yang menerangi langit Bandung tepat saat tahun berganti ke 2027.\nAjak teman, keluarga, atau pasangan, dan jangan lupa pakai outfit pantai sesuai dress code.",
     "description_en": "Tropical Glow 2027: New Year's Eve at Summarecon Mall Bandung\nCelebrate the turn of the year in a tropical atmosphere at Sawarga Courtyard, Summarecon Mall Bandung. Expect artist performances, DJs, and a more relaxed GJF Jazz Session. The highlight is a fireworks party lighting up the Bandung sky right as the year changes to 2027.\nBring friends, family, or your partner, and don't forget to wear beach outfits according to the dress code.",
     "lineup": "Idgitaf, SAL, Wirgang, Edrea, (Gedebage Jazz Festival / Jazz Session with Ruang Putih), Dance After",
-    "organizer": null,
+    "organizer": "Summarecon Mall Bandung",
     "ticket_url": "https://www.loket.com/event/tropicalglow",
     "mountain": null,
     "altitude_mdpl": null,

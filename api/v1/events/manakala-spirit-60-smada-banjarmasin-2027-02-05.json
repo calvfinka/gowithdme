@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-12T11:39:30.237999+00:00",
+    "data_hash": "1a64c675a351"
+  },
+  "data": {
+    "id": "bebb2811-795f-49cc-a50e-32b77067da08",
+    "slug": "manakala-spirit-60-smada-banjarmasin-2027-02-05",
+    "title": "Manakala Spirit 60 Smada",
+    "title_en": "Manakala Spirit 60 Smada",
+    "category": "konser",
+    "genre": null,
+    "city": "Banjarmasin",
+    "venue": "SMA Negeri 2 Banjarmasin (venue belum final)",
+    "event_date": "2027-02-05",
+    "end_date": "2027-02-05",
+    "price_label": "Mulai Rp135.000",
+    "description": "Manakala Spirit 60 adalah acara tahunan Smada (SMA Negeri 2 Banjarmasin) pada Jumat, 5 Februari 2027 di Banjarmasin, Kalimantan Selatan, dengan Perunggu dalam daftar penampil. Tiket tercatat mulai Rp135.000. Venue masih ditandai belum final di jadwal Perunggu, dan info tiket resmi belum tersedia; cek akun penyelenggara.",
+    "description_en": "Manakala Spirit 60 is the annual Smada (SMA Negeri 2 Banjarmasin) event on Friday, 5 February 2027 in Banjarmasin, South Kalimantan, with Perunggu on the bill. Tickets are listed from Rp135,000. The venue is still marked as not final in Perunggu's schedule and official ticket info is not yet available; check the organizer's account.",
+    "lineup": "Perunggu",
+    "organizer": "SMA Negeri 2 Banjarmasin (Smada)",
+    "ticket_url": "https://www.yesplis.com/event/manakala-spirit-60-smada?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAacFBBOnjyvkdfb1BNkACk1mfLxq74iS66RscPlhpIsD5znSsccG3CIHw6j89A_aem_WEtMy1-wcTDj-Ilrqp7PBA",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/manakala-spirit-60-smada-banjarmasin-2027-02-05",
+    "url_en": "https://gowithdme.com/en/e/manakala-spirit-60-smada-banjarmasin-2027-02-05"
+  }
+}
