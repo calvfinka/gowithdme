@@ -16,7 +16,7 @@ $$;
 -- Hasil: null (aman), 'private' (email / nomor HP / tautan), atau 'reserved' (menyerupai pengelola).
 create or replace function nick_issue(t text) returns text language plpgsql immutable as $$
 declare raw text:=btrim(coalesce(t,'')); c text; w text;
-  exact_list text[]:=array['admin','administrator','moderator','mod','staff','support','official','system','sistem','owner','cs','customerservice','helpdesk','gwm','gowithme','gowithdme','jurkon','jurkonstudio'];
+  exact_list text[]:=array['admin','administrator','moderator','mod','staff','support','official','system','sistem','owner','cs','customerservice','helpdesk','gwm','gowithme','gowithdme','jurkon','jurkonstudio','dmestudio'];
   edge_list  text[]:=array['admin','gwm','gowithdme','gowithme','jurkon','moderator'];
 begin
   if raw='' then return null; end if;

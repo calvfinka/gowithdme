@@ -12,7 +12,7 @@
      2) berisi data pribadi (email, nomor HP, tautan), karena nama ini terbaca semua orang.
      Hasil: "" bila aman, atau kunci teks galat. */
   var LEET = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i" };
-  var RESERVED_EXACT = ["admin", "administrator", "moderator", "mod", "staff", "support", "official", "system", "sistem", "owner", "cs", "customerservice", "helpdesk", "gwm", "gowithme", "gowithdme", "jurkon", "jurkonstudio"];
+  var RESERVED_EXACT = ["admin", "administrator", "moderator", "mod", "staff", "support", "official", "system", "sistem", "owner", "cs", "customerservice", "helpdesk", "gwm", "gowithme", "gowithdme", "jurkon", "jurkonstudio", "dmestudio"];
   var RESERVED_EDGE = ["admin", "gwm", "gowithdme", "gowithme", "jurkon", "moderator"];
   function compact(nick) {
     var t = String(nick == null ? "" : nick).toLowerCase();

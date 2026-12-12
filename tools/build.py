@@ -87,7 +87,7 @@ SX_PAGES=[
  ("terms","terms","sx_p_terms","page","syarat ketentuan aturan terms conditions rules"),
  ("privacy","privacy","sx_p_privacy","page","privasi kebijakan data pribadi pdp lokasi privacy policy personal data"),
  ("copyright","copyright","sx_p_copyright","page","hak cipta copyright ownership jurkon dmca takedown"),
- ("about","about","sx_p_about","page","tentang about jurkon studio pemilik owner gwm"),
+ ("about","about","sx_p_about","page","tentang about dme studio pemilik owner gwm"),
  ("login","login","sx_p_login","page","masuk login daftar register sign up akun google password lupa"),
  ("profile","profil","sx_p_profile","page","profil profile akun edit nama panggilan nickname kota bio foto pengunjung"),
  ("ticket","tiket","sx_p_tiket","page","pindah tiket transfer ticket surat kuasa pengalihan tiket konser ktp nik ganti nama pemilik letter of attorney"),

@@ -50,7 +50,7 @@ test("parseArrival: tautan konfirmasi sukses, galat, dan halaman biasa", () => {
 });
 
 test("nickIssue: menolak nama yang menyerupai pengelola, termasuk leetspeak dan spasi", () => {
-  for (const bad of ["admin", "Admin GWM", "4dm1n", "@dmin", "G W M", "gwm_fan", "GoWithDme", "Sistem", "moderator_x", "Jurkon Studio"]) {
+  for (const bad of ["admin", "Admin GWM", "4dm1n", "@dmin", "G W M", "gwm_fan", "GoWithDme", "Sistem", "moderator_x", "Jurkon Studio", "DME Studio"]) {
     assert.equal(SC.nickIssue(bad), "su_e_nick_reserved", bad);
   }
 });
