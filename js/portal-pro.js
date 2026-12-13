@@ -510,6 +510,46 @@
     res.hidden=false;res.className="promo-res "+(synced?"ok":"warn");
     res.innerHTML='<p>'+esc(tr(okKey,{code:code}))+'</p><div class="promo-res-act"><a class="btn sm pri" target="_blank" rel="noopener noreferrer" href="'+esc(waHref)+'">'+esc(tr("promo_wa_send"))+'</a><a class="btn sm line" href="'+esc(mailHref)+'">'+esc(tr("promo_mail_send"))+'</a></div>';
   }
+  /* ---- Pembayaran Midtrans (Snap). Harga dihitung ulang di server (Edge Function midtrans); browser hanya kirim kode order. ---- */
+  function midOn(){return C.MIDTRANS_ENABLED===true&&!!C.MIDTRANS_CLIENT_KEY&&!!C.SUPABASE_URL}
+  function loadSnap(){
+    if(window.snap)return Promise.resolve();
+    return new Promise(function(ok,no){
+      var s=d.createElement("script");
+      s.src=(C.MIDTRANS_ENV==="production"?"https://app.midtrans.com":"https://app.sandbox.midtrans.com")+"/snap/snap.js";
+      s.setAttribute("data-client-key",C.MIDTRANS_CLIENT_KEY);
+      s.onload=function(){window.snap?ok():no()};s.onerror=no;d.head.appendChild(s);
+    });
+  }
+  function payNote(res,cls,txt){res.hidden=false;res.className="promo-res "+cls;res.textContent=txt}
+  function pollPaid(code,res,n){
+    if(!window.sb||n>12)return;
+    setTimeout(function(){
+      Promise.resolve(window.sb.rpc("promo_order_status",{p_code:code})).then(function(r){
+        var st=r&&r.data&&r.data.status;
+        if(st==="paid")payNote(res,"ok",trf("promo_paid","Pembayaran diterima. Tim kami segera mengaktifkan promosimu. Kode: "+code,"Payment received. Our team will activate your promotion shortly. Code: "+code));
+        else if(st==="failed")payNote(res,"err",trf("promo_pay_failed","Pembayaran gagal atau kedaluwarsa. Kirim ulang formulir untuk mencoba lagi.","Payment failed or expired. Submit the form again to retry."));
+        else pollPaid(code,res,n+1);
+      },function(){});
+    },n===0?2000:5000);
+  }
+  function startPayment(code,res){
+    payNote(res,"warn",trf("promo_pay_open","Membuka pembayaran...","Opening payment..."));
+    fetch(C.SUPABASE_URL+"/functions/v1/midtrans/pay",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.SUPABASE_ANON_KEY},body:JSON.stringify({code:code})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(!x.ok||!x.j.token){payNote(res,"err",x.j&&x.j.error?String(x.j.error):trf("promo_pay_err","Pembayaran belum bisa dibuka. Hubungi kami lewat WhatsApp.","Payment could not open. Contact us on WhatsApp."));return}
+        return loadSnap().then(function(){
+          window.snap.pay(x.j.token,{
+            onSuccess:function(){payNote(res,"ok",trf("promo_pay_done","Pembayaran diproses. Status diperbarui otomatis.","Payment is being processed. Status updates automatically."));pollPaid(code,res,0)},
+            onPending:function(){payNote(res,"warn",trf("promo_pay_wait","Menunggu pembayaran. Selesaikan sesuai instruksi; status diperbarui otomatis.","Waiting for payment. Finish as instructed; status updates automatically."));pollPaid(code,res,0)},
+            onError:function(){payNote(res,"err",trf("promo_pay_err","Pembayaran belum bisa dibuka. Hubungi kami lewat WhatsApp.","Payment could not open. Contact us on WhatsApp."))},
+            onClose:function(){payNote(res,"warn",trf("promo_pay_closed","Pembayaran ditutup. Order "+code+" tetap tersimpan; kirim ulang formulir untuk membayar.","Payment closed. Order "+code+" is saved; submit the form again to pay."))}
+          });
+        });
+      })
+      .catch(function(){payNote(res,"err",trf("promo_pay_err","Pembayaran belum bisa dibuka. Hubungi kami lewat WhatsApp.","Payment could not open. Contact us on WhatsApp."))});
+  }
   function handlePromoSubmit(e){
     e.preventDefault();
     if(promoBusy)return;
@@ -547,6 +587,8 @@
       }catch(ex){}
       promoShowOk(res,synced?"promo_ok":"promo_ok_offline",code,msgTxt,!!synced);
       if(synced&&$("promoForm"))$("promoForm").reset();
+      /* paket berbayar + Midtrans aktif + order tercatat di server: langsung buka pembayaran (hasil pembayaran menggantikan pesan WA/email di kotak hasil) */
+      if(synced&&selTier!=="free"&&midOn())startPayment(code,res);
     });
   }
 

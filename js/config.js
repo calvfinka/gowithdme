@@ -18,6 +18,9 @@ window.IB_CONFIG = {
   FEATURED_LABEL_ID: "Disorot",
   FEATURED_LABEL_EN: "Featured",
   SPONSOR_LEADS_ENABLED: true,
+  MIDTRANS_ENABLED: true,
+  MIDTRANS_ENV: "sandbox",
+  MIDTRANS_CLIENT_KEY: "",
   ADS_ENABLED: true,                            // lencana iklan dari admin > Iklan & Lencana (false = matikan semua)
   AFFILIATE_TICKET_BASE: "",
   AD_SLOT_HOME: "",
