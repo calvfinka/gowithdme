@@ -20,7 +20,7 @@ window.IB_CONFIG = {
   SPONSOR_LEADS_ENABLED: true,
   MIDTRANS_ENABLED: true,
   MIDTRANS_ENV: "sandbox",
-  MIDTRANS_CLIENT_KEY: "",
+  MIDTRANS_CLIENT_KEY: "Mid-client-04HxHft0tF_AAH8X",
   ADS_ENABLED: true,                            // lencana iklan dari admin > Iklan & Lencana (false = matikan semua)
   AFFILIATE_TICKET_BASE: "",
   AD_SLOT_HOME: "",
