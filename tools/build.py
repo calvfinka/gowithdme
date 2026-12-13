@@ -4,7 +4,7 @@ import os,re,json,sys,time
 sys.path.insert(0,os.path.dirname(__file__))
 from strings import S,J,PROV_EN
 import strings_dev  # teks halaman /developers
-import gen_og  # kartu pratinjau /og/<slug>.jpg untuk og:image
+import gen_og, gen_og_psm  # kartu pratinjau /og/<slug>.jpg untuk og:image
 import seo  # data terstruktur (JSON-LD), robots, OG: dipakai di bagian "lapisan SEO" di bawah
 import gen_dsk  # css/dsk.css dan css/dsk-b.css (mode "situs desktop" di HP) dibuat dari css lain
 ROOT=os.path.join(os.path.dirname(__file__),"..")
@@ -483,6 +483,7 @@ def _og_meta(e):
     return fdate("id",sd)+(" – "+fdate("id",ed) if ed!=sd else "")+((" · "+e["city"]) if e.get("city") else "")
 _OG_BATAS=(_date.fromisoformat(_NOW)-_tdm(days=61)).isoformat()  # event berakhir > ~2 bulan: kartu og/ tidak dibuat lagi (halaman tetap, pakai gambar bawaan)
 OG_OK=gen_og.build([e for e in EV if (e.get("end_date") or e["event_date"])[:10]>=_OG_BATAS],ROOT,_og_meta)
+gen_og_psm.build(ARTISTS,ROOT,_NOW)  # OG khusus Paling Sering Manggung, ikut data minggu ini
 import jelajah as _jl
 import foot_seo as _fs  # footer ringkas halaman SEO (/e, /kota, /bulan, /jelajah)
 def _fs_event(l,e,rel):
@@ -574,7 +575,9 @@ for l in LANGS:
             main={"@id":pu+"#ranking"}
         if p=="event": g.append(seo.event_itemlist(BASE,l,pu,UPCOMING,lambda e:(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])))
         blk=seo.ldj({"@context":"https://schema.org","@graph":g})+seo.ROBOTS_META
-        if 'property="og:title"' not in h: blk+=seo.og_block(BASE,l,pu,title,desc,f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2")
+        _img=f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2"
+        if p=="paling-sering-manggung": _img=f"{BASE}/assets/og-paling-sering-manggung{'' if l=='id' else '-en'}.jpg?v={_NOW}"  # kartu khusus halaman ini, versi = tanggal build agar cache sosmed ikut segar
+        if 'property="og:title"' not in h: blk+=seo.og_block(BASE,l,pu,title,desc,_img)
         assert "</head>" in h,(l,p)
         open(f,"w",encoding="utf-8").write(h.replace("</head>",blk+"</head>",1))
 # ---- halaman template pindah ke subdomain: pengalih supaya tautan lama tidak 404 (301 asli diatur di Cloudflare) ----

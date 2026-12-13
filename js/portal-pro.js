@@ -782,12 +782,13 @@
         (tr_&&tr_.why?'<p class="ta-why">'+esc(tr_.why)+'</p>':"")+(sub?'<p class="ta-sub">'+sub+'</p>':"")+nx+'</li>';
     }).join("");
     var upd=taLastUpdate(all);
-    box.innerHTML='<h3><span>'+esc(trf("rail_ta_h","Paling sering manggung","Most on stage"))+'</span></h3>'+
+    box.innerHTML='<h3 class="ta-hd"><span>'+esc(trf("rail_ta_h","Paling sering manggung","Most on stage"))+'</span>'+
+      '<button type="button" class="ta-share" data-ta-share="1" aria-label="'+esc(taT("Bagikan peringkat ini","Share this ranking"))+'" title="'+esc(taT("Bagikan","Share"))+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></h3>'+
       '<p class="meta" style="margin:0 0 8px">'+esc(subs[scope])+'</p>'+
       '<div class="ta-filter" role="group" aria-label="'+esc(taT("Filter periode","Period filter"))+'">'+chips+'</div>'+
       '<ol class="ta-list">'+list+'</ol>'+
       '<p class="ta-upd"><i class="ta-dot" aria-hidden="true"></i>'+(upd?esc(taT("Terakhir update: ","Last updated: ")+upd)+' \u00b7 ':"")+esc(taT("\u25B2\u25BC vs 7 hari lalu","\u25B2\u25BC vs 7 days ago"))+'</p>'+
-      '<button type="button" class="ta-all" data-ta-share="1" style="background:none;border:0;cursor:pointer;font:inherit;width:100%">'+esc(taT("Bagikan peringkat ini","Share this ranking"))+'</button>'+'<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/'+(top.length>=3?(L==="en"?"most-on-stage":"paling-sering-manggung"):"")+'" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat peringkat lengkap","See the full ranking"))+'</a>';
+      '<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/'+(top.length>=3?(L==="en"?"most-on-stage":"paling-sering-manggung"):"")+'" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat peringkat lengkap","See the full ranking"))+'</a>';
   }
   window.IB_TopArtistsPro={build:taBuild,lastUpdate:taLastUpdate};
 
