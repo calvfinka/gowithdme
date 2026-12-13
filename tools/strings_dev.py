@@ -27,6 +27,7 @@ S.update({
 "dv_l_scopes": ("Data yang dibutuhkan", "Data you need"),
 "dv_sc_events": ("Daftar dan detail event.", "Event list and details."),
 "dv_sc_mtn": ("Data gunung.", "Mountain data."),
+"dv_sc_art": ("Artis teratas.", "Top artists."),
 "dv_l_cname": ("Nama kontak", "Contact name"),
 "dv_l_email": ("Email kontak", "Contact email"),
 "dv_l_chan": ("WhatsApp atau Telegram", "WhatsApp or Telegram"),

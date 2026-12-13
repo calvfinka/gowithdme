@@ -44,6 +44,9 @@ export function route(pathname) {
   let m = /^\/events\/([a-z0-9-]{1,120})$/.exec(p);
   if (m) return { name: "event", scope: "events:read", slug: m[1] };
   if (p === "/mountains") return { name: "mountains", scope: "mountains:read" };
+  if (p === "/artists/top") return { name: "top_artists", scope: "artists:read" };
+  m = /^\/(cities|categories|genres|provinces)$/.exec(p);
+  if (m) return { name: "list", scope: "events:read", list: m[1] };
   return null;
 }
 

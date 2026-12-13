@@ -43,9 +43,11 @@ Deno.serve(async (req) => {
   if (r.name === "ping") {
     return send(200, { meta: meta(), ok: true, app: auth.app, daily_remaining: auth.daily_remaining }, rl);
   } else if (r.name === "events" || r.name === "event") {
-    const { data, error } = await db.rpc("api_events_v1", {
+    const { data, error } = await db.rpc("api_events_v2", {
       p_limit: r.name === "event" ? 1 : limit, p_offset: r.name === "event" ? 0 : offset,
       p_city: textParam(q.get("city")), p_category: textParam(q.get("category")), p_from: dateParam(q.get("from")), p_slug: r.slug ?? null,
+      p_q: textParam(q.get("q")), p_genre: textParam(q.get("genre")), p_province: textParam(q.get("province")),
+      p_to: dateParam(q.get("to")), p_mountain: textParam(q.get("mountain")),
     });
     if (error) return fail(500, "db", rl);
     out = data;
@@ -53,6 +55,16 @@ Deno.serve(async (req) => {
       if (!out.total) return fail(404, "not_found", rl);
       return send(200, { meta: meta({ count: 1 }), data: (out.data as unknown[])[0] }, rl);
     }
+  } else if (r.name === "top_artists") {
+    const topLimit = intParam(q.get("limit"), 20, 1, 50);
+    const period = q.get("period") === "past30" ? "past30" : "active";
+    const { data, error } = await db.rpc("api_top_artists_v1", { p_limit: topLimit, p_scope: period, p_city: textParam(q.get("city")) });
+    if (error) return fail(500, "db", rl);
+    return send(200, { meta: meta({ total: data.total, limit: topLimit, offset: 0 }), data: data.data }, rl);
+  } else if (r.name === "list") {
+    const { data, error } = await db.rpc("api_list_v1", { p_kind: r.list });
+    if (error) return fail(500, "db", rl);
+    return send(200, { meta: meta({ total: data.length }), data }, rl);
   } else {
     const { data, error } = await db.rpc("api_mountains_v1", { p_limit: intParam(q.get("limit"), 100, 1, 200), p_offset: offset, p_province: textParam(q.get("province")) });
     if (error) return fail(500, "db", rl);

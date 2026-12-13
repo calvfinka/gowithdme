@@ -1,7 +1,7 @@
 /* Logika murni halaman /developers (tanpa DOM, bisa dites dengan node --test). Dipakai js/developers.js. */
 (function(root){
 "use strict";
-var SCOPES=["events:read","mountains:read"];
+var SCOPES=["events:read","mountains:read","artists:read"];
 var RE_URL=/^https:\/\/[^\s]{4,200}$/;
 var RE_EMAIL=/^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/i;
 var RE_CHAN=/^(\+?[0-9][0-9 \-]{7,18}|@[A-Za-z0-9_]{5,32})$/;
