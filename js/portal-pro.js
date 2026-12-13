@@ -312,7 +312,7 @@
   }
 
   /* ---- Berita & Panduan Blog Tab ---- */
-  var BLOG_CAT_LABELS={berita:"Berita","panduan-konser":"Panduan Konser","tips-gunung":"Tips Gunung",wisata:"Wisata",opini:"Opini",review:"Review",komunitas:"Komunitas"};
+  var BLOG_CAT_LABELS={berita:"Berita","panduan-konser":"Panduan Konser","tips-gunung":"Tips Gunung",wisata:"Wisata",opini:"Opini",review:"Review",komunitas:"Komunitas",hiburan:"Hiburan"};
   /* nama niche mengikuti bahasa halaman (kamus blog_c_*); kategori lain memakai nama bawaan */
   function blogCatLabel(c){var k="blog_c_"+String(c).replace(/-/g,"_"),t=tr(k);if(t&&t!==k)return t;var EN={"panduan-konser":"Concert Guides","tips-gunung":"Hiking Tips",komunitas:"Community"};return L==="en"&&EN[c]?EN[c]:(BLOG_CAT_LABELS[c]||c||"Blog")}
   var BLOG_SHOW=6,blogAll=false;

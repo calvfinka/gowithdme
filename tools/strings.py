@@ -1020,6 +1020,7 @@ PORTAL_PRO = {
 "blog_cat_all": ("Semua", "All"),
 "blog_read": ("Baca artikel", "Read article"),
 "blog_c_panduan_konser": ('Nonton', 'Watch'),
+"blog_c_hiburan": ('Hiburan', 'Entertainment'),
 "blog_c_tips_gunung": ('Gerak', 'Move'),
 "blog_c_komunitas": ('Kumpul', 'Hang Out'),
 "blog_c_teknologi": ("Di Balik Layar", "Behind the Scenes"),

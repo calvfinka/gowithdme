@@ -1,12 +1,12 @@
 /* Fungsi murni: tulisan yang tampil di tab beranda "Panduan & Komunitas".
-   Tiga topik utama, plus teknologi di paling bawah. Arsip blog lengkap (/blog/) tetap menampilkan semua kategori.
+   Empat topik utama (termasuk hiburan), plus teknologi di paling bawah. Arsip blog lengkap (/blog/) tetap menampilkan semua kategori.
    Dipakai js/portal-pro.js; diuji di tests/blogtab-core.test.mjs. */
 (function(root, factory){
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.IB_BlogTab = api;
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this), function(){
-  var TOPICS = ["panduan-konser", "tips-gunung", "komunitas", "teknologi"];
+  var TOPICS = ["panduan-konser", "hiburan", "tips-gunung", "komunitas", "teknologi"];
   /* teknologi ("Di Balik Layar") selalu diletakkan paling bawah */
   function low(p){ return p.category === "teknologi" ? 1 : 0; }
   function keep(posts){
