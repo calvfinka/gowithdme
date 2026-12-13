@@ -532,11 +532,17 @@ def psm_html(l):
     for a in rk:
         nx=sorted([e for e in a["events"] if (e.get("end_date") or e["event_date"])[:10]>=_NOW],key=lambda e:e["event_date"])
         extra=(f' · {S["psm_next"][IDX[l]]}: {esc(fdate(l,nx[0]["event_date"]))}' if nx else "")
-        out.append(f'<li><a href="{ARTIS_BASE}/{l}/{esc(a["slug"])}">{esc(a["name"])}</a> <small>{len(a["events"])} {S["psm_n"][IDX[l]]}{extra}</small></li>')
-    return "<ol>"+"".join(out)+"</ol>"
+        out.append(f'<li data-n="{len(a["events"])}"><a href="{ARTIS_BASE}/{l}/{esc(a["slug"])}">{esc(a["name"])}</a> <small>{len(a["events"])} {S["psm_n"][IDX[l]]}{extra}</small></li>')
+    return '<ol id="psmList">'+"".join(out)+"</ol>"
+def psm_top_txt(l,n=3):
+    rk=sorted(ARTISTS.values(),key=lambda a:(-len(a["events"]),a["name"].lower()))[:n]
+    return ", ".join(a["name"] for a in rk)
 for l in LANGS:
     _f=f"{ROOT}/{l}/paling-sering-manggung.html"; _s=open(_f,encoding="utf-8").read(); assert "<!--PSM_LIST-->" in _s
-    open(_f,"w",encoding="utf-8").write(_s.replace("<!--PSM_LIST-->",psm_html(l),1))
+    _s=_s.replace("<!--PSM_LIST-->",psm_html(l),1).replace("@@PSM_TOP@@",esc(psm_top_txt(l)))
+    for _k in ("psm_sh_tx","psm_sh_native","psm_sh_copy","psm_sh_copied","psm_sh_img","psm_sh_imgok","psm_sh_card_t","psm_sh_card_u"):
+        _s=_s.replace("@@"+_k+"@@",esc(S[_k][IDX[l]]))
+    open(_f,"w",encoding="utf-8").write(_s)
 # ---- Tentang: tulisan terbaru dari blog (data/posts.json) ke penanda <!--AU_POSTS--> ----
 _AP=[]
 if os.path.exists(ROOT+"/data/posts.json"):
@@ -561,6 +567,11 @@ for l in LANGS:
         if p=="bantuan":
             g.append(seo.faq_node(pu,[(plain(S[f"fq{n}_q"][IDX[l]]),plain(S[f"fq{n}_a"][IDX[l]])) for n in range(1,FAQN+1)])); main={"@id":pu+"#faq"}
         g=seo.webpage(BASE,l,p,pu,title,desc,"AboutPage" if p=="about" else "WebPage",main,[(S["alt_h"][IDX[l]],f"{BASE}/{l}/alat")] if p.startswith("alat-") else ())+g
+        if p=="paling-sering-manggung":
+            _rk=sorted(ARTISTS.values(),key=lambda a:(-len(a["events"]),a["name"].lower()))[:20]
+            g.append({"@type":"ItemList","@id":pu+"#ranking","name":title,"numberOfItems":len(_rk),"itemListOrder":"https://schema.org/ItemListOrderDescending",
+                      "itemListElement":[{"@type":"ListItem","position":i+1,"name":a["name"],"url":f"{ARTIS_BASE}/{l}/{a['slug']}"} for i,a in enumerate(_rk)]})
+            main={"@id":pu+"#ranking"}
         if p=="event": g.append(seo.event_itemlist(BASE,l,pu,UPCOMING,lambda e:(e.get("title_en") if l=="en" and e.get("title_en") else e["title"])))
         blk=seo.ldj({"@context":"https://schema.org","@graph":g})+seo.ROBOTS_META
         if 'property="og:title"' not in h: blk+=seo.og_block(BASE,l,pu,title,desc,f"{BASE}/assets/og-image{'' if l=='id' else '-en'}.png?v=2")

@@ -1,14 +1,30 @@
 <!DOCTYPE html>
 <html lang="{{lang}}"><head>
 {{>head}}<title>{{t_psm}}</title><meta name="description" content="{{d_psm}}">
+<link rel="stylesheet" href="../css/psm-share.css">
 {{hreflang}}</head><body>
 {{>icons}}{{>bar}}
 <main class="page"><article class="legal">
 <h1>{{psm_h1}}</h1>
 <p>{{psm_p}}</p>
+<section class="psm-share" id="psmShare" aria-labelledby="psmShH"
+  data-top="@@PSM_TOP@@" data-text="@@psm_sh_tx@@" data-copied="@@psm_sh_copied@@" data-imgok="@@psm_sh_imgok@@" data-card-t="@@psm_sh_card_t@@" data-card-u="@@psm_sh_card_u@@">
+  <h2 id="psmShH">{{psm_sh_h}}</h2>
+  <p>{{psm_sh_p}}</p>
+  <div class="psm-sh-row">
+    <button type="button" class="psm-b pri" data-sh="native" hidden>@@psm_sh_native@@</button>
+    <a class="psm-b" data-sh="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="psm-b" data-sh="tg" target="_blank" rel="noopener">Telegram</a>
+    <a class="psm-b" data-sh="x" target="_blank" rel="noopener">X</a>
+    <a class="psm-b" data-sh="fb" target="_blank" rel="noopener">Facebook</a>
+    <button type="button" class="psm-b" data-sh="copy">@@psm_sh_copy@@</button>
+    <button type="button" class="psm-b" data-sh="img">@@psm_sh_img@@</button>
+  </div>
+  <p class="psm-sh-st" role="status" aria-live="polite"></p>
+</section>
 <!--PSM_LIST-->
 <p><a href="https://artis.gowithdme.com/{{lang}}/">{{psm_all}}</a></p>
 </article></main>
 <div class="page" style="padding-top:0">{{>foot}}</div>
-<script src="../js/i18n.js"></script><script src="../js/config.js"></script>
+<script src="../js/i18n.js"></script><script src="../js/config.js"></script><script src="../js/psm-share.js" defer></script>
 </body></html>

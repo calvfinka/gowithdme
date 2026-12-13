@@ -1634,7 +1634,7 @@ _N6S = {  # versi HTML (tanda & ditulis &amp;)
 "t_pe": ("Pasang Event - GoWithDME", "Post an Event - GoWithDME"),
 "d_masuk": ("Masuk atau daftar akun GoWithDME untuk menyimpan event, mencari teman nonton, dan bergabung di komunitas kotamu.", "Log in or sign up to GoWithDME to save events, find people to go with, and join your city's community."),
 "d_et": ("Event terdekat di Bandung dan kota lain: konser, festival, pameran, dan open trip. Saring menurut kota, waktu, dan harga.", "Nearest events in Bandung and other cities: concerts, festivals, expos and open trips. Filter by city, time and price."),
-"d_psm": ("Daftar artis yang paling sering manggung di konser dan festival Indonesia, lengkap dengan jumlah event dan jadwal terdekatnya.", "Artists who play the most concerts and festivals in Indonesia, with event counts and next shows."),
+"d_psm": ("Peringkat artis yang paling sering manggung di konser dan festival Indonesia: jumlah event, kota, dan jadwal terdekat. Diperbarui otomatis, bisa dibagikan.", "Ranking of artists who play the most concerts and festivals in Indonesia: event counts, cities and next shows. Updated automatically and easy to share."),
 "d_kf": ("Konser dan festival musik terbaru di Indonesia: jadwal, lokasi, line-up, dan harga tiket.", "Latest concerts and music festivals in Indonesia: dates, venues, line-ups and ticket prices."),
 "d_ng": ("Open trip dan jadwal naik gunung, daftar perlengkapan, dan kalkulator patungan biaya.", "Open trips and hiking schedules, packing checklist, and cost-split calculator."),
 "d_pe": ("Pasang event atau open trip kamu di GoWithDME agar ditemukan pencari konser, festival, dan pendakian.", "Post your event or open trip on GoWithDME so concert, festival and hiking fans can find it."),
@@ -1653,6 +1653,13 @@ _N6S = {  # versi HTML (tanda & ditulis &amp;)
 "psm_p": ("Artis dan pengisi acara yang paling banyak muncul di konser dan festival yang tercatat di GoWithDME, diurutkan menurut jumlah event.", "Artists and performers who appear most often in concerts and festivals listed on GoWithDME, ranked by number of events."),
 "psm_n": ("event", "events"), "psm_next": ("berikutnya", "next"), "psm_none": ("Belum ada data artis.", "No artist data yet."),
 "psm_all": ("Lihat semua artis", "See all artists"),
+"psm_sh_h": ("Bagikan peringkat ini", "Share this ranking"),
+"psm_sh_p": ("Siapa pun bisa membagikan halaman ini. Tautannya hanya membuka peringkat Paling Sering Manggung.", "Anyone can share this page. The link opens only the Most Frequent Performers ranking."),
+"psm_sh_tx": ("Artis paling sering manggung di Indonesia: {top}. Lihat peringkat lengkapnya di GoWithDME:", "Most frequent performers in Indonesia: {top}. See the full ranking on GoWithDME:"),
+"psm_sh_native": ("Bagikan", "Share"), "psm_sh_copy": ("Salin tautan", "Copy link"), "psm_sh_copied": ("Tautan disalin", "Link copied"),
+"psm_sh_img": ("Unduh kartu gambar", "Download image card"), "psm_sh_imgok": ("Kartu gambar tersimpan", "Image card saved"),
+"psm_sh_top": ("Berapa artis di kartu", "Artists on the card"), "psm_sh_card_t": ("PALING SERING MANGGUNG", "MOST ON STAGE"),
+"psm_sh_card_u": ("event", "events"),
 "sm_new_h": ("Halaman utama", "Main pages"),
 }
 S.update(_N6S)

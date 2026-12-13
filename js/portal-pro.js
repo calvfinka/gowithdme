@@ -737,6 +737,10 @@
         var b=e.target.closest("[data-ta]");
         if(b){var v=b.getAttribute("data-ta");TA.scope=TA.scope===v?"aktif":v;renderTopArtists();return}
         if(e.target.closest("[data-ta-loc]")){var op=$("railLocOpen");if(op)op.click()}
+        if(e.target.closest("[data-ta-share]")){
+          var su=location.origin+"/"+L+"/paling-sering-manggung",st=taT("Peringkat artis paling sering manggung di Indonesia","Most frequent performers in Indonesia");
+          if(navigator.share)navigator.share({title:st,text:st,url:su}).catch(function(){});else location.href=su+"#psmShare";
+        }
       });
       box.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")t.hidden=true},true);
     }
@@ -783,7 +787,7 @@
       '<div class="ta-filter" role="group" aria-label="'+esc(taT("Filter periode","Period filter"))+'">'+chips+'</div>'+
       '<ol class="ta-list">'+list+'</ol>'+
       '<p class="ta-upd"><i class="ta-dot" aria-hidden="true"></i>'+(upd?esc(taT("Terakhir update: ","Last updated: ")+upd)+' \u00b7 ':"")+esc(taT("\u25B2\u25BC vs 7 hari lalu","\u25B2\u25BC vs 7 days ago"))+'</p>'+
-      '<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/'+(top.length>=3?(L==="en"?"most-on-stage":"paling-sering-manggung"):"")+'" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat peringkat lengkap","See the full ranking"))+'</a>';
+      '<button type="button" class="ta-all" data-ta-share="1" style="background:none;border:0;cursor:pointer;font:inherit;width:100%">'+esc(taT("Bagikan peringkat ini","Share this ranking"))+'</button>'+'<a class="ta-all" href="https://artis.gowithdme.com/'+L+'/'+(top.length>=3?(L==="en"?"most-on-stage":"paling-sering-manggung"):"")+'" target="_blank" rel="noopener">'+esc(trf("rail_ta_all","Lihat peringkat lengkap","See the full ranking"))+'</a>';
   }
   window.IB_TopArtistsPro={build:taBuild,lastUpdate:taLastUpdate};
 
