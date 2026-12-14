@@ -2,15 +2,15 @@ if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathn
 (function(){
 var C=window.IB_CONFIG,DUM=document.createElement("div"),MODE=window.IB_MODE||"all",$=function(i){return document.getElementById(i)||DUM};
 var tr=window.IB_T||function(k){return k},LOC=tr("locale"),MON=tr("mon").split(",");
-var CAT={konser:tr("cat_konser"),naikgunung:tr("cat_naikgunung"),pameran:tr("cat_pameran"),festival:tr("cat_festival"),komedi:tr("cat_komedi"),seminar:tr("cat_seminar"),meetup:tr("cat_meetup"),lainnya:tr("cat_lainnya")};
-var GRAD={konser:["#3b1a78","#ff3d81"],pameran:["#b45309","#e11d48"],festival:["#7c2d12","#f59e0b"],komedi:["#0f766e","#facc15"],seminar:["#1e3a8a","#38bdf8"],meetup:["#6d28d9","#ec4899"],lainnya:["#334155","#64748b"]};
-var CICON={naikgunung:"mtn",pameran:"bag",festival:"ticket",komedi:"chat",seminar:"note",meetup:"users",lainnya:"cal"};
+var CAT={konser:tr("cat_konser"),lari:tr("cat_lari"),naikgunung:tr("cat_naikgunung"),pameran:tr("cat_pameran"),festival:tr("cat_festival"),komedi:tr("cat_komedi"),seminar:tr("cat_seminar"),meetup:tr("cat_meetup"),lainnya:tr("cat_lainnya")};
+var GRAD={lari:["#0b4f6c","#e4501a"],konser:["#3b1a78","#ff3d81"],pameran:["#b45309","#e11d48"],festival:["#7c2d12","#f59e0b"],komedi:["#0f766e","#facc15"],seminar:["#1e3a8a","#38bdf8"],meetup:["#6d28d9","#ec4899"],lainnya:["#334155","#64748b"]};
+var CICON={lari:"run",naikgunung:"mtn",pameran:"bag",festival:"ticket",komedi:"chat",seminar:"note",meetup:"users",lainnya:"cal"};
 var DIF={pemula:tr("dif_pemula"),menengah:tr("dif_menengah"),sulit:tr("dif_sulit")};
 var SOC={},state={inv:false,cat:"semua",city:"semua",when:"semua",price:"semua",sort:"date",q:"",prov:"",macro:"",artist:"",genre:"",radiusKm:0,view:"grid",events:[],limit:12};
 var F=window.IB_Facets||{norm:function(x){return String(x||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()},slug:function(x){return String(x||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")},artists:function(){return[]},genres:function(){return[]},hasArtist:function(){return true},hasGenre:function(){return true}};
 var saved=read("ib_saved",[]);
 var kp=new URLSearchParams(location.search).get("kat")||window.IB_KAT||"";
-if(MODE==="all"&&/^(musik|konser|naikgunung|pameran|festival|komedi|seminar|meetup|lainnya|tersimpan|selesai)$/.test(kp||""))state.cat=kp;
+if(MODE==="all"&&/^(musik|konser|lari|naikgunung|pameran|festival|komedi|seminar|meetup|lainnya|tersimpan|selesai)$/.test(kp||""))state.cat=kp;
 if(MODE==="home")state.when="week";if(MODE==="gunung")state.cat="naikgunung";
 /* tautan dari panel pencarian (alamat dibuat rapi, huruf kecil dan tanda hubung):
    ?q=blood+saga  ?artis=dewa-19  ?genre=k-pop  ?kota=bandung  ?prov=jawa-barat  ?kat=konser
@@ -166,7 +166,7 @@ function group(l){var G=[["live",tr("g_live")],["soon",tr("g_soon")],["next",tr(
   if(state.cat==="selesai"||state.sort!=="date")return sec("",l);
   return G.map(function(g){return sec(g[1],l.filter(function(e){return status(e).k===g[0]}))}).join("")}
 /* ---- Sidebar & chip kategori ---- */
-var NAVS=[["semua","n_all","cal","event-terdekat"],["konser","cat_konser","mic","event?kat=konser"],["naikgunung","cat_naikgunung","mtn","naik-gunung"],["pameran","cat_pameran","bag","event?kat=pameran"],["festival","cat_festival","ticket","event?kat=festival"],["komedi","cat_komedi","chat","event?kat=komedi"],["seminar","cat_seminar","note","event?kat=seminar"],["meetup","cat_meetup","users","event?kat=meetup"],["lainnya","cat_lainnya","cal","event?kat=lainnya"]],
+var NAVS=[["semua","n_all","cal","event-terdekat"],["konser","cat_konser","mic","event?kat=konser"],["lari","cat_lari","run","event?kat=lari"],["naikgunung","cat_naikgunung","mtn","naik-gunung"],["pameran","cat_pameran","bag","event?kat=pameran"],["festival","cat_festival","ticket","event?kat=festival"],["komedi","cat_komedi","chat","event?kat=komedi"],["seminar","cat_seminar","note","event?kat=seminar"],["meetup","cat_meetup","users","event?kat=meetup"],["lainnya","cat_lainnya","cal","event?kat=lainnya"]],
     MAIN=[["masuk","n6_masuk","users","masuk"],["et","n6_et","cal","event-terdekat"],["psm","n6_psm","mic","paling-sering-manggung"],["kf","n6_kf","ticket","konser-festival"],["ng","n6_ng","mtn","naik-gunung"],["pe","n6_pe","plus","pasang-event"]],
     MINE=[["tersimpan","tab_saved","heart","event?kat=tersimpan"],["selesai","tab_done","clock","event?kat=selesai"]];
 function curKey(){return MODE==="home"?"home":MODE==="gunung"?"naikgunung":state.cat}

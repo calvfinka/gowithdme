@@ -4,7 +4,7 @@ var tr=window.IB_T||function(k){return k},WF=window.IB_WordFilter,PC=window.IB_P
 if(!window.sb){msg(tr("a_notready"),"err");return}
 var box=$("pfBox"),Q=new URLSearchParams(location.search).get("u"),SAVED=new URLSearchParams(location.search).get("saved")==="1";
 var LOC=tr("locale")||"id-ID",MON=(tr("mon")||"Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des").split(",");
-var GRAD={konser:["#134e4a","#0e5a46"],naikgunung:["#14532d","#0f766e"],pameran:["#9a3412","#d97706"],festival:["#7c2d12","#e4501a"],komedi:["#0f766e","#0284c7"],seminar:["#1e3a8a","#2563eb"],meetup:["#3f3f46","#0e5a46"],lainnya:["#334155","#475569"]};
+var GRAD={lari:["#0b4f6c","#c2410c"],konser:["#134e4a","#0e5a46"],naikgunung:["#14532d","#0f766e"],pameran:["#9a3412","#d97706"],festival:["#7c2d12","#e4501a"],komedi:["#0f766e","#0284c7"],seminar:["#1e3a8a","#2563eb"],meetup:["#3f3f46","#0e5a46"],lainnya:["#334155","#475569"]};
 
 var state={
   d:null,

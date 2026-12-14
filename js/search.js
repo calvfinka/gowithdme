@@ -52,8 +52,8 @@ var PFX={event:"event",events:"event",acara:"event",kota:"place",wilayah:"place"
  genre:"genre",genres:"genre",aliran:"genre",halaman:"page",page:"page",pages:"page",bantuan:"faq",help:"faq",faq:"faq"};
 var MID=["januari","februari","maret","april","mei","juni","juli","agustus","september","oktober","november","desember"],
     MEN=["january","february","march","april","may","june","july","august","september","october","november","december"];
-var CATKW={konser:"konser musik festival gig live concert music",naikgunung:"naik gunung pendakian hiking open trip trekking camping mountain",pameran:"pameran expo exhibition seni art",festival:"festival musik seni fest",komedi:"komedi stand up comedy open mic lawak",seminar:"seminar konferensi talkshow workshop conference talk",meetup:"meetup komunitas trivia nobar mahjong gathering",lainnya:"teater pertunjukan pameran properti lainnya other"};
-var CATIC={konser:"mic",naikgunung:"mtn",pameran:"bag",festival:"ticket",komedi:"chat",seminar:"note",meetup:"users",lainnya:"cal"};
+var CATKW={lari:"lari fun run marathon half marathon running trail",konser:"konser musik festival gig live concert music",naikgunung:"naik gunung pendakian hiking open trip trekking camping mountain",pameran:"pameran expo exhibition seni art",festival:"festival musik seni fest",komedi:"komedi stand up comedy open mic lawak",seminar:"seminar konferensi talkshow workshop conference talk",meetup:"meetup komunitas trivia nobar mahjong gathering",lainnya:"teater pertunjukan pameran properti lainnya other"};
+var CATIC={lari:"run",konser:"mic",naikgunung:"mtn",pameran:"bag",festival:"ticket",komedi:"chat",seminar:"note",meetup:"users",lainnya:"cal"};
 var PGIC={home:"home",events:"cal",hike:"mtn",invite:"users",comm:"users",submit:"plus",help:"help",contact:"help",terms:"note",privacy:"note",login:"users",profile:"users",saved:"heart",done:"clock",concert:"mic",expo:"bag",hiking:"mtn",deals:"store",promo:"megaphone"};
 var TYPES=["event","artist","genre","place","mtn","blog","post","user","page","faq"],CAP=5,CAP_OTHER=3,MAXROWS=8;
 
