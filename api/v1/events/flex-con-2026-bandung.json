@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T07:12:10.221422+00:00",
+    "data_hash": "8f3a86e49fdf"
+  },
+  "data": {
+    "id": "82604542-b496-4530-a08a-01eecc2756ec",
+    "slug": "flex-con-2026-bandung",
+    "title": "FLEX-CON 2026",
+    "title_en": "FLEX-CON 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "TCC, Trans Studio Mall, Bandung",
+    "event_date": "2026-12-24",
+    "end_date": "2026-12-27",
+    "price_label": "Gratis",
+    "description": "FLEX-CON 2026 digelar 24–27 Desember 2026 di TCC, Trans Studio Mall, Bandung. Masuk gratis, dengan penampilan musik, DJ set, dan belanja di lebih dari 100 brand lokal.\n\nJadwal penampil:\n• 24 Desember: Littlefingers, Diniyah (DJ set), Dongker (DJ set)\n• 25 Desember: Alkateri, Perfect Friday Afternoon, Tactile\n• 26 Desember: Matter Halo, Jurassic Phunk, Vai & Atria, ITS (Hisyam, Rey)\n• 27 Desember: Jo Soegono, Love As Punishment, Aldi & Alfi\n\nInfo terbaru dan formulir registrasi: linktr.ee/flex__con",
+    "description_en": "FLEX-CON 2026 runs 24–27 December 2026 at TCC, Trans Studio Mall, Bandung. Free entry, with live music, DJ sets and more than 100 local brands.",
+    "lineup": "Littlefingers, Diniyah, Dongker, Alkateri, Perfect Friday Afternoon, Tactile, Matter Halo, Jurassic Phunk, Vai & Atria, ITS, Jo Soegono, Love As Punishment, Aldi & Alfi",
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/flex-con-2026-bandung",
+    "url_en": "https://gowithdme.com/en/e/flex-con-2026-bandung"
+  }
+}

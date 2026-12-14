@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T07:12:10.221422+00:00",
+    "data_hash": "8f3a86e49fdf"
+  },
+  "data": {
+    "id": "8fd3c547-8084-41f7-b263-0b4ae415aba1",
+    "slug": "pengasinan-bersatu-vol-3-rukun-semesta-bogor-2027-01-09",
+    "title": "Pengasinan Bersatu Vol.3 - Rukun Semesta",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Lainnya",
+    "city": "Bogor",
+    "venue": "Kp. Pengasinan, Ds. Pengasinan, Gunung Sindur (dekat PT Lane Archive Technologies), Kabupaten Bogor",
+    "event_date": "2027-01-09",
+    "end_date": "2027-01-09",
+    "price_label": "info menyusul",
+    "description": "Pengasinan Bersatu Vol.3 bertema Rukun Semesta (Brotherhood, Solidarity, Unity) digelar Sabtu, 9 Januari 2027 di Kampung Pengasinan, Gunung Sindur, dekat PT Lane Archive Technologies. Panitia sudah mengumumkan tiga penampil: Sunset, Atmosphere Borneo, dan Little Ras feat. Joe Bunaken. Dari unggahan panitia, rangkaian acara juga mencakup senam sehat, live musik, dan santunan.",
+    "description_en": null,
+    "lineup": "Sunset, Atmosphere Borneo, Little Ras feat. Joe Bunaken",
+    "organizer": "Pengasinan Bersatu",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pengasinan-bersatu-vol-3-rukun-semesta-bogor-2027-01-09",
+    "url_en": "https://gowithdme.com/en/e/pengasinan-bersatu-vol-3-rukun-semesta-bogor-2027-01-09"
+  }
+}

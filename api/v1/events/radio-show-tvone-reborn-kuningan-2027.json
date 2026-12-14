@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T07:12:10.221422+00:00",
+    "data_hash": "8f3a86e49fdf"
+  },
+  "data": {
+    "id": "fbee0e6d-f6cd-4736-a084-4fcfe4d9b50d",
+    "slug": "radio-show-tvone-reborn-kuningan-2027",
+    "title": "Radio Show tvOne Reborn 2026 - Kuningan",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Kuningan",
+    "venue": "Open Space Gallery, Kuningan, Jawa Barat",
+    "event_date": "2027-01-23",
+    "end_date": "2027-01-23",
+    "price_label": "Mulai Rp60.000",
+    "description": "Radio Show tvOne Reborn 2026 menyambangi Kuningan pada Sabtu, 23 Januari 2027 di Open Space Gallery. Panggung ini menghadirkan Kelompok Penerbang Roket, Dongker, dan Stand Here Alone, ditambah satu lineup misterius yang belum diumumkan. Tiket mulai Rp60.000 dengan kuota terbatas, dijual lewat Artatix.",
+    "description_en": null,
+    "lineup": "Kelompok Penerbang Roket, Dongker, Stand Here Alone, dan satu lineup misterius (segera diumumkan)",
+    "organizer": "Cube Concert x tvOne",
+    "ticket_url": "https://artatix.co.id/event/radio_show_reborn_kuningan?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAafOpVTfGB2GCp0aSPFeXuDMncT28-h7sVqbp7WD1WmJg79wOHw3iirq361GIw_aem_2k7H5lrRbnbCZFLQDh0GMw",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/radio-show-tvone-reborn-kuningan-2027",
+    "url_en": "https://gowithdme.com/en/e/radio-show-tvone-reborn-kuningan-2027"
+  }
+}
