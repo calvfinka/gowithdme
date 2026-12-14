@@ -107,7 +107,7 @@ function evDoc(e,st){
   var lu=alab.length?alab.slice(0,3).join(", ")+(alab.length>3?" +"+(alab.length-3):""):"";
   return mk("event",ttl,[[e.title,3],[e.title_en,3],[e.lineup,2.5],[e.venue,2],[city,2],[e.mountain,2],[e.genre,2],[glab.join(" "),1.2],[e.organizer,1.5],[pv+" "+provName(pv),1],
     [e.price_label,.8],[compact,1],[kw.join(" "),.7],[String(e.description||"").slice(0,400),.4]],
-    {href:"event?e="+encodeURIComponent(e.slug||e.id),evId:String(e.id),icon:CATIC[e.category]||"cal",sub:sub,date:e.event_date,st:st,lu:lu,lun:norm(alab.join(" ")),
+    {href:e.slug?"e/"+encodeURIComponent(e.slug):"event?e="+encodeURIComponent(e.id),evId:String(e.id),icon:CATIC[e.category]||"cal",sub:sub,date:e.event_date,st:st,lu:lu,lun:norm(alab.join(" ")),
      dm:("0"+d.getDate()).slice(-2)+" "+MON[mi],bonus:st.k==="live"?.35:st.n<=7?.2:st.n<=30?.1:0})}
 
 function buildFacets(rows){DOCS.artist=[];DOCS.genre=[];var A={},G={};

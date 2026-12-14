@@ -268,7 +268,7 @@ def render(c,l,P,kind,key,now):
         else: intro,qa=t["none"],[]
         ttl=(f"Event & Konser di {name}: Jadwal & Tiket" if l=="id" else f"Events & Concerts in {name}: Schedule & Tickets")
         h1=(f"Event & konser di {name}" if l=="id" else f"Events & concerts in {name}")
-        body=f'<p>{c.esc(intro)}</p><p><a class="b" href="../event">{t["all"]}</a></p>'
+        body=f'<p>{c.esc(intro)}</p><p><a class="b" href="../event-terdekat">{t["all"]}</a></p>'
         body+=(f'<h2>{t["upc"]}</h2>'+_by_month(c,l,es,now,"../","../../")) if es else f'<h2>{t["upc"]}</h2><p>{t["none"]}</p>'
         if ci["past"]: body+=f'<h2>{t["past"]}</h2><ul class="l">'+"".join(_li(c,l,e,now,"../","../../",False) for e in ci["past"])+"</ul>"
         mk=sorted(k for (ss,k) in X if ss==s)
@@ -283,7 +283,7 @@ def render(c,l,P,kind,key,now):
         intro,qa,_=facts(c,l,es,now,"bulan",t["indonesia"],ml)
         ttl=(f"Event & Konser {ml} di Indonesia: Jadwal & Tiket" if l=="id" else f"Events & Concerts in Indonesia, {ml}: Schedule & Tickets")
         h1=(f"Event & konser {ml}" if l=="id" else f"Events & concerts, {ml}")
-        body=f'<p>{c.esc(intro)}</p><p><a class="b" href="../event">{t["all"]}</a></p><h2>{ml}</h2><ul class="l">'+"".join(_li(c,l,e,now,"../","../../") for e in es)+"</ul>"
+        body=f'<p>{c.esc(intro)}</p><p><a class="b" href="../event-terdekat">{t["all"]}</a></p><h2>{ml}</h2><ul class="l">'+"".join(_li(c,l,e,now,"../","../../") for e in es)+"</ul>"
         ck=sorted(((ss,len(v)) for (ss,kk),v in X.items() if kk==k),key=lambda x:(-x[1],x[0]))
         if ck: body+=f'<h2>{t["by_c"]}</h2>'+_chips([(f"{K[ss]['name']} ({n})",f"../kota/{ss}-{k}") for ss,n in ck])
         om=sorted(kk for kk in M if kk!=k)
@@ -296,7 +296,7 @@ def render(c,l,P,kind,key,now):
         intro,qa,_=facts(c,l,es,now,"kota",name,ml)
         ttl=(f"Event & Konser di {name} {ml}: Jadwal & Tiket" if l=="id" else f"Events & Concerts in {name}, {ml}: Schedule & Tickets")
         h1=(f"Event & konser di {name}, {ml}" if l=="id" else f"Events & concerts in {name}, {ml}")
-        body=f'<p>{c.esc(intro)}</p><p><a class="b" href="../event">{t["all"]}</a></p><h2>{ml}</h2><ul class="l">'+"".join(_li(c,l,e,now,"../","../../") for e in es)+"</ul>"
+        body=f'<p>{c.esc(intro)}</p><p><a class="b" href="../event-terdekat">{t["all"]}</a></p><h2>{ml}</h2><ul class="l">'+"".join(_li(c,l,e,now,"../","../../") for e in es)+"</ul>"
         more=[(t["ev_city"].format(c=name),s)]
         if k in M: more.append((t["all_m"].format(m=ml),f"../bulan/{k}"))
         more+=[(f"{name}, {ym_label(l,kk)}",f"{s}-{kk}") for (ss,kk) in sorted(X) if ss==s and kk!=k]

@@ -85,7 +85,7 @@ function card(i){var me=st.me,mine=!!i.is_mine,m=st.mem.filter(function(z){retur
      ' <button class="btn sm" data-x="ok" data-i="'+i.id+'" data-u="'+z.user_id+'">'+tr("aj_accept")+'</button> <button class="btn ghost sm" data-x="no" data-i="'+i.id+'" data-u="'+z.user_id+'">'+tr("aj_reject")+'</button></div>'}).join(""):"";
   var rep=me&&!mine?' <button class="lnk" data-x="report" data-i="'+i.id+'">'+tr("aj_report")+'</button>':"";
   var host=(i.host_ref?'<a class="lnk" href="profil?u='+encodeURIComponent(i.host_ref)+'">':'')+esc(i.host_name||tr("aj_user"))+(i.host_verified?" ✓":"")+(i.host_ref?'</a>':'');
-  var ev=i.event_id&&i.event_title?'<div class="meta">'+ic("ticket")+' <a class="lnk" href="event?e='+encodeURIComponent(i.event_slug||i.event_id)+'">'+esc(i.event_title)+'</a></div>':"";
+  var ev=i.event_id&&i.event_title?'<div class="meta">'+ic("ticket")+' <a class="lnk" href="'+(i.event_slug?"e/"+encodeURIComponent(i.event_slug):"event?e="+encodeURIComponent(i.event_id))+'">'+esc(i.event_title)+'</a></div>':"";
   return'<div class="aj tm-card'+(st.focus===i.id?' focus':'')+'" id="tm-'+esc(i.id)+'"><div class="tm-bs">'+badges(i)+'</div><b>'+esc(i.title)+'</b>'+ev+
    '<div class="meta">'+ic("pin")+' '+esc(placeTxt(i))+(i.when_date?' · '+ic("cal")+' '+esc(dfmt(i.when_date)):'')+'</div>'+
    '<div class="meta">'+tr("aj_by")+' '+host+' · '+i.filled+'/'+i.capacity+' '+tr("aj_people")+(i.meeting_point?' · '+tr("aj_meet_lbl")+': '+esc(i.meeting_point):'')+(i.cost_share?' · '+tr("aj_cost_lbl")+': '+esc(i.cost_share):'')+'</div>'+

@@ -118,7 +118,7 @@ function openPost(id){
 function drawPost(p,R){
   var act=function(mine,t,id){return st.me?'<button class="lnk" data-x="'+(mine?"del":"rep")+'-'+t+'" data-id="'+id+'">'+esc(tr(mine?"k_delete":"k_report"))+'</button>':""};
   var h='<span class="kk kk-'+p.kind+'">'+esc(tr("k_tab_"+p.kind))+'</span><h2>'+esc(p.title)+'</h2><div class="meta">'+esc(tr("k_by"))+' '+who(p.author_name,p.author_ref,p.author_verified)+' · '+esc(ago(p.created_at))+'</div>'+
-   (p.event_title?'<p class="meta"><a class="lnk" href="event?e='+encodeURIComponent(p.event_slug||p.event_id)+'">'+esc(p.event_title)+'</a></p>':'')+
+   (p.event_title?'<p class="meta"><a class="lnk" href="'+(p.event_slug?"e/"+encodeURIComponent(p.event_slug):"event?e="+encodeURIComponent(p.event_id))+'">'+esc(p.event_title)+'</a></p>':'')+
    '<p class="kbody">'+esc(p.body)+'</p><div class="row">'+act(p.is_mine,"post",p.id)+'</div><h3 class="kh">'+esc(tr("k_replies",{n:R.length}))+'</h3>'+
    (R.length?R.map(function(x){return'<div class="krep"><b>'+who(x.author_name,x.author_ref,x.author_verified)+'</b> <small>'+esc(ago(x.created_at))+'</small><p class="kbody">'+esc(x.body)+'</p>'+act(x.is_mine,"reply",x.id)+'</div>'}).join(""):'<p class="meta">'+esc(tr("k_no_replies"))+'</p>')+
    (st.me?'<form id="kRep"><textarea name="b" rows="3" minlength="2" maxlength="600" required placeholder="'+esc(tr("k_reply_ph"))+'"></textarea><div class="row"><button class="btn sm" type="submit">'+esc(tr("k_reply_send"))+'</button></div></form>'
