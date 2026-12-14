@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T09:20:48.860214+00:00",
+    "data_hash": "7e56cf69df33"
+  },
+  "data": {
+    "id": "b558c585-f760-450b-8014-85a741aab81f",
+    "slug": "grab-it-fast-2027-bogor",
+    "title": "Grab It Fast 2027",
+    "title_en": "Grab It Fast 2027",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bogor",
+    "venue": "Vivo Mall Cibinong, Kabupaten Bogor",
+    "event_date": "2027-01-30",
+    "end_date": null,
+    "price_label": "Mulai Rp135.000",
+    "description": "Grab It Fast 2027 (Hajatan Hura Hura) digelar Sabtu, 30 Januari 2027 pukul 15.00–23.00 WIB di Vivo Mall Cibinong (area outdoor), menampilkan Sal Priadi, The Panturas, Dongker, dan Rumah Sakit. Acara dari FORCY Telkom University ini juga berisi seminar dan expo. Presale 2 Rp135.000; paket berdua Rp250.000, berempat Rp480.000, berenam Rp690.000. Cek ketersediaan dan harga terbaru di penjual tiket.",
+    "description_en": "Grab It Fast 2027 (Hajatan Hura Hura) takes place on Saturday, 30 January 2027, 15:00–23:00 WIB, at Vivo Mall Cibinong (outdoor), featuring Sal Priadi, The Panturas, Dongker and Rumah Sakit. Organized by FORCY Telkom University, the event also includes a seminar and expo. Presale 2 is Rp135,000; bundles are Rp250,000 for two, Rp480,000 for four and Rp690,000 for six. Check the ticket seller for availability and current prices.",
+    "lineup": "Sal Priadi, The Panturas, Dongker, Rumah Sakit",
+    "organizer": "FORCY Telkom University",
+    "ticket_url": "https://fasticket.id/acara/grab-it-fast-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/grab-it-fast-2027-bogor",
+    "url_en": "https://gowithdme.com/en/e/grab-it-fast-2027-bogor"
+  }
+}
