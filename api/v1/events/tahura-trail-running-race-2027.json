@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-13T18:18:59.669483+00:00",
+    "data_hash": "adbf52f8d10c"
+  },
+  "data": {
+    "id": "0115ac22-5ab7-4173-a908-5b4f7c49046e",
+    "slug": "tahura-trail-running-race-2027",
+    "title": "Tahura Trail Running Race 2027",
+    "title_en": null,
+    "category": "lari",
+    "genre": null,
+    "city": "Bandung",
+    "venue": "Bandung",
+    "event_date": "2027-01-30",
+    "end_date": "2027-01-31",
+    "price_label": "Mulai Rp695.000",
+    "description": "Tahura Trail Running Race 2027 adalah acara lari di Bandung. Jarak: trail 6K sampai 42K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/tahura-trail-running-race-2027",
+    "url_en": "https://gowithdme.com/en/e/tahura-trail-running-race-2027"
+  }
+}

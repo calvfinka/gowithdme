@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-13T18:18:59.669483+00:00",
+    "data_hash": "adbf52f8d10c"
+  },
+  "data": {
+    "id": "51e50c5c-3aa6-4af7-a48f-06d811c89a4b",
+    "slug": "terrablue-run-depok-2027",
+    "title": "Terrablue Run 2027",
+    "title_en": null,
+    "category": "lari",
+    "genre": null,
+    "city": "Depok",
+    "venue": "Depok",
+    "event_date": "2027-01-10",
+    "end_date": "2027-01-10",
+    "price_label": "Cek harga di penyelenggara",
+    "description": "Terrablue Run 2027 adalah acara lari di Depok. Jarak: 5K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/terrablue-run-depok-2027",
+    "url_en": "https://gowithdme.com/en/e/terrablue-run-depok-2027"
+  }
+}

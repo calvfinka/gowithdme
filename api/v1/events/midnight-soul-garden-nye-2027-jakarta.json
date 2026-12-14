@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-13T18:18:59.669483+00:00",
+    "data_hash": "adbf52f8d10c"
+  },
+  "data": {
+    "id": "ae54c552-68d4-4517-94a8-8bbb9f2406e9",
+    "slug": "midnight-soul-garden-nye-2027-jakarta",
+    "title": "Midnight Soul Garden: New Year's Eve 2027",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Puri Agung Convention Hall, Grand Sahid Jaya, Jakarta",
+    "event_date": "2026-12-31",
+    "end_date": null,
+    "price_label": "Early bird mulai Rp1.890.000",
+    "description": "Perayaan malam tahun baru di Grand Sahid Jaya Jakarta dengan penampilan Maliq & D'Essentials, makan malam, dan hitung mundur menuju 2027. Kamis, 31 Desember 2026 mulai 19.30 WIB. Tersedia juga paket dengan kamar hotel. Cek harga terbaru sebelum membeli tiket.",
+    "description_en": null,
+    "lineup": "Maliq & D'Essentials",
+    "organizer": "Grand Sahid Jaya Jakarta",
+    "ticket_url": "https://www.goersapp.com/events/new-year-eve-20262027-midnight-soul-garden--midnightsoulgarden",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/midnight-soul-garden-nye-2027-jakarta",
+    "url_en": "https://gowithdme.com/en/e/midnight-soul-garden-nye-2027-jakarta"
+  }
+}

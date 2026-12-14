@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-13T18:18:59.669483+00:00",
+    "data_hash": "adbf52f8d10c"
+  },
+  "data": {
+    "id": "ed240caa-28d5-42aa-a3ba-9a20db29a8b6",
+    "slug": "trans-barelang-ultra-marathon-2027",
+    "title": "Trans Barelang Ultra Marathon 2027",
+    "title_en": null,
+    "category": "lari",
+    "genre": null,
+    "city": "Batam",
+    "venue": "Batam",
+    "event_date": "2027-01-23",
+    "end_date": "2027-01-24",
+    "price_label": "Cek harga di penyelenggara",
+    "description": "Trans Barelang Ultra Marathon 2027 adalah acara lari di Batam. Jarak: 23K, 55K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/trans-barelang-ultra-marathon-2027",
+    "url_en": "https://gowithdme.com/en/e/trans-barelang-ultra-marathon-2027"
+  }
+}

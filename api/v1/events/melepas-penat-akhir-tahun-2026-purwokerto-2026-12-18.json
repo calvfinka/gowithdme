@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-13T18:18:59.669483+00:00",
+    "data_hash": "adbf52f8d10c"
+  },
+  "data": {
+    "id": "c248e442-9e25-4303-aa3e-244b9d5a2f33",
+    "slug": "melepas-penat-akhir-tahun-2026-purwokerto-2026-12-18",
+    "title": "Melepas Penat: Akhir Tahun 2026",
+    "title_en": "Melepas Penat: Akhir Tahun 2026",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Purwokerto",
+    "venue": "GOR Satria Purwokerto",
+    "event_date": "2026-12-18",
+    "end_date": "2026-12-18",
+    "price_label": "Mulai Rp100.000",
+    "description": "Melepas Penat: Akhir Tahun 2026 digelar Shaolin Music di GOR Satria Purwokerto, Jumat 18 Desember 2026, pukul 15.00 sampai 23.00 WIB. Penampil yang diumumkan: NDX AKA, Denny Caknan, Difarina Indra, dan Ajeng Febria. Tiket mulai Rp100.000 di Goers.",
+    "description_en": "Melepas Penat: Akhir Tahun 2026 is presented by Shaolin Music at GOR Satria Purwokerto on Friday, 18 December 2026, 3:00 PM to 11:00 PM WIB. Announced performers: NDX AKA, Denny Caknan, Difarina Indra, and Ajeng Febria. Tickets start at Rp100,000 on Goers.",
+    "lineup": "NDX AKA, Denny Caknan, Difarina Indra, Ajeng Febria",
+    "organizer": "Shaolin Music",
+    "ticket_url": "https://www.goersapp.com/events/melepas-penat-akhir-tahun-2026--mppwt2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/melepas-penat-akhir-tahun-2026-purwokerto-2026-12-18",
+    "url_en": "https://gowithdme.com/en/e/melepas-penat-akhir-tahun-2026-purwokerto-2026-12-18"
+  }
+}

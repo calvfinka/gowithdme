@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-13T18:18:59.669483+00:00",
+    "data_hash": "adbf52f8d10c"
+  },
+  "data": {
+    "id": "51e143f2-0f87-4795-b232-08e512a59890",
+    "slug": "solo-berlari-gapuro-to-gapuro-2027",
+    "title": "Solo Berlari Gapuro to Gapuro 2027",
+    "title_en": null,
+    "category": "lari",
+    "genre": null,
+    "city": "Solo",
+    "venue": "Solo",
+    "event_date": "2027-01-03",
+    "end_date": "2027-01-03",
+    "price_label": "Rp350.000",
+    "description": "Solo Berlari Gapuro to Gapuro 2027 adalah acara lari di Solo. Jarak: 17K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/solo-berlari-gapuro-to-gapuro-2027",
+    "url_en": "https://gowithdme.com/en/e/solo-berlari-gapuro-to-gapuro-2027"
+  }
+}

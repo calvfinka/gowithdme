@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-13T18:18:59.669483+00:00",
+    "data_hash": "adbf52f8d10c"
+  },
+  "data": {
+    "id": "5bc7d045-8771-4b9f-acf3-a09f3922974c",
+    "slug": "sukaria-2027-tegal",
+    "title": "SUKARIA 2027",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Tegal",
+    "venue": "GOR Indoor Wisanggeni, Kota Tegal",
+    "event_date": "2027-01-10",
+    "end_date": null,
+    "price_label": "Mulai Rp70.000",
+    "description": "SUKARIA 2027 dari Pesawat Kertas x CNC Project digelar di GOR Indoor Wisanggeni, Kota Tegal, Minggu, 10 Januari 2027. Penampil: Rumahsakit, Alkateri, Colorcode, The Skit, Skobar, Kalarupa, dan Tears Dont Lie. Tiket tersedia di Eventime. Harga mengikuti tahap penjualan, jadi cek harga terbaru sebelum membeli.",
+    "description_en": null,
+    "lineup": "Rumahsakit, Alkateri, Colorcode, The Skit, Skobar, Kalarupa, Tears Dont Lie",
+    "organizer": "CNC Project",
+    "ticket_url": "https://qrco.de/bh5DNV",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sukaria-2027-tegal",
+    "url_en": "https://gowithdme.com/en/e/sukaria-2027-tegal"
+  }
+}
