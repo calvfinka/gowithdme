@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-14T12:29:55.731705+00:00",
-    "data_hash": "77165b3a73c0"
+    "data_hash": "fd1d16944450"
   },
   "data": {
     "id": "3e720b5c-9d2a-46f1-ad4d-819d3ed7caeb",
@@ -30,7 +30,7 @@
     "description_en": "Cherrypop 2027, themed \"Dunia Dalam Berita\", takes place 20-22 August 2027 at Prambanan Temple, Yogyakarta, promoted by Swasembada Kreasi. Presale 1 tickets are on sale via Traveloka: Daily Pass IDR 125,000 per day (Day 1, 2, or 3) and a 3 Days Pass for IDR 325,000, excluding tax, admin fee, and the Prambanan Temple entrance ticket.\n\nLineup:\n- Day 1 (20 Aug): Portura, Perunggu, Lomba Sihir, Scaller, Bin Idris\n- Day 2 (21 Aug): Barasuara, Pee Wee Gaskins, Alkateri, Colorcode, Thee Marloes\n- Day 3 (22 Aug): Rumahsakit, Kelompok Penerbang Roket, The Jeblogs, Jo Soegono, Under The Big Bright Yellow Sun\n\nMore acts to be announced.",
     "lineup": "Portura, Perunggu, Lomba Sihir, Scaller, Bin Idris, Barasuara, Pee Wee Gaskins, Alkateri, Colorcode, Thee Marloes, Rumahsakit, Kelompok Penerbang Roket, The Jeblogs, Jo Soegono, Under The Big Bright Yellow Sun",
     "organizer": "Swasembada Kreasi",
-    "ticket_url": null,
+    "ticket_url": "https://www.traveloka.com/id-id/activities/indonesia/product/cherrypop-festival-2027-6638538822469?utmId=0uXn1SvV&mode=2&utm_id=0uXn1SvV&accessCode=c2creferral&force-app=true&referral-code=AFFILIATEHASNIAPROGRAM58&campaign-slug=affiliate-id&discovery_token=vpfhst&trvlk_source=86a91951",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,
