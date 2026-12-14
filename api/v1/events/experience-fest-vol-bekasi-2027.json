@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T18:36:20.248349+00:00",
+    "data_hash": "8de08b4d5584"
+  },
+  "data": {
+    "id": "0000c427-bd2d-4d1e-bf39-91d882b42ac0",
+    "slug": "experience-fest-vol-bekasi-2027",
+    "title": "Experience Fest Vol. Bekasi",
+    "title_en": "Experience Fest Vol. Bekasi",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bekasi",
+    "venue": "Info Menyusul",
+    "event_date": "2027-12-31",
+    "end_date": null,
+    "price_label": "Blind Ticket mulai Rp79.000 · VIP Rp149.000",
+    "description": "Experience Fest (XFest) hadir di Bekasi setelah dua edisi di Jakarta. Lineup, tanggal, dan venue akan segera diumumkan. Blind Ticket sudah dijual dengan harga paling murah sebelum semuanya diumumkan, kuota terbatas.\n\nTiket: Reguler Blind Ticket Rp79.000, VIP Blind Ticket Rp149.000 (harga sudah final, jumlah tersisa bisa berubah sewaktu-waktu). Tiket hanya sah jika dibeli lewat InspireTIX (inspiretix.id) atau mitra resmi promotor.",
+    "description_en": "Experience Fest (XFest) comes to Bekasi after two editions in Jakarta. Lineup, date and venue will be announced soon. Blind Tickets are on sale at the lowest price: Regular Rp79,000 and VIP Rp149,000. Limited quota.",
+    "lineup": "Menyusul",
+    "organizer": "Experience Fest",
+    "ticket_url": "https://inspiretix.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/experience-fest-vol-bekasi-2027",
+    "url_en": "https://gowithdme.com/en/e/experience-fest-vol-bekasi-2027"
+  }
+}
