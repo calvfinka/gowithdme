@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T19:01:33.253089+00:00",
+    "data_hash": "9bef26ec4e0c"
+  },
+  "data": {
+    "id": "8578ee88-1caa-4b02-a2d1-6dcc5a125f44",
+    "slug": "bernadya-cari-aku-di-jakarta-2026-12-16",
+    "title": "Bernadya: Cari Aku di Jakarta",
+    "title_en": "Bernadya: Cari Aku di Jakarta",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Lokasi diinformasikan setelah membeli tiket",
+    "event_date": "2026-12-16",
+    "end_date": null,
+    "price_label": "Harga Teman Rp175.000 (kuota terbatas) · Normal Rp200.000",
+    "description": "Konser Bernadya \"Cari Aku di Jakarta\" digelar Rabu, 16 Desember 2026 pukul 19.45 WIB, dipersembahkan oleh JUNI Concert. Tiket tersedia di Loket.com: Harga Teman Rp175.000 (kuota terbatas), harga normal Rp200.000. Lokasi diinformasikan setelah tiket berhasil didapatkan.",
+    "description_en": "Bernadya performs \"Cari Aku di Jakarta\" on Wednesday, 16 December 2026 at 19:45 WIB, presented by JUNI Concert. Tickets on Loket.com: friend price Rp175,000 (limited), normal price Rp200,000. The venue is shared after you get a ticket.",
+    "lineup": "Bernadya",
+    "organizer": "JUNI Concert",
+    "ticket_url": "https://www.loket.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bernadya-cari-aku-di-jakarta-2026-12-16",
+    "url_en": "https://gowithdme.com/en/e/bernadya-cari-aku-di-jakarta-2026-12-16"
+  }
+}
