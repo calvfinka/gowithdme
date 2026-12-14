@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T13:41:23.76218+00:00",
+    "data_hash": "a8447a9eb31e"
+  },
+  "data": {
+    "id": "432ce9d7-36d9-4210-bc87-82dee0300d65",
+    "slug": "the-grand-2027-new-years-celebration-morazen-surabaya-2026",
+    "title": "The Grand 2027 New Year's Celebration - MORAZEN Surabaya",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop, Hipdut",
+    "city": "Surabaya",
+    "venue": "Grand Peacock Ballroom (Lantai 7), MORAZEN Surabaya",
+    "event_date": "2026-12-31",
+    "end_date": null,
+    "price_label": "Via paket menginap + buffet (harga belum diumumkan)",
+    "description": "Perayaan malam tahun baru 2027 bagian dari Festive Season 2026: A Celebration of Gilded Elegance di MORAZEN Surabaya, Kamis 31 Desember 2026 mulai pukul 19.00 WIB. Mingse dan Akbar Chalay tampil membawakan lagu populer seperti \"Astaga Bercanda\" dan \"Kok Masih Rindu?\", dimeriahkan DJ Beby, live band Midnight Mess, dan Diva Dancers. Akses lewat paket menginap yang sudah termasuk makan malam buffet dan countdown di Grand Peacock Ballroom. Detail harga dan reservasi: hubungi MORAZEN Surabaya.",
+    "description_en": null,
+    "lineup": "Mingse\nAkbar Chalay\nDJ Beby\nMidnight Mess\nDiva Dancers",
+    "organizer": "MORAZEN Surabaya",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/the-grand-2027-new-years-celebration-morazen-surabaya-2026",
+    "url_en": "https://gowithdme.com/en/e/the-grand-2027-new-years-celebration-morazen-surabaya-2026"
+  }
+}
