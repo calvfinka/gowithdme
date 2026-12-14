@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T12:29:55.731705+00:00",
+    "data_hash": "77165b3a73c0"
+  },
+  "data": {
+    "id": "3e720b5c-9d2a-46f1-ad4d-819d3ed7caeb",
+    "slug": "cherrypop-2027-dunia-dalam-berita-yogyakarta",
+    "title": "Cherrypop 2027 - Dunia Dalam Berita",
+    "title_en": "Cherrypop 2027 - Dunia Dalam Berita",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Yogyakarta",
+    "venue": "Candi Prambanan, Yogyakarta",
+    "event_date": "2027-08-20",
+    "end_date": "2027-08-22",
+    "price_label": "Daily Pass Rp125.000 · 3 Days Pass Rp325.000 (Presale 1)",
+    "description": "Cherrypop 2027 bertema \"Dunia Dalam Berita\" digelar 20, 21, dan 22 Agustus 2027 di Candi Prambanan, Yogyakarta, dipromotori oleh Swasembada Kreasi. Tiket Presale 1 sudah dibuka lewat Traveloka: Daily Pass Rp125.000 per hari (Day 1, Day 2, atau Day 3) dan 3 Days Pass Rp325.000. Harga belum termasuk pajak, biaya admin, dan karcis masuk Candi Prambanan.\n\nJadwal penampil:\n• Day 1 (20 Agustus): Portura, Perunggu, Lomba Sihir, Scaller, Bin Idris\n• Day 2 (21 Agustus): Barasuara, Pee Wee Gaskins, Alkateri, Colorcode, Thee Marloes\n• Day 3 (22 Agustus): Rumahsakit, Kelompok Penerbang Roket, The Jeblogs, Jo Soegono, Under The Big Bright Yellow Sun\n\nPenampil lainnya akan diumumkan menyusul.",
+    "description_en": "Cherrypop 2027, themed \"Dunia Dalam Berita\", takes place 20-22 August 2027 at Prambanan Temple, Yogyakarta, promoted by Swasembada Kreasi. Presale 1 tickets are on sale via Traveloka: Daily Pass IDR 125,000 per day (Day 1, 2, or 3) and a 3 Days Pass for IDR 325,000, excluding tax, admin fee, and the Prambanan Temple entrance ticket.\n\nLineup:\n- Day 1 (20 Aug): Portura, Perunggu, Lomba Sihir, Scaller, Bin Idris\n- Day 2 (21 Aug): Barasuara, Pee Wee Gaskins, Alkateri, Colorcode, Thee Marloes\n- Day 3 (22 Aug): Rumahsakit, Kelompok Penerbang Roket, The Jeblogs, Jo Soegono, Under The Big Bright Yellow Sun\n\nMore acts to be announced.",
+    "lineup": "Portura, Perunggu, Lomba Sihir, Scaller, Bin Idris, Barasuara, Pee Wee Gaskins, Alkateri, Colorcode, Thee Marloes, Rumahsakit, Kelompok Penerbang Roket, The Jeblogs, Jo Soegono, Under The Big Bright Yellow Sun",
+    "organizer": "Swasembada Kreasi",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/cherrypop-2027-dunia-dalam-berita-yogyakarta",
+    "url_en": "https://gowithdme.com/en/e/cherrypop-2027-dunia-dalam-berita-yogyakarta"
+  }
+}
