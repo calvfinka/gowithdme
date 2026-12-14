@@ -221,6 +221,23 @@ function softStat(c,on,h,p){var b=c.querySelector("b"),s=c.querySelector("span")
   if(on){b.textContent=h;s.textContent=p;c.setAttribute("role","link");c.tabIndex=0;
     c.onclick=function(){location.href="event"};c.onkeydown=function(e){if(e.key==="Enter")location.href="event"}}
   else{s.textContent=c.dataset.lbl;c.removeAttribute("role");c.removeAttribute("tabindex");c.onclick=null;c.onkeydown=null}}
+/* Daftar beranda kosong: isi dengan event pengganti (kota yang sama di tanggal lain, kota terdekat, lalu seluruh Indonesia). Maks 6 kartu. */
+function fallback(){
+  if(MODE!=="home"||state.cat==="tersimpan"||state.cat==="selesai"||state.q||state.artist||state.genre||state.inv)return"";
+  var city=state.city,left=6,used={},html="";
+  var pool=state.events.filter(function(e){return isActive(e)&&(state.cat==="semua"||e.category===state.cat)&&(state.price==="semua"||(state.price==="gratis"?gratis(e):paid(e)))})
+    .sort(function(a,b){return a.event_date<b.event_date?-1:a.event_date>b.event_date?1:0});
+  function add(h,arr){arr=arr.filter(function(e){return!used[e.id]}).slice(0,left);if(!arr.length)return;
+    arr.forEach(function(e){used[e.id]=1});left-=arr.length;
+    var keep=state.city;state.city="semua";html+=sec(h,arr);state.city=keep}
+  if(city!=="semua"){
+    add(tr("fb_same",{c:city}),pool.filter(function(e){return e.city===city}));
+    var near=window.IB_PortalCore?IB_PortalCore.getNearbyCities(city,window.IB_GEO||{},150):[];
+    near.forEach(function(n){if(left>0)add(tr("fb_near",{c:n.city,k:n.distanceKm}),pool.filter(function(e){return e.city===n.city}).slice(0,2))});
+  }
+  add(tr("fb_all"),pool);
+  if(city!=="semua")html+='<p><a class="btn line" href="pasang-event">'+esc(tr("fb_cta",{c:city}))+'</a></p>';
+  return html}
 function render(){
   var l=list(),total=l.length,act=state.events.filter(isActive),pv=prov(state.city);
   if(MODE==="home")l=l.slice(0,state.limit);
@@ -240,7 +257,8 @@ function render(){
   var sLb=$("sNext").nextElementSibling;if(sLb)sLb.textContent=tr(live.length?"st_livenow":"st_until");
   nav();$("city").value=state.city;$("cnt").textContent=tr("found",{n:l.length});
   $("vGrid").setAttribute("aria-pressed",state.view==="grid");$("vList").setAttribute("aria-pressed",state.view==="list");
-  $("list").innerHTML=l.length?group(l):'<div class="group"><div class="empty"><b>'+(state.cat==="tersimpan"?tr("empty_saved"):(MODE==="home"?tr("empty_home"):tr("empty")))+'</b>'+(state.cat==="tersimpan"?'':MODE==="home"?'<a class="btn line" href="event">'+tr("see_all")+'</a>':'<button class="btn line" id="reset2" type="button">'+tr("reset_f")+'</button>')+'</div></div>';
+  $("list").innerHTML=l.length?group(l):'<div class="group"><div class="empty"><b>'+(state.cat==="tersimpan"?tr("empty_saved"):(MODE==="home"?(state.city!=="semua"&&state.when==="week"?esc(tr("fb_none",{c:state.city})):tr("empty_home")):tr("empty")))+'</b>'+(state.cat==="tersimpan"?'':MODE==="home"?'<a class="btn line" href="event">'+tr("see_all")+'</a>':'<button class="btn line" id="reset2" type="button">'+tr("reset_f")+'</button>')+'</div></div>';
+  if(!l.length)$("list").innerHTML+=fallback();
   var r=$("reset2");if(r)r.onclick=reset;
   tick();chip();
   var mb=$("more");if(mb!==DUM){mb.hidden=total<=l.length;if(!mb.hidden)$("moreB").textContent=tr("nv_more",{n:total-l.length})}
