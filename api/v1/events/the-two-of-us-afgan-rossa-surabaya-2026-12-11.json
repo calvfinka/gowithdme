@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T18:35:23.646805+00:00",
+    "data_hash": "814d594ea2bf"
+  },
+  "data": {
+    "id": "ca2cecda-3f26-4ae6-9a36-d0c2a9d4b3c5",
+    "slug": "the-two-of-us-afgan-rossa-surabaya-2026-12-11",
+    "title": "The Two of Us: Afgan Rossa Intimate Concert - Surabaya",
+    "title_en": "The Two of Us: Afgan Rossa Intimate Concert - Surabaya",
+    "category": "konser",
+    "genre": null,
+    "city": "Surabaya",
+    "venue": "Dyandra Convention Center, Surabaya",
+    "event_date": "2026-12-11",
+    "end_date": null,
+    "price_label": "Festival Rp300.000 · Super VVIP Rp5.000.000",
+    "description": "The Two of Us - Intimate Concert mempertemukan Afgan dan Rossa dalam satu malam yang intim di Dyandra Convention Center, Surabaya, Jumat 11 Desember 2026. Open gate pukul 18.00 WIB, acara dimulai pukul 19.30 WIB. Dipersembahkan oleh Global Borneo Entertainment dan Inspire Production Hub.\n\nHarga General Sale (normal): Super VVIP Rp5.000.000, VIP I Rp3.000.000, VIP II Rp1.500.000, Gold Rp750.000, Silver Rp500.000, Festival (standing) Rp300.000. Tiket presale (sejak 10 Oktober 2026) sudah sold out.\n\nRSVP: +62 812-5888-8512. Tiket lewat inspiretix.id.",
+    "description_en": "The Two of Us - Intimate Concert brings Afgan and Rossa to Dyandra Convention Center, Surabaya on Friday, 11 December 2026. Gates open 18:00 WIB, show starts 19:30 WIB.\n\nNormal prices: Super VVIP Rp5,000,000, VIP I Rp3,000,000, VIP II Rp1,500,000, Gold Rp750,000, Silver Rp500,000, Festival (standing) Rp300,000. Presale tickets are sold out. RSVP: +62 812-5888-8512.",
+    "lineup": "Afgan\nRossa",
+    "organizer": "PT Global Borneo Entertainment",
+    "ticket_url": "https://inspiretix.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/the-two-of-us-afgan-rossa-surabaya-2026-12-11",
+    "url_en": "https://gowithdme.com/en/e/the-two-of-us-afgan-rossa-surabaya-2026-12-11"
+  }
+}

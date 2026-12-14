@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-14T18:35:23.646805+00:00",
+    "data_hash": "814d594ea2bf"
+  },
+  "data": {
+    "id": "9e52f173-463c-4c7c-8960-6ed2f8adeb9a",
+    "slug": "the-two-of-us-afgan-rossa-bandung-2027-01-23",
+    "title": "The Two of Us: Afgan Rossa Intimate Concert - Bandung",
+    "title_en": "The Two of Us: Afgan Rossa Intimate Concert - Bandung",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Bandung",
+    "venue": "Trans Convention Centre (TCC), Jl. Gatot Subroto No. 289, Bandung",
+    "event_date": "2027-01-23",
+    "end_date": null,
+    "price_label": "Mulai Rp280.000 · Diamond Plus s.d. Rp5.000.000",
+    "description": "The Two of Us - Intimate Concert menampilkan Afgan dan Rossa di Trans Convention Centre, Bandung, Sabtu 23 Januari 2027 pukul 20.00 WIB. Konser ini dipresentasikan BRI Prioritas dan dipromotori Inspire Production Hub.\n\nHarga tiket Presale: Diamond+ Rp4.000.000, Diamond Rp2.800.000, Platinum Rp2.000.000, Gold Rp1.400.000, Silver Rp1.000.000, Bronze Rp520.000, Festival Rp280.000.\nHarga General Sale: Diamond Plus Rp5.000.000, Diamond Rp3.500.000, Platinum Rp2.500.000, Gold Rp1.750.000, Silver Rp1.250.000.\n\nBenefit Diamond Plus: akses menonton rehearsal AFROS, goodie bag eksklusif, CD Rossa, snack & drink, meet & greet (foto grup 5 orang), merchandise resmi AFROS, priority entry.\nBenefit Diamond: akses menonton rehearsal AFROS, goodie bag eksklusif, CD Rossa, snack & drink, meet & greet (foto grup 10 orang), priority entry.\n\nRSVP: +62 812-5888-8512. Tiket dijual lewat inspiretix.id.",
+    "description_en": "The Two of Us - Intimate Concert brings Afgan and Rossa to Trans Convention Centre, Bandung on Saturday, 23 January 2027 at 20:00 WIB, presented by BRI Prioritas and promoted by Inspire Production Hub.\n\nPresale: Diamond+ Rp4,000,000, Diamond Rp2,800,000, Platinum Rp2,000,000, Gold Rp1,400,000, Silver Rp1,000,000, Bronze Rp520,000, Festival Rp280,000. General Sale: Diamond Plus Rp5,000,000, Diamond Rp3,500,000, Platinum Rp2,500,000, Gold Rp1,750,000, Silver Rp1,250,000. Diamond tiers include rehearsal access, goodie bag, Rossa CD, snacks & drinks, meet & greet and priority entry. RSVP: +62 812-5888-8512.",
+    "lineup": "Afgan\nRossa",
+    "organizer": "Inspire IDN",
+    "ticket_url": "https://inspiretix.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/the-two-of-us-afgan-rossa-bandung-2027-01-23",
+    "url_en": "https://gowithdme.com/en/e/the-two-of-us-afgan-rossa-bandung-2027-01-23"
+  }
+}
