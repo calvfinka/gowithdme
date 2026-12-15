@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-14T19:02:46.867407+00:00",
-    "data_hash": "cad456304d0f"
+    "data_hash": "667eba9083c3"
   },
   "data": {
     "id": "425a83d3-4132-4241-a21f-15ba7b8bcbc6",
@@ -28,7 +28,7 @@
     "price_label": "Terjual habis (show 16 Jan)",
     "description": "Show pertama BIGBANG di Jakarta, 16 Januari 2027. Menurut Katadata, tiket general sale terjual habis dalam sekitar 90 menit sehingga promotor menambah show kedua pada 17 Januari 2027 (lihat event terpisah). Tiket resmi hanya lewat Loket.com / bigbanginjakarta.com.",
     "description_en": "BIGBANG first Jakarta show on 16 January 2027. Reported sold out in about 90 minutes, so a second show was added on 17 January. Official tickets only via Loket.com / bigbanginjakarta.com.",
-    "lineup": "BIGBANG (G-Dragon / Taeyang / Daesung)",
+    "lineup": "BIGBANG, G-Dragon, Taeyang, Daesung",
     "organizer": "PK Entertainment",
     "ticket_url": "https://bigbanginjakarta.com/",
     "mountain": null,
