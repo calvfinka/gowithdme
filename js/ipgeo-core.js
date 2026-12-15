@@ -12,7 +12,7 @@
   var MAX_KM = 35;                          /* kota pilihan tidak boleh lebih jauh dari ini dari titik IP (Cimahi -> Bandung 8 km, Depok -> Jakarta 25 km) */
   var REFRESH_MS = 7 * 24 * 3600 * 1000;    /* tebakan otomatis boleh diperbarui setelah 7 hari, pilihan manual tidak pernah */
   /* Parameter URL yang berarti pengunjung (atau tautan yang dibagikan) sudah menentukan sendiri apa yang ingin dilihat. */
-  var EXPLICIT = ["kota", "prov", "macro", "rad", "q", "artis", "artist", "genre"];
+  var EXPLICIT = ["kota", "prov", "macro", "rad", "q", "artis", "artist", "genre", "penyelenggara", "organizer"];
 
   function key(s){ return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
   function num(v){ return typeof v === "number" && isFinite(v); }
