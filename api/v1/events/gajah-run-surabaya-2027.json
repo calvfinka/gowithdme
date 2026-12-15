@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-15T13:11:38.985285+00:00",
-    "data_hash": "9534e4253332"
+    "data_hash": "809df940447c"
   },
   "data": {
     "id": "a62ef78b-eb62-4beb-857d-8f7d7750bfc8",
@@ -22,14 +22,14 @@
     "category": "lari",
     "genre": null,
     "city": "Surabaya",
-    "venue": "Surabaya",
+    "venue": "Universitas Ciputra",
     "event_date": "2027-01-17",
     "end_date": "2027-01-17",
     "price_label": "Mulai Rp225.000",
     "description": "Gajah Run 2027 adalah acara lari di Surabaya. Jarak: 2,5K, 5K, 10K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "Universitas Ciputra",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,

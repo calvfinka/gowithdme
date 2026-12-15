@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-15T13:11:38.985285+00:00",
-    "data_hash": "9534e4253332"
+    "data_hash": "809df940447c"
   },
   "data": {
     "id": "8db193cc-0798-4bd2-a92e-01cf6df3198d",
@@ -29,7 +29,7 @@
     "description": "Makassar Half Marathon 2027 adalah acara lari di Makassar. Jarak: 21K, 10K, Kid Dash. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "MSD PROJECT",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,
