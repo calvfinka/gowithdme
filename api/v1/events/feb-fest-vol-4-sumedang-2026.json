@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-15T12:28:32.737656+00:00",
+    "data_hash": "004572727f15"
+  },
+  "data": {
+    "id": "e09f2a7a-0b1b-4f2c-807b-e445cbd8f0bd",
+    "slug": "feb-fest-vol-4-sumedang-2026",
+    "title": "FEB Fest Vol. 4 2026",
+    "title_en": "FEB Fest Vol. 4 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Sumedang",
+    "venue": "Kampus 1 Universitas Sebelas April (UNSAP), Sumedang",
+    "event_date": "2026-12-12",
+    "end_date": "2026-12-19",
+    "price_label": "Couple Rp199.000 · Paket 4 orang Rp399.000 (Rp99.750/tiket)",
+    "description": "FEB Fest Vol. 4 adalah festival musik, seni, olahraga, dan budaya dari Fakultas Ekonomi dan Bisnis Universitas Sebelas April (UNSAP) di Kampus 1 UNSAP, Sumedang. Rangkaian acara berlangsung 12 sampai 19 Desember 2026 dengan puncak acara sehari penuh pada Sabtu, 19 Desember 2026.\n\nIsi acara: festival musik dengan guest star, karnaval, bazar, job fair, temu alumni, sunatan massal, penanaman pohon, futsal, dan berbagai lomba (dance, band, ngalotek, nyurabi, PES, cerdas cermat, debat, business plan, video kreatif).\n\nGuest star: Raissa Anggiani, Pria Project, Sarada Ethnic, MC Big Baby, GN Band, Fajar, dan Apiss.\n\nTiket (gelombang awal, harga naik di gelombang berikutnya): paket Couple Rp199.000 (normal Rp210.000) dan Paket 4 Orang Rp399.000 (Rp99.750 per tiket, normal Rp420.000). E-tiket langsung dikirim ke email. Tiket yang sudah dibeli tidak dapat dikembalikan.",
+    "description_en": "FEB Fest Vol. 4 is a music, arts, sports and culture festival by the Faculty of Economics and Business of Universitas Sebelas April (UNSAP) at Campus 1, Sumedang. Activities run 12-19 December 2026, with the full-day main event on Saturday 19 December 2026.\n\nGuest stars: Raissa Anggiani, Pria Project, Sarada Ethnic, MC Big Baby, GN Band, Fajar, and Apiss. Also a carnival, bazaar, job fair, alumni gathering and many competitions.\n\nTickets (early wave): Couple Rp199,000 and 4-person pack Rp399,000 (Rp99,750 each). Prices rise in later waves.",
+    "lineup": "Raissa Anggiani, Pria Project, Sarada Ethnic, MC Big Baby, GN Band, Fajar, Apiss",
+    "organizer": "FEB Universitas Sebelas April (UNSAP)",
+    "ticket_url": "https://febfest.unsap.ac.id/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/feb-fest-vol-4-sumedang-2026",
+    "url_en": "https://gowithdme.com/en/e/feb-fest-vol-4-sumedang-2026"
+  }
+}

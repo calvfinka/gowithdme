@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-15T12:28:32.737656+00:00",
+    "data_hash": "004572727f15"
+  },
+  "data": {
+    "id": "bd34bc28-2913-4e6f-a0c7-ca7e6fc59e8a",
+    "slug": "artos-new-year-uprise-magelang-2026-12-31",
+    "title": "Artos New Year Uprise 2026 - Selamat Mer(Ra)ya-kan",
+    "title_en": "Artos New Year Uprise 2026 - Selamat Mer(Ra)ya-kan",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Magelang",
+    "venue": "Drop Off Yudhistira, Artos Mall (Armada Town Square) Lantai GF, Magelang",
+    "event_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "price_label": "Gratis",
+    "description": "Artos New Year Uprise bertema \"Selamat Mer(Ra)ya-kan\" menutup 2026 dengan fireworks party gratis di Artos Mall, Magelang, Kamis 31 Desember 2026 pukul 18.00 sampai 00.00 WIB di Drop Off Yudhistira (Lantai GF). Waktunya menghitung mundur menuju tahun baru 2027 dengan pesta kembang api dan penampilan para guest star.\n\nGuest star: The Kick, Colorcode, Musuffer, Fanada, Nancy Band, dan DJ Dharma.\n\nDisponsori Grand Artos Hotel & Convention dan Prima. Info lengkap di armadatownsquare.com atau Instagram @artosmall.",
+    "description_en": "Artos New Year Uprise, themed \"Selamat Mer(Ra)ya-kan\", closes out 2026 with a free fireworks party at Artos Mall, Magelang, on Thursday 31 December 2026 from 18:00 to 00:00 WIB at Drop Off Yudhistira (Ground Floor). Count down to 2027 with fireworks and guest star performances.\n\nGuest stars: The Kick, Colorcode, Musuffer, Fanada, Nancy Band, and DJ Dharma.",
+    "lineup": "The Kick, Colorcode, Musuffer, Fanada, Nancy Band, DJ Dharma",
+    "organizer": "Artos Mall (Armada Town Square)",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/artos-new-year-uprise-magelang-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/artos-new-year-uprise-magelang-2026-12-31"
+  }
+}

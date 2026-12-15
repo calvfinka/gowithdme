@@ -171,6 +171,8 @@ html:where([data-dsk]) .hpk::-webkit-scrollbar{display:none}
 html:where([data-dsk]) .hpkc{flex:0 0 auto;padding:10px 12px;border-radius:999px}
 html:where([data-dsk]) .hpkc small{display:none}
 html:where([data-dsk]) .hpkc .i{flex-basis:18px;width:18px;height:18px}
+/* panel.css @420 */
+html:where([data-dsk]) .tier{grid-template-columns:minmax(0,1fr) 96px 38px}
 /* bocoran aturan PC */
 html[data-dsk] .pnav{display:none}
 html[data-dsk] .topbar{grid-template-columns:auto minmax(0,1fr) auto}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-15T12:28:32.737656+00:00",
+    "data_hash": "004572727f15"
+  },
+  "data": {
+    "id": "ef4ce6fb-b7db-4afc-8977-53cf7b70ace1",
+    "slug": "kanan-kiri-festival-chapter-3-karawang-2026-12-20",
+    "title": "Kanan Kiri Festival Chapter 3 - Karawang",
+    "title_en": "Kanan Kiri Festival Chapter 3 - Karawang",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Karawang",
+    "venue": "Karawang, Jawa Barat",
+    "event_date": "2026-12-20",
+    "end_date": "2026-12-20",
+    "price_label": "Mulai Rp100.000",
+    "description": "Kanan Kiri Festival Chapter 3 digelar oleh Sound Groove Festival di Karawang pada Minggu, 20 Desember 2026 pukul 13.00 sampai 23.00 WIB. Sebelumnya, Chapter 1 (9 Mei 2026) dan Chapter 2 (12 September 2026) digelar di Parkland Podomoro Karawang. Lokasi Chapter 3 belum dikonfirmasi di sumber yang kami temukan.\n\nReality Club tampil di Karawang pada 20 Desember 2026 dalam rangkaian Kanan Kiri Festival. Line-up lengkap belum kami temukan, cek akun resmi penyelenggara untuk update. Tiket mulai Rp100.000.",
+    "description_en": "Kanan Kiri Festival Chapter 3 is held by Sound Groove Festival in Karawang on Sunday 20 December 2026, 13:00-23:00 WIB. Reality Club performs on this date. The full lineup and exact venue have not been confirmed yet. Tickets start from IDR 100,000.",
+    "lineup": "Reality Club",
+    "organizer": "Sound Groove Festival",
+    "ticket_url": "https://www.goersapp.com/events/kanan-kiri-festival-chapter-3-karawang-by-sound-groove--kanankirifestivalchapter3karawang",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/kanan-kiri-festival-chapter-3-karawang-2026-12-20",
+    "url_en": "https://gowithdme.com/en/e/kanan-kiri-festival-chapter-3-karawang-2026-12-20"
+  }
+}
