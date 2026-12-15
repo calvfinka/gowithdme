@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-15T12:28:32.737656+00:00",
-    "data_hash": "17913d4fefdd"
+    "data_hash": "91d6c98ed997"
   },
   "data": {
     "id": "82604542-b496-4530-a08a-01eecc2756ec",
@@ -29,7 +29,7 @@
     "description": "FLEX-CON 2026 digelar 24–27 Desember 2026 di TCC, Trans Studio Mall, Bandung. Masuk gratis, dengan penampilan musik, DJ set, dan belanja di lebih dari 100 brand lokal.\n\nJadwal penampil:\n• 24 Desember: Littlefingers, Diniyah (DJ set), Dongker (DJ set)\n• 25 Desember: Alkateri, Perfect Friday Afternoon, Tactile\n• 26 Desember: Matter Halo, Jurassic Phunk, Vai & Atria, ITS (Hisyam, Rey)\n• 27 Desember: Jo Soegono, Love As Punishment, Aldi & Alfi\n\nInfo terbaru dan formulir registrasi: linktr.ee/flex__con",
     "description_en": "FLEX-CON 2026 runs 24–27 December 2026 at TCC, Trans Studio Mall, Bandung. Free entry, with live music, DJ sets and more than 100 local brands.",
     "lineup": "Littlefingers, Diniyah, Dongker, Alkateri, Perfect Friday Afternoon, Tactile, Matter Halo, Jurassic Phunk, Vai & Atria, ITS, Jo Soegono, Love As Punishment, Aldi & Alfi",
-    "organizer": null,
+    "organizer": "Trans Studio",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,
