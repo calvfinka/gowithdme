@@ -1209,6 +1209,7 @@ _SIGNUP = {
   "onb_geo_unlisted": ("Kamu terdeteksi di {c}, tapi komunitasnya belum ada di GoWithDME.", "You seem to be in {c}, but it isn't on GoWithDME yet."),
   "onb_geo_notify": ("Kabari saya saat dibuka", "Tell me when it opens"),
   "onb_geo_notified": ("Oke, kamu akan dikabari saat {c} dibuka. Pilih kota terdekat untuk sementara, atau lewati.", "Got it, we'll tell you when {c} opens. Pick a nearby city for now, or skip."),
+  "onb_geo_added": ("{c} baru dibuka di GoWithDME berkat lokasimu. Cek lalu simpan.", "{c} just opened on GoWithDME thanks to your location. Check it, then save."),
   "onb_geo_near": ("Pakai {c} (terdekat)", "Use {c} (nearest)"),
   "ipg_toast": ("Menampilkan event di {c}, perkiraan dari jaringanmu. Kurang pas? Ubah lewat tombol lokasi di atas.", "Showing events in {c}, estimated from your network. Not right? Change it with the location button above."),
   "onb_geo_none": ("Lokasi belum terbaca. Pilih kotamu dari daftar.", "Couldn't read your location. Please pick your city from the list."),

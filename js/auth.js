@@ -213,6 +213,14 @@ function firstRun(m,nick){
     geoAct.innerHTML="";
     if(r.kind==="known"){pickByName(r.city);return say(tr("onb_geo_found",{c:r.city}))}
     if(r.kind!=="unlisted")return say(tr("onb_geo_none"));
+    if(r.km<=25&&sb.rpc){say(tr("onb_geo_wait"));
+      return sb.rpc("city_add_from_gps",{p_city:r.city}).then(function(x){
+        var row=x&&x.data&&(Array.isArray(x.data)?x.data[0]:x.data);
+        if(x.error||!row||!row.id)return askWait(r);
+        if(!pickByName(row.name)){var o=document.createElement("option");o.value=row.id;o.textContent=row.name;sel.appendChild(o);sel.value=String(row.id)}
+        saveLoc(row.name);say(tr("onb_geo_added",{c:row.name}))},function(){askWait(r)})}
+    askWait(r)}
+  function askWait(r){
     say(tr("onb_geo_unlisted",{c:r.city}));
     var wait=document.createElement("button");wait.type="button";wait.className="btn ghost sm";wait.textContent=tr("onb_geo_notify");
     wait.onclick=function(){wait.disabled=true;
