@@ -695,3 +695,21 @@ details.fq:target summary{color:var(--brand)}
 .ck-list li.ok{color:var(--mute);text-decoration:line-through}.ck-list .lnk{margin-left:auto;font-weight:700}
 .ck-dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff}.ck-list li.ok .ck-dot{background:var(--ok);border-color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.ck-bar i{transition:none}}
+
+/* Formulir Ajukan > open trip gunung: jenis trip, paket & harga, tanggal, usulan include/exclude, pratinjau deskripsi */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chips>button,.chip{font:600 12.5px var(--f);padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;line-height:1.2}
+.chips>button.on{border-color:var(--sun);background:var(--s2)}
+.chips>button:focus-visible,.tier .x:focus-visible,.chip button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.chips.tt>button{padding:9px 14px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;cursor:default}
+.chip button{border:0;background:transparent;color:var(--mute);font:700 15px/1 var(--f);padding:0 2px;cursor:pointer}
+.dts:empty{display:none}
+.tiers{display:grid;gap:8px;margin:4px 0 8px}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) 118px 38px;gap:8px;align-items:center}
+.tier input{min-height:39px}
+.tier .x{height:39px;border:1px solid var(--line);border-radius:9px;background:var(--s1);color:var(--mute);font:700 18px/1 var(--f);cursor:pointer}
+.f .row{display:flex;gap:8px;align-items:center}.f .row input{flex:1;min-width:0}
+details.prev{margin:0 0 10px}details.prev summary{cursor:pointer;font-size:12px;color:var(--mute)}
+details.prev pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 var(--f);background:var(--s1);border:1px solid var(--line);border-radius:9px;padding:10px;margin:6px 0 0;max-height:260px;overflow:auto}
+@media(max-width:420px){.tier{grid-template-columns:minmax(0,1fr) 96px 38px}}

@@ -32,26 +32,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://jhqkylnqvhrljpaknjcg.supabase.co" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="../css/style.css?v=202612150557">
-<link rel="stylesheet" href="../css/adaptive.css?v=202612150557">
-<link rel="stylesheet" href="../css/naver.css?v=202612150557">
-<link rel="stylesheet" href="../css/dsk.css?v=202612150557" media="(min-width:700px)">
-<link rel="stylesheet" href="../css/balance.css?v=202612150557">
-<link rel="stylesheet" href="../css/dsk-b.css?v=202612150557" media="(min-width:700px)">
-<link rel="stylesheet" href="../css/polish.css?v=202612150557">
-<link rel="stylesheet" href="../css/portal-pro.css?v=202612150557">
-<link rel="stylesheet" href="../css/glass.css?v=202612150557">
-<link rel="stylesheet" href="../css/gwicons.css?v=202612150557">
-<link rel="stylesheet" href="../css/pwa-ui.css?v=202612150557">
-<link rel="stylesheet" href="../css/simple.css?v=202612150557">
-<link rel="stylesheet" href="../css/fit.css?v=202612150557">
-<script src="../js/pwa-ui/detect.js?v=202612150557"></script>
-<script src="../js/pwa-ui/viewport.js?v=202612150557"></script>
-<script src="../js/theme.js?v=202612150557"></script>
-<script src="../js/pwa.js?v=202612150557" defer></script>
-<script src="../js/adaptive.js?v=202612150557"></script>
+<link rel="stylesheet" href="../css/style.css?v=202612150549">
+<link rel="stylesheet" href="../css/adaptive.css?v=202612150549">
+<link rel="stylesheet" href="../css/naver.css?v=202612150549">
+<link rel="stylesheet" href="../css/dsk.css?v=202612150549" media="(min-width:700px)">
+<link rel="stylesheet" href="../css/balance.css?v=202612150549">
+<link rel="stylesheet" href="../css/dsk-b.css?v=202612150549" media="(min-width:700px)">
+<link rel="stylesheet" href="../css/polish.css?v=202612150549">
+<link rel="stylesheet" href="../css/portal-pro.css?v=202612150549">
+<link rel="stylesheet" href="../css/glass.css?v=202612150549">
+<link rel="stylesheet" href="../css/gwicons.css?v=202612150549">
+<link rel="stylesheet" href="../css/pwa-ui.css?v=202612150549">
+<link rel="stylesheet" href="../css/simple.css?v=202612150549">
+<link rel="stylesheet" href="../css/fit.css?v=202612150549">
+<script src="../js/pwa-ui/detect.js?v=202612150549"></script>
+<script src="../js/pwa-ui/viewport.js?v=202612150549"></script>
+<script src="../js/theme.js?v=202612150549"></script>
+<script src="../js/pwa.js?v=202612150549" defer></script>
+<script src="../js/adaptive.js?v=202612150549"></script>
 <title>Submit an Event or Open Trip — GoWithDME</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="../css/panel.css?v=202612150557">
+<link rel="stylesheet" href="../css/panel.css?v=202612150549">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
@@ -307,18 +307,53 @@
       <label class="f">Line-up<textarea id="a_lineup" maxlength="500" placeholder="Separate with commas: Band A, Band B"></textarea></label>
     </fieldset>
     <fieldset class="fs" data-for="naikgunung" hidden><legend>3. Open trip details</legend>
+      <div class="f"><span>Trip type <i class="req">*</i></span>
+        <div class="chips tt" id="tripType" role="group" aria-label="Trip type">
+          <button type="button" data-t="odt" class="on">One day trip</button><button type="button" data-t="camp2">Camp 2D1N</button><button type="button" data-t="camp3">Camp 3D2N</button><button type="button" data-t="other">Other</button>
+        </div>
+      </div>
+      <label class="f" id="wDur" hidden><span>Duration <i class="req">*</i></span><input id="a_dur" type="text" maxlength="40" placeholder="e.g. 3 days 2 nights"></label>
       <label class="f"><span>Destination mountain <i class="req">*</i></span><input id="a_mountain" type="text" maxlength="80" placeholder="Type to search, e.g. Gunung Semeru"></label>
       <p class="meta" style="margin:-4px 0 10px">Pick from the list, or type your own if the mountain is missing. Make sure the route and quota follow basecamp / national park permits.</p>
+      <label class="f">Route / basecamp (via)<input id="a_route" type="text" maxlength="80" placeholder="e.g. via Cisurupan"></label>
       <div class="g2">
         <label class="f">Altitude (masl)<input id="a_alt" type="number" min="0" max="6000" inputmode="numeric"></label>
         <label class="f">Difficulty<select id="a_dif"></select></label>
-        <label class="f">Duration<input id="a_dur" type="text" maxlength="40" placeholder="e.g. 3 days 2 nights"></label>
         <label class="f"><span>Participant quota <i class="req">*</i></span><input id="a_quota" type="number" min="1" max="500" inputmode="numeric"></label>
+        <label class="f">Organizer WhatsApp (will be shown publicly)<input id="a_wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
       </div>
-      <label class="f">Organizer WhatsApp (will be shown publicly)<input id="a_wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+    </fieldset>
+    <fieldset class="fs" data-for="naikgunung" hidden><legend>3b. Packages, prices & schedule</legend>
+      <div class="f"><span>Packages & price per person</span>
+        <div id="tiers" class="tiers"></div>
+        <button class="btn ghost sm" id="addTier" type="button">+ Add package / meeting point</button>
+        <small class="meta">E.g. All In Rp799,000, Sharecost Rp585,000, or a price per city. The "From Rp…" label is filled in from the cheapest one.</small>
+      </div>
+      <div class="f"><span>Other departure dates (if you run several schedules)</span>
+        <div class="row"><input id="a_xdate" type="date" aria-label="Other departure dates (if you run several schedules)"><button class="btn ghost sm" id="addDate" type="button">Add date</button></div>
+        <div id="dates" class="chips dts"></div>
+        <small class="meta">The date in Main info counts as the first one. All schedules must fit within 60 days.</small>
+      </div>
+      <label class="f">Meeting point details (one per line)<textarea id="a_meets" maxlength="600" placeholder="Bandung: Kunafe Pasteur, Buah Batu Toll Exit
+Garut: Limbangan, Garut Station"></textarea></label>
+    </fieldset>
+    <fieldset class="fs" data-for="naikgunung" hidden><legend>3c. Include, exclude & terms</legend>
+      <div class="f"><span>Included</span>
+        <div class="chips" id="incChips"></div>
+        <textarea id="a_inc" maxlength="1200" placeholder="One item per line, or tap the suggestions above"></textarea>
+      </div>
+      <div class="f"><span>Not included</span>
+        <div class="chips" id="excChips"></div>
+        <textarea id="a_exc" maxlength="800" placeholder="One item per line"></textarea>
+      </div>
+      <label class="f">Terms & conditions<textarea id="a_terms" maxlength="800" placeholder="e.g. booking valid after a Rp150,000 down payment, full payment by D-3, participants must be fit"></textarea></label>
+      <label class="f">Rundown (optional)<textarea id="a_rundown" maxlength="2000" placeholder="Day 1 | 20:00 | Meet at the meeting point
+Day 2 | 03:00 | Summit attack"></textarea></label>
+      <p class="meta" style="margin:-4px 0 4px">One slot per line as Day | Time | Activity. Shown as a schedule on the trip page.</p>
     </fieldset>
     <fieldset class="fs"><legend>4. Description & links</legend>
       <label class="f"><span>Description <i class="cc" id="ccDesc">0</i></span><textarea id="a_desc" maxlength="2000" placeholder="Summary, facilities, requirements, what to bring, key info"></textarea></label>
+      <details class="f prev" id="descPrevBox" data-for="naikgunung" hidden><summary>Combined description preview <i class="cc" id="ccAll">0</i></summary><pre id="descPrev"></pre></details>
       <label class="f">Ticket / registration link<input id="a_ticket" type="url" maxlength="500" placeholder="https://…"></label>
       <label class="f">Organizer Instagram<input id="a_ig" type="text" maxlength="31" placeholder="@akunresmi"></label>
     </fieldset>
@@ -347,8 +382,8 @@
 
 </main>
 <div id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script><script src="../js/i18n.js?v=202612150557"></script><script src="../js/config.js?v=202612150557"></script><script src="../js/word-filter.js?v=202612150557"></script><script src="../js/next-core.js?v=202612150557"></script><script src="../js/lineup-core.js?v=202612150557"></script><script src="../js/events-src.js?v=202612150557"></script><script src="../js/supa.js?v=202612150557"></script><script src="../js/probation-core.js?v=202612150557"></script><script src="../js/regions.js?v=202612150557"></script><script src="../js/geo-core.js?v=202612150557"></script>
-<script src="../js/gunung-data.js?v=202612150557"></script><script src="../js/share.js?v=202612150557"></script><script src="../js/suggest-core.js?v=202612150557"></script><script src="../js/suggest.js?v=202612150557"></script><script src="../js/ajukan.js?v=202612150557"></script>
-<script src="../js/portal-core.js?v=202612150557"></script><script src="../js/monetize-core.js?v=202612150557"></script><script src="../js/blogtab-core.js?v=202612150557"></script><script src="../js/search-index.js?v=202612150557"></script><script src="../js/search.js?v=202612150557"></script><script src="../js/navauth.js?v=202612150557"></script><script src="../js/naver.js?v=202612150557"></script><script src="../js/portal-pro.js?v=202612150557"></script><script src="../js/track.js?v=202612150557"></script><script src="../js/push-core.js?v=202612150557"></script><script src="../js/push-native.js?v=202612150557"></script><script src="../js/push-sync.js?v=202612150557"></script><script src="../js/saved-sync-core.js?v=202612150557"></script><script src="../js/saved-sync.js?v=202612150557"></script>
-<script src="../js/pwa-ui/shell.js?v=202612150557"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script><script src="../js/i18n.js?v=202612150549"></script><script src="../js/config.js?v=202612150549"></script><script src="../js/word-filter.js?v=202612150549"></script><script src="../js/next-core.js?v=202612150549"></script><script src="../js/lineup-core.js?v=202612150549"></script><script src="../js/events-src.js?v=202612150549"></script><script src="../js/supa.js?v=202612150549"></script><script src="../js/probation-core.js?v=202612150549"></script><script src="../js/regions.js?v=202612150549"></script><script src="../js/geo-core.js?v=202612150549"></script>
+<script src="../js/gunung-data.js?v=202612150549"></script><script src="../js/share.js?v=202612150549"></script><script src="../js/suggest-core.js?v=202612150549"></script><script src="../js/ajukan-trip-core.js?v=202612150549"></script><script src="../js/suggest.js?v=202612150549"></script><script src="../js/ajukan.js?v=202612150549"></script>
+<script src="../js/portal-core.js?v=202612150549"></script><script src="../js/monetize-core.js?v=202612150549"></script><script src="../js/blogtab-core.js?v=202612150549"></script><script src="../js/search-index.js?v=202612150549"></script><script src="../js/search.js?v=202612150549"></script><script src="../js/navauth.js?v=202612150549"></script><script src="../js/naver.js?v=202612150549"></script><script src="../js/portal-pro.js?v=202612150549"></script><script src="../js/track.js?v=202612150549"></script><script src="../js/push-core.js?v=202612150549"></script><script src="../js/push-native.js?v=202612150549"></script><script src="../js/push-sync.js?v=202612150549"></script><script src="../js/saved-sync-core.js?v=202612150549"></script><script src="../js/saved-sync.js?v=202612150549"></script>
+<script src="../js/pwa-ui/shell.js?v=202612150549"></script>
 </body></html>

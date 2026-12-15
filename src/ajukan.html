@@ -36,18 +36,51 @@
       <label class="f">{{sb_l_lineup}}<textarea id="a_lineup" maxlength="500" placeholder="{{sb_ph_lineup}}"></textarea></label>
     </fieldset>
     <fieldset class="fs" data-for="naikgunung" hidden><legend>{{sb_f3t}}</legend>
+      <div class="f"><span>{{sb_l_ttype}} <i class="req">*</i></span>
+        <div class="chips tt" id="tripType" role="group" aria-label="{{sb_l_ttype}}">
+          <button type="button" data-t="odt" class="on">{{sb_tt_odt}}</button><button type="button" data-t="camp2">{{sb_tt_camp2}}</button><button type="button" data-t="camp3">{{sb_tt_camp3}}</button><button type="button" data-t="other">{{sb_tt_other}}</button>
+        </div>
+      </div>
+      <label class="f" id="wDur" hidden><span>{{sb_l_dur}} <i class="req">*</i></span><input id="a_dur" type="text" maxlength="40" placeholder="{{sb_ph_dur}}"></label>
       <label class="f"><span>{{sb_l_mtn}} <i class="req">*</i></span><input id="a_mountain" type="text" maxlength="80" placeholder="{{sb_ph_mtn}}"></label>
       <p class="meta" style="margin:-4px 0 10px">{{sb_mtn_hint}}</p>
+      <label class="f">{{sb_l_route}}<input id="a_route" type="text" maxlength="80" placeholder="{{sb_ph_route}}"></label>
       <div class="g2">
         <label class="f">{{sb_l_alt}}<input id="a_alt" type="number" min="0" max="6000" inputmode="numeric"></label>
         <label class="f">{{sb_l_dif}}<select id="a_dif"></select></label>
-        <label class="f">{{sb_l_dur}}<input id="a_dur" type="text" maxlength="40" placeholder="{{sb_ph_dur}}"></label>
         <label class="f"><span>{{sb_l_quota}} <i class="req">*</i></span><input id="a_quota" type="number" min="1" max="500" inputmode="numeric"></label>
+        <label class="f">{{sb_l_wa}}<input id="a_wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
       </div>
-      <label class="f">{{sb_l_wa}}<input id="a_wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+    </fieldset>
+    <fieldset class="fs" data-for="naikgunung" hidden><legend>{{sb_f3b}}</legend>
+      <div class="f"><span>{{sb_l_tiers}}</span>
+        <div id="tiers" class="tiers"></div>
+        <button class="btn ghost sm" id="addTier" type="button">{{sb_add_tier}}</button>
+        <small class="meta">{{sb_tiers_hint}}</small>
+      </div>
+      <div class="f"><span>{{sb_l_xdates}}</span>
+        <div class="row"><input id="a_xdate" type="date" aria-label="{{sb_l_xdates}}"><button class="btn ghost sm" id="addDate" type="button">{{sb_add_date}}</button></div>
+        <div id="dates" class="chips dts"></div>
+        <small class="meta">{{sb_xdates_hint}}</small>
+      </div>
+      <label class="f">{{sb_l_meets}}<textarea id="a_meets" maxlength="600" placeholder="{{sb_ph_meets}}"></textarea></label>
+    </fieldset>
+    <fieldset class="fs" data-for="naikgunung" hidden><legend>{{sb_f3c}}</legend>
+      <div class="f"><span>{{sb_l_inc}}</span>
+        <div class="chips" id="incChips"></div>
+        <textarea id="a_inc" maxlength="1200" placeholder="{{sb_ph_inc}}"></textarea>
+      </div>
+      <div class="f"><span>{{sb_l_exc}}</span>
+        <div class="chips" id="excChips"></div>
+        <textarea id="a_exc" maxlength="800" placeholder="{{sb_ph_exc}}"></textarea>
+      </div>
+      <label class="f">{{sb_l_terms}}<textarea id="a_terms" maxlength="800" placeholder="{{sb_ph_terms}}"></textarea></label>
+      <label class="f">{{sb_l_rundown}}<textarea id="a_rundown" maxlength="2000" placeholder="{{sb_ph_rundown}}"></textarea></label>
+      <p class="meta" style="margin:-4px 0 4px">{{sb_rundown_hint}}</p>
     </fieldset>
     <fieldset class="fs"><legend>{{sb_f4}}</legend>
       <label class="f"><span>{{sb_l_desc}} <i class="cc" id="ccDesc">0</i></span><textarea id="a_desc" maxlength="2000" placeholder="{{sb_ph_desc}}"></textarea></label>
+      <details class="f prev" id="descPrevBox" data-for="naikgunung" hidden><summary>{{sb_prev}} <i class="cc" id="ccAll">0</i></summary><pre id="descPrev"></pre></details>
       <label class="f">{{sb_l_ticket}}<input id="a_ticket" type="url" maxlength="500" placeholder="https://…"></label>
       <label class="f">{{sb_l_ig}}<input id="a_ig" type="text" maxlength="31" placeholder="@akunresmi"></label>
     </fieldset>
@@ -65,5 +98,5 @@
 {{>foot}}
 </main>
 <div id="toast" role="status"></div>
-{{>libs}}<script src="../js/gunung-data.js"></script><script src="../js/share.js"></script><script src="../js/suggest-core.js"></script><script src="../js/suggest.js"></script><script src="../js/ajukan.js"></script>
+{{>libs}}<script src="../js/gunung-data.js"></script><script src="../js/share.js"></script><script src="../js/suggest-core.js"></script><script src="../js/ajukan-trip-core.js"></script><script src="../js/suggest.js"></script><script src="../js/ajukan.js"></script>
 </body></html>
