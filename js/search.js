@@ -43,6 +43,8 @@ var ALIAS={jkt:"jakarta",dki:"jakarta",bdg:"bandung",jogja:"yogyakarta",jogya:"y
  jabar:"jawa barat",jateng:"jawa tengah",jatim:"jawa timur",sumut:"sumatera utara",sumbar:"sumatera barat",sumsel:"sumatera selatan",
  kaltim:"kalimantan timur",kalsel:"kalimantan selatan",kalbar:"kalimantan barat",kalteng:"kalimantan tengah",kaltara:"kalimantan utara",
  sulsel:"sulawesi selatan",sulut:"sulawesi utara",sulteng:"sulawesi tengah",sultra:"sulawesi tenggara",ntb:"nusa tenggara barat",ntt:"nusa tenggara timur",kepri:"kepulauan riau",
+ jaksel:"jakarta selatan",jakut:"jakarta utara",jakbar:"jakarta barat",jaktim:"jakarta timur",jakpus:"jakarta pusat",yk:"yogyakarta",surakarta:"solo",
+ tng:"tangerang",bks:"bekasi",dpk:"depok",bgr:"bogor",crb:"cirebon",babel:"kepulauan bangka belitung",malut:"maluku utara",sulbar:"sulawesi barat",
  gn:"gunung",mt:"gunung",mtn:"gunung",mount:"gunung",tix:"tiket"};
 var STOP={ini:1,itu:1,this:1,that:1,di:1,ke:1,dan:1,yang:1,untuk:1,dari:1,the:1,in:1,at:1,of:1,to:1,for:1,with:1,a:1,an:1,on:1};
 var PFX={event:"event",events:"event",acara:"event",kota:"place",wilayah:"place",daerah:"place",provinsi:"place",city:"place",place:"place",places:"place",
@@ -66,6 +68,12 @@ function evStatus(e){var t=today(),s=days(t,e.event_date),en=days(t,endOf(e));
   if(s<=0)return{k:"live",n:0,l:tr(en===0&&s===0?"today":en===0?"lastday":"ongoing")};
   return{k:s<=7?"soon":"next",n:s,l:s===1?tr("tomorrow"):tr("indays",{n:s})}}
 function gratis(e){return/gratis|free/i.test(e.price_label||"")}
+/* akhir pekan (Sabtu-Minggu) yang sedang berjalan atau terdekat, zona WIB; dipakai kata kunci "weekend / akhir pekan" */
+function addDays(s,n){return new Date(Date.parse(s+"T00:00:00Z")+n*864e5).toISOString().slice(0,10)}
+var WKD="",WK=null;
+function weekend(){var t=today();if(WKD!==t){var w=new Date(t+"T00:00:00Z").getUTCDay(),sat=w===0?addDays(t,-1):addDays(t,6-w);WKD=t;WK=[sat,addDays(sat,1)]}return WK}
+/* kota yang disimpan pengguna (gwm_loc), kosong bila memilih semua kota */
+function myCity(){var o=read("gwm_loc",null);return o&&typeof o==="object"&&o.city&&o.city!=="semua"?String(o.city):""}
 
 /* ---------- dokumen yang dicari ---------- */
 function mk(type,title,fields,o){var d={type:type,title:title,tn:norm(title),f:[]};
@@ -97,6 +105,7 @@ function evDoc(e,st){
   var kw=["event acara",CATKW[e.category]||"",MID[mi]+" "+MEN[mi]+" "+MON[mi],gratis(e)?"gratis free":""];
   if(st.k==="live")kw.push("berlangsung sedang live ongoing hari ini today sekarang now");
   if(st.n===1)kw.push("besok tomorrow");
+  var wk=weekend();if(st.k!=="past"&&e.event_date<=wk[1]&&endOf(e)>=wk[0])kw.push("weekend akhir pekan sabtu this weekend");
   if(st.k!=="next"&&st.k!=="past")kw.push("minggu ini pekan ini this week soon");
   var ttl=LANG==="en"&&e.title_en?e.title_en:e.title,cat=tr("cat_"+e.category)||e.category;
   var al=F.artists(e),gl=F.genres(e),alab=al.map(function(a){return a.label}),glab=gl.map(function(g){return g.label});
@@ -107,7 +116,7 @@ function evDoc(e,st){
   var lu=alab.length?alab.slice(0,3).join(", ")+(alab.length>3?" +"+(alab.length-3):""):"";
   return mk("event",ttl,[[e.title,3],[e.title_en,3],[e.lineup,2.5],[e.venue,2],[city,2],[e.mountain,2],[e.genre,2],[glab.join(" "),1.2],[e.organizer,1.5],[pv+" "+provName(pv),1],
     [e.price_label,.8],[compact,1],[kw.join(" "),.7],[String(e.description||"").slice(0,400),.4]],
-    {href:e.slug?"e/"+encodeURIComponent(e.slug):"event?e="+encodeURIComponent(e.id),evId:String(e.id),icon:CATIC[e.category]||"cal",sub:sub,date:e.event_date,st:st,lu:lu,lun:norm(alab.join(" ")),
+    {href:e.slug?"e/"+encodeURIComponent(e.slug):"event?e="+encodeURIComponent(e.id),evId:String(e.id),city:city,icon:CATIC[e.category]||"cal",sub:sub,date:e.event_date,st:st,lu:lu,lun:norm(alab.join(" ")),
      dm:("0"+d.getDate()).slice(-2)+" "+MON[mi],bonus:st.k==="live"?.35:st.n<=7?.2:st.n<=30?.1:0})}
 
 function buildFacets(rows){DOCS.artist=[];DOCS.genre=[];var A={},G={};
@@ -310,7 +319,8 @@ function actHtml(icon,label,href,i,extra){return'<a class="sxr act" role="option
 /* Lanjut ke subdomain: pencarian lengkap (search.gowithdme.com) dan asisten AI (ai.gowithdme.com). Tautan biasa, tanpa permintaan jaringan tambahan. */
 function xtra(q,i){q=String(q||"").trim().slice(0,200);var t=q.length>18?q.slice(0,18)+"…":q,e=' target="_blank" rel="noopener"';
   return actHtml("search",tr("sx_full",{q:t}),"https://search.gowithdme.com/?q="+qenc(q),i,e)+actHtml("spark",tr("sx_ai",{q:t}),"https://ai.gowithdme.com/?q="+qenc(q),i+1,e)}
-function trendDocs(){return DOCS.event.filter(function(d){return d.st.k!=="past"}).sort(function(a,b){return(a.st.k==="live"?0:1)-(b.st.k==="live"?0:1)||(a.date<b.date?-1:a.date>b.date?1:0)}).slice(0,5)}
+function trendDocs(){var my=norm(myCity());function mine(d){return my&&norm(d.city)===my?0:1}
+  return DOCS.event.filter(function(d){return d.st.k!=="past"}).sort(function(a,b){return(a.st.k==="live"?0:1)-(b.st.k==="live"?0:1)||mine(a)-mine(b)||(a.date<b.date?-1:a.date>b.date?1:0)}).slice(0,5)}
 function renderEmpty(){
   var rec=read("gwm_recent_q",[]),h="",tr5=trendDocs(),base=rec.length;
   if(rec.length){h+='<div class="sxg"><span>'+esc(tr("sx_recent"))+'</span><button type="button" data-clr="1">'+esc(tr("sx_clear"))+'</button></div>'+
