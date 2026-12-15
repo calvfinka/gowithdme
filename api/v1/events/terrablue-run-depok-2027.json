@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-15T13:09:33.428709+00:00",
-    "data_hash": "a7ac6112d2e2"
+    "data_updated_at": "2026-12-15T13:11:38.985285+00:00",
+    "data_hash": "9534e4253332"
   },
   "data": {
     "id": "51e50c5c-3aa6-4af7-a48f-06d811c89a4b",
@@ -25,11 +25,11 @@
     "venue": "Depok",
     "event_date": "2027-01-10",
     "end_date": "2027-01-10",
-    "price_label": "Cek harga di penyelenggara",
+    "price_label": "Rp249.000",
     "description": "Terrablue Run 2027 adalah acara lari di Depok. Jarak: 5K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "uibio fest",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,

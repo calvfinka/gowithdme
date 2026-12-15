@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-15T13:09:33.428709+00:00",
-    "data_hash": "a7ac6112d2e2"
+    "data_updated_at": "2026-12-15T13:11:38.985285+00:00",
+    "data_hash": "9534e4253332"
   },
   "data": {
     "id": "873be28d-d4f5-4d72-992b-7e3015dbb4c0",
@@ -29,7 +29,7 @@
     "description": "NLC Borobudur 10K 2027 adalah acara lari di Magelang. Jarak: 3K, 5K, 10K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "NLC RUN",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-15T13:11:38.985285+00:00",
+    "data_hash": "9534e4253332"
+  },
+  "data": {
+    "id": "4a74dbbc-02ba-4bbe-9782-2382145fa3de",
+    "slug": "jazz-cosplay-party-kebumen-2027-01-02",
+    "title": "Jazz Cosplay Party — Coswalk Competition",
+    "title_en": "Jazz Cosplay Party — Coswalk Competition",
+    "category": "festival",
+    "genre": null,
+    "city": "Kebumen",
+    "venue": "Jazz Cafe & Resto Kebumen",
+    "event_date": "2027-01-02",
+    "end_date": null,
+    "price_label": "HTM Rp25.000 (gratis fresh drink)",
+    "description": "Jazz Cosplay Party menghadirkan Coswalk Competition untuk para pecinta cosplay dan budaya Jepang di Kebumen pada 2 Januari 2027 di Jazz Cafe & Resto Kebumen. Ada penampilan spesial dari Mochipyon, Noire, dan Nova Metal. HTM Rp25.000 sudah termasuk satu fresh drink. Dipresentasikan oleh Jazz Cafe & Resto dan didukung Anime Lovers Kebumen. Peserta diajak menyiapkan cosplay terbaiknya dan tampil di panggung.",
+    "description_en": "Jazz Cosplay Party features a Coswalk Competition for cosplay and Japanese pop culture fans in Kebumen on 2 January 2027 at Jazz Cafe & Resto Kebumen, with special performances by Mochipyon, Noire, and Nova Metal. Admission is IDR 25,000 and includes one fresh drink. Presented by Jazz Cafe & Resto and powered by Anime Lovers Kebumen.",
+    "lineup": "Mochipyon\nNoire\nNova Metal",
+    "organizer": "Jazz Cafe & Resto Kebumen",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jazz-cosplay-party-kebumen-2027-01-02",
+    "url_en": "https://gowithdme.com/en/e/jazz-cosplay-party-kebumen-2027-01-02"
+  }
+}

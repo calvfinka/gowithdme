@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-15T13:09:33.428709+00:00",
-    "data_hash": "a7ac6112d2e2"
+    "data_updated_at": "2026-12-15T13:11:38.985285+00:00",
+    "data_hash": "9534e4253332"
   },
   "data": {
     "id": "120f4187-7e08-4913-bd19-af706d32678e",
@@ -29,7 +29,7 @@
     "description": "HIPMI Gresik Run Fest 2027 adalah acara lari di Gresik. Jarak: 5K, 10K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "HIPMY RUNFEST",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,
