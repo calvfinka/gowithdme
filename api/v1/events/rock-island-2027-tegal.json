@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-15T13:09:33.428709+00:00",
+    "data_hash": "a7ac6112d2e2"
+  },
+  "data": {
+    "id": "3500cf3d-5f80-409a-bcfe-867bdd1a8881",
+    "slug": "rock-island-2027-tegal",
+    "title": "ROCK ISLAND 2027",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Rock",
+    "city": "Tegal",
+    "venue": "GOR Indoor Wisanggeni, Kota Tegal",
+    "event_date": "2027-05-15",
+    "end_date": null,
+    "price_label": "Presale 1 Rp110.000 · Bundling Rock Island + Sukaria 2027 Rp210.000",
+    "description": "ROCK ISLAND 2027 digelar di GOR Indoor Wisanggeni, Kota Tegal, Sabtu, 15 Mei 2027. Penampil yang sudah diumumkan: S10 dan Dongker, sisanya masih dirahasiakan. Powered by CNC Project, managed by Sukaria. Tiket tersedia di Eventime (Presale 1 Rp110.000, bundling dengan Sukaria 2027 Rp210.000). Harga mengikuti tahap penjualan, jadi cek harga terbaru sebelum membeli.",
+    "description_en": null,
+    "lineup": "S10, Dongker",
+    "organizer": "CNC Project",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/rock-island-2027-tegal",
+    "url_en": "https://gowithdme.com/en/e/rock-island-2027-tegal"
+  }
+}
