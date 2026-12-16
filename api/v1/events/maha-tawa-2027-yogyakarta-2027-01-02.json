@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T09:51:30.785236+00:00",
+    "data_hash": "c075083898ed"
+  },
+  "data": {
+    "id": "120e0d4c-25e7-416c-ae90-c4a5d5558bc1",
+    "slug": "maha-tawa-2027-yogyakarta-2027-01-02",
+    "title": "MAHA TAWA 2027 - Stand Up Comedy Competition",
+    "title_en": null,
+    "category": "lainnya",
+    "genre": "Lainnya",
+    "city": "Yogyakarta",
+    "venue": "Concert Hall Taman Budaya Yogyakarta",
+    "event_date": "2027-01-02",
+    "end_date": "2027-01-02",
+    "price_label": "Daftar peserta Rp35.000",
+    "description": "MAHA TAWA 2027 adalah kompetisi stand up comedy dengan Grand Final offline pada Sabtu, 2 Januari 2027 di Taman Budaya Yogyakarta (Concert Hall). Seleksi dilakukan lewat video online pada 1 sampai 20 Desember 2026, dengan total hadiah Rp4.500.000. Biaya pendaftaran peserta Rp35.000. Harga tiket untuk penonton belum tercatat, jadi cek informasi penyelenggara sebelum datang. Waktu 15:30 - 20:00",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "MAHA TAWA",
+    "ticket_url": "https://docs.google.com/forms/d/e/1FAIpQLSfqxWQ5KZetYaBX9C_Thfm0mlRuDvvGPZbbdPwgANzDw7VFRQ/viewform",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/maha-tawa-2027-yogyakarta-2027-01-02",
+    "url_en": "https://gowithdme.com/en/e/maha-tawa-2027-yogyakarta-2027-01-02"
+  }
+}

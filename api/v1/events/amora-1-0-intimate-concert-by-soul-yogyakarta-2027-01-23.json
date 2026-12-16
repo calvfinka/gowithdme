@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T09:51:30.785236+00:00",
+    "data_hash": "c075083898ed"
+  },
+  "data": {
+    "id": "5ede1ab6-9309-4acc-80c8-20b2111b562d",
+    "slug": "amora-1-0-intimate-concert-by-soul-yogyakarta-2027-01-23",
+    "title": "Amora 1.0 - Intimate Concert by Soul",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Yogyakarta",
+    "venue": "Sportorium UMY, Yogyakarta",
+    "event_date": "2027-01-23",
+    "end_date": "2027-01-23",
+    "price_label": "CAT 1 Rp 849.000 - CAT 2 Rp 1.279.000",
+    "description": "Amora 1.0 adalah konser intimate dari Soul Intimate Concert pada 23 Januari 2027 di Sportorium UMY, Daerah Istimewa Yogyakarta. Penampil yang diumumkan: KLa Project, Jikustik, Ebiet G. Ade, dan Letto. Konsepnya konser duduk dengan pilihan kursi sendiri. Venue ber-AC, punya parkir luas dan valet, serta menyediakan makanan. Informasi harga dan pembelian tiket ada di situs resmi penyelenggara.",
+    "description_en": null,
+    "lineup": "KLa Project, Jikustik, Ebiet G. Ade, Letto",
+    "organizer": "Soul Intimate Concert",
+    "ticket_url": "https://amoraconcert.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/amora-1-0-intimate-concert-by-soul-yogyakarta-2027-01-23",
+    "url_en": "https://gowithdme.com/en/e/amora-1-0-intimate-concert-by-soul-yogyakarta-2027-01-23"
+  }
+}
