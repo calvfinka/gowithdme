@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T09:45:43.582407+00:00",
+    "data_hash": "535aaf3a05fc"
+  },
+  "data": {
+    "id": "7116411d-58e0-4382-ba0b-f4c6a31bd587",
+    "slug": "originfest-2027-yogyakarta-2027-01-30",
+    "title": "ORIGINFEST 2027",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Yogyakarta",
+    "venue": "Stadion Maguwoharjo, Sleman, Yogyakarta",
+    "event_date": "2027-01-30",
+    "end_date": "2027-01-30",
+    "price_label": "Mulai Rp75.000",
+    "description": "Originfest 2027 digelar pada 30 Januari 2027 di Stadion Maguwoharjo, Sleman, mulai pukul 13.00 sampai 23.59 WIB. Festival musik ini mengubah area parkir stadion menjadi ruang eksperimental untuk live music, dengan suasana dreamy dan playful dari senja sampai malam. Fasilitas yang tercatat: charging station, makanan dan minuman, area parkir, musala, toilet, booth merchandise, dan bantuan medis. Tiket mulai Rp75.000 lewat FindTix. Lineup belum tercatat, jadi pantau akun resmi penyelenggara.",
+    "description_en": null,
+    "lineup": "FSTVLST,HANABIE",
+    "organizer": "Origin Entertainment",
+    "ticket_url": "https://findtix.id/originfest2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/originfest-2027-yogyakarta-2027-01-30",
+    "url_en": "https://gowithdme.com/en/e/originfest-2027-yogyakarta-2027-01-30"
+  }
+}
