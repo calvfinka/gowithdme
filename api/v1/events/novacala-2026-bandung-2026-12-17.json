@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T13:54:44.421912+00:00",
+    "data_hash": "85b69dfd73a7"
+  },
+  "data": {
+    "id": "f542e937-822d-496e-862c-cd436a10ea06",
+    "slug": "novacala-2026-bandung-2026-12-17",
+    "title": "NOVACALA 2026: The Culture Playground",
+    "title_en": "NOVACALA 2026: The Culture Playground",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "Aula Suradiredja Universitas Pasundan (17 Des) & Bagi Kopi Ciumbuleuit (18 Des), Bandung",
+    "event_date": "2026-12-17",
+    "end_date": "2026-12-18",
+    "price_label": "Mulai Rp35.000 · tiket 2 hari Rp45.700–Rp50.700",
+    "description": "NOVACALA 2026: The Culture Playground adalah perayaan dua hari yang memadukan budaya, kreativitas, kepemimpinan, dan entertainment, diselenggarakan HIMAKOM UNPAS. Tagline: Where Culture Plays, Creativity Takes Over.\n\nDay 1, 17 Desember 2026, pukul 08.00–18.00 WIB di Aula Suradiredja, Universitas Pasundan: Pemilihan Mojang Jajaka, Pemilihan Ketua Angkatan Ilmu Komunikasi 2026, dan ITS Take Over.\nDay 2, 18 Desember 2026, pukul 13.00–23.00 WIB di Bagi Kopi, Ciumbuleuit (sesi pada halaman tiket tertulis 16.00–23.00 WIB): suasana festival dengan special performance dari Kalé sebagai guest star.\n\nPerformer yang diumumkan: Kalé, Alhena, Lewat Lima, Arial Says, Nora, Rumara, dan Tribute to Dongker.\n\nTiket (semua termasuk free light meal: tahu lada garam, cireng, atau donat): Presale Rp45.700, Normal Rp50.700, Bundling Couple Rp81.400 per tiket (2 light meal), Bundling Circle Rp183.500 per tiket (untuk 5 orang + 5 light meal). Poster menyebut tiket mulai dari Rp35.000. Maksimal 4 tiket per transaksi. Tiket tersedia di Snaptix.",
+    "description_en": "NOVACALA 2026: The Culture Playground is a two-day celebration of culture, creativity, leadership and entertainment organized by HIMAKOM UNPAS in Bandung.\n\nDay 1 (17 December 2026, 08:00-18:00 WIB) at Aula Suradiredja, Universitas Pasundan; Day 2 (18 December 2026) at Bagi Kopi, Ciumbuleuit, with Kalé as guest star. Lineup: Kalé, Alhena, Lewat Lima, Arial Says, Nora, Rumara and Tribute to Dongker.\n\nTickets include a free light meal: Presale Rp45,700, Normal Rp50,700, Couple bundle Rp81,400 per ticket, Circle bundle (5 people) Rp183,500 per ticket. Posters mention tickets from Rp35,000. Sold via Snaptix.",
+    "lineup": "Kalé\nAlhena\nLewat Lima\nArial Says\nNora\nRumara\nTribute to Dongker",
+    "organizer": "HIMAKOM UNPAS",
+    "ticket_url": "https://linktr.ee/NOVACALA.CALLING",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/novacala-2026-bandung-2026-12-17",
+    "url_en": "https://gowithdme.com/en/e/novacala-2026-bandung-2026-12-17"
+  }
+}
