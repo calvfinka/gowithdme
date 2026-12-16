@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T10:01:53.168543+00:00",
+    "data_hash": "26c8591a36e6"
+  },
+  "data": {
+    "id": "e1a2631c-9aa2-4eac-9e94-352e45e63be7",
+    "slug": "urup-festival-matahari-pertama-yogyakarta-2026-12-31",
+    "title": "URUP Festival: Matahari Pertama",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Lainnya",
+    "city": "Yogyakarta",
+    "venue": "Asram Edupark, Sleman, Yogyakarta",
+    "event_date": "2026-12-31",
+    "end_date": "2027-01-01",
+    "price_label": "Terbit Rp275.000 · Paket Terbenam + menginap Rp2.500.000/kamar",
+    "description": "URUP Festival bertajuk Matahari Pertama mengambil momentum matahari pertama di awal tahun baru, 1 Januari saat matahari terbit. Rangkaiannya memadukan pertunjukan, ruang kolaborasi, dan poin lokalitas, dengan berbagai pilar seperti Pasar Urup, Kelas Urup, dan Urup Studio untuk menjalankan semangat bertumbuh sambil menyambut rencana setahun ke depan.\n\nFestival berlangsung dalam dua babak di Asram Edupark, Sleman. Babak Terbenam digelar 31 Desember 2026 (sekitar 15.00 sampai 22.30 WIB) dan Babak Terbit pada 1 Januari 2027 (sekitar 06.00 sampai 12.30 WIB). Programnya tersebar di beberapa ruang: Kelas Urup (workshop dan jurnal), Urup Kids, Urup Pangan, Rona Ria, Library, Dansaland, dan Bottle Smoker (yoga dan Slowing Down), plus URUP Run di Babak Terbit. Pasar Urup menghadirkan kuliner, kerajinan, dan produk dari tenant pilihan.\n\nTiket Babak Terbit Rp275.000 per tiket, berlaku untuk 1 Januari 2027, maksimal 5 tiket per pesanan. Tiket Babak Terbenam dijual sebagai paket menginap, dengan pilihan hotel atau camping. Salah satunya Terbenam PORTA by Ambarrukmo seharga Rp2.500.000 per kamar untuk 2 orang. Isinya akses ke seluruh rangkaian Babak Terbenam dan Babak Terbit, menginap 1 malam di PORTA by Ambarrukmo (31 Desember 2026 sampai 1 Januari 2027), sarapan atau makan siang untuk 2 orang pada 1 Januari, pengalaman Makan Dengan Kesadaran, dan voucher Pasar Urup senilai Rp25.000 per tiket. Transport tidak termasuk. Harga belum termasuk pajak dan biaya admin.\n\nAda juga pre-event pada 26 sampai 30 Desember 2026 dengan harga mulai Rp100.000. Jadwal lengkap dan pilihan paket lain ada di urupfestival.com.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "SERAYA LIVE, Rancang Rencana Production",
+    "ticket_url": "https://urupfestival.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/urup-festival-matahari-pertama-yogyakarta-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/urup-festival-matahari-pertama-yogyakarta-2026-12-31"
+  }
+}
