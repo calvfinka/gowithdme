@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T13:36:47.321294+00:00",
+    "data_hash": "09f7c3f47432"
+  },
+  "data": {
+    "id": "cb6727de-24a7-441d-b74e-b34480d29c1a",
+    "slug": "jakarta-festival-semarak-nusantara-2026-jakarta-2026-12-26",
+    "title": "Jakarta Festival Semarak Nusantara 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Plaza Keong Mas TMII, Jakarta",
+    "event_date": "2026-12-26",
+    "end_date": null,
+    "price_label": null,
+    "description": "Jelajah Nusantara Menuju 5 Abad Jakarta. Festival Semarak Nusantara 2026 menghadirkan tari kreasi nusantara, kuliner nusantara, video mapping, konser musik, dan fashion show Abang None Jakarta. Dipandu MC Danar Gumilang dan Almira Alkatiri. Dimulai pukul 17.00 WIB sampai selesai.",
+    "description_en": null,
+    "lineup": "Kangen Band, Aviwkila, KPK (Kelompok Pemuda Koplo), Abang None Jakarta, Aoda Pata",
+    "organizer": "Anjungan DKI Jakarta TMII (Graha Wisata)",
+    "ticket_url": "https://bit.ly/ReservasiGrahaWisata",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jakarta-festival-semarak-nusantara-2026-jakarta-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/jakarta-festival-semarak-nusantara-2026-jakarta-2026-12-26"
+  }
+}

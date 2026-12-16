@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T13:36:47.321294+00:00",
+    "data_hash": "09f7c3f47432"
+  },
+  "data": {
+    "id": "d802b093-29fc-4caf-a141-6c92aefec6a4",
+    "slug": "harness-your-hopes-hyh-on-tour-2026-bandung-2026-12-25",
+    "title": "Harness Your Hopes (HYH) On Tour 2026: Bandung",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Bandung",
+    "venue": "EX Fourbidden, Jl. Gudang Selatan No.22, Bandung",
+    "event_date": "2026-12-25",
+    "end_date": "2026-12-26",
+    "price_label": "Day 1 / Day 2 Rp80.000, 2 Days Pass Rp100.000, OTS Rp130.000",
+    "description": "Harness Your Hopes (HYH) On Tour 2026 menutup tahun di Bandung selama dua hari, 25-26 Desember 2026, bersama Signature Time. Day 1 (25 Des): The Panturas, Basajan, White Chorus Soundsystem, Matasona, Kapsul. Day 2 (26 Des): The Paps, Rub of Rub, Filsummer, Daily Breeze, Lowrain. Usia 21+. Ada kado spesial untuk dibawa pulang.",
+    "description_en": null,
+    "lineup": "The Panturas, Basajan, White Chorus Soundsystem, Matasona, Kapsul, The Paps, Rub of Rub, Filsummer, Daily Breeze, Lowrain",
+    "organizer": "Signature Time",
+    "ticket_url": "https://artatix.co.id/event/HARNESSYOURHOPES_BDG?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadvjJqWmOkmthdBHeqP8tzI_9ofVTZk9euDcaNrrrpO1SXB4qqrFxWFG69pTA_aem_036P6BRWcpEbnUQurnb40w",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/harness-your-hopes-hyh-on-tour-2026-bandung-2026-12-25",
+    "url_en": "https://gowithdme.com/en/e/harness-your-hopes-hyh-on-tour-2026-bandung-2026-12-25"
+  }
+}
