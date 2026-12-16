@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T13:02:41.821978+00:00",
+    "data_hash": "b530083fe6c3"
+  },
+  "data": {
+    "id": "cf111a73-0232-4a04-995a-adebf32561ce",
+    "slug": "kolaborasi-inovasi-expo-year-end-2026-kutai-timur-2026-12-26",
+    "title": "Kolaborasi Inovasi Expo: Year End 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Pop",
+    "city": "Kutai Timur",
+    "venue": "Lapangan Townhall Swarga Bara, Sangatta",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-31",
+    "price_label": "Gratis",
+    "description": "Yayasan Sangatta Baru (YSB) mempersembahkan Kolaborasi Inovasi Expo: Year End 2026 bertema \"Etam Bergerak Bumi Berdaya\". Selama 6 hari penuh ada pameran inovasi, kuliner UMKM, pertunjukan budaya, dan panggung musik yang terbuka GRATIS untuk umum. Special guest LAST CHILD, ditambah deretan Local Heroes Kutai Timur. Dipandu trio MC Tika Cyu, Barrang Naga, dan Inal Bule.",
+    "description_en": null,
+    "lineup": "Last Child, DJ Kalist, The Srisultan, Alif Fakod, Danska, Momo & Friends, The Kai, All Side Band, Band KPC & Kontraktor, Wayang Panorama",
+    "organizer": "Yayasan Sangatta Baru (YSB)",
+    "ticket_url": "https://www.instagram.com/p/DhAQhv3ueAg/?evlk=MTNicXNza3JvZWdibg==",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/kolaborasi-inovasi-expo-year-end-2026-kutai-timur-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/kolaborasi-inovasi-expo-year-end-2026-kutai-timur-2026-12-26"
+  }
+}
