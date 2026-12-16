@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T17:14:20.834796+00:00",
+    "data_hash": "e7dc16f01f5a"
+  },
+  "data": {
+    "id": "e2c5baee-e25d-4c79-8a1d-519d047affab",
+    "slug": "pestapora-2026-jakarta-2026-09-25",
+    "title": "Pestapora 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Gambir Expo & Hall D2 JIExpo Kemayoran, Jakarta",
+    "event_date": "2026-09-25",
+    "end_date": "2026-09-27",
+    "price_label": null,
+    "description": "Pestapora 2026 adalah festival musik tahunan 3 hari (25–27 September 2026) di Gambir Expo & Hall D2 JIExpo Kemayoran, Jakarta, dengan ratusan musisi lintas genre di belasan panggung.\n\nBondan Prakoso & Fade2Black tampil di hari pertama, Jumat 25 September 2026, pukul 23.15–00.00 WIB di Sat Set Stage.",
+    "description_en": null,
+    "lineup": "Bondan Prakoso & Fade2Black\nAri Lasso\nTompi\nTen2Five\nThe Changcuters\nShaggy Dog\nPee Wee Gaskins\nRizky Febian\nWhisnu Santika\nFiersa Besari\nReality Club\nKing Nassar\nJuicy Luicy",
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pestapora-2026-jakarta-2026-09-25",
+    "url_en": "https://gowithdme.com/en/e/pestapora-2026-jakarta-2026-09-25"
+  }
+}

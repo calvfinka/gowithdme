@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T17:14:20.834796+00:00",
+    "data_hash": "e7dc16f01f5a"
+  },
+  "data": {
+    "id": "cbe9e5a8-802f-4625-99ed-0f46a0e387d4",
+    "slug": "remember-fest-2026-x-cube-concert-jakarta-2026-11-07",
+    "title": "Remember Fest 2026 x Cube Concert",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Open Space JIExpo & Gambir Expo Kemayoran, Jakarta",
+    "event_date": "2026-11-07",
+    "end_date": "2026-11-08",
+    "price_label": null,
+    "description": "Remember Fest 2026 x Cube Concert digelar 7–8 November 2026 di Open Space JIExpo dan Gambir Expo Kemayoran, Jakarta, bertema \"In Cinema\".\n\nBondan Prakoso tampil di hari pertama (7 November 2026) dalam special show kolaborasi PAS Band x Bondan Prakoso.",
+    "description_en": null,
+    "lineup": "PAS Band x Bondan Prakoso\nRossa\nPadi Reborn\nAda Band x Baim x Donnie x Krishna\nYovie & Nuno\nJamrud\nDewa 19 x Virzha x Tyo Nugros\nGhea Indrawari\nNPD",
+    "organizer": null,
+    "ticket_url": "https://event.detik.com/1444/remember-fest-2026-x-cube-concert",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/remember-fest-2026-x-cube-concert-jakarta-2026-11-07",
+    "url_en": "https://gowithdme.com/en/e/remember-fest-2026-x-cube-concert-jakarta-2026-11-07"
+  }
+}
