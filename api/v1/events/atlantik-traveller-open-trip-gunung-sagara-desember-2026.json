@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T07:54:46.271569+00:00",
+    "data_hash": "f067b12c62d2"
+  },
+  "data": {
+    "id": "bc06e74e-be5f-47e4-9438-21f39e07908e",
+    "slug": "atlantik-traveller-open-trip-gunung-sagara-desember-2026",
+    "title": "Open Trip Gunung Sagara via Sagara - Atlantik Traveller Indonesia",
+    "title_en": "Open Trip Mount Sagara via Sagara - Atlantik Traveller Indonesia",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Tasikmalaya",
+    "venue": "Gunung Sagara via Sagara; meeting point Jakarta, Bekasi, Bandung, Garut, Ciamis, Tasikmalaya",
+    "event_date": "2026-12-19",
+    "end_date": "2026-12-26",
+    "price_label": "Mulai Rp325.000",
+    "description": "Open trip One Day Trip (ODT) ke Gunung Sagara via Sagara bersama Atlantik Traveller Indonesia.\n\nJadwal ODT Desember 2026: 19, 26 Des (weekend) • 24 Des (weekday). Tanggal di atas adalah tanggal trekking; keberangkatan H-1.\nHarga ODT per orang: Jakarta & Bekasi Rp360.000 • Bandung – Tasik Rp325.000.\n\nTitik kumpul: Jakarta/Bekasi (khusus ODT): depan RS Cawang Uki Jaktim, Hotel Amarossa Bekasi • Bandung: Kunafe Pasteur, Exit Tol Buah Batu, Exit Tol Cileunyi • Garut: Limbangan, Stasiun Garut, Bunderan Suci • Ciamis: Alun-Alun Ciamis, SPBU Cikoneng • Tasikmalaya: Lanud Wiradinata, Alun-Alun Tasikmalaya, Bunderan Tasikmalaya, Perempatan Cipasung, Alun-Alun Singaparna.\n\nInclude ODT: transportasi PP, driver + BBM + tol + parkir, tiket masuk, tour guide, fotografer, makan 1x, snack roti, air mineral, sticker/pin, P3K standar, basecamp, dokumentasi.\n\nDaftar lebih awal sebelum kuota habis. Admin 1: 0819-3523-5393 • Admin 2: 0878-9271-2630.",
+    "description_en": "One day trip (ODT) open trip to Mount Sagara via Sagara with Atlantik Traveller Indonesia.\n\nODT schedule, December 2026: Dec 19, 26 (weekend) • Dec 24 (weekday). Dates shown are trekking dates; departure is the day before (D-1).\nODT price per person: Jakarta & Bekasi Rp360,000 • Bandung – Tasik Rp325,000.\n\nMeeting points: Jakarta/Bekasi (one day trip only): in front of RS Cawang Uki East Jakarta, Hotel Amarossa Bekasi • Bandung: Kunafe Pasteur, Buah Batu Toll Exit, Cileunyi Toll Exit • Garut: Limbangan, Garut Station, Bunderan Suci • Ciamis: Ciamis Square, Cikoneng gas station • Tasikmalaya: Wiradinata Air Base, Tasikmalaya Square, Tasikmalaya Roundabout, Cipasung Intersection, Singaparna Square.\n\nOne day trip includes: round-trip transport, driver, fuel, toll and parking, entrance ticket, tour guide, photographer, 1 meal, bread snack, mineral water, sticker/pin, standard first aid, basecamp, documentation.\n\nRegister early before the quota runs out. Admin 1: 0819-3523-5393 • Admin 2: 0878-9271-2630.",
+    "lineup": null,
+    "organizer": "Atlantik Traveller Indonesia",
+    "ticket_url": "https://wa.me/6281935235393",
+    "mountain": "Gunung Sagara",
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": "One Day Trip (ODT)",
+    "url": "https://gowithdme.com/id/e/atlantik-traveller-open-trip-gunung-sagara-desember-2026",
+    "url_en": "https://gowithdme.com/en/e/atlantik-traveller-open-trip-gunung-sagara-desember-2026"
+  }
+}

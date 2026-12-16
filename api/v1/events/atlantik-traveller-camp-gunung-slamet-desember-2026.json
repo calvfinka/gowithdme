@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T07:54:46.271569+00:00",
+    "data_hash": "f067b12c62d2"
+  },
+  "data": {
+    "id": "4dd3c317-fcb5-4919-a9c0-392e3eae0480",
+    "slug": "atlantik-traveller-camp-gunung-slamet-desember-2026",
+    "title": "Open Trip Gunung Slamet via Bambangan atau Permadi Guci - Atlantik Traveller Indonesia",
+    "title_en": "Open Trip Mount Slamet via Bambangan or Permadi Guci - Atlantik Traveller Indonesia",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Tasikmalaya",
+    "venue": "Gunung Slamet via Bambangan atau Permadi Guci; meeting point Bandung, Garut, Ciamis, Tasikmalaya, Banjar",
+    "event_date": "2026-12-25",
+    "end_date": "2027-01-01",
+    "price_label": "Mulai Rp485.000",
+    "description": "Open trip Camp 2D1N ke Gunung Slamet via Bambangan atau Permadi Guci bersama Atlantik Traveller Indonesia.\n\nJadwal Camp 2D1N: 25–27 Des, 30 Des–1 Jan. Start Bandung, Garut, Tasik, Ciamis, Banjar.\nHarga Camp per orang: All In Rp698.000 • Sharecost/Nebeng Rp485.000.\n\nTitik kumpul: Jakarta/Bekasi (khusus ODT): depan RS Cawang Uki Jaktim, Hotel Amarossa Bekasi • Bandung: Kunafe Pasteur, Exit Tol Buah Batu, Exit Tol Cileunyi • Garut: Limbangan, Stasiun Garut, Bunderan Suci • Ciamis: Alun-Alun Ciamis, SPBU Cikoneng • Tasikmalaya: Lanud Wiradinata, Alun-Alun Tasikmalaya, Bunderan Tasikmalaya, Perempatan Cipasung, Alun-Alun Singaparna.\n\nInclude Camp All In: transportasi PP, BBM/driver/tol/parkir, simaksi 2D1N, makan 3x selama pendakian, cemilan malam, sarapan sebelum summit, guide & porter team, welcome drink, sop buah/cemilan, tenda kapasitas 4 per kelompok, lampu tenda, basecamp, peralatan masak & makan, P3K standar, tenda toilet, merchandise, sweeper, kebersihan basecamp, HT team, dokumentasi bersama, sertifikat (PDF). Sharecost/Nebeng: transportasi meeting point–basecamp PP, simaksi, guide, sweeper, basecamp. Exclude: perlengkapan, porter, dan cemilan pribadi, makan di luar program, matras, obat pribadi, ojek & surat sehat (bila diperlukan).\n\nDaftar lebih awal sebelum kuota habis. Admin 1: 0819-3523-5393 • Admin 2: 0878-9271-2630.",
+    "description_en": "Camp 2D1N open trip to Mount Slamet via Bambangan or Permadi Guci with Atlantik Traveller Indonesia.\n\nCamp 2D1N schedule: Dec 25–27, Dec 30–Jan 1. Start from Bandung, Garut, Tasik, Ciamis, Banjar.\nCamp price per person: All In Rp698,000 • Sharecost/Nebeng (shared transport) Rp485,000.\n\nMeeting points: Jakarta/Bekasi (one day trip only): in front of RS Cawang Uki East Jakarta, Hotel Amarossa Bekasi • Bandung: Kunafe Pasteur, Buah Batu Toll Exit, Cileunyi Toll Exit • Garut: Limbangan, Garut Station, Bunderan Suci • Ciamis: Ciamis Square, Cikoneng gas station • Tasikmalaya: Wiradinata Air Base, Tasikmalaya Square, Tasikmalaya Roundabout, Cipasung Intersection, Singaparna Square.\n\nCamp All In includes: round-trip transport, fuel/driver/toll/parking, 2D1N permit, 3 meals during the climb, night snack, breakfast before summit, guide & porter team, welcome drink, fruit soup/snack, 4-person tent per group, tent lamp, basecamp, cooking & eating gear, standard first aid, toilet tent, merchandise, sweeper, basecamp cleaning, HT team, group documentation, PDF certificate. Sharecost/Nebeng (shared transport): meeting point–basecamp round trip, permit, guide, sweeper, basecamp. Not included: personal gear, personal porter and snacks, meals outside the program, sleeping mat, personal medicine, motorbike taxi and health letter if required.\n\nRegister early before the quota runs out. Admin 1: 0819-3523-5393 • Admin 2: 0878-9271-2630.",
+    "lineup": null,
+    "organizer": "Atlantik Traveller Indonesia",
+    "ticket_url": "https://wa.me/6281935235393",
+    "mountain": "Gunung Slamet",
+    "altitude_mdpl": 3428,
+    "difficulty": null,
+    "duration": "Camp 2D1N",
+    "url": "https://gowithdme.com/id/e/atlantik-traveller-camp-gunung-slamet-desember-2026",
+    "url_en": "https://gowithdme.com/en/e/atlantik-traveller-camp-gunung-slamet-desember-2026"
+  }
+}

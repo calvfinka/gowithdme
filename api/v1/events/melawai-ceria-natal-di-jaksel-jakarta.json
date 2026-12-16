@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T07:54:46.271569+00:00",
+    "data_hash": "f067b12c62d2"
+  },
+  "data": {
+    "id": "f717b593-c096-429d-a7e5-42f23fbfe903",
+    "slug": "melawai-ceria-natal-di-jaksel-jakarta",
+    "title": "Melawai Ceria: Natal di Jaksel (Jakarta International Jazz Festival)",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Pasaraya Blok M, Jakarta Selatan",
+    "event_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "price_label": "Gratis dengan registrasi (kuota terbatas)",
+    "description": "Melawai Ceria: Natal di Jaksel digelar Sabtu–Minggu, 19–20 Desember 2026 di Pasaraya Blok M, Jakarta Selatan, dipresentasikan oleh Jakarta International Jazz Festival. Gratis dengan registrasi dan kuota terbatas: pilih hadir Sabtu, Minggu, atau kedua hari, lalu QR check-in dikirim lewat WhatsApp. Main Stage: Ruth Sahanaya, Nidji, Sal Priadi, Oom Leo, 3 Composers. Plaza Stage: Adikara, Rafi Sudirman. Rangkaian kegiatan: skate disco, christmas carol, flashmob, runway fashion, otomotif retro, Melawai Art Walk & live painting, barang vintage, photobooth, dance floor, F&B, dan aktivitas komunitas. Catatan: saat info ini dibuat (16 Des 2026), halaman registrasi menampilkan \"Registrasi sedang ditutup\"; pengunjung bisa meninggalkan nama dan nomor WhatsApp untuk dikabari jika dibuka kembali.",
+    "description_en": null,
+    "lineup": "Ruth Sahanaya\nNidji\nSal Priadi\nOom Leo\n3 Composers\nAdikara\nRafi Sudirman",
+    "organizer": "Jakarta International Jazz Festival",
+    "ticket_url": "https://festivalmelawaiceria.com/daftar",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/melawai-ceria-natal-di-jaksel-jakarta",
+    "url_en": "https://gowithdme.com/en/e/melawai-ceria-natal-di-jaksel-jakarta"
+  }
+}
