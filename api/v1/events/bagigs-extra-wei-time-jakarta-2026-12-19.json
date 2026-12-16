@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T04:04:46.714408+00:00",
+    "data_hash": "d8770c27cbe0"
+  },
+  "data": {
+    "id": "94cea519-d332-4ff5-9f62-a5bf9d2bf1b3",
+    "slug": "bagigs-extra-wei-time-jakarta-2026-12-19",
+    "title": "BAGIGS: Extra Wei Time!",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Bagi Kopi Kayu Putih, Jakarta",
+    "event_date": "2026-12-19",
+    "end_date": null,
+    "price_label": "Gratis (free entry, registrasi lewat QR di poster)",
+    "description": "BAGIGS: Extra Wei Time! digelar Sabtu, 19 Desember 2026 di Bagi Kopi Kayu Putih, Jakarta. Penampil: Jo Soegono, Jabbady, dan Hermione.\n\nFree entry dengan registrasi lewat QR code di poster. Selain pertunjukan musik, acara ini juga menghadirkan komunitas dan pop up market.",
+    "description_en": null,
+    "lineup": "Jo Soegono\nJabbady\nHermione",
+    "organizer": "Bagi Kopi Kayu Putih",
+    "ticket_url": "https://forms.gle/umEFNK6sqpnxm5SGA",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bagigs-extra-wei-time-jakarta-2026-12-19",
+    "url_en": "https://gowithdme.com/en/e/bagigs-extra-wei-time-jakarta-2026-12-19"
+  }
+}
