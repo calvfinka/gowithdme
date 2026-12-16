@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T04:13:13.474874+00:00",
+    "data_hash": "cb528bdc7c5e"
+  },
+  "data": {
+    "id": "8ee01c1d-65b2-481b-b01e-1ff27221a999",
+    "slug": "ambyarun-festival-lap-2-cikarang",
+    "title": "Ambyarun Festival Lap.2",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bekasi",
+    "venue": "Meikarta, Cikarang",
+    "event_date": "2027-04-11",
+    "end_date": null,
+    "price_label": "Presale: Festival Rp145.600 · VIP Rp234.500",
+    "description": "Ambyarun Festival Lap.2 digelar Minggu, 11 April 2027 di Meikarta, Cikarang, dengan konsep \"Pagi Sporty, Malam Party\". Penampil yang sudah diumumkan di lineup phase 2: Denny Caknan, Tekomlaku, dan Northsle, serta masih banyak lagi.\n\nTiket Lari dan Konser tersedia di TiketBersama. Harga presale: Festival Rp145.600 dan VIP Rp234.500. Info lebih lanjut lewat admin di 0818 0460 8288.",
+    "description_en": null,
+    "lineup": "Denny Caknan\nTekomlaku\nNorthsle",
+    "organizer": "Ambyarun Festival",
+    "ticket_url": "https://tiketbersama.com/event/ambyarun-festival-lap2-23a12553feb4ee1d1b14d979f20a134b",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ambyarun-festival-lap-2-cikarang",
+    "url_en": "https://gowithdme.com/en/e/ambyarun-festival-lap-2-cikarang"
+  }
+}

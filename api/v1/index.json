@@ -10,16 +10,16 @@
       "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
-    "count": 314,
-    "data_updated_at": "2026-12-16T04:08:21.605322+00:00",
-    "data_hash": "8755d653f3d1"
+    "count": 315,
+    "data_updated_at": "2026-12-16T04:13:13.474874+00:00",
+    "data_hash": "cb528bdc7c5e"
   },
   "endpoints": {
     "events": "https://gowithdme.com/api/v1/events.json",
     "event": "https://gowithdme.com/api/v1/events/{slug}.json"
   },
   "categories": {
-    "festival": 54,
+    "festival": 55,
     "konser": 195,
     "lainnya": 9,
     "lari": 33,
