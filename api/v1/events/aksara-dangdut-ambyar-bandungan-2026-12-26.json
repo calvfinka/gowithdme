@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T15:29:48.537447+00:00",
+    "data_hash": "23104a935ecc"
+  },
+  "data": {
+    "id": "c4adae55-84a0-498b-9497-50022cd9e5dd",
+    "slug": "aksara-dangdut-ambyar-bandungan-2026-12-26",
+    "title": "Aksara Dangdut Ambyar",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Dangdut",
+    "city": "Semarang",
+    "venue": "Lapangan Sawah Gede, Desa Kenteng, Bandungan, Kab. Semarang",
+    "event_date": "2026-12-26",
+    "end_date": null,
+    "price_label": "Mulai Rp55.000",
+    "description": "Aksara Dangdut Ambyar di Lapangan Sawah Gede, Bandungan, 26 Desember 2026, menampilkan Ajeng Febria, Sasya Arkhisna, dan Dike Sabrina. Jadwal dapat berubah sewaktu-waktu.",
+    "description_en": null,
+    "lineup": "Ajeng Febria\nSasya Arkhisna\nDike Sabrina",
+    "organizer": "Sanggasanga",
+    "ticket_url": "https://artatix.co.id/event/aksara_dangdut_ambyar",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/aksara-dangdut-ambyar-bandungan-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/aksara-dangdut-ambyar-bandungan-2026-12-26"
+  }
+}
