@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T11:29:09.970961+00:00",
+    "data_hash": "08db99894705"
+  },
+  "data": {
+    "id": "5cfbb950-059f-4e1d-a40b-1e24d24ee5fe",
+    "slug": "loudfest-open-air-festival-2027-sukabumi-2027-04-04",
+    "title": "LOUDFEST: Open Air Festival 2027",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Sukabumi",
+    "venue": "Hall Parkir Goalpara Tea Park, Sukabumi",
+    "event_date": "2027-04-04",
+    "end_date": "2027-04-04",
+    "price_label": "Mulai Rp100.000",
+    "description": "LOUDFEST: Open Air Festival 2027 digelar pada Minggu, 4 April 2027, di Hall Parkir Goalpara Tea Park, Sukabumi, pukul 13.30 sampai 23.00 WIB. Penampil yang sudah diumumkan adalah for Revenge. Tiket Early Bird tersedia di Goers: Festival Rp100.000 dan VIP Rp125.000, belum termasuk biaya platform, maksimal 10 tiket per pengguna. Pantau akun resmi penyelenggara untuk informasi lineup dan harga berikutnya.",
+    "description_en": null,
+    "lineup": "for Revenge",
+    "organizer": "PT Biru Suara Perkasa",
+    "ticket_url": "https://www.goersapp.com/events/schedules/loudfest-open-air-festival-2027--h8fij1/this%20event",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/loudfest-open-air-festival-2027-sukabumi-2027-04-04",
+    "url_en": "https://gowithdme.com/en/e/loudfest-open-air-festival-2027-sukabumi-2027-04-04"
+  }
+}
