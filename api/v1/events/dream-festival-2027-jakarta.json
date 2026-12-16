@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T04:08:21.605322+00:00",
+    "data_hash": "8755d653f3d1"
+  },
+  "data": {
+    "id": "df1e3428-0667-423a-9451-4e664011bcf6",
+    "slug": "dream-festival-2027-jakarta",
+    "title": "Dream Festival 2027",
+    "title_en": null,
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "GOR Soemantri Brodjonegoro, Jakarta",
+    "event_date": "2027-04-03",
+    "end_date": null,
+    "price_label": "Presale: VIP Rp100.000 · Reguler Rp80.000",
+    "description": "Dream Festival 2027 digelar Sabtu, 3 April 2027 di GOR Soemantri Brodjonegoro, Jakarta. Penampil yang sudah diumumkan: Rossa, NPD, Tipe-X, Fabio Asher, Awdella, dan Waode.\n\nPresale dibuka Kamis, 17 Desember 2026 pukul 15.00 WIB. Harga tiket presale: VIP Rp100.000 dan Reguler Rp80.000, kuota terbatas. Tiket dijual lewat inspiretix.id. Dipromosikan oleh Inspire Production Hub.",
+    "description_en": null,
+    "lineup": "Rossa\nNPD\nTipe-X\nFabio Asher\nAwdella\nWaode",
+    "organizer": "Inspire Production Hub",
+    "ticket_url": "https://inspiretix.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dream-festival-2027-jakarta",
+    "url_en": "https://gowithdme.com/en/e/dream-festival-2027-jakarta"
+  }
+}
