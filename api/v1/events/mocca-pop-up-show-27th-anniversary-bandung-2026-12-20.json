@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T13:06:45.474635+00:00",
+    "data_hash": "c4d8fe8df8f3"
+  },
+  "data": {
+    "id": "5bf09f65-5ead-4df7-b6b1-4fa81f9c70c9",
+    "slug": "mocca-pop-up-show-27th-anniversary-bandung-2026-12-20",
+    "title": "MOCCA Pop Up Show 27th Anniversary",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "The Hallway Space, Bandung",
+    "event_date": "2026-12-20",
+    "end_date": null,
+    "price_label": null,
+    "description": "Hallway Music Stage with MOCCA Pop Up Show! Merayakan 27 tahun perjalanan MOCCA, mereka hadir di The Hallway Space lewat Pop Up Show 27th Anniversary, dengan kolaborasi spesial bersama Vicky Mono (Burgerkill) dan Friska (White Chorus). Usia 21+.",
+    "description_en": null,
+    "lineup": "MOCCA, Vicky Mono (Burgerkill), Friska (White Chorus)",
+    "organizer": "Hallway Music Stage",
+    "ticket_url": "https://docs.google.com/forms/d/e/1FAIpQLSedPZDOzizOS8rJMlbUfp8t18vzUwSWttHbFQ9ULwmDey0QuQ/viewform?usp=send_form",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/mocca-pop-up-show-27th-anniversary-bandung-2026-12-20",
+    "url_en": "https://gowithdme.com/en/e/mocca-pop-up-show-27th-anniversary-bandung-2026-12-20"
+  }
+}
