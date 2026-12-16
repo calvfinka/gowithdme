@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T09:55:30.364874+00:00",
+    "data_hash": "b037509a60da"
+  },
+  "data": {
+    "id": "42a66f0d-1288-4225-84fe-dcf1688fc2c7",
+    "slug": "urup-matahari-pertama-yogyakarta-2026-12-31",
+    "title": "URUP: Matahari Pertama",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Yogyakarta",
+    "venue": "Asram Edupark, Sleman, Yogyakarta",
+    "event_date": "2026-12-31",
+    "end_date": "2027-01-01",
+    "price_label": "PAKET Terbenam & Terbit Cek Website",
+    "description": "URUP Festival bertajuk Matahari Pertama berlangsung dari 31 Desember 2026 sampai 1 Januari 2027 di Asram Edupark, Sleman. Berbeda dari pesta hitung mundur tengah malam, festival ini memadukan kegiatan seni, ruang kolaborasi, dan aktivitas lokal, lalu berlanjut sampai hari pertama 2027. Babak Terbenam digelar 31 Desember pukul 19.00-22.00 WIB, dan Babak Terbit pada 1 Januari pukul 09.00-12.30 WIB.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "SERAYA LIVE",
+    "ticket_url": "https://www.urupfestival.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/urup-matahari-pertama-yogyakarta-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/urup-matahari-pertama-yogyakarta-2026-12-31"
+  }
+}
