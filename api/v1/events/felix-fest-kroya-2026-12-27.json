@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T15:40:42.508255+00:00",
+    "data_hash": "c16d42b6f944"
+  },
+  "data": {
+    "id": "3ab63b3b-4485-4344-bf31-6cc237fe0940",
+    "slug": "felix-fest-kroya-2026-12-27",
+    "title": "Felix Fest Kroya 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Dangdut",
+    "city": "Cilacap",
+    "venue": "Lapangan Ayam Alas, Kroya, Cilacap",
+    "event_date": "2026-12-27",
+    "end_date": null,
+    "price_label": "Festival Rp60.000 (OTS Rp75.000) · VIP Rp110.000 (OTS Rp150.000)",
+    "description": "Felix Fest Kroya 2026, Konser Akbar Akhir Tahun Kroya, digelar Minggu 27 Desember 2026 pukul 08.00–23.00 WIB di Lapangan Ayam Alas, Kroya, Kab. Cilacap.\n\nPenampil: Ajeng Febria, Denny Cakram, DJ SMLHD, Surya Music, Daun, dan Yuke.\n\nTiket Presale 1: Festival Rp60.000 (OTS Rp75.000), VIP Rp110.000 (OTS Rp150.000). Tiket tersedia di Ziggs (@ziggs.official). Ticket box: 0896-7557-7224.\n\nFasilitas: food court, parkir, toilet.",
+    "description_en": null,
+    "lineup": "Ajeng Febria\nDenny Cakram\nDJ SMLHD\nSurya Music\nDaun\nYuke",
+    "organizer": "FELIX ENTERTAINMENT",
+    "ticket_url": "https://ziggs.id/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/felix-fest-kroya-2026-12-27",
+    "url_en": "https://gowithdme.com/en/e/felix-fest-kroya-2026-12-27"
+  }
+}
