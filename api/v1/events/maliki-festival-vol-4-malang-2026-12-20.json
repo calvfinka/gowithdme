@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-16T13:32:41.601746+00:00",
+    "data_hash": "37fd90e19fae"
+  },
+  "data": {
+    "id": "82ab3f7d-9e8d-451c-b916-2b267cb43bfe",
+    "slug": "maliki-festival-vol-4-malang-2026-12-20",
+    "title": "Maliki Festival Vol. 4",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Malang",
+    "venue": "Lapangan Utama Kampus 1 UIN Malang, Kota Malang",
+    "event_date": "2026-12-20",
+    "end_date": null,
+    "price_label": "Mulai Rp35.000",
+    "description": "Maliki Festival 2026 adalah kolaborasi DEMA UIN Maulana Malik Ibrahim Malang dan perayaan Dies Maulidiyah ke-65 UIN Malang, bertema \"Mengukir Prestasi, Membumikan Religi, Merayakan Sinergi\". Malam puncaknya berupa Maliki Festival Concert di Lapangan Utama Kampus 1 UIN Malang, terbuka untuk umum, dengan Fiersa Besari, The Jansen, Hal Stage, dan Enamore. Special performance oleh Kommust All Star, Duo Kin/Kane, Kraezeon, Lost In Reverie, dan Theater Komedi Kontemporer. Fasilitas: ambulans, area parkir, help desk, tempat ibadah, tenant makanan, dan toilet.",
+    "description_en": null,
+    "lineup": "Fiersa Besari, The Jansen, Hal Stage, Enamore",
+    "organizer": "Maliki Festival (DEMA UIN Malang)",
+    "ticket_url": "https://www.yesplis.com/event/maliki-festival-vol4",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/maliki-festival-vol-4-malang-2026-12-20",
+    "url_en": "https://gowithdme.com/en/e/maliki-festival-vol-4-malang-2026-12-20"
+  }
+}
