@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-17T21:38:12.615217+00:00",
+    "data_hash": "7478b06eb469"
+  },
+  "data": {
+    "id": "7a784c00-8e21-4baa-a0e1-4ee2414b0aee",
+    "slug": "gelar-gumilar-new-years-eve-2026-kotak-taman-braga-bandung-2026-12-31",
+    "title": "Gelar Gumilar New Year's Eve 2026: KOTAK, Givani Gumilang, VPN di Taman Braga Bandung",
+    "title_en": "Gelar Gumilar New Year's Eve 2026: KOTAK, Givani Gumilang, VPN at Taman Braga Bandung",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Bandung",
+    "venue": "Taman Braga, Bandung",
+    "event_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "price_label": "Gratis",
+    "description": "Gelar Gumilar menyambut malam pergantian tahun di Taman Braga, Kota Bandung, Kamis, 31 Desember 2026, mulai pukul 15.00 WIB sampai selesai. Tampil KOTAK, Givani Gumilang, dan Viral Project Nation (VPN).\n\nPenyelenggara menyebut tiket acara ini gratis.",
+    "description_en": "Gelar Gumilar rings in the new year at Taman Braga in Bandung on Thursday, 31 December 2026, from 3 pm WIB until the end of the night. The line-up is KOTAK, Givani Gumilang, and Viral Project Nation (VPN).\n\nThe organizer says entry is free.",
+    "lineup": "KOTAK\nGivani Gumilang\nViral Project Nation",
+    "organizer": "Boost AD x Prisma Group",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/gelar-gumilar-new-years-eve-2026-kotak-taman-braga-bandung-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/gelar-gumilar-new-years-eve-2026-kotak-taman-braga-bandung-2026-12-31"
+  }
+}

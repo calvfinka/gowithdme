@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-17T21:38:12.615217+00:00",
+    "data_hash": "7478b06eb469"
+  },
+  "data": {
+    "id": "ebd7be41-54c5-445c-b4cf-054f1b87c302",
+    "slug": "merekah-project-live-the-first-chapter-blora-2027-01-16",
+    "title": "Merekah Project Live: The First Chapter",
+    "title_en": "Merekah Project Live: The First Chapter",
+    "category": "konser",
+    "genre": null,
+    "city": "Blora",
+    "venue": "Gor Mustika, Blora",
+    "event_date": "2027-01-16",
+    "end_date": "2027-01-16",
+    "price_label": "Mulai Rp55.000",
+    "description": "Merekah Project Live: The First Chapter digelar Sabtu, 16 Januari 2027 di Gor Mustika, Blora, Jawa Tengah, pukul 15.00 sampai 23.00 WIB. Final line up: The Jeblogs ft. Lealona, Threesixty, The Gloves & The Tobacco, Unicorn, Evening Soe, Oversleep, dan Don Ghetto dalam konsep one stage.\n\nPenyelenggara menyebut acara ini sebagai inisiatif musik yang mempertemukan musisi, audiens, dan komunitas kreatif dalam satu ruang.\n\nTiket mulai Rp55.000 lewat Artatix. Maksimal 5 tiket per transaksi, tiket tidak dapat dikembalikan dan tidak dapat dialihkan tanpa persetujuan penyelenggara, dan pengunjung di bawah 12 tahun tidak diperkenankan masuk. Minuman beralkohol, kamera profesional, drone, dan selfie stick dilarang dibawa. Beli tiket hanya lewat kanal resmi dan hindari calo.",
+    "description_en": "Merekah Project Live: The First Chapter takes place on Saturday, 16 January 2027 at Gor Mustika in Blora, Central Java, from 3 pm to 11 pm (WIB). The final line-up is The Jeblogs ft. Lealona, Threesixty, The Gloves & The Tobacco, Unicorn, Evening Soe, Oversleep, and Don Ghetto, all on one stage.\n\nThe organizer describes the event as a music initiative that brings musicians, audiences, and the creative community together in one space.\n\nTickets start at Rp55,000 via Artatix. Maximum 5 tickets per transaction; tickets are non-refundable and cannot be transferred without the organizer's consent, and visitors under 12 are not admitted. Alcohol, professional cameras, drones, and selfie sticks are not allowed. Buy tickets only through official channels and avoid scalpers.",
+    "lineup": "The Jeblogs ft. Lealona\nThreesixty\nThe Gloves & The Tobacco\nUnicorn\nEvening Soe\nOversleep\nDon Ghetto",
+    "organizer": "Merekah Project",
+    "ticket_url": "https://artatix.co.id/event/merekahprojectlive-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/merekah-project-live-the-first-chapter-blora-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/merekah-project-live-the-first-chapter-blora-2027-01-16"
+  }
+}

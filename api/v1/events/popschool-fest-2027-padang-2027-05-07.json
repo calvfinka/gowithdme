@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-17T21:38:12.615217+00:00",
+    "data_hash": "7478b06eb469"
+  },
+  "data": {
+    "id": "1e37706b-db66-4006-9fdc-a19246b3d99e",
+    "slug": "popschool-fest-2027-padang-2027-05-07",
+    "title": "Popschool Fest 2027 - Padang",
+    "title_en": "Popschool Fest 2027 - Padang",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Padang",
+    "venue": "Segera diumumkan, Kota Padang, Sumatera Barat",
+    "event_date": "2027-05-07",
+    "end_date": null,
+    "price_label": "Presale: Festival Rp115.000 · VIP Rp145.000 (Early bird sold out)",
+    "description": "Popschool Fest 2027 (Popschool Tour 2027) digelar Jumat, 7 Mei 2027 pukul 15.00–23.59 WIB di Kota Padang, Sumatera Barat. Lokasi venue pastinya belum diumumkan. Penampil yang sudah diumumkan: Dongker dan Perunggu, dengan nama lain yang akan menyusul.\n\nPopschool Fest adalah festival musik dan hiburan untuk Gen Z dan anak sekolahan, dengan suasana colorful dan penuh energi. Tiket early bird sudah sold out. Presale dibuka dengan harga Festival Rp115.000 dan VIP Rp145.000, dijual lewat Yesplis. Diselenggarakan oleh Pangestu Creative Space x Catalyst Live Kreasi.",
+    "description_en": "Popschool Fest 2027 (Popschool Tour 2027) takes place on Friday, 7 May 2027, 3:00 PM–11:59 PM WIB in Padang, West Sumatra. The exact venue has not been announced yet. Announced performers: Dongker and Perunggu, with more names to be revealed.\n\nPopschool Fest is a music and entertainment festival for Gen Z and school kids, with a colorful, high-energy atmosphere. Early bird tickets are sold out. Presale is open at Festival Rp115,000 and VIP Rp145,000, available through Yesplis. Organized by Pangestu Creative Space x Catalyst Live Kreasi.",
+    "lineup": "Dongker\nPerunggu",
+    "organizer": "Pangestu Creative Space x Catalyst Live Kreasi",
+    "ticket_url": "https://www.yesplis.com/event/popschool-padang",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/popschool-fest-2027-padang-2027-05-07",
+    "url_en": "https://gowithdme.com/en/e/popschool-fest-2027-padang-2027-05-07"
+  }
+}
