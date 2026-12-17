@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-17T05:01:20.164961+00:00",
-    "data_hash": "56d939334e1c"
+    "data_hash": "40d2443dbdcc"
   },
   "data": {
     "id": "53b4a838-d72d-4f75-a38a-3714fb1ce52b",
@@ -25,11 +25,11 @@
     "venue": "Lap. Parkir GOR Kadrie Oening, Sempaja, Samarinda",
     "event_date": "2027-01-31",
     "end_date": null,
-    "price_label": "Rp130.000-Rp300.000",
-    "description": "Festival musik di Samarinda. Harga tiket belum diumumkan.",
-    "description_en": "A music festival in Samarinda. Ticket prices have not been announced.",
-    "lineup": "Sal Priadi",
-    "organizer": null,
+    "price_label": "Mulai Rp121.212",
+    "description": "SwaraFest: Cerita Penuh Makna menyambut awal tahun baru dengan pengalaman musik yang hangat, intim, dan personal bersama Sal Priadi. Digelar Minggu, 31 Januari 2027, pukul 15.00–23.00 WITA di Lapangan Parkir GOR Kadrie Oening, Sempaja, Samarinda.\n\nLine up: Sal Priadi, Kunto Aji, .Feast, dan Rumah Sakit.\n\nFasilitas: ambulans, area parkir, help desk, photo booth, panggung utama, tempat ibadah, tenant makanan, dan toilet.\n\nTiket mulai Rp121.212 di Yesplis.",
+    "description_en": "SwaraFest: Cerita Penuh Makna welcomes the new year with a warm, intimate and personal music experience led by Sal Priadi. Sunday, 31 January 2027, 3:00–11:00 PM WITA at the parking field of GOR Kadrie Oening, Sempaja, Samarinda. Line up: Sal Priadi, Kunto Aji, .Feast and Rumah Sakit. Tickets from Rp121,212 on Yesplis.",
+    "lineup": "Sal Priadi, Kunto Aji, .Feast, Rumah Sakit",
+    "organizer": "Swara Creation",
     "ticket_url": "https://www.yesplis.com/event/swarafest-cerita-penuh-makna",
     "mountain": null,
     "altitude_mdpl": null,
