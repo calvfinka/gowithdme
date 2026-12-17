@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-17T20:53:57.646301+00:00",
+    "data_hash": "c2715bd91b8e"
+  },
+  "data": {
+    "id": "e939364a-0edf-4019-aea3-b0dac14ed722",
+    "slug": "management-creativity-festival-mcf-2026-banda-aceh-2027-01-30",
+    "title": "Management Creativity Festival (MCF) 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Banda Aceh",
+    "venue": "Taman Budaya, Banda Aceh",
+    "event_date": "2027-01-30",
+    "end_date": null,
+    "price_label": "Mulai Rp185.000 (belum termasuk admin fee & tax)",
+    "description": "Management Creativity Festival (MCF) 2026 adalah event tahunan terbesar dari Himpunan Mahasiswa Manajemen Fakultas Ekonomi dan Bisnis Universitas Syiah Kuala. Mengusung konsep festival kreativitas dengan tema ekonomi bisnis generasi muda: perlombaan untuk siswa SMA dan umum, festival musik, expo, study UMKM, seminar nasional, dan talkshow. Official guest star: Raisa.",
+    "description_en": null,
+    "lineup": "Raisa",
+    "organizer": "Management Creativity Festival (HIMA Manajemen FEB USK)",
+    "ticket_url": "https://artatix.co.id/event/management_creativity_festival_2026?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAafVrHulPvKb6rncWDrlxh9w0sO_mQC9zjlPUElZ0VtqCg1OYv6FMfYjlq33ZQ_aem_Xz1SJZUqxDWt0Xjcdu36Sg",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/management-creativity-festival-mcf-2026-banda-aceh-2027-01-30",
+    "url_en": "https://gowithdme.com/en/e/management-creativity-festival-mcf-2026-banda-aceh-2027-01-30"
+  }
+}
