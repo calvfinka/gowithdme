@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-17T20:31:29.947614+00:00",
+    "data_hash": "bfbca7378876"
+  },
+  "data": {
+    "id": "24588077-954b-4fe6-84b5-a4133b3cc344",
+    "slug": "ambon-car-free-night-soa-festival-2026-12-19",
+    "title": "Ambon Car Free Night x SOA Festival 2026",
+    "title_en": "Ambon Car Free Night x SOA Festival 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Ambon",
+    "venue": "Jl. Diponegoro, Urimessing, Kota Ambon",
+    "event_date": "2026-12-19",
+    "end_date": null,
+    "price_label": "Gratis (tidak ada tiket diumumkan)",
+    "description": "Ambon Car Free Night x SOA Festival 2026 digelar Sabtu, 19 Desember 2026 pukul 16.00 WIT di Jl. Diponegoro, Urimessing, Kota Ambon. Guest star: Novia Bachmid dan Kamba Ipa. Line up artist: X Project, Warmus Band, Queenthania, Khayla Harmusial, Galaks, Palita Project, DJ Kenza, dan Sanggar Seni Nusaniwel.\n\nRangkaian kegiatan: SABITE Fun Run (06.00–10.00 WIT), Zona Basnup, Ambon Tourism Award, dan Pelantikan Sanggar Nusaniwel. Car Free Night adalah agenda Pemerintah Kota Ambon yang pertama kali digelar pada Juli 2026 dan dicanangkan sebagai agenda rutin. Didukung Bank Indonesia, Bank Maluku Malut, dan OJK. Poster resmi tidak mencantumkan informasi tiket.",
+    "description_en": "Ambon Car Free Night x SOA Festival 2026 takes place on Saturday, 19 December 2026 at 4:00 PM WIT on Jl. Diponegoro, Urimessing, Ambon City. Guest stars: Novia Bachmid and Kamba Ipa. Line up: X Project, Warmus Band, Queenthania, Khayla Harmusial, Galaks, Palita Project, DJ Kenza, and Sanggar Seni Nusaniwel.\n\nProgram: SABITE Fun Run (6:00–10:00 AM WIT), Zona Basnup, Ambon Tourism Award, and the inauguration of Sanggar Nusaniwel. Car Free Night is an Ambon City Government program first held in July 2026 and set to become a regular event. Supported by Bank Indonesia, Bank Maluku Malut, and OJK. The official poster does not list any ticket information.",
+    "lineup": "Novia Bachmid\nKamba Ipa\nX Project\nWarmus Band\nQueenthania\nKhayla Harmusial\nGalaks\nPalita Project\nDJ Kenza\nSanggar Seni Nusaniwel",
+    "organizer": "Disparbud Kota Ambon",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ambon-car-free-night-soa-festival-2026-12-19",
+    "url_en": "https://gowithdme.com/en/e/ambon-car-free-night-soa-festival-2026-12-19"
+  }
+}
