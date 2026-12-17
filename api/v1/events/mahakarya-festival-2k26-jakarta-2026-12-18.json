@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-17T20:16:17.354793+00:00",
+    "data_hash": "335a51580382"
+  },
+  "data": {
+    "id": "c0d65d6d-03c0-4f8b-af96-a2b469a49d63",
+    "slug": "mahakarya-festival-2k26-jakarta-2026-12-18",
+    "title": "Mahakarya Festival 2K26",
+    "title_en": "Mahakarya Festival 2K26",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Jakarta",
+    "venue": "Pancasila Art Center, Universitas Pancasila, Jakarta",
+    "event_date": "2026-12-18",
+    "end_date": null,
+    "price_label": "Gratis (umum wajib beli min. 1 stiker OTS)",
+    "description": "Mahakarya Festival 2K26 digelar Jumat, 18 Desember 2026 pukul 11.00–22.30 WIB di Pancasila Art Center, Universitas Pancasila, Jakarta, dengan tema \"Take Over The Control: Where Knowledge Meets Power\". Guest stars: Kotak dan Sukatani. Special performances dari Pangestu, Goss, dan Dipalelu (stand up comedian), dengan MC Allayerror dan Sukmaheathead. Acara juga diramaikan penampilan UKM Sendal Jawa, UKM Teater Neraca, dan Komunitas Sentraksi FT-KMUP.\n\nMasuk gratis. Mahasiswa Universitas Pancasila wajib menunjukkan KTM atau KRS. Pengunjung umum wajib membeli minimal 1 stiker Mahakarya Festival per orang (pembelian stiker langsung di lokasi). Diselenggarakan oleh SEMA FH KMUP.",
+    "description_en": "Mahakarya Festival 2K26 takes place on Friday, 18 December 2026, 11:00 AM–10:30 PM WIB at Pancasila Art Center, Universitas Pancasila, Jakarta, under the theme \"Take Over The Control: Where Knowledge Meets Power\". Guest stars: Kotak and Sukatani. Special performances by Pangestu, Goss, and Dipalelu (stand-up comedian), with MCs Allayerror and Sukmaheathead. The festival also features performances by UKM Sendal Jawa, UKM Teater Neraca, and the Sentraksi FT-KMUP community.\n\nFree entry. Universitas Pancasila students must show their student card (KTM) or study plan (KRS). General visitors must buy at least 1 Mahakarya Festival sticker per person (sold on-site). Organized by SEMA FH KMUP.",
+    "lineup": "Kotak\nSukatani\nPangestu\nGoss\nDipalelu (Stand Up Comedian)",
+    "organizer": "SEMA FH KMUP",
+    "ticket_url": "https://www.instagram.com/mahakarya_fest/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/mahakarya-festival-2k26-jakarta-2026-12-18",
+    "url_en": "https://gowithdme.com/en/e/mahakarya-festival-2k26-jakarta-2026-12-18"
+  }
+}
