@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-17T05:01:20.164961+00:00",
-    "data_hash": "83cabefb9894"
+    "data_hash": "2928e1f7ad79"
   },
   "data": {
     "id": "0c056a3e-be00-42d1-b050-878251ce0b81",
@@ -20,15 +20,15 @@
     "title": "Darurat Pesta",
     "title_en": "Darurat Pesta",
     "category": "konser",
-    "genre": "Rock",
+    "genre": "Rock, indie, punk",
     "city": "Bandung",
     "venue": "Bikasoga Indoor Hall, Bandung",
     "event_date": "2026-12-19",
     "end_date": "2026-12-19",
     "price_label": "Rp35.000 – Rp120.000",
-    "description": "Konser rock dan indie di Bikasoga Indoor Hall, Sabtu 19 Desember 2026 mulai pukul 12.00 WIB, dengan Dongker, Skandal, dan The Jeblogs. Tiket tersedia dalam kategori early bird, presale, hingga paket bersama.",
+    "description": "Darurat Pesta digelar Sabtu, 19 Desember 2026 di Bikasoga Indoor Hall, Bandung. Open gate pukul 14.30 WIB dan close gate pukul 20.15 WIB.\n\nAda dua panggung musik: Darurat Stage (by Wismilak Kretekkokklik) dengan guest star HVRRY, Daily Breeze, Punkesmas, Kale, Skandal, The Jeblogs x Lealona, dan Dongker, serta Wardes Stage (TIG x Darpes) dengan Rayn, Xyon, Byo, Rajen, dan Ekhy. Di Titik Kumpul Darurat ada instalasi Memento Melankolia by FSRD ITB, interactive games Huru Hara by Kades, dan area instalasi seni serta aktivitas.\n\nTiket tersedia dalam kategori early bird, presale, hingga paket bersama.",
     "description_en": "A rock and indie concert at Bikasoga Indoor Hall, Saturday, 19 December 2026 from 12:00 PM WIB, with Dongker, Skandal, and The Jeblogs. Tickets are available in early bird, presale, and bundle categories.",
-    "lineup": "Dongker, Skandal, The Jeblogs x Lealona, Kale, Punkesmas, Daily Breeze, HVRRY, Ekhy, Rajen, Byo, Xyon, Rayn",
+    "lineup": "HVRRY\nDaily Breeze\nPunkesmas\nKale\nSkandal\nThe Jeblogs x Lealona\nDongker\nRayn\nXyon\nByo\nRajen\nEkhy",
     "organizer": "DARURAT PESTA OFFICIAL",
     "ticket_url": "https://www.yesplis.com/event/darurat-pesta",
     "mountain": null,
