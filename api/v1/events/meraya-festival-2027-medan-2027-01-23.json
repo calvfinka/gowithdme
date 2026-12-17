@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-17T05:01:20.164961+00:00",
+    "data_hash": "83cabefb9894"
+  },
+  "data": {
+    "id": "dc3bdd4b-8428-42ff-92ab-6dabbc4ecd8f",
+    "slug": "meraya-festival-2027-medan-2027-01-23",
+    "title": "Meraya Festival 2027",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Medan",
+    "venue": "Lapangan Parkir Lotte Grosir, Medan",
+    "event_date": "2027-01-23",
+    "end_date": null,
+    "price_label": "Mulai Rp175.000",
+    "description": "Meraya Festival kembali hadir di Medan pada Sabtu, 23 Januari 2027, pukul 14.00–23.00 WIB di Lapangan Parkir Lotte Grosir.\n\nLineup: Tulus, Hindia, Shanghai Karate Club, dan Prou.\n\nDiselenggarakan oleh Seraya Group, festival ini menghadirkan musisi pilihan dan berbagai aktivitas seru untuk melepas penat bersama orang-orang terdekat.\n\nTiket mulai Rp175.000 (harga dapat berubah sesuai periode penjualan). Info resmi: merayafest.com dan Instagram @merayafest. Waspada penipuan: penyelenggara tidak membagikan link tiket di kolom komentar.",
+    "description_en": null,
+    "lineup": "Tulus\nHindia\nShanghai Karate Club\nProu",
+    "organizer": "Seraya Group",
+    "ticket_url": "https://tiketmart.com/en/event/cmqykp51208xlw21cmjdod5mq",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/meraya-festival-2027-medan-2027-01-23",
+    "url_en": "https://gowithdme.com/en/e/meraya-festival-2027-medan-2027-01-23"
+  }
+}
