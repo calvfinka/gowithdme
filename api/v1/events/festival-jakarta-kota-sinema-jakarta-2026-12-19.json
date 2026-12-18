@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T11:08:42.903131+00:00",
+    "data_hash": "62eadf7b88a1"
+  },
+  "data": {
+    "id": "bc4c75dd-4dc0-41f9-a556-513511236099",
+    "slug": "festival-jakarta-kota-sinema-jakarta-2026-12-19",
+    "title": "Festival Jakarta Kota Sinema",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Balai Kota DKI Jakarta",
+    "event_date": "2026-12-19",
+    "end_date": null,
+    "price_label": "Gratis",
+    "description": "Festival Jakarta Kota Sinema, \"Dari Ibu Kota Menuju Panggung Sinema Dunia\", adalah perayaan ekosistem perfilman Jakarta oleh Jakarta Film Commission. GRATIS dan terbuka untuk umum. Penampilan spesial dari Adikara, Lalahuta, Pasming Based, Upas Band x Hans, Jakarta Youth Choir, dan Vocal Social Local. Aktivitas: film screening, bedah buku, showcase equipment perfilman, industry talk, dan masih banyak lagi.",
+    "description_en": null,
+    "lineup": "Adikara, Lalahuta, Pasming Based, Upas Band x Hans, Jakarta Youth Choir, Vocal Social Local",
+    "organizer": "Jakarta Film Commission",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/festival-jakarta-kota-sinema-jakarta-2026-12-19",
+    "url_en": "https://gowithdme.com/en/e/festival-jakarta-kota-sinema-jakarta-2026-12-19"
+  }
+}

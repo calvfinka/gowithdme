@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T11:08:42.903131+00:00",
+    "data_hash": "62eadf7b88a1"
+  },
+  "data": {
+    "id": "0a7848d6-9335-4080-99ee-2befb2c52dba",
+    "slug": "keluarga-sehat-indonesia-depok-2026-12-20",
+    "title": "Keluarga Sehat Indonesia Depok",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Depok",
+    "venue": "Alun-Alun Timur, Depok",
+    "event_date": "2026-12-20",
+    "end_date": null,
+    "price_label": "Gratis (daftar online)",
+    "description": "Keluarga Sehat Indonesia oleh Garuda TV, GRATIS tanpa tiket masuk, namun peserta diminta mendaftar lewat link pendaftaran. Hiburan musik dari NIDJI, T2, Dere, Quinn Salman, dan Lemon. Ada cooking class bersama chef ternama Indonesia, podcast spesial Keluarga Sehat Indonesia, dapur musik, zumba, taman main ceria, sahabat satwa, face painting, serta bazar kuliner dan brand anak. Lomba: Little Color, Dapur Juara, Kreasi Sajian Sehat, Bintang Kita, dan Koki Cilik. Tersedia hadiah jutaan rupiah, doorprize, dan grand prize.",
+    "description_en": null,
+    "lineup": "NIDJI, T2, Dere, Quinn Salman, Lemon",
+    "organizer": "Garuda TV",
+    "ticket_url": "https://s.id/KeluargaSehatIndonesia",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/keluarga-sehat-indonesia-depok-2026-12-20",
+    "url_en": "https://gowithdme.com/en/e/keluarga-sehat-indonesia-depok-2026-12-20"
+  }
+}
