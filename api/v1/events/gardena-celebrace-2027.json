@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-18T11:08:42.903131+00:00",
-    "data_hash": "3020dab8d968"
+    "data_hash": "c2aa27e52e8a"
   },
   "data": {
     "id": "96450e3f-87a1-4381-8256-6db22a6ba6b5",
@@ -29,7 +29,7 @@
     "description": "Gardena Celebrace 2027 adalah acara lari di Yogyakarta. Jarak: 5K, 10K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "Gardena",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,

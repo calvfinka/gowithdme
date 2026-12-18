@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-18T11:08:42.903131+00:00",
-    "data_hash": "3020dab8d968"
+    "data_hash": "c2aa27e52e8a"
   },
   "data": {
     "id": "759de255-6734-4d0f-822e-79f8a4c50992",
@@ -20,7 +20,7 @@
     "title": "Tak Sabar Run 2027",
     "title_en": null,
     "category": "lari",
-    "genre": null,
+    "genre": "Lainnya",
     "city": "Batam",
     "venue": "Batam",
     "event_date": "2027-01-17",
@@ -29,7 +29,7 @@
     "description": "Tak Sabar Run 2027 adalah acara lari di Batam. Jarak: 5K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "Get Media Organizer",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,
