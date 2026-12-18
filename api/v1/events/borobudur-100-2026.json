@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T10:58:16.041846+00:00",
+    "data_hash": "c8090d1f667d"
+  },
+  "data": {
+    "id": "1f12bca9-0373-40c7-8cbc-da59a723c5e4",
+    "slug": "borobudur-100-2026",
+    "title": "Borobudur 100 2026",
+    "title_en": "Borobudur 100 2026",
+    "category": "lari",
+    "genre": null,
+    "city": "Magelang",
+    "venue": "Magelang, Jawa Tengah",
+    "event_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "price_label": "Mulai Rp250.000",
+    "description": "Borobudur 100 2026 adalah acara lari di Magelang. Jarak: 5K, 25K, 50K, 100K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
+    "description_en": "Borobudur 100 2026 is a running event in Magelang. Distances: 5K, 25K, 50K, 100K. Check the schedule, venue, and registration on the organizer's official channels.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://ayolari.id/events/detail/borobudur-100-2026/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/borobudur-100-2026",
+    "url_en": "https://gowithdme.com/en/e/borobudur-100-2026"
+  }
+}

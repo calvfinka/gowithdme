@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T10:58:16.041846+00:00",
+    "data_hash": "c8090d1f667d"
+  },
+  "data": {
+    "id": "8f51cd2b-0f36-425a-9807-74b50e04a01d",
+    "slug": "ciletuh-geopark-run-2027",
+    "title": "Ciletuh Geopark Run 2027",
+    "title_en": "Ciletuh Geopark Run 2027",
+    "category": "lari",
+    "genre": null,
+    "city": "Sukabumi",
+    "venue": "Ciletuh Geopark, Sukabumi",
+    "event_date": "2027-01-17",
+    "end_date": "2027-01-17",
+    "price_label": "Mulai Rp300.000",
+    "description": "Ciletuh Geopark Run 2027 adalah acara lari di Sukabumi. Jarak: 5K, 10K, 21K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
+    "description_en": "Ciletuh Geopark Run 2027 is a running event in Sukabumi. Distances: 5K, 10K, 21K. Check the schedule, venue, and registration on the organizer's official channels.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://ayolari.id/events/detail/ciletuh-geopark-run-2027/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/ciletuh-geopark-run-2027",
+    "url_en": "https://gowithdme.com/en/e/ciletuh-geopark-run-2027"
+  }
+}
