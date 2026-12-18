@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T12:25:36.804533+00:00",
+    "data_hash": "cc85f437b339"
+  },
+  "data": {
+    "id": "026c62aa-2cd9-4a81-a5a4-ee4d3d6ad1c1",
+    "slug": "twirl-into-christmas-celebration-plaza-senayan-jakarta-2026-12-19",
+    "title": "Twirl Into Christmas Celebration",
+    "title_en": "Twirl Into Christmas Celebration",
+    "category": "festival",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Main Atrium, Plaza Senayan, Jakarta",
+    "event_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "price_label": "Gratis",
+    "description": "Twirl Into Christmas Celebration adalah perayaan Natal Plaza Senayan dengan dua hari musik dan hiburan festive di Main Atrium, Sabtu–Minggu 19–20 Desember 2026. Hari pertama menampilkan Angel Pieters (pukul 18.00 WIB) dan Marcello Tahitoe (19.00 WIB). Hari kedua menampilkan Andmesh Kamaleng (18.00 WIB) dan Ziva Magnolya (19.00 WIB).\n\nSelain penampilan musik, ada Christmas Carol, Classic Christmas Parade yang mengelilingi area mal pukul 16.00 WIB, serta Dance Performance dan Christmas Music Performance pada 19 Desember. Rangkaian Natal Plaza Senayan juga mencakup Meet Santa & Mrs. Claus di Santa's House, lantai 2.\n\nMenurut listing Eventbanget acara ini gratis, tetapi konfirmasi ketentuan masuk lewat Instagram resmi @plaza_senayan.",
+    "description_en": "Twirl Into Christmas Celebration is Plaza Senayan's Christmas celebration, with two days of festive music and entertainment at the Main Atrium on Saturday–Sunday, 19–20 December 2026. Day one features Angel Pieters (6 pm WIB) and Marcello Tahitoe (7 pm WIB). Day two features Andmesh Kamaleng (6 pm WIB) and Ziva Magnolya (7 pm WIB).\n\nBesides the live sets there are Christmas carols, a Classic Christmas Parade around the mall at 4 pm WIB, plus dance and Christmas music performances on 19 December. The mall's Christmas programme also includes Meet Santa & Mrs. Claus at Santa's House on the 2nd floor.\n\nAccording to the Eventbanget listing the event is free; check entry details on the official Instagram @plaza_senayan.",
+    "lineup": "Angel Pieters\nMarcello Tahitoe\nAndmesh Kamaleng\nZiva Magnolya",
+    "organizer": "Plaza Senayan",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/twirl-into-christmas-celebration-plaza-senayan-jakarta-2026-12-19",
+    "url_en": "https://gowithdme.com/en/e/twirl-into-christmas-celebration-plaza-senayan-jakarta-2026-12-19"
+  }
+}
