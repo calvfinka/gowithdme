@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-18T05:00:25.368642+00:00",
-    "data_hash": "81b2ddcd4dfb"
+    "data_updated_at": "2026-12-18T05:21:35.772456+00:00",
+    "data_hash": "f66f5e6ef353"
   },
   "data": {
     "id": "8467a3cb-5a97-4132-a303-b929d96fcfcd",
@@ -25,9 +25,9 @@
     "venue": "Venue diumumkan menyusul (Cirebon)",
     "event_date": "2027-04-04",
     "end_date": null,
-    "price_label": "Presale 1: Rp420.000 / 4 tiket",
-    "description": "Euphiverse Live Cirebon 2027 (Road to Euphoria Life Festival 2027) digelar Minggu, 4 April 2027, pukul 13.00-23.30 WIB di Cirebon.\n\nBintang tamu: Ajeng Febria, Lavora, NDX AKA, dan artis lainnya yang menyusul.\n\nTiket tersedia di Snaptix.",
-    "description_en": "Euphiverse Live Cirebon 2027 (Road to Euphoria Life Festival 2027) takes place on Sunday, 4 April 2027, 13:00-23:30 WIB in Cirebon.\n\nLine-up: Ajeng Febria, Lavora, NDX AKA, with more artists to be announced.\n\nTickets are sold on Snaptix.",
+    "price_label": "Presale 1: VIP Rp175.000 · Festival Berdua Rp220.000 (2 tiket) · Festival Berempat Rp420.000 (4 tiket)",
+    "description": "Euphiverse Live Cirebon 2027 (Road to Euphoria Life Festival 2027) digelar Minggu, 4 April 2027, pukul 13.00-23.30 WIB di Cirebon.\n\nBintang tamu: Ajeng Febria, Lavora, NDX AKA, dan artis lainnya yang menyusul.\n\nTiket Presale 1 di Snaptix: VIP Rp175.000 per tiket, Festival Berdua Rp220.000 (2 tiket), dan Festival Berempat Rp420.000 (4 tiket). Lokasi venue akan diumumkan menyusul.",
+    "description_en": "Euphiverse Live Cirebon 2027 (Road to Euphoria Life Festival 2027) takes place on Sunday, 4 April 2027, 13:00-23:30 WIB in Cirebon.\n\nLine-up: Ajeng Febria, Lavora, NDX AKA, with more artists to be announced.\n\nPresale 1 tickets on Snaptix: VIP Rp175,000 per ticket, Festival for Two Rp220,000 (2 tickets), and Festival for Four Rp420,000 (4 tickets). The venue will be announced later.",
     "lineup": "Ajeng Febria\nLavora\nNDX AKA",
     "organizer": "euphiverse.id",
     "ticket_url": "https://snaptix.id/events/euphiverse-live-2027",

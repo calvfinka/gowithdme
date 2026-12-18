@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T05:21:35.772456+00:00",
+    "data_hash": "f66f5e6ef353"
+  },
+  "data": {
+    "id": "946c4e0a-8223-48c4-a217-98cf834de67e",
+    "slug": "supermusic-x-ratata-unleashed-vol-6-2026-09-18",
+    "title": "Supermusic x Ratata Unleashed Vol. 6",
+    "title_en": "Supermusic x Ratata Unleashed Vol. 6",
+    "category": "konser",
+    "genre": null,
+    "city": "Bogor",
+    "venue": "Ratata Coffee Taman Sutet, Citra Indah Jonggol, Bogor",
+    "event_date": "2026-09-18",
+    "end_date": "2026-09-18",
+    "price_label": "Gratis",
+    "description": "Supermusic x Ratata Unleashed Vol. 6 digelar pada Jumat, 18 September 2026 di Ratata Coffee Taman Sutet, Citra Indah Jonggol, Bogor. Tampil Jab Bady, Sehan Nono, Who Cares With Namez, A.R.A.N, The Palmhex, dan Purplecure, dimulai pukul 16.00 WIB.\n\nAcara ini gratis (free entry) dan merupakan edisi sebelum Ratata Unleashed Vol. 7 pada 18-19 Desember 2026.",
+    "description_en": "Supermusic x Ratata Unleashed Vol. 6 took place on Friday, 18 September 2026 at Ratata Coffee Taman Sutet, Citra Indah Jonggol, Bogor. The line-up was Jab Bady, Sehan Nono, Who Cares With Namez, A.R.A.N, The Palmhex, and Purplecure, starting at 4 pm WIB.\n\nEntry was free. This was the edition before Ratata Unleashed Vol. 7 on 18-19 December 2026.",
+    "lineup": "Jab Bady\nSehan Nono\nWho Cares With Namez\nA.R.A.N\nThe Palmhex\nPurplecure",
+    "organizer": "Ratata Creative Lab",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/supermusic-x-ratata-unleashed-vol-6-2026-09-18",
+    "url_en": "https://gowithdme.com/en/e/supermusic-x-ratata-unleashed-vol-6-2026-09-18"
+  }
+}
