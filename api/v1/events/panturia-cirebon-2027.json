@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T06:34:09.524309+00:00",
+    "data_hash": "5616e0e6e4c5"
+  },
+  "data": {
+    "id": "9d94acba-23a2-4fca-b3b0-2b1f4ff88e77",
+    "slug": "panturia-cirebon-2027",
+    "title": "PANTURIA Cirebon 2027",
+    "title_en": "PANTURIA Cirebon 2027",
+    "category": "festival",
+    "genre": null,
+    "city": "Cirebon",
+    "venue": "Lapangan Arhanud 14, Cirebon",
+    "event_date": "2027-01-16",
+    "end_date": "2027-01-16",
+    "price_label": "Mulai Rp99.000",
+    "description": "PANTURIA Cirebon 2027 (\"Pulang Bawa Cerita\") digelar Sabtu, 16 Januari 2027 di Lapangan Arhanud 14, Pilang Raya, Cirebon. Main show pukul 14.00 sampai 22.00 WIB dengan line up Ungu, Element, Nidji, Fiersa Besari, Badai x Aris Amund, dan Shabrina Leanor di satu panggung. Selain konser utama ada bazar dan kuliner, band lokal, serta penampilan PANTURIA Rising Voice.\n\nTiket resmi lewat cirebon.panturia.com (checkout di panturia.linkreator.id). Per 18 Desember 2026: Datang Awal Pass untuk yang masuk sebelum 16.00 WIB, Festival Rp99.000 dan VIP Rp169.000 (kuota terbatas); Presale 1 Festival Rp139.000 dan VIP Rp209.000, dengan paket berdua, bertiga, atau berempat yang lebih hemat. Harga belum termasuk biaya layanan 3% dan bisa naik mengikuti tahap penjualan, jadi pantau Instagram resmi @panturiaofficial.\n\nUsia minimal penonton 5 tahun dan anak wajib didampingi. Minuman beralkohol, makanan dan minuman dari luar, botol kaca dan kaleng, kamera profesional, drone, serta benda tajam dilarang dibawa. Beli tiket hanya lewat kanal resmi dan hindari calo.",
+    "description_en": "PANTURIA Cirebon 2027 (\"Pulang Bawa Cerita\") takes place on Saturday, 16 January 2027 at Lapangan Arhanud 14, Pilang Raya, Cirebon. The main show runs from 2 pm to 10 pm (WIB) with Ungu, Element, Nidji, Fiersa Besari, Badai x Aris Amund, and Shabrina Leanor on one stage. Besides the main concert there are bazaars and food stalls, local bands, and a PANTURIA Rising Voice performance.\n\nOfficial tickets are sold through cirebon.panturia.com (checkout at panturia.linkreator.id). As of 18 December 2026: Early Arrival Pass for guests entering before 4 pm (WIB), Festival Rp99,000 and VIP Rp169,000 (limited quota); Presale 1 Festival Rp139,000 and VIP Rp209,000, with cheaper bundles for groups of two to four. Prices exclude a 3% service fee and may rise as sales phases change, so follow the official Instagram @panturiaofficial.\n\nMinimum age is 5 and children must be accompanied. Alcohol, outside food and drinks, glass bottles and cans, professional cameras, drones, and sharp objects are not allowed. Buy tickets only through official channels and avoid scalpers.",
+    "lineup": "Ungu\nElement\nNidji\nFiersa Besari\nBadai x Aris Amund\nShabrina Leanor",
+    "organizer": "PANTURIA (PT Gafindo Semesta Kreasi)",
+    "ticket_url": "https://cirebon.panturia.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/panturia-cirebon-2027",
+    "url_en": "https://gowithdme.com/en/e/panturia-cirebon-2027"
+  }
+}
