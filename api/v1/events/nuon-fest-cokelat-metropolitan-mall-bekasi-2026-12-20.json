@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-18T05:00:25.368642+00:00",
+    "data_hash": "4d77946933a4"
+  },
+  "data": {
+    "id": "4f1fb65f-654b-4b66-bb6b-2b05832fa6ca",
+    "slug": "nuon-fest-cokelat-metropolitan-mall-bekasi-2026-12-20",
+    "title": "NUON Fest: Cokelat di Metropolitan Mall Bekasi",
+    "title_en": "NUON Fest: Cokelat at Metropolitan Mall Bekasi",
+    "category": "konser",
+    "genre": null,
+    "city": "Bekasi",
+    "venue": "Metropolitan Mall Bekasi, Atrium Stage (Lantai Dasar)",
+    "event_date": "2026-12-20",
+    "end_date": "2026-12-20",
+    "price_label": "Gratis",
+    "description": "NUON Fest menghadirkan Cokelat di Atrium Stage, Lantai Dasar, Metropolitan Mall Bekasi, pada Minggu, 20 Desember 2026, pukul 19.00 WIB sampai selesai.\n\nAcara ini gratis dan terbuka untuk umum (free entry & open for public). NUON Fest dipersembahkan oleh NUON dan Metropolitan Mall Bekasi.",
+    "description_en": "NUON Fest brings Cokelat to the Atrium Stage (Ground Floor) at Metropolitan Mall Bekasi on Sunday, 20 December 2026, from 7 pm WIB until the end of the night.\n\nEntry is free and open to the public. NUON Fest is presented by NUON and Metropolitan Mall Bekasi.",
+    "lineup": "Cokelat",
+    "organizer": "Metropolitan Mall Bekasi",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/nuon-fest-cokelat-metropolitan-mall-bekasi-2026-12-20",
+    "url_en": "https://gowithdme.com/en/e/nuon-fest-cokelat-metropolitan-mall-bekasi-2026-12-20"
+  }
+}
