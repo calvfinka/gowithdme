@@ -1581,6 +1581,8 @@ S.update({
 "sm_h_pages": ("Halaman utama", "Main pages"),
 "sm_h_events": ("Event mendatang", "Upcoming events"),
 "sm_h_more": ("Lainnya", "More"),
+"sm_h_tools": ("Alat &amp; komunitas", "Tools &amp; community"),
+"sm_h_info": ("Informasi &amp; kebijakan", "Info &amp; policies"),
 "sm_home": ("Beranda", "Home"),
 "sm_event": ("Semua event", "All events"),
 "sm_gunung": ("Naik gunung", "Hiking"),

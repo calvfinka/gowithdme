@@ -6,9 +6,11 @@
 <main class="page"><article class="legal sitemap">
 <h1>{{sm_h1}}</h1>
 <p>{{sm_intro}}</p>
-<h2>{{sm_h_pages}}</h2>
-<h2>{{sm_new_h}}</h2>
-<ul>
+<nav class="sm-nav" aria-label="{{sm_h1}}">
+<a href="#halaman">{{sm_h_pages}}</a><a href="#alat-komunitas">{{sm_h_tools}}</a><a href="#info">{{sm_h_info}}</a><a href="#event">{{sm_h_events}}</a><a href="#lainnya">{{sm_h_more}}</a>
+</nav>
+<h2 id="halaman">{{sm_h_pages}}</h2>
+<ul class="sm-grid">
 <li><a href="./">{{sm_home}}</a></li>
 <li><a href="masuk">{{n6_masuk}}</a></li>
 <li><a href="event-terdekat">{{n6_et}}</a></li>
@@ -17,13 +19,16 @@
 <li><a href="naik-gunung">{{n6_ng}}</a></li>
 <li><a href="pasang-event">{{n6_pe}}</a></li>
 </ul>
-<h2>{{sm_h_pages}}</h2>
-<ul>
+<h2 id="alat-komunitas">{{sm_h_tools}}</h2>
+<ul class="sm-grid">
 <li><a href="alat">{{sm_alat}}</a></li>
 <li><a href="komunitas">{{sm_komunitas}}</a></li>
 <li><a href="teman">{{sm_teman}}</a></li>
 <li><a href="jelajah">{{sm_jelajah}}</a></li>
 <li><a href="tiket">{{nv_tiket}}</a></li>
+</ul>
+<h2 id="info">{{sm_h_info}}</h2>
+<ul class="sm-grid">
 <li><a href="bantuan#kontak">{{f_contact}}</a></li>
 <li><a href="bantuan">{{sm_bantuan}}</a></li>
 <li><a href="about">{{sm_about}}</a></li>
@@ -31,10 +36,10 @@
 <li><a href="terms">{{sm_terms}}</a></li>
 <li><a href="copyright">{{sm_copyright}}</a></li>
 </ul>
-<h2>{{sm_h_events}}</h2>
+<h2 id="event">{{sm_h_events}}</h2>
 <!--SM_EVENTS-->
-<h2>{{sm_h_more}}</h2>
-<ul>
+<h2 id="lainnya">{{sm_h_more}}</h2>
+<ul class="sm-grid">
 <li><a href="https://blog.gowithdme.com">{{sm_blog}}</a></li>
 <li><a href="https://artis.gowithdme.com/{{lang}}/">{{sm_artists}}</a></li>
 <li><a href="https://docs.gowithdme.com">{{sm_docs}}</a></li>
