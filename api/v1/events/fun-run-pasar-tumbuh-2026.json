@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-18T11:08:42.903131+00:00",
-    "data_hash": "62eadf7b88a1"
+    "data_hash": "3020dab8d968"
   },
   "data": {
     "id": "1b0be60f-443e-4b67-9fd8-d2273eea9218",
@@ -29,7 +29,7 @@
     "description": "Fun Run Pasar Tumbuh 2026 adalah acara lari di Tulungagung. Jarak: 5K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": "Fun Run Pasar Tumbuh 2026 is a running event in Tulungagung. Distances: 5K. Check the schedule, venue, and registration on the organizer's official channels.",
     "lineup": null,
-    "organizer": null,
+    "organizer": "ABIZAR",
     "ticket_url": "https://ayolari.id/events/detail/fun-run-pasar-tumbuh-2026/",
     "mountain": null,
     "altitude_mdpl": null,

@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-18T11:08:42.903131+00:00",
-    "data_hash": "62eadf7b88a1"
+    "data_hash": "3020dab8d968"
   },
   "data": {
     "id": "1f12bca9-0373-40c7-8cbc-da59a723c5e4",
@@ -29,7 +29,7 @@
     "description": "Borobudur 100 2026 adalah acara lari di Magelang. Jarak: 5K, 25K, 50K, 100K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": "Borobudur 100 2026 is a running event in Magelang. Distances: 5K, 25K, 50K, 100K. Check the schedule, venue, and registration on the organizer's official channels.",
     "lineup": null,
-    "organizer": null,
+    "organizer": "THE UNICONES",
     "ticket_url": "https://ayolari.id/events/detail/borobudur-100-2026/",
     "mountain": null,
     "altitude_mdpl": null,

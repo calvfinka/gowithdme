@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-18T11:08:42.903131+00:00",
-    "data_hash": "62eadf7b88a1"
+    "data_hash": "3020dab8d968"
   },
   "data": {
     "id": "0aae8147-53ff-4f9d-b350-0d1a7f7c8bcf",
@@ -29,7 +29,7 @@
     "description": "HEI RUN 2026 adalah acara lari di Jakarta. Jarak: 5K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": "HEI RUN 2026 is a running event in Jakarta. Distances: 5K. Check the schedule, venue, and registration on the organizer's official channels.",
     "lineup": null,
-    "organizer": null,
+    "organizer": "sky connection",
     "ticket_url": "https://ayolari.id/events/detail/hei-run-2026/",
     "mountain": null,
     "altitude_mdpl": null,
