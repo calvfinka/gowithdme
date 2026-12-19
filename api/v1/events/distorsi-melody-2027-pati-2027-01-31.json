@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-19T12:49:05.902544+00:00",
+    "data_hash": "f421e9313e38"
+  },
+  "data": {
+    "id": "18db73ad-0439-4f01-86b8-26e233443595",
+    "slug": "distorsi-melody-2027-pati-2027-01-31",
+    "title": "Distorsi Melody 2027: Pati",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Pati",
+    "venue": "Halaman Stadion Joyokusumo, Pati",
+    "event_date": "2027-01-31",
+    "end_date": null,
+    "price_label": "Mulai Rp110.000",
+    "description": "Distorsi Melody 2027: Pati digelar Minggu, 31 Januari 2027 pukul 13.00-23.00 WIB di halaman Stadion Joyokusumo, Pati. Menampilkan Tipe-X dan Tony Q Rastafara. Tiket mulai Rp110 ribu lewat Goers.",
+    "description_en": null,
+    "lineup": "Tipe-X, Tony Q Rastafara",
+    "organizer": "Shaollin Music",
+    "ticket_url": "https://goers.co/distorsipati2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/distorsi-melody-2027-pati-2027-01-31",
+    "url_en": "https://gowithdme.com/en/e/distorsi-melody-2027-pati-2027-01-31"
+  }
+}

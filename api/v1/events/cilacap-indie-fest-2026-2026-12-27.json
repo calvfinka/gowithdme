@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-19T12:49:05.902544+00:00",
+    "data_hash": "f421e9313e38"
+  },
+  "data": {
+    "id": "d6c569aa-308a-4458-bd8d-298e7d243518",
+    "slug": "cilacap-indie-fest-2026-2026-12-27",
+    "title": "Cilacap Indie Fest 2026",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Cilacap",
+    "venue": "Lapangan Kopassus (Titik Nol) Cilacap, Jl. Veteran, Cilacap Selatan",
+    "event_date": "2026-12-27",
+    "end_date": null,
+    "price_label": "Mulai Rp75.000",
+    "description": "Cilacap Indie Fest 2026 digelar Minggu, 27 Desember 2026 pukul 15.00-23.00 WIB di Lapangan Kopassus (Titik Nol) Cilacap. Tiket mulai Rp75 ribu, tersedia online lewat Goers dan di tiket box Cilacap: Shaollin Music, Larelare Coffee Eatery, Pecel Lele Lili, Kopi Hira (Kroya), dan Pawon Biyung Sidareja. Info tiket: 0838-6375-3338 (Yin).",
+    "description_en": null,
+    "lineup": "Stand Here Alone, Threesixty, MCPR, Sukses Lancar Rejeki, The Kick, Pyong Pyong Rock, Polkadots, The Alibi, Defana, Infinite Ina, Conello Reggae",
+    "organizer": "Shaollin Music",
+    "ticket_url": "https://www.goersapp.com/events/cilacap-indie-fest-2026--indiefest2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/cilacap-indie-fest-2026-2026-12-27",
+    "url_en": "https://gowithdme.com/en/e/cilacap-indie-fest-2026-2026-12-27"
+  }
+}
