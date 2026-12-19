@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-19T12:45:20.316367+00:00",
+    "data_hash": "8c3156af6d78"
+  },
+  "data": {
+    "id": "0cc5ccf5-df03-40b5-9552-8b3b32151840",
+    "slug": "melepas-penat-2027-wonosobo-2027-04-09",
+    "title": "Melepas Penat 2027: Wonosobo",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Wonosobo",
+    "venue": "Kalianget, Wonosobo",
+    "event_date": "2027-04-09",
+    "end_date": null,
+    "price_label": "Mulai Rp75.000",
+    "description": "Melepas Penat 2027: Wonosobo digelar Jumat, 9 April 2027 pukul 15.00-23.00 WIB di Kalianget, Wonosobo. Dibintangi Dongker. Tiket mulai Rp75 ribu lewat Goers.",
+    "description_en": null,
+    "lineup": "Dongker",
+    "organizer": "Shaollin Music",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/melepas-penat-2027-wonosobo-2027-04-09",
+    "url_en": "https://gowithdme.com/en/e/melepas-penat-2027-wonosobo-2027-04-09"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-19T12:45:20.316367+00:00",
+    "data_hash": "8c3156af6d78"
+  },
+  "data": {
+    "id": "6dd9ec63-00a5-4886-a8ee-2bf0d1690f81",
+    "slug": "kroya-fest-2027-2027-03-20",
+    "title": "Kroya Fest 2027",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Cilacap",
+    "venue": "Sena Park, Kroya, Cilacap",
+    "event_date": "2027-03-20",
+    "end_date": null,
+    "price_label": "Mulai Rp100.000",
+    "description": "Kroya Fest 2027 digelar Sabtu, 20 Maret 2027 pukul 15.00-23.00 WIB di Sena Park, Kroya, Cilacap. Menampilkan Dongker dan S10. Tiket mulai Rp100 ribu lewat Goers.",
+    "description_en": null,
+    "lineup": "Dongker, S10",
+    "organizer": "Shaollin Music",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/kroya-fest-2027-2027-03-20",
+    "url_en": "https://gowithdme.com/en/e/kroya-fest-2027-2027-03-20"
+  }
+}
