@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
-    "data_hash": "aa988419a91e"
+    "data_hash": "2214993f941f"
   },
   "data": {
     "id": "9bb49374-02df-451e-833a-0ed562c16e08",
@@ -29,7 +29,7 @@
     "description": "Set BLOND:ISH di Savaya Bali pada 9 Januari 2027, tercantum di Songkick dan JamBase. Harga dan penjualan tiket tidak tercantum di sumber — cek akun resmi venue. Klub malam: umumnya 18+.",
     "description_en": "BLOND:ISH at Savaya Bali on 9 January 2027, listed on Songkick and JamBase. Price not listed; check the venue. Club night, typically 18+.",
     "lineup": "BLOND:ISH",
-    "organizer": null,
+    "organizer": "Savaya Bali",
     "ticket_url": "https://www.savaya.com/event-calendar",
     "mountain": null,
     "altitude_mdpl": null,
