@@ -15,7 +15,7 @@ VER=os.environ.get("GWM_VER") or time.strftime("%Y%m%d%H%M")  # GWM_VER tetap ->
 # ---- pemilik situs + tautan sosial (tampil di Hak Cipta dan Tentang; juga jadi data "founder" untuk Google) ----
 # Tambah akun lain dengan satu baris: ("Instagram","https://instagram.com/akunmu"),
 OWNER_NAME="Kalfin Agus Setiawan"
-OWNER_SOCIAL=[("Blog","https://calvfinka.blogspot.com"),("GitHub","https://github.com/calvfinka")]
+OWNER_SOCIAL=[("GitHub","https://github.com/calvfinka"),("Instagram @Calvf1nka","https://instagram.com/calvf1nka"),("X @Calvf1nka","https://x.com/calvf1nka")]
 _ol={"id":"Sosial media","en":"Social"}
 S["owner_links"]=tuple((f'<p>{_ol[x]}: '+" · ".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in OWNER_SOCIAL)+"</p>") for x in ("id","en"))
 LANGS=["id","en"]; IDX={"id":0,"en":1}
