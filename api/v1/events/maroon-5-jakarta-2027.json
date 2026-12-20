@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
-    "data_hash": "2214993f941f"
+    "data_hash": "50543fb04912"
   },
   "data": {
     "id": "b83b0c8d-d39a-483e-a219-112312fdeec2",
@@ -22,12 +22,12 @@
     "category": "konser",
     "genre": "Pop rock",
     "city": "Jakarta",
-    "venue": "Jakarta International Stadium (JIS), Jakarta Utara",
+    "venue": "Indonesia Arena, Kompleks GBK Senayan, Jakarta",
     "event_date": "2027-02-05",
     "end_date": null,
-    "price_label": "Mulai sekitar Rp1,2 juta (cek situs resmi)",
-    "description": "Maroon 5 di JIS, 5 Februari 2027. Penjualan umum dibuka 29 Agustus 2026 lewat maroon5Jakarta2027.com. Harga mulai sekitar Rp1,2 juta menurut pemberitaan IDN Times; rincian kategori tidak ada di sumber yang kami baca, jadi cek situs resmi.",
-    "description_en": "Maroon 5 at JIS on 5 February 2027. General sale opened 29 August 2026 via maroon5Jakarta2027.com. Prices reportedly start around Rp1.2 million; check the official site for categories.",
+    "price_label": "Mulai Rp1.250.000 (belum termasuk pajak 10%, biaya platform 6%, dan biaya lain)",
+    "description": "Maroon 5 live di Indonesia Arena, Kompleks GBK Senayan, Jakarta, Jumat 5 Februari 2027. Venue dipindahkan dari JIS, diumumkan promotor TEM Presents dan Live Nation pada 10 Desember 2026; tanggal tidak berubah dan tiket yang sudah dibeli tetap berlaku. Pemegang tiket yang tidak bisa hadir di venue baru dapat mengajukan refund penuh lewat maroon5jakarta2027.com (periode refund tercatat 10-20 Desember 2026, cek situs resmi). Kategori tiket dari CAT 7 (Rp1.250.000) sampai Early Entry Package (Rp4.900.000), belum termasuk pajak 10%, biaya platform 6%, dan biaya lain.",
+    "description_en": "Maroon 5 live at Indonesia Arena, GBK Senayan Complex, Jakarta, Friday 5 February 2027. The venue moved from JIS, announced by promoters TEM Presents and Live Nation on 10 December 2026; the date is unchanged and existing tickets remain valid. Ticket holders who cannot attend at the new venue can request a full refund via maroon5jakarta2027.com (refund window listed as 10-20 December 2026; check the official site). Categories run from CAT 7 (Rp1,250,000) to the Early Entry Package (Rp4,900,000), excluding 10% tax, 6% platform fee and other charges.",
     "lineup": "Maroon 5",
     "organizer": "TEM Presents x Live Nation Asia",
     "ticket_url": "https://maroon5jakarta2027.com/#list-tickets",
