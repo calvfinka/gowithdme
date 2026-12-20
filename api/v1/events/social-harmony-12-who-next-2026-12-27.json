@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T02:18:05.395992+00:00",
+    "data_hash": "8be935b099dc"
+  },
+  "data": {
+    "id": "f8c32ad4-a14c-499d-919b-174c75526692",
+    "slug": "social-harmony-12-who-next-2026-12-27",
+    "title": "Social Harmony #12: Who Next",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Singaraja",
+    "venue": "Lapangan Kampus Tengah Undiksha, Singaraja",
+    "event_date": "2026-12-27",
+    "end_date": null,
+    "price_label": "Presale 1 Rp50.000",
+    "description": "Social Harmony #12 bertema \"Who Next\" digelar Minggu, 27 Desember 2026 di Lapangan Kampus Tengah Universitas Pendidikan Ganesha (Undiksha), Singaraja, Bali. Guest star pertama S10, sementara satu guest star lain masih dirahasiakan lewat siluet teaser. Harga tiket: Presale 1 Rp50.000, Presale 2 segera dibuka, dan OTS Rp100.000. Event ini rutin digelar sejak 2015 dan dipersembahkan BEM FHIS Undiksha dengan tagline Relation, Innovation, Solidarity, and Empathy. Info: 0813-3805-7388 (CP).",
+    "description_en": null,
+    "lineup": "S10, Guest star kejutan (segera diumumkan)",
+    "organizer": "BEM FHIS Undiksha",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/social-harmony-12-who-next-2026-12-27",
+    "url_en": "https://gowithdme.com/en/e/social-harmony-12-who-next-2026-12-27"
+  }
+}
