@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
-    "data_hash": "05d96a32f810"
+    "data_hash": "aa988419a91e"
   },
   "data": {
     "id": "3822584e-c0a5-40d2-a006-b6b81e335ac0",
@@ -20,7 +20,7 @@
     "title": "Weird Genius ALBUM. Tour - Black Owl SCBD",
     "title_en": "Weird Genius ALBUM. Tour - Black Owl SCBD",
     "category": "konser",
-    "genre": null,
+    "genre": "Electronic",
     "city": "Jakarta",
     "venue": "Black Owl SCBD, Jakarta Selatan",
     "event_date": "2026-12-24",

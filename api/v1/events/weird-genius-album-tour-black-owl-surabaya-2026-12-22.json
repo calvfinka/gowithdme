@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
-    "data_hash": "05d96a32f810"
+    "data_hash": "aa988419a91e"
   },
   "data": {
     "id": "8445075a-e06d-4c13-85ad-8e2a584304ee",
@@ -20,7 +20,7 @@
     "title": "Weird Genius ALBUM. Tour - Black Owl Surabaya",
     "title_en": "Weird Genius ALBUM. Tour - Black Owl Surabaya",
     "category": "konser",
-    "genre": null,
+    "genre": "Electronic",
     "city": "Surabaya",
     "venue": "Black Owl Surabaya, Jl. Basuki Rachmat 80-82, Surabaya",
     "event_date": "2026-12-22",
