@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "07891404-1868-411b-a0d6-04c0cef5350b",
+    "slug": "rinjani-100-2027",
+    "title": "Rinjani 100 2027",
+    "title_en": "Rinjani 100 2027",
+    "category": "lari",
+    "genre": null,
+    "city": "Lombok Timur",
+    "venue": "Sembalun, Taman Nasional Gunung Rinjani, Lombok Timur",
+    "event_date": "2027-05-07",
+    "end_date": "2027-05-09",
+    "price_label": "Cek situs resmi",
+    "description": "Rinjani 100 2027 digelar 7–9 Mei 2027 di Sembalun, kawasan Taman Nasional Gunung Rinjani, Lombok Timur. Kategori: 12K, 27K, 36K (Day dan Midnight), 60K, 100K, dan 162K. Cek pendaftaran di situs penyelenggara.",
+    "description_en": "Rinjani 100 2027 takes place 7–9 May 2027 in Sembalun, Mount Rinjani National Park, East Lombok. Distances: 12K, 27K, 36K (Day and Midnight), 60K, 100K and 162K. Check registration with the organizer.",
+    "lineup": null,
+    "organizer": "Fone Sport",
+    "ticket_url": "https://fonesport.id/rinjani100",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/rinjani-100-2027",
+    "url_en": "https://gowithdme.com/en/e/rinjani-100-2027"
+  }
+}

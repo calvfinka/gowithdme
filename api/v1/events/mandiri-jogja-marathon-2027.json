@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "2a4b4f42-6690-42bd-a99c-5d72c4b906bc",
+    "slug": "mandiri-jogja-marathon-2027",
+    "title": "Mandiri Jogja Marathon 2027 (tanggal belum dikonfirmasi)",
+    "title_en": "Mandiri Jogja Marathon 2027 (date to be confirmed)",
+    "category": "lari",
+    "genre": null,
+    "city": "Yogyakarta",
+    "venue": "Yogyakarta",
+    "event_date": "2027-06-20",
+    "end_date": null,
+    "price_label": "Cek situs resmi",
+    "description": "Mandiri Jogja Marathon 2027 diperkirakan digelar sekitar 20 Juni 2027 di Yogyakarta. Tanggal belum dikonfirmasi penyelenggara; pantau pengumuman resmi Bank Mandiri.",
+    "description_en": "Mandiri Jogja Marathon 2027 is expected around 20 June 2027 in Yogyakarta. The date is not confirmed; follow Bank Mandiri's official announcements.",
+    "lineup": null,
+    "organizer": "Bank Mandiri",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/mandiri-jogja-marathon-2027",
+    "url_en": "https://gowithdme.com/en/e/mandiri-jogja-marathon-2027"
+  }
+}

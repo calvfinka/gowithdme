@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "b23b7691-e51f-4635-9624-80297e95d6a5",
+    "slug": "jakarta-one-running-series-jakarta-timur-2027",
+    "title": "Jakarta One Running Series Jakarta Timur 2027 (tanggal belum dikonfirmasi)",
+    "title_en": "Jakarta One Running Series East Jakarta 2027 (date to be confirmed)",
+    "category": "lari",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Jakarta Timur",
+    "event_date": "2027-04-25",
+    "end_date": null,
+    "price_label": "Cek situs resmi",
+    "description": "Seri Jakarta One Running Series 2027 seri Jakarta Timur, diperkirakan 25 April 2027. Tanggal belum dikonfirmasi penyelenggara.",
+    "description_en": "Jakarta One Running Series 2027, East Jakarta leg, expected 25 April 2027. The date is not yet confirmed by the organizer.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jakarta-one-running-series-jakarta-timur-2027",
+    "url_en": "https://gowithdme.com/en/e/jakarta-one-running-series-jakarta-timur-2027"
+  }
+}

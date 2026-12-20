@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "80a45625-aafc-4613-b2b3-61cab30948e0",
+    "slug": "menoreh-international-trail-run-2027",
+    "title": "Menoreh International Trail Run 2027 (tanggal belum dikonfirmasi)",
+    "title_en": "Menoreh International Trail Run 2027 (date to be confirmed)",
+    "category": "lari",
+    "genre": null,
+    "city": "Kulon Progo",
+    "venue": "Pegunungan Menoreh, Kulon Progo",
+    "event_date": "2027-04-09",
+    "end_date": "2027-04-11",
+    "price_label": "Cek situs resmi",
+    "description": "Menoreh International Trail Run 2027 diperkirakan digelar 9–11 April 2027 di Kulon Progo, Yogyakarta. Tanggal dan kategori belum dikonfirmasi penyelenggara.",
+    "description_en": "Menoreh International Trail Run 2027 is expected 9–11 April 2027 in Kulon Progo, Yogyakarta. Date and categories are not yet confirmed by the organizer.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/menoreh-international-trail-run-2027",
+    "url_en": "https://gowithdme.com/en/e/menoreh-international-trail-run-2027"
+  }
+}

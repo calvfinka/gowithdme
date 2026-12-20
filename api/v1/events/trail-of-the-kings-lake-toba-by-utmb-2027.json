@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "8f993d22-2d16-4602-aedf-056119ceddb9",
+    "slug": "trail-of-the-kings-lake-toba-by-utmb-2027",
+    "title": "Trail of the Kings, Lake Toba by UTMB 2027",
+    "title_en": "Trail of the Kings, Lake Toba by UTMB 2027",
+    "category": "lari",
+    "genre": null,
+    "city": "Samosir",
+    "venue": "Pulau Samosir, Danau Toba, Sumatera Utara",
+    "event_date": "2027-06-11",
+    "end_date": "2027-06-13",
+    "price_label": "Cek situs resmi",
+    "description": "Trail of the Kings, Lake Toba by UTMB 2027 digelar 11–13 Juni 2027 di Pulau Samosir, Danau Toba. Lomba utama berlangsung 12 Juni, kategori anak-anak 13 Juni. Kategori: Caldera Crown 100K, Ultimate Expedition 60K, King's Ascent 25K, Legacy Dash 17K, dan Kids. Pendaftaran tercantum sudah dibuka di situs resmi.",
+    "description_en": "Trail of the Kings, Lake Toba by UTMB 2027 takes place 11–13 June 2027 on Samosir Island, Lake Toba. The main races run on 12 June and the kids' race on 13 June. Distances: Caldera Crown 100K, Ultimate Expedition 60K, King's Ascent 25K, Legacy Dash 17K and Kids. Registration is listed as open on the official site.",
+    "lineup": null,
+    "organizer": "UTMB World Series",
+    "ticket_url": "https://laketoba.utmb.world/overview",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/trail-of-the-kings-lake-toba-by-utmb-2027",
+    "url_en": "https://gowithdme.com/en/e/trail-of-the-kings-lake-toba-by-utmb-2027"
+  }
+}

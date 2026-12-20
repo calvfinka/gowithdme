@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "008eeaa4-0d92-4c0d-b9d7-f4536400b477",
+    "slug": "a-gala-mandopop-evening-jakarta-2027",
+    "title": "A Gala Mandopop Evening Jakarta 2027",
+    "title_en": "A Gala Mandopop Evening Jakarta 2027",
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Jakarta (venue belum diumumkan)",
+    "event_date": "2027-01-24",
+    "end_date": null,
+    "price_label": "Cek penjual tiket resmi",
+    "description": "A Gala Mandopop Evening dijadwalkan 24 Januari 2027 di Jakarta. Venue, lineup, dan harga tiket belum kami temukan; pantau pengumuman promotor.",
+    "description_en": "A Gala Mandopop Evening is scheduled for 24 January 2027 in Jakarta. Venue, lineup and ticket prices not yet found; follow the promoter's announcements.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/a-gala-mandopop-evening-jakarta-2027",
+    "url_en": "https://gowithdme.com/en/e/a-gala-mandopop-evening-jakarta-2027"
+  }
+}

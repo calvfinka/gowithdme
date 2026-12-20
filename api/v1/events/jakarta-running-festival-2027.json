@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "330fcb43-fd44-47bf-aa66-04570235d0f2",
+    "slug": "jakarta-running-festival-2027",
+    "title": "Jakarta Running Festival 2027 (tanggal belum dikonfirmasi)",
+    "title_en": "Jakarta Running Festival 2027 (date to be confirmed)",
+    "category": "lari",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Jakarta",
+    "event_date": "2027-10-24",
+    "end_date": null,
+    "price_label": "Cek situs resmi",
+    "description": "Jakarta Running Festival 2027 dijadwalkan akhir Oktober 2027 di Jakarta (satu sumber menyebut 21–24 Oktober). Tanggal pasti belum dikonfirmasi. Kategori: marathon, half marathon, 10K, 5K, dan lomba anak.",
+    "description_en": "Jakarta Running Festival 2027 is scheduled for late October 2027 in Jakarta (one source says 21–24 October). The exact date is not confirmed. Categories: marathon, half marathon, 10K, 5K and a kids' race.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://jakartarunningfestival.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jakarta-running-festival-2027",
+    "url_en": "https://gowithdme.com/en/e/jakarta-running-festival-2027"
+  }
+}

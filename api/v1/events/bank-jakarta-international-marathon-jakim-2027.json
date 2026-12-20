@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T04:08:58.793572+00:00",
+    "data_hash": "05d96a32f810"
+  },
+  "data": {
+    "id": "f012e92e-e6a3-4105-a1b1-23540040dcd2",
+    "slug": "bank-jakarta-international-marathon-jakim-2027",
+    "title": "Bank Jakarta International Marathon (JAKIM) 2027",
+    "title_en": "Bank Jakarta International Marathon (JAKIM) 2027",
+    "category": "lari",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Monas dan Gelora Bung Karno, Jakarta",
+    "event_date": "2027-06-12",
+    "end_date": "2027-06-13",
+    "price_label": "Cek situs resmi",
+    "description": "Bank Jakarta International Marathon (JAKIM) 2027 berlangsung 12–13 Juni 2027. 5K dan 10K pada 12 Juni, half marathon dan marathon pada 13 Juni (start Monas, finis GBK). Race Expo 10–12 Juni 2027. Pendaftaran lewat situs resmi jakim.id.",
+    "description_en": "Bank Jakarta International Marathon (JAKIM) 2027 runs 12–13 June 2027. 5K and 10K on 12 June, half marathon and marathon on 13 June (start at Monas, finish at GBK). Race Expo 10–12 June 2027. Register via the official site jakim.id.",
+    "lineup": null,
+    "organizer": "Bank Jakarta International Marathon",
+    "ticket_url": "https://jakim.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bank-jakarta-international-marathon-jakim-2027",
+    "url_en": "https://gowithdme.com/en/e/bank-jakarta-international-marathon-jakim-2027"
+  }
+}
