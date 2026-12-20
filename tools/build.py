@@ -17,7 +17,7 @@ VER=os.environ.get("GWM_VER") or time.strftime("%Y%m%d%H%M")  # GWM_VER tetap ->
 OWNER_NAME="Kalfin Agus Setiawan"
 OWNER_SOCIAL=[("GitHub","https://github.com/calvfinka"),("Instagram @Calvf1nka","https://instagram.com/calvf1nka"),("X @Calvf1nka","https://x.com/calvf1nka")]
 _ol={"id":"Sosial media","en":"Social"}
-S["owner_links"]=tuple((f'<p>{_ol[x]}: '+" · ".join(f'<a href="{u}" rel="me noopener" target="_blank">{n}</a>' for n,u in OWNER_SOCIAL)+"</p>") for x in ("id","en"))
+S["owner_links"]=tuple((f'<p>{_ol[x]}: '+" · ".join(f'<a href="{u}" rel="me noopener" target="_blank"><svg class="bi" aria-hidden="true" style="width:1.1em;height:1.1em;fill:currentColor;vertical-align:-.2em;margin-right:.3em"><use href="#br-{n.split()[0].lower()}"/></svg>{n}</a>' for n,u in OWNER_SOCIAL)+"</p>") for x in ("id","en"))
 LANGS=["id","en"]; IDX={"id":0,"en":1}
 PAGES=["index","event","gunung","alat","alat-packing","alat-patungan","alat-waktu","alat-logistik","alat-suhu","alat-ransel","login","privacy","terms","copyright","about","ajukan","komunitas","teman","profil","bantuan","pesan","tiket","sitemap",
        "masuk","event-terdekat","paling-sering-manggung","konser-festival","naik-gunung","pasang-event","developers"]
