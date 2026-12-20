@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T08:47:51.804224+00:00",
+    "data_hash": "166a0f95b459"
+  },
+  "data": {
+    "id": "74089993-212f-4914-825d-60d88733ba16",
+    "slug": "pesta-cinta-lamandau-2026-2027-alun-alun-nanga-bulik-2026-12-26",
+    "title": "Pesta Cinta Lamandau 2026-2027: Juan Reza, Dike Sabrina, Piche Kota di Alun-Alun Nanga Bulik",
+    "title_en": "Pesta Cinta Lamandau 2026-2027: Juan Reza, Dike Sabrina, Piche Kota at Alun-Alun Nanga Bulik",
+    "category": "konser",
+    "genre": null,
+    "city": "Lamandau",
+    "venue": "Alun-Alun Nanga Bulik, Kab. Lamandau",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-31",
+    "price_label": "Harga belum diumumkan",
+    "description": "Pesta Cinta Lamandau 2026-2027 digelar enam hari, 26-31 Desember 2026, di Alun-Alun Nanga Bulik, Kabupaten Lamandau, Kalimantan Tengah. Pesta musik ini menghadirkan 18 penampil, dipimpin Juan Reza, Dike Sabrina, dan Piche Kota, bersama DJ Ray Rey, DJ Toto Gamgam, Wandra Restustiyan, Syahiba Saufa, Novi Sasmita, Maharani, Eva Nindya, Isna Amsikan, Camelia Putri, Yayang Welia, Son Dheztrow, Rendy Da Silva, Nadia Rui, Rio Basier (Idol), dan Yansen M. Bahen.\n\nAcara dihadiri Bupati Lamandau Dr. Rizky Aditya Putra, S.E., M.M. dan Wakil Bupati Abdul Hamid. Jam acara, jadwal tampil per hari, dan informasi tiket belum dicantumkan di poster. Info terbaru ada di Instagram @pestacintalamandau2627.",
+    "description_en": "Pesta Cinta Lamandau 2026-2027 runs for six days, 26-31 December 2026, at Alun-Alun Nanga Bulik in Lamandau Regency, Central Kalimantan. The music party features 18 acts led by Juan Reza, Dike Sabrina, and Piche Kota, alongside DJ Ray Rey, DJ Toto Gamgam, Wandra Restustiyan, Syahiba Saufa, Novi Sasmita, Maharani, Eva Nindya, Isna Amsikan, Camelia Putri, Yayang Welia, Son Dheztrow, Rendy Da Silva, Nadia Rui, Rio Basier (Idol), and Yansen M. Bahen.\n\nThe regent of Lamandau, Dr. Rizky Aditya Putra, S.E., M.M., and the deputy regent, Abdul Hamid, are listed as attending. Show times, the daily schedule, and ticket information are not stated on the poster. Latest updates are on Instagram @pestacintalamandau2627.",
+    "lineup": "Juan Reza\nDike Sabrina\nPiche Kota\nDJ Ray Rey\nDJ Toto Gamgam\nWandra Restustiyan\nSyahiba Saufa\nNovi Sasmita\nMaharani\nEva Nindya\nIsna Amsikan\nCamelia Putri\nYayang Welia\nSon Dheztrow\nRendy Da Silva\nNadia Rui\nRio Basier (Idol)\nYansen M. Bahen",
+    "organizer": "Pemerintah Kabupaten Lamandau",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pesta-cinta-lamandau-2026-2027-alun-alun-nanga-bulik-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/pesta-cinta-lamandau-2026-2027-alun-alun-nanga-bulik-2026-12-26"
+  }
+}
