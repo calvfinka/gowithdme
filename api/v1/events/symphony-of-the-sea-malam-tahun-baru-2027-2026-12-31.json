@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T10:04:09.408983+00:00",
+    "data_hash": "1b6bb7211c1c"
+  },
+  "data": {
+    "id": "a13c9fda-5aed-484f-a208-a0c378c8c3cf",
+    "slug": "symphony-of-the-sea-malam-tahun-baru-2027-2026-12-31",
+    "title": "Symphony of the Sea: Malam Tahun Baru 2027",
+    "title_en": "Symphony of the Sea: New Year's Eve 2027",
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Pulau Untung Jawa, Kepulauan Seribu",
+    "event_date": "2026-12-31",
+    "end_date": null,
+    "price_label": "Harga belum diumumkan",
+    "description": "Symphony of the Sea menemani Teman Jakarta menyambut tahun 2027 di Pulau Untung Jawa, Kepulauan Seribu, pada 31 Desember 2026. Line-up: Happy Asmara, Mutiara Band, Purbaya Band, Lucky JAV Band, dan 1000 Nada Band. Acara dipandu MC Gopink dan Sekar Arum, serta Abang None Jakarta. Informasi tiket belum tersedia di unggahan resmi.",
+    "description_en": "Symphony of the Sea welcomes 2027 at Untung Jawa Island, Thousand Islands (Kepulauan Seribu), on 31 December 2026. Line-up: Happy Asmara, Mutiara Band, Purbaya Band, Lucky JAV Band and 1000 Nada Band, hosted by MC Gopink and Sekar Arum, with Abang None Jakarta. Ticket information is not available in the official post.",
+    "lineup": "Happy Asmara\nMutiara Band\nPurbaya Band\nLucky JAV Band\n1000 Nada Band",
+    "organizer": "Sudin Parekraf Kepulauan Seribu",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/symphony-of-the-sea-malam-tahun-baru-2027-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/symphony-of-the-sea-malam-tahun-baru-2027-2026-12-31"
+  }
+}

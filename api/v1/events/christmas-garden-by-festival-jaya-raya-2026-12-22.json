@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-20T10:04:09.408983+00:00",
+    "data_hash": "1b6bb7211c1c"
+  },
+  "data": {
+    "id": "656b9688-a760-489c-b66a-661ce2ea0354",
+    "slug": "christmas-garden-by-festival-jaya-raya-2026-12-22",
+    "title": "Christmas Garden by Festival Jaya Raya",
+    "title_en": "Christmas Garden by Festival Jaya Raya",
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Taman Lapangan Banteng, Jakarta",
+    "event_date": "2026-12-22",
+    "end_date": "2026-12-23",
+    "price_label": "Harga belum diumumkan",
+    "description": "Christmas Garden by Festival Jaya Raya digelar 22–23 Desember 2026 di Taman Lapangan Banteng, Jakarta. Rayakan Natal dengan bazar kreatif berisi beragam produk menarik dan lantunan Christmas Carol. Guest star: Geisha, Rumahsakit, Biru Baru, Niki Becker, Skarbu, dan Merseyside, dengan MC Harry Perdana, Ilona Budiman, Ismi Ingleton, dan Kimau. Kolaborasi dengan difotoin.id dan Pasar Keliling. Informasi tiket belum tersedia di unggahan resmi.",
+    "description_en": "Christmas Garden by Festival Jaya Raya takes place on 22–23 December 2026 at Taman Lapangan Banteng, Jakarta. Celebrate Christmas with a creative bazaar of interesting products and Christmas carols. Guest stars: Geisha, Rumahsakit, Biru Baru, Niki Becker, Skarbu and Merseyside, with MCs Harry Perdana, Ilona Budiman, Ismi Ingleton and Kimau. In collaboration with difotoin.id and Pasar Keliling. Ticket information is not available in the official post.",
+    "lineup": "Geisha\nRumahsakit\nBiru Baru\nNiki Becker\nSkarbu\nMerseyside",
+    "organizer": "Dinas Parekraf DKI Jakarta",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/christmas-garden-by-festival-jaya-raya-2026-12-22",
+    "url_en": "https://gowithdme.com/en/e/christmas-garden-by-festival-jaya-raya-2026-12-22"
+  }
+}
