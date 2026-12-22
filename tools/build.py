@@ -447,6 +447,7 @@ def ev_page(l,e):
     # organizer: hanya dari data asli (kolom organizer); tidak menebak, supaya tidak menyesatkan
     og=(e.get("organizer") or "").strip()
     if og: ld["organizer"]={"@type":"Organization","name":og}
+    if og and "performer" not in ld and e.get("category") in ("pameran","lari","naikgunung"): ld["performer"]={"@type":"Organization","name":og}  # performer cadangan: acara tanpa penampil memakai penyelenggara
     rows=[(t["when"],fdate(l,sd)+(" – "+fdate(l,ed) if ed!=sd else "")),(t["where"],where),(t["price"],e.get("price_label")),(t["lineup"],e.get("lineup"))]
     dl="".join(f"<dt>{esc(k)}</dt><dd>{(lineup_days_html(l,e) or lineup_html(l,e) or esc(v)) if k==t['lineup'] else esc(v)}</dd>" for k,v in rows if v)
     btn=f'<a class="b" rel="nofollow" href="../event-terdekat?e={esc(e["slug"])}">{t["open"]}</a>'+(f' <a class="b l" href="{esc(e["ticket_url"])}" rel="noopener nofollow" target="_blank">{t["tix"]}</a>' if e.get("ticket_url") and not past else "")
