@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-23T10:33:48.136102+00:00",
+    "data_hash": "9092611ecb25"
+  },
+  "data": {
+    "id": "992349a1-9d2a-4f0e-960d-146b45db9f65",
+    "slug": "sokin-kolektif-vol-24-tangerang-2026-12-27",
+    "title": "SOKIN KOLEKTIF Vol.24",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Tangerang",
+    "venue": "Teman Nongkrong Premier Ciputat",
+    "event_date": "2026-12-27",
+    "end_date": null,
+    "price_label": null,
+    "description": "SOKIN KOLEKTIF Vol.24 dijadwalkan berlangsung pada 27 Desember 2026 di Teman Nongkrong Premier Ciputat, Tangerang. Acara kategori festival ini meramaikan agenda musik akhir Desember 2026 dengan informasi harga tiket yang masih berstatus TBA.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "DARDERDOR",
+    "ticket_url": "https://www.goersapp.com/events/sokin-kolektif-vol24--gfzkm1",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sokin-kolektif-vol-24-tangerang-2026-12-27",
+    "url_en": "https://gowithdme.com/en/e/sokin-kolektif-vol-24-tangerang-2026-12-27"
+  }
+}
