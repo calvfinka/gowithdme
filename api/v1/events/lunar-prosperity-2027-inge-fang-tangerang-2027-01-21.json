@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-23T04:41:00.807951+00:00",
+    "data_hash": "20f1e634c904"
+  },
+  "data": {
+    "id": "00b4f778-f8dd-4925-8ef8-ec2d83e54653",
+    "slug": "lunar-prosperity-2027-inge-fang-tangerang-2027-01-21",
+    "title": "Lunar Prosperity 2027 Inge Fang",
+    "title_en": null,
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Tangerang",
+    "venue": "Angke Heritage - PIK 2",
+    "event_date": "2027-01-21",
+    "end_date": null,
+    "price_label": "Mulai Rp350.000",
+    "description": "✨ Exclusive Lunar New Year Celebration✨\nMari bersama menyambut Imlek 2027 dengan suasana penuh kebahagiaan, keakraban, kemeriahan, dan keberuntungan!\n\n🌟 DIMERIAHKAN OLEH:\n🎤 Inge Fang, SE., MBA\nReal Life Motivator\n🎵 Dharma Oratmangun\nPenyanyi, pencipta lagu & produser musik.\n(Adik Duta Besar Indonesia untuk China)\n🎶 Icha Yang\nArtis Indonesia, penyanyi Mandarin yang telah berkiprah di stasiun televisi China (Tiongkok), CCTV.\n🎤 Ano Yap\nPenyanyi Mandarin yang viral di kalangan masyarakat Tionghoa.\n🎙️ Ardes Goenawan – MC (Host Professional)Angke Heritage",
+    "description_en": null,
+    "lineup": "Inge Fang",
+    "organizer": "Angke Heritage",
+    "ticket_url": "https://www.yesplis.com/event/lunar-prosperity-2027-inge-fang",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/lunar-prosperity-2027-inge-fang-tangerang-2027-01-21",
+    "url_en": "https://gowithdme.com/en/e/lunar-prosperity-2027-inge-fang-tangerang-2027-01-21"
+  }
+}
