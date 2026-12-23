@@ -3,7 +3,7 @@ window.IB_CONFIG = {
   SUPABASE_URL: "https://jhqkylnqvhrljpaknjcg.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_WEpourxfk4IKga2XyxKucQ_hkmxuJnY",
   TURNSTILE_SITE_KEY: "0x4AAAAAAGsBhUlp68W44bhN",   // Cloudflare Turnstile "Site Key" (publik). Secret Key hanya di Supabase. Kosong = widget mati
-  EVENTS_SOURCE: "live",
+  EVENTS_SOURCE: "static",
   DEFAULT_CITY: "Bandung",
   VAPID_PUBLIC_KEY: "BK1qjnpi9oj0cjeRgS1uBCduniyd_sHQVzzOHrCs4eg0OsfV6xg7LDmL5YDUN4qAl5KAsou19kYZzxjJXJEqzB8",                         // kunci publik Web Push (lihat supabase/PUSH.md). Kosong = kartu "Notifikasi konser" di Profil disembunyikan
   CONTACT_EMAIL: "halo@gowithdme.com",          // umum: bantuan, tentang, order promosi, syarat
