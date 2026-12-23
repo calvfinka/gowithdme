@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-23T13:20:32.028975+00:00",
+    "data_hash": "0d84a8caad76"
+  },
+  "data": {
+    "id": "9783a7ad-46e3-4ed4-9de0-01f44aea5e11",
+    "slug": "deliwafa-festival-vol-6-surabaya-2026-12-26",
+    "title": "Deliwafa Festival Vol 6",
+    "title_en": "Deliwafa Festival Vol 6",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Surabaya",
+    "venue": "Jatim Expo",
+    "event_date": "2026-12-26",
+    "end_date": null,
+    "price_label": "Rp100.000-Rp200.000",
+    "description": "Deliwafa Festival Vol 6 digelar Sabtu, 26 Desember 2026 pukul 14.00-23.00 WIB di Jatim Expo, Jl. Ahmad Yani No. 99, Surabaya. Tampil NDX AKA, Aftershine, Los Pakualamos, Sadewok, dan Valen DA7.\n\nTiket: Presale 2 Rp100.000, Couple Bundling Rp150.000 (2 orang), Group Bundling Rp200.000 (3 orang). Anak di bawah 5 tahun atau tinggi di bawah 110 cm tidak diperkenankan masuk. Tiket tidak dapat direfund kecuali acara dibatalkan penyelenggara.",
+    "description_en": "Deliwafa Festival Vol 6 takes place on Saturday, 26 December 2026, 14:00-23:00 WIB at Jatim Expo, Jl. Ahmad Yani No. 99, Surabaya, featuring NDX AKA, Aftershine, Los Pakualamos, Sadewok and Valen DA7.\n\nTickets: Presale 2 Rp100,000, Couple Bundling Rp150,000 (2 people), Group Bundling Rp200,000 (3 people). Children under 5 or under 110 cm are not admitted. Tickets are non-refundable unless the organizer cancels the event.",
+    "lineup": "NDX AKA\nAftershine\nLos Pakualamos\nSadewok\nValen DA7",
+    "organizer": "Deliwafa Festival",
+    "ticket_url": "https://tiketevent.com/event/deliwafa-festival-vol-6/2",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/deliwafa-festival-vol-6-surabaya-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/deliwafa-festival-vol-6-surabaya-2026-12-26"
+  }
+}

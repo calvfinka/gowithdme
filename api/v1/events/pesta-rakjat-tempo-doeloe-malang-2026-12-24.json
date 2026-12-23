@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-23T13:20:32.028975+00:00",
+    "data_hash": "0d84a8caad76"
+  },
+  "data": {
+    "id": "881662b7-397f-4b6b-ac89-d165f9c4ab2d",
+    "slug": "pesta-rakjat-tempo-doeloe-malang-2026-12-24",
+    "title": "Pesta Rakjat Tempo Doeloe",
+    "title_en": "Pesta Rakjat Tempo Doeloe",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Malang",
+    "venue": "Museum Brawijaya Kota Malang",
+    "event_date": "2026-12-24",
+    "end_date": "2026-12-31",
+    "price_label": null,
+    "description": "Pesta Rakjat Tempo Doeloe berlangsung 24-31 Desember 2026 di Museum Brawijaya, Kota Malang, mulai pukul 15.00 WIB. Acaranya meliputi festival kuliner Nusantara, kuda lumping, bantengan, parade tari Nusantara, live musik nostalgia, hingga pesta kembang api menyambut Tahun Baru 2027.\n\nInformasi harga tiket belum tersedia.",
+    "description_en": "Pesta Rakjat Tempo Doeloe runs from 24 to 31 December 2026 at Museum Brawijaya, Malang, starting at 15:00 WIB. The programme includes an Indonesian food festival, kuda lumping and bantengan performances, a traditional dance parade, live nostalgic music and New Year 2027 fireworks.\n\nTicket price information is not yet available.",
+    "lineup": null,
+    "organizer": null,
+    "ticket_url": "https://infokonser.id/festival-musik-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pesta-rakjat-tempo-doeloe-malang-2026-12-24",
+    "url_en": "https://gowithdme.com/en/e/pesta-rakjat-tempo-doeloe-malang-2026-12-24"
+  }
+}
