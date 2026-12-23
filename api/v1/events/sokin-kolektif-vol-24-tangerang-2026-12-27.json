@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-23T10:33:48.136102+00:00",
-    "data_hash": "9092611ecb25"
+    "data_hash": "d9af95180c6b"
   },
   "data": {
     "id": "992349a1-9d2a-4f0e-960d-146b45db9f65",
@@ -28,7 +28,7 @@
     "price_label": null,
     "description": "SOKIN KOLEKTIF Vol.24 dijadwalkan berlangsung pada 27 Desember 2026 di Teman Nongkrong Premier Ciputat, Tangerang. Acara kategori festival ini meramaikan agenda musik akhir Desember 2026 dengan informasi harga tiket yang masih berstatus TBA.",
     "description_en": null,
-    "lineup": null,
+    "lineup": "Suri\nRockafiller\nZenoa\nGutward\nPlanetica\nSynchoir",
     "organizer": "DARDERDOR",
     "ticket_url": "https://www.goersapp.com/events/sokin-kolektif-vol24--gfzkm1",
     "mountain": null,
