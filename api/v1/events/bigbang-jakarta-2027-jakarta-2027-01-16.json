@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-24T04:32:49.538799+00:00",
+    "data_hash": "b7ec2ae2e34c"
+  },
+  "data": {
+    "id": "a2eb7749-6c9f-4ad0-9cc1-992fea473ad0",
+    "slug": "bigbang-jakarta-2027-jakarta-2027-01-16",
+    "title": "BIGBANG Jakarta 2027",
+    "title_en": "BIGBANG Jakarta 2027",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Jakarta",
+    "venue": "Jakarta International Stadium",
+    "event_date": "2027-01-16",
+    "end_date": "2027-01-17",
+    "price_label": "Rp1.550.000-Rp6.500.000",
+    "description": "BIGBANG 2026-2027 WORLD TOUR XX : COSMOS IN JAKARTA digelar 16 dan 17 Januari 2027 di Jakarta International Stadium. Pertunjukan 16 Januari sudah sold out, lalu promotor menambah jadwal 17 Januari. Harga tiket Rp1.550.000 hingga Rp6.500.000, belum termasuk pajak 10%, biaya platform 6%, dan biaya lain. Pembelian resmi melalui bigbanginjakarta.com atau loket.com.",
+    "description_en": "BIGBANG 2026-2027 WORLD TOUR XX : COSMOS IN JAKARTA takes place on 16 and 17 January 2027 at Jakarta International Stadium. The 16 January show sold out, and the promoter added a 17 January show. Tickets range from Rp1,550,000 to Rp6,500,000, excluding 10% tax, a 6% platform fee and other charges. Official sales are through bigbanginjakarta.com or loket.com.",
+    "lineup": "BIGBANG",
+    "organizer": "PK Entertainment",
+    "ticket_url": "https://bigbanginjakarta.com/",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bigbang-jakarta-2027-jakarta-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/bigbang-jakarta-2027-jakarta-2027-01-16"
+  }
+}

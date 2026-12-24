@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-24T04:32:49.538799+00:00",
+    "data_hash": "b7ec2ae2e34c"
+  },
+  "data": {
+    "id": "42b03676-37ff-4df6-a70a-326d263f090e",
+    "slug": "lalala-fest-2027-tangerang-selatan-2027-01-17",
+    "title": "LaLaLa Fest 2027",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Tangerang Selatan",
+    "venue": "ICE BSD City",
+    "event_date": "2027-01-17",
+    "end_date": null,
+    "price_label": "Mulai Rp1.350.000",
+    "description": "LaLaLa Fest 2027 hadir sebagai festival musik satu hari di ICE BSD City, Tangerang Selatan, pada 17 Januari 2027. Edisi terbaru ini menampilkan Olivia Dean sebagai headliner di lokasi indoor serbaguna yang nyaman. Tiket tersedia dalam kategori Early Entry Rp1.350.000, General Admission Rp1.500.000, VIP Rp2.500.000, serta paket VVIP untuk enam orang seharga Rp28.000.000.",
+    "description_en": null,
+    "lineup": "Olivia Dean",
+    "organizer": null,
+    "ticket_url": "https://www.liputan6.com/showbiz/read/8309319/harga-tiket-lalala-fest-2027-siap-siap-ketemu-olivia-dean-di-ice-bsd-city",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/lalala-fest-2027-tangerang-selatan-2027-01-17",
+    "url_en": "https://gowithdme.com/en/e/lalala-fest-2027-tangerang-selatan-2027-01-17"
+  }
+}
