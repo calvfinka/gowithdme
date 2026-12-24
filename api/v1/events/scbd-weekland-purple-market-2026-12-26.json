@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-24T16:13:18.442799+00:00",
+    "data_hash": "dbde7a86eb77"
+  },
+  "data": {
+    "id": "459e292c-24cd-4593-8520-b79de23c6f42",
+    "slug": "scbd-weekland-purple-market-2026-12-26",
+    "title": "SCBD Festive Tetralogy: SCBD Weekland Purple Market",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "SCBD Weekland, SCBD Park, Jakarta Selatan",
+    "event_date": "2026-12-26",
+    "end_date": "2026-12-30",
+    "price_label": "Gratis (belum dikonfirmasi penyelenggara)",
+    "description": "SCBD Weekland Purple Market digelar 26-30 Desember 2026 pukul 07.00-22.00 WIB di SCBD Weekland, SCBD Park, Jakarta Selatan. Bazar bertema ungu dengan deretan UMKM, kuliner, dan produk kreatif lokal, plus hiburan dan aktivitas festive. Merupakan seri kedua SCBD Festive Tetralogy.",
+    "description_en": null,
+    "lineup": null,
+    "organizer": "Creative Event Entertainment (CEE)",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/scbd-weekland-purple-market-2026-12-26",
+    "url_en": "https://gowithdme.com/en/e/scbd-weekland-purple-market-2026-12-26"
+  }
+}

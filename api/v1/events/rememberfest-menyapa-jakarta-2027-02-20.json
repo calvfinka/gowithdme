@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-24T16:03:24.963957+00:00",
-    "data_hash": "28b063aed5c1"
+    "data_updated_at": "2026-12-24T16:13:18.442799+00:00",
+    "data_hash": "dbde7a86eb77"
   },
   "data": {
     "id": "6a64d922-c0d3-416c-b287-1d31cf4b5119",
@@ -28,9 +28,9 @@
     "price_label": "Harga belum diumumkan",
     "description": "Rememberfest Menyapa digelar dua hari, 20–21 Februari 2027 di Open Space JIExpo dan Gambir Expo Kemayoran, Jakarta. The Jeblogs sudah diumumkan sebagai penampil, dan nama-nama lain akan menyusul. Tiket tersedia di Goers, Artatix, dan detikevent.",
     "description_en": "Rememberfest Menyapa runs for two days, 20–21 February 2027, at Open Space JIExpo and Gambir Expo Kemayoran, Jakarta. The Jeblogs are the first announced performer, with more names to follow. Tickets are available on Goers, Artatix, and detikevent.",
-    "lineup": "The Jeblogs\nPerunggu\nSalman Al Jugjawy\nOpick\nRumahsakit\nLine-up lainnya menyusul",
+    "lineup": "The Jeblogs\nSalman Al Jugjawy\nPerunggu\nOpick\nUngu\nRumahsakit\nNasida Ria\nMurphy Radio\nKerispatih x Sammy Simorangkir\nColorcode\nLine-up lainnya (Phase 2) menyusul",
     "organizer": "remember fest",
-    "ticket_url": null,
+    "ticket_url": "https://www.goersapp.com/events/remember-menyapa-jakarta--upd3bn",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,

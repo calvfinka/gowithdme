@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-24T16:13:18.442799+00:00",
+    "data_hash": "dbde7a86eb77"
+  },
+  "data": {
+    "id": "d5420773-0250-4162-bdb5-0a6492e34bbd",
+    "slug": "pasar-wiwitan-scbd-2027-01-02",
+    "title": "SCBD Festive Tetralogy: Pasar Wiwitan SCBD",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "SCBD Park, Jakarta Selatan",
+    "event_date": "2027-01-02",
+    "end_date": "2027-01-03",
+    "price_label": "Gratis (belum dikonfirmasi penyelenggara)",
+    "description": "Pasar Wiwitan SCBD edisi awal tahun digelar 2-3 Januari 2027 pukul 07.00-22.00 WIB di SCBD Park, Jakarta Selatan. Creative marketplace yang menampilkan produk, kuliner, dan karya kreatif lokal (The Local Market bersama Creative Event Entertainment), dengan penampilan Ardhito Pramono pada 2 Januari dan Bilal Indrajaya pada 3 Januari. Merupakan seri penutup SCBD Festive Tetralogy.",
+    "description_en": null,
+    "lineup": "Ardhito Pramono (2 Jan)\nBilal Indrajaya (3 Jan)",
+    "organizer": "Creative Event Entertainment (CEE) x The Local Market",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/pasar-wiwitan-scbd-2027-01-02",
+    "url_en": "https://gowithdme.com/en/e/pasar-wiwitan-scbd-2027-01-02"
+  }
+}

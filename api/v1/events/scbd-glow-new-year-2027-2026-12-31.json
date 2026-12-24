@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-24T16:13:18.442799+00:00",
+    "data_hash": "dbde7a86eb77"
+  },
+  "data": {
+    "id": "218796b6-6132-404c-a5bb-37b1c8f4b4ae",
+    "slug": "scbd-glow-new-year-2027-2026-12-31",
+    "title": "SCBD Festive Tetralogy: Glow New Year 2027",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "SCBD Weekland, SCBD Park, Jakarta Selatan",
+    "event_date": "2026-12-31",
+    "end_date": "2027-01-01",
+    "price_label": "Gratis (belum dikonfirmasi penyelenggara)",
+    "description": "Glow New Year 2027 adalah perayaan malam tahun baru di SCBD Weekland, SCBD Park, Jakarta Selatan. Countdown dimulai 31 Desember 2026 pukul 18.00 hingga 01.00 WIB, dilanjutkan acara siang-malam 1 Januari 2027 pukul 07.00-22.00 WIB. Menampilkan HIVI!, RBA Nanto, dan Batslucky. Merupakan seri ketiga SCBD Festive Tetralogy.",
+    "description_en": null,
+    "lineup": "HIVI!\nRBA Nanto\nBatslucky",
+    "organizer": "Creative Event Entertainment (CEE)",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/scbd-glow-new-year-2027-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/scbd-glow-new-year-2027-2026-12-31"
+  }
+}
