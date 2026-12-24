@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-24T16:03:24.963957+00:00",
+    "data_hash": "28b063aed5c1"
+  },
+  "data": {
+    "id": "581c8909-710f-46b3-a8cb-1459e95c1d97",
+    "slug": "jakarta-heritage-festival-2026-kota-tua-2026-12-27",
+    "title": "Jakarta Heritage Festival 2026",
+    "title_en": null,
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Kota Tua Jakarta",
+    "event_date": "2026-12-27",
+    "end_date": null,
+    "price_label": "Gratis",
+    "description": "Jakarta Heritage Festival 2026 bertajuk \"Joyful Nostalgic Adventure\" digelar Minggu, 27 Desember 2026 di Kota Tua Jakarta, pukul 15.00-22.00 WIB (area permainan tradisional dan ruang narasi buka mulai 10.00 WIB). Acara gratis dengan Utopia sebagai guest star, bersama Michel The Voice feat. Kike, Pitu Band, Onci Mikil, Balle Keroncong, Skarbu, dan band lainnya. Selain panggung hiburan, ada Eksplorasi Sore (walking tour), permainan tradisional untuk anak dan dewasa, Ngobrol Seru (mini talkshow), Ruang Narasi Jakarta (instalasi sejarah Jakarta), serta pertunjukan Silat Babeh Pelor dan Tari Sanggar Margasari. Tema: \"Saya, Kamu, Kita Semua melestarikan warisan Budaya Jakarta\".",
+    "description_en": null,
+    "lineup": "Utopia (Guest Star)\nMichel The Voice feat. Kike\nPitu Band\nOnci Mikil\nBalle Keroncong\nSkarbu\nPuzzle Band\nPIC JKT\nThe Force\nZEO Band\nPusara Band\nDasima Band\nKRKT",
+    "organizer": "Disparekraf DKI Jakarta & Unit Pengelola Kota Tua",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jakarta-heritage-festival-2026-kota-tua-2026-12-27",
+    "url_en": "https://gowithdme.com/en/e/jakarta-heritage-festival-2026-kota-tua-2026-12-27"
+  }
+}
