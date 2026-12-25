@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-25T08:38:50.748305+00:00",
+    "data_hash": "5d5dd0cae960"
+  },
+  "data": {
+    "id": "30c74119-20db-4e59-b118-aaeaf6a20d1a",
+    "slug": "metaphoria-summarecon-mall-serpong-2026-12-31",
+    "title": "Metaphoria: Summarecon Mall Serpong New Year Celebration 2027",
+    "title_en": "Metaphoria: Summarecon Mall Serpong New Year Celebration 2027",
+    "category": "konser",
+    "genre": null,
+    "city": "Tangerang",
+    "venue": "Unity Stage, Downtown Walk, Summarecon Mall Serpong, Kab. Tangerang",
+    "event_date": "2026-12-31",
+    "end_date": "2027-01-02",
+    "price_label": "Gratis",
+    "description": "Metaphoria adalah perayaan pergantian tahun di Summarecon Mall Serpong, dan gratis untuk umum.\n\nMalam tahun baru, Kamis 31 Desember 2026, mulai pukul 17.00 WIB: pesta kembang api, live music dan DJ show, humanoid parade, One Last Bite Festival by Pergikuliner, serta Wonder Sale diskon hingga 70% sampai tengah malam. TheOvertunes tampil pukul 23.00 WIB di Unity Stage.\n\nAwali 2027 bersama Danilla pada Sabtu, 2 Januari 2027 pukul 19.00 WIB, juga di Unity Stage, Downtown Walk.\n\nLokasi: Summarecon Mall Serpong, Jl. Gading Serpong Boulevard, Kabupaten Tangerang, Banten.",
+    "description_en": "Free-entry New Year celebration at Summarecon Mall Serpong. 31 Dec 2026 from 5 PM: fireworks, live music and DJ show, humanoid parade, food festival and sale. TheOvertunes perform at 11 PM at Unity Stage. Danilla performs on 2 Jan 2027 at 7 PM, Unity Stage, Downtown Walk.",
+    "lineup": "TheOvertunes (31 Des)\nDanilla (2 Jan)",
+    "organizer": "Summarecon Mall Serpong",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/metaphoria-summarecon-mall-serpong-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/metaphoria-summarecon-mall-serpong-2026-12-31"
+  }
+}
