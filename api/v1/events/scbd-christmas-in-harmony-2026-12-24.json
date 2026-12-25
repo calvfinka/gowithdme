@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-24T16:13:18.442799+00:00",
-    "data_hash": "dbde7a86eb77"
+    "data_hash": "a7155c0f0182"
   },
   "data": {
     "id": "c8a6f16e-5409-407c-b39a-b9152d90d31f",
@@ -25,7 +25,7 @@
     "venue": "SCBD Weekland, SCBD Park, Jakarta Selatan",
     "event_date": "2026-12-24",
     "end_date": "2026-12-25",
-    "price_label": "Gratis (belum dikonfirmasi penyelenggara)",
+    "price_label": "Gratis",
     "description": "Christmas in Harmony adalah seri pertama dari SCBD Festive Tetralogy, digelar 24-25 Desember 2026 pukul 16.00-22.00 WIB di SCBD Weekland, SCBD Park, Jakarta Selatan. Menghadirkan suasana Natal dengan pertunjukan, kuliner, dan aktivitas festive. SCBD Festive Tetralogy terdiri dari empat acara: Christmas in Harmony (24-25 Des), SCBD Weekland Purple Market (26-30 Des), Glow New Year 2027 (31 Des-1 Jan), dan Pasar Wiwitan SCBD (2-3 Jan).",
     "description_en": null,
     "lineup": null,
