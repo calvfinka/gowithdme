@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-25T17:17:46.33271+00:00",
+    "data_hash": "9dec6db34c6b"
+  },
+  "data": {
+    "id": "7286a912-7120-40c1-98ab-d0aff5ba2f87",
+    "slug": "gempita-2027-ancol-jakarta",
+    "title": "GEMPITA 2027 Ancol: Beach Fireworks Symphony",
+    "title_en": "GEMPITA 2027 Ancol: Beach Fireworks Symphony",
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Pantai Carnaval, Lagoon, dan Festival, Ancol, Jakarta Utara",
+    "event_date": "2026-12-31",
+    "end_date": "2027-01-01",
+    "price_label": "Tiket masuk Ancol Rp35.000",
+    "description": "Malam tahun baru di Ancol pada 31 Desember 2026 dengan konser pantai, pertunjukan drone, dan kembang api. Panggung utama di Pantai Carnaval mulai pukul 21.00 WIB. Tidak perlu tiket konser terpisah, cukup tiket masuk kawasan Ancol.",
+    "description_en": "New Year's Eve at Ancol on 31 December 2026 with beach concerts, a drone show and fireworks. The main stage at Carnaval Beach starts at 21.00 WIB. No separate concert ticket; regular Ancol admission applies.",
+    "lineup": "Iwan Fals\nUngu\nPeterpan\nTipe-X\nNew Pallapa\nTrio Macan",
+    "organizer": "Taman Impian Jaya Ancol dan SCTV",
+    "ticket_url": "https://www.ancol.com",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/gempita-2027-ancol-jakarta",
+    "url_en": "https://gowithdme.com/en/e/gempita-2027-ancol-jakarta"
+  }
+}

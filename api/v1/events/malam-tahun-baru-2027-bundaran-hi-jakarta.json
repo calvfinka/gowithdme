@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-25T17:17:46.33271+00:00",
+    "data_hash": "9dec6db34c6b"
+  },
+  "data": {
+    "id": "fe7aaa58-0cb7-4bb2-bbaf-4bbae775b65c",
+    "slug": "malam-tahun-baru-2027-bundaran-hi-jakarta",
+    "title": "Malam Tahun Baru Jakarta 2027 di Bundaran HI: Satu Kota, Seribu Cerita",
+    "title_en": "Jakarta New Year's Eve 2027 at Bundaran HI",
+    "category": "festival",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Bundaran HI, kawasan Sudirman-Thamrin, Jakarta Pusat",
+    "event_date": "2026-12-31",
+    "end_date": "2027-01-01",
+    "price_label": "Gratis",
+    "description": "Perayaan malam tahun baru Pemprov DKI Jakarta pada Kamis, 31 Desember 2026, bertema Satu Kota, Seribu Cerita, Menyambut 5 Abad Jakarta. Ada musik, pertunjukan cahaya, drone, dan kembang api. Sebagian ruas Sudirman-Thamrin ditutup. Petasan dilarang. Transjakarta, MRT, dan LRT Jakarta bertarif Rp1.",
+    "description_en": "The Jakarta provincial government's free New Year's Eve celebration on 31 December 2026, with music, light and drone shows, and fireworks. Parts of Sudirman-Thamrin will be closed. Firecrackers are banned.",
+    "lineup": null,
+    "organizer": "Pemerintah Provinsi DKI Jakarta",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/malam-tahun-baru-2027-bundaran-hi-jakarta",
+    "url_en": "https://gowithdme.com/en/e/malam-tahun-baru-2027-bundaran-hi-jakarta"
+  }
+}
