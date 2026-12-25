@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-25T17:17:46.33271+00:00",
-    "data_hash": "1272d6679b58"
+    "data_hash": "6e0438c77e66"
   },
   "data": {
     "id": "626b5902-c9d0-4643-bb88-20c76c05d902",
@@ -30,7 +30,7 @@
     "description_en": null,
     "lineup": null,
     "organizer": null,
-    "ticket_url": null,
+    "ticket_url": "https://www.sanurmarathon.com",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,
