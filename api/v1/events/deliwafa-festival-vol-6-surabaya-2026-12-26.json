@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-25T17:17:46.33271+00:00",
-    "data_hash": "37faa11f43e9"
+    "data_hash": "96b0be307009"
   },
   "data": {
     "id": "9783a7ad-46e3-4ed4-9de0-01f44aea5e11",
@@ -25,10 +25,10 @@
     "venue": "Jatim Expo",
     "event_date": "2026-12-26",
     "end_date": null,
-    "price_label": "Rp100.000-Rp200.000",
-    "description": "Deliwafa Festival Vol 6 digelar Sabtu, 26 Desember 2026 pukul 14.00-23.00 WIB di Jatim Expo, Jl. Ahmad Yani No. 99, Surabaya. Tampil NDX AKA, Aftershine, Los Pakualamos, Sadewok, dan Valen DA7.\n\nTiket: Presale 2 Rp100.000, Couple Bundling Rp150.000 (2 orang), Group Bundling Rp200.000 (3 orang). Anak di bawah 5 tahun atau tinggi di bawah 110 cm tidak diperkenankan masuk. Tiket tidak dapat direfund kecuali acara dibatalkan penyelenggara.",
-    "description_en": "Deliwafa Festival Vol 6 takes place on Saturday, 26 December 2026, 14:00-23:00 WIB at Jatim Expo, Jl. Ahmad Yani No. 99, Surabaya, featuring NDX AKA, Aftershine, Los Pakualamos, Sadewok and Valen DA7.\n\nTickets: Presale 2 Rp100,000, Couple Bundling Rp150,000 (2 people), Group Bundling Rp200,000 (3 people). Children under 5 or under 110 cm are not admitted. Tickets are non-refundable unless the organizer cancels the event.",
-    "lineup": "NDX AKA\nAftershine\nLos Pakualamos\nSadewok\nValen DA7",
+    "price_label": "Rp75.000–Rp200.000",
+    "description": "Deliwafa Festival Vol. 6 digelar Sabtu, 26 Desember 2026 pukul 14.00–23.00 WIB di Jatim Expo, Surabaya. Festival musik dan hiburan akhir tahun ini menghadirkan NDX AKA, Aftershine, Los Pakualamos, Sadewok, dan Valen Da7.\n\nTiket dijual dalam beberapa fase: Presale 1 dan Presale 2 kategori Festival, serta paket Couple Bundling (2 orang dalam 1 tiket) dan Group Bundling (3 orang dalam 1 tiket). Rentang harga yang tercantum di halaman tiket Rp75.000 sampai Rp200.000.",
+    "description_en": "Deliwafa Festival Vol. 6 takes place on Saturday, 26 December 2026, 14:00-23:00 WIB at Jatim Expo, Surabaya, with NDX AKA, Aftershine, Los Pakualamos, Sadewok and Valen Da7.\n\nTickets are sold in phases: Presale 1 and Presale 2 (Festival category), plus Couple Bundling (2 people per ticket) and Group Bundling (3 people per ticket). Prices listed range from Rp75,000 to Rp200,000.",
+    "lineup": "NDX AKA\nAftershine\nLos Pakualamos\nSadewok\nValen Da7",
     "organizer": "Deliwafa Festival",
     "ticket_url": "https://tiketevent.com/event/deliwafa-festival-vol-6/2",
     "mountain": null,

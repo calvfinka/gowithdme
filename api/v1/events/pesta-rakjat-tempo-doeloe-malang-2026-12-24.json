@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-25T17:17:46.33271+00:00",
-    "data_hash": "37faa11f43e9"
+    "data_hash": "96b0be307009"
   },
   "data": {
     "id": "881662b7-397f-4b6b-ac89-d165f9c4ab2d",
@@ -25,9 +25,9 @@
     "venue": "Museum Brawijaya Kota Malang",
     "event_date": "2026-12-24",
     "end_date": "2026-12-31",
-    "price_label": null,
-    "description": "Pesta Rakjat Tempo Doeloe berlangsung 24-31 Desember 2026 di Museum Brawijaya, Kota Malang, mulai pukul 15.00 WIB. Acaranya meliputi festival kuliner Nusantara, kuda lumping, bantengan, parade tari Nusantara, live musik nostalgia, hingga pesta kembang api menyambut Tahun Baru 2027.\n\nInformasi harga tiket belum tersedia.",
-    "description_en": "Pesta Rakjat Tempo Doeloe runs from 24 to 31 December 2026 at Museum Brawijaya, Malang, starting at 15:00 WIB. The programme includes an Indonesian food festival, kuda lumping and bantengan performances, a traditional dance parade, live nostalgic music and New Year 2027 fireworks.\n\nTicket price information is not yet available.",
+    "price_label": "info menyusul",
+    "description": "Pesta Rakjat Tempo Doeloe digelar 24–31 Desember 2026 di Museum Brawijaya, Kota Malang, mulai pukul 15.00 WIB. Rangkaian acaranya meliputi Festival Kuliner Nusantara, Kuda Lumping, Bantengan, parade tarian Nusantara, live musik nostalgia, dan pesta kembang api menyambut Tahun Baru 2027.\n\nNama pengisi live musik dan harga tiket belum diumumkan.",
+    "description_en": "Pesta Rakjat Tempo Doeloe runs 24-31 December 2026 at Museum Brawijaya, Malang, from 15:00 WIB, with a Nusantara food festival, Kuda Lumping, Bantengan, a Nusantara dance parade, nostalgic live music and New Year 2027 fireworks. Live music acts and ticket prices have not been announced.",
     "lineup": null,
     "organizer": null,
     "ticket_url": "https://infokonser.id/festival-musik-2026",
