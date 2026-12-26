@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
+    "data_hash": "46b1ad03634f"
+  },
+  "data": {
+    "id": "bb2fd521-65a6-4ed4-a2f4-b4b4a0440ea1",
+    "slug": "tago-festival-lumajang-2027",
+    "title": "Tago Festival Lumajang 2027",
+    "title_en": "Tago Festival Lumajang 2027",
+    "category": "festival",
+    "genre": "Hip-hop & Pop Jawa",
+    "city": "Lumajang",
+    "venue": "Stadion Semeru, Lumajang",
+    "event_date": "2027-01-03",
+    "end_date": null,
+    "price_label": "Presale 3: Festival Rp110.000, VIP Rp200.000",
+    "description": "Tago Festival Lumajang 2027 digelar Minggu, 3 Januari 2027 pukul 15.00–22.00 WIB di Stadion Semeru, Lumajang. Pengisi acara: NDX AKA, Aftershine, Lavora, Pendhoza, Mr. Jono & Joni, dan Ajeng Febria.\n\nTiket tersedia kategori Festival dan VIP lewat aplikasi TAGO atau TAG Media. Periode Early Bird, Presale 1, dan Presale 2 sudah habis; Presale 3 dijual Festival Rp110.000 dan VIP Rp200.000. Promotor: CREATIVETAG (@creativetag.id).",
+    "description_en": "Tago Festival Lumajang 2027 takes place on Sunday, 3 January 2027, 3:00–10:00 PM WIB, at Stadion Semeru, Lumajang. Performers: NDX AKA, Aftershine, Lavora, Pendhoza, Mr. Jono & Joni, and Ajeng Febria.\n\nTickets come in Festival and VIP categories via the TAGO app or TAG Media. Early Bird, Presale 1 and Presale 2 are sold out; Presale 3 is Festival Rp110,000 and VIP Rp200,000. Promoter: CREATIVETAG (@creativetag.id).",
+    "lineup": "NDX AKA, Aftershine, Lavora, Pendhoza, Mr. Jono & Joni, Ajeng Febria",
+    "organizer": "CREATIVETAG",
+    "ticket_url": "https://www.tagmedia.id/event/64",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/tago-festival-lumajang-2027",
+    "url_en": "https://gowithdme.com/en/e/tago-festival-lumajang-2027"
+  }
+}
