@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T11:03:33.435236+00:00",
+    "data_hash": "0a163c71b210"
+  },
+  "data": {
+    "id": "71896493-25d0-4ef4-a173-7314a07c47e2",
+    "slug": "wib-festival-2027-jakarta-2027-02-27",
+    "title": "WIB Festival 2027 (Waktu Indonesia Berbuka)",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Jakarta",
+    "venue": "Parkir Timur Senayan, Jakarta",
+    "event_date": "2027-02-27",
+    "end_date": "2027-02-28",
+    "price_label": "Two Day Pass mulai Rp170.000",
+    "description": "WIB (Waktu Indonesia Berbuka) Festival 2027 digelar 27-28 Februari 2027 di Parkir Timur Senayan, Jakarta, dengan konsep menunggu waktu berbuka puasa bersama musisi. Phase 1 lineup: Day 1 Hindia dan .Feast, Day 2 Dongker dan Fiersa Besari, serta musisi lainnya yang akan diumumkan. Tiket Presale 1 sudah habis terjual; Presale 2 kini tersedia di Addtix (Two Days Pass Reguler Rp170.000, VIP Rp250.000, belum termasuk booking fee). Harga Presale 1 per hari: Sendiri Rp99.000, Berdua Rp85.000/orang, Berempat Rp75.000/orang; VIP Sendiri Rp125.000, VIP Berdua Rp110.000/orang, VIP Berempat Rp100.000/orang. Benefit VIP: antrian masuk khusus, toilet khusus, dan area menonton paling depan.",
+    "description_en": null,
+    "lineup": "Day 1: Hindia\nDay 1: .Feast\nDay 2: Dongker\nDay 2: Fiersa Besari\nDan musisi lainnya",
+    "organizer": null,
+    "ticket_url": "https://www.addtix.id/event/wib-festival-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/wib-festival-2027-jakarta-2027-02-27",
+    "url_en": "https://gowithdme.com/en/e/wib-festival-2027-jakarta-2027-02-27"
+  }
+}
