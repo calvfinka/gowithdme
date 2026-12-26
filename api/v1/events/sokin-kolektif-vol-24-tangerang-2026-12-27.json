@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "992349a1-9d2a-4f0e-960d-146b45db9f65",
@@ -22,12 +22,12 @@
     "category": "festival",
     "genre": null,
     "city": "Tangerang",
-    "venue": "Teman Nongkrong Premier Ciputat",
+    "venue": "Teman Nongkrong Premier, Jl. Dewi Sartika No. 31, Ciputat",
     "event_date": "2026-12-27",
     "end_date": null,
-    "price_label": null,
-    "description": "SOKIN KOLEKTIF Vol.24 dijadwalkan berlangsung pada 27 Desember 2026 di Teman Nongkrong Premier Ciputat, Tangerang. Acara kategori festival ini meramaikan agenda musik akhir Desember 2026 dengan informasi harga tiket yang masih berstatus TBA.",
-    "description_en": null,
+    "price_label": "Mulai dari Gratis (via Goers)",
+    "description": "SOKIN KOLEKTIF Vol.24 digelar Minggu, 27 Desember 2026 pukul 17.00 WIB di Teman Nongkrong Premier, Ciputat. Acara ini dibuat DARDERDOR, kolektif asal Tangerang Selatan yang rutin menggelar program musik dari Tangsel hingga berbagai kota di Jawa.\n\nPenampil: Suri, Rockafiller, Zenoa, Gutward, Planetica, dan Synchoir. Tiket tersedia lewat Goers, mulai dari gratis.",
+    "description_en": "SOKIN KOLEKTIF Vol.24 takes place on Sunday, 27 December 2026 at 17:00 WIB at Teman Nongkrong Premier, Ciputat, organized by the South Tangerang collective DARDERDOR. Acts: Suri, Rockafiller, Zenoa, Gutward, Planetica and Synchoir. Tickets via Goers, starting from free.",
     "lineup": "Suri\nRockafiller\nZenoa\nGutward\nPlanetica\nSynchoir",
     "organizer": "DARDERDOR",
     "ticket_url": "https://www.goersapp.com/events/sokin-kolektif-vol24--gfzkm1",

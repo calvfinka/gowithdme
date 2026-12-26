@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "cb6727de-24a7-441d-b74e-b34480d29c1a",
@@ -25,9 +25,9 @@
     "venue": "Plaza Keong Mas TMII, Jakarta",
     "event_date": "2026-12-26",
     "end_date": null,
-    "price_label": null,
-    "description": "Jelajah Nusantara Menuju 5 Abad Jakarta. Festival Semarak Nusantara 2026 menghadirkan tari kreasi nusantara, kuliner nusantara, video mapping, konser musik, dan fashion show Abang None Jakarta. Dipandu MC Danar Gumilang dan Almira Alkatiri. Dimulai pukul 17.00 WIB sampai selesai.",
-    "description_en": "Jakarta Festival Semarak Nusantara 2026 (\"Jelajah Nusantara Menuju 5 Abad Jakarta\") takes place on Saturday, 26 December 2026 at Plaza Keong Mas, Taman Mini Indonesia Indah (TMII), Jakarta, starting at 5 pm (WIB) until finished. The programme features Nusantara creative dance, Nusantara culinary, video mapping, a music concert with Kangen Band, Aviwkila, KPK (Kelompok Pemuda Koplo), and Aoda Pata, and a fashion show by Abang None Jakarta, hosted by MC Danar Gumilang and Almira Alkatiri.\n\nOrganized by Anjungan DKI Jakarta TMII (Graha Wisata). The organizer provides an online reservation link; check its official Instagram @anjungandangrahawisata for entry and ticket details before you go.",
+    "price_label": "Tiket masuk TMII Rp35.000 (akhir pekan)",
+    "description": "Jelajah Nusantara Menuju 5 Abad Jakarta. Festival Semarak Nusantara 2026 menghadirkan tari kreasi nusantara, kuliner nusantara, video mapping, konser musik, dan fashion show Abang None Jakarta. Dipandu MC Danar Gumilang dan Almira Alkatiri. Dimulai pukul 17.00 WIB sampai selesai.\n\nTiket masuk TMII akhir pekan Rp35.000. Selama libur Nataru, TMII memberi diskon 30% tiket masuk bagi pengunjung berpakaian ungu atau yang menunjukkan tiket konser BTS di loket. Festival digelar di Plaza Keong Mas, kawasan Bambu Apus, Cipayung, Jakarta Timur.",
+    "description_en": "Jakarta Festival Semarak Nusantara 2026 (\"Jelajah Nusantara Menuju 5 Abad Jakarta\") takes place on Saturday, 26 December 2026 at Plaza Keong Mas, Taman Mini Indonesia Indah (TMII), Jakarta, starting at 5 pm (WIB) until finished. The programme features Nusantara creative dance, Nusantara culinary, video mapping, a music concert with Kangen Band, Aviwkila, KPK (Kelompok Pemuda Koplo), and Aoda Pata, and a fashion show by Abang None Jakarta, hosted by MC Danar Gumilang and Almira Alkatiri.\n\nOrganized by Anjungan DKI Jakarta TMII (Graha Wisata). The organizer provides an online reservation link; check its official Instagram @anjungandangrahawisata for entry and ticket details before you go.\n\nTMII weekend entry ticket is Rp35,000. During the holidays, TMII offers a 30% discount on entry for visitors wearing purple or showing a BTS concert ticket at the counter.",
     "lineup": "Kangen Band, Aviwkila, KPK (Kelompok Pemuda Koplo), Abang None Jakarta, Aoda Pata",
     "organizer": "Anjungan DKI Jakarta TMII (Graha Wisata)",
     "ticket_url": "https://bit.ly/ReservasiGrahaWisata",

@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "fe7aaa58-0cb7-4bb2-bbaf-4bbae775b65c",
@@ -26,9 +26,9 @@
     "event_date": "2026-12-31",
     "end_date": "2027-01-01",
     "price_label": "Gratis",
-    "description": "Perayaan malam tahun baru Pemprov DKI Jakarta di Bundaran Hotel Indonesia, Kamis 31 Desember 2026 pukul 18.30 - 00.30 WIB. Ada video mapping, drone show, lighting show, kembang api, penampilan musik, dan bintang tamu spesial. Sebagian ruas Sudirman-Thamrin ditutup. Petasan dilarang. Transjakarta, MRT, dan LRT Jakarta bertarif Rp1.",
-    "description_en": "The Jakarta provincial government's free New Year's Eve celebration at Bundaran HI, 31 December 2026, 18.30 - 00.30 WIB, with video mapping, drone and lighting shows, fireworks, music and a special guest star. Parts of Sudirman-Thamrin will be closed. Firecrackers are banned.",
-    "lineup": null,
+    "description": "Perayaan malam tahun baru Pemprov DKI Jakarta di Bundaran Hotel Indonesia, Kamis 31 Desember 2026 pukul 18.30 - 00.30 WIB. Ada video mapping, drone show, lighting show, kembang api, penampilan musik, dan bintang tamu spesial. Sebagian ruas Sudirman-Thamrin ditutup. Petasan dilarang. Transjakarta, MRT, dan LRT Jakarta bertarif Rp1.\n\nBintang tamu yang sudah diumumkan Pemprov DKI: Denny Caknan. Daftar penampil lengkap, dari dangdut, pop, hingga rock, masih menunggu pengumuman resmi. Kembang api diizinkan, sedangkan petasan dilarang. Sebanyak 12 ikon kota, termasuk Bundaran HI dan Monas, diterangi lampu ungu.",
+    "description_en": "The Jakarta provincial government's free New Year's Eve celebration at Bundaran HI, 31 December 2026, 18.30 - 00.30 WIB, with video mapping, drone and lighting shows, fireworks, music and a special guest star. Parts of Sudirman-Thamrin will be closed. Firecrackers are banned.\n\nAnnounced guest star: Denny Caknan. The full lineup (dangdut, pop and rock) has not been announced. Fireworks are allowed, firecrackers are banned. Twelve city icons, including Bundaran HI and Monas, are lit in purple.",
+    "lineup": "Denny Caknan (bintang tamu)",
     "organizer": "Pemerintah Provinsi DKI Jakarta",
     "ticket_url": null,
     "mountain": null,

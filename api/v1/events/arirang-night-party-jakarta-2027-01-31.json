@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "4104c35b-9c37-46f8-857f-3f4fe149e009",
@@ -20,7 +20,7 @@
     "title": "Arirang Night Party",
     "title_en": "Arirang Night Party",
     "category": "konser",
-    "genre": "K-pop",
+    "genre": null,
     "city": "Jakarta",
     "venue": "Citra Xperience Kemayoran (Outdoor Area), Jakarta",
     "event_date": "2027-01-31",

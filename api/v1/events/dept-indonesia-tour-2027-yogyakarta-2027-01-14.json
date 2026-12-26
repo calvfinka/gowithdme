@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "932acd77-a0c6-4212-bcee-d0b71e72c55b",
@@ -20,7 +20,7 @@
     "title": "DEPT Indonesia Tour 2027 — Yogyakarta",
     "title_en": "DEPT Indonesia Tour 2027 — Yogyakarta",
     "category": "konser",
-    "genre": "Pop / R&B",
+    "genre": null,
     "city": "Yogyakarta",
     "venue": "Lounge Taru Martani 1918, Yogyakarta",
     "event_date": "2027-01-14",

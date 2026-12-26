@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "e4708f4e-bf88-4f18-82e5-1daf400c9b8d",
@@ -30,7 +30,7 @@
     "description_en": "Artefac UNS 2026 is the annual festival of the Faculty of Economics and Business, Universitas Sebelas Maret. The closing ceremony is a pop and indie concert at De Tjolomadoe, Karanganyar, 15 January 2027, 15:00-21:00 WIB, featuring Perunggu, The Jeblogs, The SKIT, THE Showcase, THE KICK, The Adams and Festivalist. Tickets from Rp90,000.",
     "lineup": "Perunggu\nThe Jeblogs\nThe SKIT\nTHE Showcase\nTHE KICK\nThe Adams\nFestivalist",
     "organizer": "ARTEFAC UNS",
-    "ticket_url": "https://infokonser.id/konser/artefac-uns-2026",
+    "ticket_url": "https://artatix.co.id/event/artefac_uns_2026",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,

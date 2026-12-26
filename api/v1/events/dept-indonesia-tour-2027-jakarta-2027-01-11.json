@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "1dd728fd-cddc-4fe5-b769-45f2dc987888",
@@ -20,7 +20,7 @@
     "title": "DEPT Indonesia Tour 2027 — Jakarta",
     "title_en": "DEPT Indonesia Tour 2027 — Jakarta",
     "category": "konser",
-    "genre": "Pop / R&B",
+    "genre": null,
     "city": "Jakarta",
     "venue": "Diantara Sore Coffee Eatery and Creative Hub, Jakarta",
     "event_date": "2027-01-11",

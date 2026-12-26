@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "120e0d4c-25e7-416c-ae90-c4a5d5558bc1",
@@ -25,9 +25,9 @@
     "venue": "Concert Hall Taman Budaya Yogyakarta",
     "event_date": "2027-01-02",
     "end_date": "2027-01-02",
-    "price_label": "Daftar peserta Rp35.000",
-    "description": "MAHA TAWA 2027 adalah kompetisi stand up comedy dengan Grand Final offline pada Sabtu, 2 Januari 2027 di Taman Budaya Yogyakarta (Concert Hall). Seleksi dilakukan lewat video online pada 1 sampai 20 Desember 2026, dengan total hadiah Rp4.500.000. Biaya pendaftaran peserta Rp35.000. Harga tiket untuk penonton belum tercatat, jadi cek informasi penyelenggara sebelum datang. Waktu 15:30 - 20:00",
-    "description_en": null,
+    "price_label": "Mulai Rp35.000",
+    "description": "MAHA TAWA 2027 adalah kompetisi stand up comedy dengan Grand Final offline pada Sabtu, 2 Januari 2027 di Taman Budaya Yogyakarta (Concert Hall). Seleksi dilakukan lewat video online pada 1 sampai 20 Desember 2026, dengan total hadiah Rp4.500.000. Biaya pendaftaran peserta Rp35.000. Harga tiket untuk penonton belum tercatat, jadi cek informasi penyelenggara sebelum datang. Waktu 15:30 - 20:00\n\nTema tahun ini \"Bersuara Lewat Tawa\": kompetisi stand-up comedy bertema sosial dan politik, dilengkapi talkshow Rumpi Negara tentang isu sosial-politik dan penampilan komika profesional sebagai guest star (namanya belum diumumkan).",
+    "description_en": "\n\nThis year's theme is \"Bersuara Lewat Tawa\" (Speaking Out Through Laughter): a stand-up comedy competition on social and political themes, with a talk show (Rumpi Negara) and guest star professional comedians (to be announced).",
     "lineup": null,
     "organizer": "MAHA TAWA",
     "ticket_url": "https://docs.google.com/forms/d/e/1FAIpQLSfqxWQ5KZetYaBX9C_Thfm0mlRuDvvGPZbbdPwgANzDw7VFRQ/viewform",

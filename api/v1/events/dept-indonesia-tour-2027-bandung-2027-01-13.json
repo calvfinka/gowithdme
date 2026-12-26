@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
-    "data_hash": "5ae95bab52fa"
+    "data_hash": "5060292b9b54"
   },
   "data": {
     "id": "72a077d4-6dac-4898-9df3-3b4b99ee4303",
@@ -20,7 +20,7 @@
     "title": "DEPT Indonesia Tour 2027 — Bandung",
     "title_en": "DEPT Indonesia Tour 2027 — Bandung",
     "category": "konser",
-    "genre": "Pop / R&B",
+    "genre": null,
     "city": "Bandung",
     "venue": "Skyward Project Bandung",
     "event_date": "2027-01-13",
