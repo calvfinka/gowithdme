@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
+    "data_hash": "5ae95bab52fa"
+  },
+  "data": {
+    "id": "e4708f4e-bf88-4f18-82e5-1daf400c9b8d",
+    "slug": "artefac-uns-2026-karanganyar-2027-01-15",
+    "title": "Artefac UNS 2026",
+    "title_en": "Artefac UNS 2026",
+    "category": "konser",
+    "genre": "Pop",
+    "city": "Karanganyar",
+    "venue": "De Tjolomadoe, Karanganyar",
+    "event_date": "2027-01-15",
+    "end_date": null,
+    "price_label": "Mulai Rp90.000",
+    "description": "Artefac UNS 2026 adalah festival tahunan mahasiswa Fakultas Ekonomi dan Bisnis Universitas Sebelas Maret (UNS) yang pertama digelar pada 2013. Tahun ini Closing Ceremony dikemas dalam konser musik bernuansa pop dan indie di De Tjolomadoe, Karanganyar, pukul 15.00–21.00 WIB.\n\nPenampil: Perunggu, The Jeblogs, The SKIT, THE Showcase, THE KICK, The Adams, dan Festivalist. Tiket mulai Rp90.000. Satu tiket berlaku untuk satu orang; bawa kartu identitas asli dan e-tiket. Dilarang membawa makanan dan minuman dari luar, senjata tajam, narkotika, alkohol, kamera profesional, serta rokok atau vape.",
+    "description_en": "Artefac UNS 2026 is the annual festival of the Faculty of Economics and Business, Universitas Sebelas Maret. The closing ceremony is a pop and indie concert at De Tjolomadoe, Karanganyar, 15 January 2027, 15:00-21:00 WIB, featuring Perunggu, The Jeblogs, The SKIT, THE Showcase, THE KICK, The Adams and Festivalist. Tickets from Rp90,000.",
+    "lineup": "Perunggu\nThe Jeblogs\nThe SKIT\nTHE Showcase\nTHE KICK\nThe Adams\nFestivalist",
+    "organizer": "ARTEFAC UNS",
+    "ticket_url": "https://infokonser.id/konser/artefac-uns-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/artefac-uns-2026-karanganyar-2027-01-15",
+    "url_en": "https://gowithdme.com/en/e/artefac-uns-2026-karanganyar-2027-01-15"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
+    "data_hash": "5ae95bab52fa"
+  },
+  "data": {
+    "id": "4104c35b-9c37-46f8-857f-3f4fe149e009",
+    "slug": "arirang-night-party-jakarta-2027-01-31",
+    "title": "Arirang Night Party",
+    "title_en": "Arirang Night Party",
+    "category": "konser",
+    "genre": "K-pop",
+    "city": "Jakarta",
+    "venue": "Citra Xperience Kemayoran (Outdoor Area), Jakarta",
+    "event_date": "2027-01-31",
+    "end_date": null,
+    "price_label": "Mulai Rp80.000",
+    "description": "Arirang Night Party adalah acara noraebang bertema BTS dari Kaevi untuk para penggemar K-Pop, khususnya ARMY, yang ingin berkumpul, bernyanyi bersama, dan merayakan kecintaan pada musik BTS. Acara ini juga dimeriahkan dengan perayaan ulang tahun Jin dan V dalam suasana hangat, interaktif, dan penuh kebersamaan.\n\nDigelar Minggu, 31 Januari 2027 pukul 16.00–22.00 WIB di Outdoor Area Citra Xperience Kemayoran, Jakarta (syarat dan ketentuan tiket menulis 16.00–21.00 WIB). Konsep standing tanpa tempat duduk dan usia minimal 14 tahun. Ada pemeriksaan tiket dan barang bawaan, tim medis tersedia, serta dilarang membawa senjata, benda tajam, narkotika, bahan berbahaya, dan alkohol. Tiket mulai Rp80.000 lewat Artatix.",
+    "description_en": "Arirang Night Party is a BTS-themed noraebang (karaoke) party by Kaevi for K-Pop fans and ARMY, with a birthday celebration for Jin and V. Sunday, 31 January 2027, 16:00-22:00 WIB at the Outdoor Area of Citra Xperience Kemayoran, Jakarta. Standing only, minimum age 14. Tickets from Rp80,000 via Artatix.",
+    "lineup": "Noraebang bertema BTS",
+    "organizer": "Kaevi",
+    "ticket_url": "https://artatix.co.id/event/arirang_night_party",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/arirang-night-party-jakarta-2027-01-31",
+    "url_en": "https://gowithdme.com/en/e/arirang-night-party-jakarta-2027-01-31"
+  }
+}

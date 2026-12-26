@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
+    "data_hash": "5ae95bab52fa"
+  },
+  "data": {
+    "id": "2dfc1f4c-f527-410a-9b8d-dad5fcee32e7",
+    "slug": "a-night-with-michelle-purnomo-surabaya-2027-01-30",
+    "title": "A Night with Michelle Purnomo",
+    "title_en": "A Night with Michelle Purnomo",
+    "category": "konser",
+    "genre": "Klasik",
+    "city": "Surabaya",
+    "venue": "Ciputra Hall, Surabaya",
+    "event_date": "2027-01-30",
+    "end_date": null,
+    "price_label": "Mulai Rp100.000",
+    "description": "A Night with Michelle Purnomo digelar Sabtu, 30 Januari 2027 di Ciputra Hall, Surabaya. Open gate pukul 15.30 WIB, acara berlangsung hingga 20.30 WIB.\n\nPertunjukan ini dipersembahkan Orkes Kota Pahlawan bersama solois dan pianis Michelle Purnomo: perpaduan musik orkestra klasik dengan interpretasi musik modern, dengan aransemen spesial yang diiringi puluhan musisi. Tiket reguler Rp100.000.",
+    "description_en": "A Night with Michelle Purnomo takes place on Saturday, 30 January 2027 at Ciputra Hall, Surabaya (gates 15:30, until 20:30 WIB). Orkes Kota Pahlawan joins pianist Michelle Purnomo for classical orchestral music with modern interpretations. Regular tickets Rp100,000.",
+    "lineup": "Michelle Purnomo\nOrkes Kota Pahlawan",
+    "organizer": "Orkes Kota Pahlawan",
+    "ticket_url": "https://infokonser.id/konser/a-night-with-michelle-purnomo",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/a-night-with-michelle-purnomo-surabaya-2027-01-30",
+    "url_en": "https://gowithdme.com/en/e/a-night-with-michelle-purnomo-surabaya-2027-01-30"
+  }
+}

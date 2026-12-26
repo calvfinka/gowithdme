@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
+    "data_hash": "5ae95bab52fa"
+  },
+  "data": {
+    "id": "08b81e5a-3c1d-4708-aded-c5bb05769adf",
+    "slug": "dept-indonesia-tour-2027-bekasi-2027-01-12",
+    "title": "DEPT Indonesia Tour 2027 — Bekasi",
+    "title_en": "DEPT Indonesia Tour 2027 — Bekasi",
+    "category": "konser",
+    "genre": "Pop / R&B",
+    "city": "Bekasi",
+    "venue": "Bekasi (venue menyusul)",
+    "event_date": "2027-01-12",
+    "end_date": null,
+    "price_label": "Rp150.000 (termasuk 1 minuman & snack)",
+    "description": "DEPT (Lee Ho-jeong), musisi R&B, pop, dan indie asal Korea Selatan, menyapa penggemar Indonesia lewat Indonesia Tour 2027: tur intim di enam kota selama enam hari (Jakarta 11 Jan, Bekasi 12 Jan, Bandung 13 Jan, Yogyakarta 14 Jan, Surabaya 15 Jan, Bali 16 Jan). Ini adalah penampilan Bekasi pada 12 Januari 2027.\n\nVenue di Bekasi belum diumumkan. Pantau Instagram hansent_id.\n\nDEPT dikenal lewat Van Gogh (kolaborasi dengan Ashley Alisha), Whenever It Rains, dan Strawberry Champagne. Tiket Rp150.000 sudah termasuk satu minuman dan makanan ringan, belum termasuk pajak dan biaya administrasi, dijual lewat GOERS sejak 14 Desember 2026.",
+    "description_en": "Korean R&B, pop and indie artist DEPT (Lee Ho-jeong) brings his intimate Indonesia Tour 2027 to six cities in six days (Jakarta 11 Jan, Bekasi 12, Bandung 13, Yogyakarta 14, Surabaya 15, Bali 16 Jan). This is the Bekasi show on 12 January 2027. Tickets Rp150,000 include one drink and a light snack (excluding tax and admin fee), sold via GOERS.",
+    "lineup": "DEPT",
+    "organizer": "Hans Entertainment",
+    "ticket_url": "https://www.goersapp.com/collections/music-nightlife--ticketmusic",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/dept-indonesia-tour-2027-bekasi-2027-01-12",
+    "url_en": "https://gowithdme.com/en/e/dept-indonesia-tour-2027-bekasi-2027-01-12"
+  }
+}

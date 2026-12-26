@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T11:09:43.013152+00:00",
+    "data_hash": "5ae95bab52fa"
+  },
+  "data": {
+    "id": "b30da7ee-249f-4f47-8749-27ebdb3b8801",
+    "slug": "medan-festival-music-medan-2027-01-16",
+    "title": "Medan Festival Music",
+    "title_en": "Medan Festival Music",
+    "category": "festival",
+    "genre": "Pop",
+    "city": "Medan",
+    "venue": "Gedung Serbaguna Pemprovsu, Jl. Williem Iskandar No.9, Medan",
+    "event_date": "2027-01-16",
+    "end_date": null,
+    "price_label": "info menyusul",
+    "description": "Medan Festival Music digelar Sabtu, 16 Januari 2027 di Gedung Serbaguna Pemprovsu, Medan, dengan penampil utama Padi Reborn dan nuansa pop-rock.\n\nRangkaian festival mencakup audisi band lokal (11–12 Desember 2026, Studio Musik Goodfight Medan). Sepuluh band terbaik tampil di grand final bersama Padi Reborn, dengan total hadiah Rp20 juta. Jam acara dan harga tiket belum diumumkan. Promotor: Mantra Production.",
+    "description_en": "Medan Festival Music takes place on Saturday, 16 January 2027 at Gedung Serbaguna Pemprovsu, Medan, headlined by Padi Reborn. Ten best local bands from the audition will play the grand final alongside them (total prize Rp20 million). Time and ticket prices have not been announced.",
+    "lineup": "Padi Reborn",
+    "organizer": "Mantra Production",
+    "ticket_url": "https://infokonser.id/konser/medan-festival-music",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/medan-festival-music-medan-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/medan-festival-music-medan-2027-01-16"
+  }
+}
