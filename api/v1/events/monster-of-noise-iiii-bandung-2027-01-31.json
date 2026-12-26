@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-26T10:18:38.140922+00:00",
+    "data_hash": "cb98852d7364"
+  },
+  "data": {
+    "id": "7f6e5132-e8f5-404a-83ab-20fdbeec58a6",
+    "slug": "monster-of-noise-iiii-bandung-2027-01-31",
+    "title": "Monster of Noise IIII",
+    "title_en": "Monster of Noise IIII",
+    "category": "festival",
+    "genre": "Rock",
+    "city": "Bandung",
+    "venue": "Laswi Heritage, Bandung",
+    "event_date": "2027-01-31",
+    "end_date": null,
+    "price_label": "Mulai Rp99.000",
+    "description": "Monster of Noise IIII digelar Minggu, 31 Januari 2027 pukul 10.00–23.00 WIB di Laswi Heritage, Bandung. Festival ini menjadi fase pembuka menuju United Day X dan kental dengan musik rock hingga genre ekstrem, namun dirancang aman dan ramah untuk semua kalangan. Kampanye yang dibawa bertajuk Viva La Familia: kekeluargaan, persaudaraan, dan kebersamaan penikmat musik.\n\nPenampil: Total Chaos, Strife, Deviloof, Burgerkill, Edane, Romi & The Jahats, Sukatani, FSTVLST, Dongker, TCUKIMAY, Jasad, Outright, Strangers, Turtles Jr, Under18, Rentenir, Dajjal, Revenge The Fate, Threesixty, Residual, Tuak Berontak, Calloused, Power Bentar, Hajar Jahanam, dan Stivoid.\n\nTiket mulai Rp99.000 lewat mitra resmi (artatix.co.id dan Hellprint Official Ticket). Satu tiket berlaku untuk satu orang, bawa kartu identitas asli dan e-ticket saat penukaran. Jangan unggah e-ticket ke media sosial.",
+    "description_en": "Monster of Noise IIII takes place on Sunday, 31 January 2027, 10:00-23:00 WIB at Laswi Heritage, Bandung. The opening phase toward United Day X, it spans rock to extreme genres in a safe, welcoming atmosphere under the Viva La Familia campaign. 25 acts including Total Chaos, Strife, Deviloof, Burgerkill, FSTVLST, Sukatani and Dongker. Tickets from Rp99,000 via official partners (artatix.co.id, Hellprint). One ticket per person, bring original ID and e-ticket.",
+    "lineup": "Total Chaos\nStrife\nDeviloof\nBurgerkill\nEdane\nRomi & The Jahats\nSukatani\nFSTVLST\nDongker\nTCUKIMAY\nJasad\nOutright\nStrangers\nTurtles Jr\nUnder18\nRentenir\nDajjal\nRevenge The Fate\nThreesixty\nResidual\nTuak Berontak\nCalloused\nPower Bentar\nHajar Jahanam\nStivoid",
+    "organizer": "Hellprint Official",
+    "ticket_url": "https://infokonser.id/konser/monster-of-noise-iiii",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/monster-of-noise-iiii-bandung-2027-01-31",
+    "url_en": "https://gowithdme.com/en/e/monster-of-noise-iiii-bandung-2027-01-31"
+  }
+}
