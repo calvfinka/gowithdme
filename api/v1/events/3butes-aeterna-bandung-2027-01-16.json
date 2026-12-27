@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-27T00:41:46.917689+00:00",
+    "data_hash": "2515376af7c4"
+  },
+  "data": {
+    "id": "71909e21-acdd-4323-8865-df58e6b9e97a",
+    "slug": "3butes-aeterna-bandung-2027-01-16",
+    "title": "3BUTES: AETERNA",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Bandung",
+    "venue": "Gedung Kesenian Sunan Ambu ISBI, Bandung",
+    "event_date": "2027-01-16",
+    "end_date": null,
+    "price_label": "Rp62.000 – Rp122.000",
+    "description": "3BUTES: AETERNA adalah konser musik klasik dari ekstrakurikuler Musik Klasik 3, Sabtu, 16 Januari 2027 di Gedung Kesenian Sunan Ambu ISBI, Bandung. Tema AETERNA mengangkat makna keabadian lewat musik klasik. Tiket Rp62.000 sampai Rp122.000 di KiosTix.",
+    "description_en": null,
+    "lineup": "Musik Klasik 3",
+    "organizer": "Musik Klasik 3",
+    "ticket_url": "https://kiostix.com/e/3butes--aeterna",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/3butes-aeterna-bandung-2027-01-16",
+    "url_en": "https://gowithdme.com/en/e/3butes-aeterna-bandung-2027-01-16"
+  }
+}

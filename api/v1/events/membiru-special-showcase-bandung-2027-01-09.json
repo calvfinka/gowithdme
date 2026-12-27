@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-27T00:41:46.917689+00:00",
+    "data_hash": "2515376af7c4"
+  },
+  "data": {
+    "id": "63c70651-6dc1-4527-ac49-9e232740d196",
+    "slug": "membiru-special-showcase-bandung-2027-01-09",
+    "title": "Membiru Special Showcase: Belum Selesai, Baru Dimulai — Bandung",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Bandung",
+    "venue": "Suatu Tempat di Buah Batu, Bandung",
+    "event_date": "2027-01-09",
+    "end_date": null,
+    "price_label": "Mulai Rp150.000",
+    "description": "Membiru Special Showcase: Belum Selesai, Baru Dimulai digelar Sabtu, 9 Januari 2027 pukul 19.00–21.00 WIB di Suatu Tempat di Buah Batu, Bandung. Menampilkan duo Biru Baru untuk merayakan album BIRU BARU. Diselenggarakan Bumi Baru, tiket mulai Rp150.000 di TiketMart.",
+    "description_en": null,
+    "lineup": "Biru Baru",
+    "organizer": "Bumi Baru",
+    "ticket_url": "https://tiketmart.com/id/event/cmui5v4w30gi0uz1c4n5vimfb",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/membiru-special-showcase-bandung-2027-01-09",
+    "url_en": "https://gowithdme.com/en/e/membiru-special-showcase-bandung-2027-01-09"
+  }
+}
