@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-28T23:34:42.747654+00:00",
+    "data_hash": "97a56d4d6687"
+  },
+  "data": {
+    "id": "0a5bb6a5-99bd-45be-a189-789a3b8ae2e1",
+    "slug": "swara-prambanan-2026-yogyakarta-2026-12-31",
+    "title": "Swara Prambanan 2026",
+    "title_en": "Swara Prambanan 2026",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Yogyakarta",
+    "venue": "Lapangan Brahma dan Wisnu, Candi Prambanan, Sleman",
+    "event_date": "2026-12-31",
+    "end_date": null,
+    "price_label": "Mulai Rp50.000 (reguler Rp100.000)",
+    "description": "Swara Prambanan 2026 digelar Kamis, 31 Desember 2026 pukul 15.00–22.00 WIB di Lapangan Brahma dan Wisnu, kompleks Candi Prambanan, Sleman. Ini adalah edisi keempat festival musik malam pergantian tahun di pelataran candi, dengan tema visual retro era 80–90an.\n\nBintang tamu spesial: Pamungkas dan Astrid. Tampil juga 510 serta empat band asal Yogyakarta dan sekitarnya: Om Janema, Skandal, Sunlotus, dan Niskala. Festival ini juga diramaikan Gerobak Karaoke yang berkeliling area acara, pesta kembang api menyambut 2027, dan atraksi kesenian tradisional. Penyelenggara menargetkan sekitar 10 ribu penonton.\n\nTiket dijual lewat Fasticket dan tautan di bio akun Instagram @swaraprambanan: harga mulai Rp50.000, sedangkan tiket reguler Rp100.000 per orang dan sudah termasuk akses masuk kawasan Candi Prambanan. Pengunjung berusia 3 tahun ke atas wajib memiliki tiket. Radio Swaragama FM 101.7 juga menggelar giveaway tiket gratis bagi pemenang. Diselenggarakan oleh InJourney Destination Management (PT TWC).",
+    "description_en": "Swara Prambanan 2026 takes place on Thursday, 31 December 2026, 3:00 PM–10:00 PM WIB at Lapangan Brahma and Wisnu, Prambanan Temple complex, Sleman. This is the fourth edition of the New Year's Eve music festival at the temple grounds, with a retro 1980s–90s visual theme.\n\nSpecial guest stars: Pamungkas and Astrid. 510 also performs, along with four bands from Yogyakarta and nearby areas: Om Janema, Skandal, Sunlotus, and Niskala. The festival also features Gerobak Karaoke roaming around the venue, a fireworks show to welcome 2027, and traditional performing arts. The organizer targets around 10,000 attendees.\n\nTickets are sold via Fasticket and the link in the Instagram bio @swaraprambanan: prices start at Rp50,000, while the regular ticket is Rp100,000 per person and includes entry to the Prambanan Temple area. Visitors aged 3 and above must have a ticket. Swaragama FM 101.7 is also running a giveaway of free tickets for winners. Organized by InJourney Destination Management (PT TWC).",
+    "lineup": "Pamungkas\nAstrid\n510\nOm Janema\nSkandal\nSunlotus\nNiskala",
+    "organizer": "InJourney Destination Management (PT TWC)",
+    "ticket_url": "https://fasticket.id/acara/swara-prambanan-2026",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/swara-prambanan-2026-yogyakarta-2026-12-31",
+    "url_en": "https://gowithdme.com/en/e/swara-prambanan-2026-yogyakarta-2026-12-31"
+  }
+}
