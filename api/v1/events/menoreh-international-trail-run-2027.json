@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-27T00:41:46.917689+00:00",
-    "data_hash": "2f2006830e1d"
+    "data_hash": "bd34dcf04e35"
   },
   "data": {
     "id": "80a45625-aafc-4613-b2b3-61cab30948e0",
@@ -25,11 +25,11 @@
     "venue": "Pegunungan Menoreh, Kulon Progo",
     "event_date": "2027-04-11",
     "end_date": null,
-    "price_label": "Cek situs resmi",
-    "description": "Menoreh International Trail Run 2027 digelar 11 April 2027 di Kulon Progo, Yogyakarta, dengan kategori 50K dan 30K. Pendaftaran belum dibuka; situs lomba lengkap (rute, race pack, pendaftaran) masih disiapkan di halaman MyEndura. Harga belum diumumkan.",
-    "description_en": "Menoreh International Trail Run 2027 takes place on 11 April 2027 in Kulon Progo, Yogyakarta, with 50K and 30K categories. Registration is not open yet; the full race site (route, race pack, registration) is still being prepared on MyEndura. Prices not yet announced.",
+    "price_label": "Rp200.000–Rp1.150.000",
+    "description": "Menoreh International Trail Run (MITR) 2027 digelar Minggu, 11 April 2027 di Perbukitan Menoreh, Kulon Progo, Yogyakarta, diselenggarakan oleh Endura.\n\nKategori dan perkiraan biaya:\n1K Rp200.000\n8K Rp450.000\n18K Rp650.000\n30K Rp850.000\n50K Rp1.150.000\n\nBiaya dan sebagian kategori berasal dari situs kalender lari, belum tercantum di halaman resmi, dan bisa berubah. Halaman resmi MyEndura saat ini baru menampilkan 30K dan 50K, dengan situs lomba masih disiapkan. Cek myendura.id/events/mitr sebelum mendaftar.",
+    "description_en": "Menoreh International Trail Run (MITR) 2027 takes place on Sunday, 11 April 2027 in the Menoreh Hills, Kulon Progo, Yogyakarta, organised by Endura.\n\nCategories and indicative fees:\n1K Rp200,000\n8K Rp450,000\n18K Rp650,000\n30K Rp850,000\n50K Rp1,150,000\n\nFees and some categories come from running calendar sites, are not yet on the official page and may change. The official MyEndura page currently shows only 30K and 50K, with the race site still being prepared. Check myendura.id/events/mitr before registering.",
     "lineup": null,
-    "organizer": null,
+    "organizer": "Endura (MyEndura)",
     "ticket_url": "https://myendura.id/events/mitr",
     "mountain": null,
     "altitude_mdpl": null,

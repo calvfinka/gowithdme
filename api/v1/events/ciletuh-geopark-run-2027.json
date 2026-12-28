@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-27T00:41:46.917689+00:00",
-    "data_hash": "2f2006830e1d"
+    "data_hash": "bd34dcf04e35"
   },
   "data": {
     "id": "8f51cd2b-0f36-425a-9807-74b50e04a01d",
@@ -22,7 +22,7 @@
     "category": "lari",
     "genre": null,
     "city": "Sukabumi",
-    "venue": "Pantai Palangpang, Ciemas, Sukabumi",
+    "venue": "Ciletuh Geopark, Sukabumi",
     "event_date": "2027-01-17",
     "end_date": "2027-01-17",
     "price_label": "Mulai Rp300.000",

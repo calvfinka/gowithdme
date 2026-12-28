@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-27T00:41:46.917689+00:00",
-    "data_hash": "2f2006830e1d"
+    "data_hash": "bd34dcf04e35"
   },
   "data": {
     "id": "b30da7ee-249f-4f47-8749-27ebdb3b8801",
@@ -25,12 +25,12 @@
     "venue": "Gedung Serbaguna Pemprovsu, Jl. Williem Iskandar No.9, Medan",
     "event_date": "2027-01-16",
     "end_date": null,
-    "price_label": "info menyusul",
-    "description": "Medan Festival Music digelar Sabtu, 16 Januari 2027 di Gedung Serbaguna Pemprovsu, Medan, dengan penampil utama Padi Reborn dan nuansa pop-rock.\n\nRangkaian festival mencakup audisi band lokal (11–12 Desember 2026, Studio Musik Goodfight Medan). Sepuluh band terbaik tampil di grand final bersama Padi Reborn, dengan total hadiah Rp20 juta. Jam acara dan harga tiket belum diumumkan. Promotor: Mantra Production.",
-    "description_en": "Medan Festival Music takes place on Saturday, 16 January 2027 at Gedung Serbaguna Pemprovsu, Medan, headlined by Padi Reborn. Ten best local bands from the audition will play the grand final alongside them (total prize Rp20 million). Time and ticket prices have not been announced.",
-    "lineup": "Padi Reborn",
+    "price_label": "Rp185.000–Rp335.000",
+    "description": "Starting Spirit (Medan Festival Music) digelar Sabtu, 16 Januari 2027 di Gedung Serbaguna Pemprovsu, Medan, diselenggarakan oleh Mantra Production.\n\nSpecial performance Padi Reborn, bersama Secret Recipe, Glitromantic, Grasspark, dan SGS7.\n\nHarga tiket:\nVVIP Rp335.000\nVVIP (Seat) Rp300.000\nVIP Rp285.000\nVIP (Seat) Rp250.000\nReg Premium Rp235.000\nCat 1 (Seat) Rp200.000\nCat 2 (Seat) Rp185.000\n\nTiket hanya dijual lewat kanal resmi Mantra Production di mantravent.com. E-ticket ber-QR dikirim setelah pembayaran diverifikasi (satu orang, satu QR).",
+    "description_en": "Starting Spirit (Medan Festival Music) takes place on Saturday, 16 January 2027 at Gedung Serbaguna Pemprovsu, Medan, organised by Mantra Production.\n\nSpecial performance by Padi Reborn, with Secret Recipe, Glitromantic, Grasspark and SGS7.\n\nTickets:\nVVIP Rp335,000\nVVIP (Seat) Rp300,000\nVIP Rp285,000\nVIP (Seat) Rp250,000\nReg Premium Rp235,000\nCat 1 (Seat) Rp200,000\nCat 2 (Seat) Rp185,000\n\nBuy only through Mantra Production’s official channel at mantravent.com. A QR e-ticket is sent once payment is verified (one person, one QR).",
+    "lineup": "Padi Reborn, Secret Recipe, Glitromantic, Grasspark, SGS7",
     "organizer": "Mantra Production",
-    "ticket_url": "https://infokonser.id/konser/medan-festival-music",
+    "ticket_url": "https://mantravent.com",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,

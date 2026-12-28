@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-27T00:41:46.917689+00:00",
-    "data_hash": "2f2006830e1d"
+    "data_hash": "bd34dcf04e35"
   },
   "data": {
     "id": "6e7da89e-1de4-45cc-9589-f953b153fffd",
@@ -29,7 +29,7 @@
     "description": "Jakarta One Running Series 2027 seri Jakarta Pusat (Stage 05, seri penutup) digelar 6 Juni 2027 di Lapangan Banteng, Jakarta Pusat. Biaya Rp195.000 per peserta untuk satu race; tersedia juga paket bundling lima race. Pendaftaran lewat BookMyShow.",
     "description_en": "Jakarta One Running Series 2027, Central Jakarta leg (Stage 05, series finale), takes place on 6 June 2027 at Lapangan Banteng, Central Jakarta. Rp195,000 per runner for one race; a five-race bundle is also offered. Register via BookMyShow.",
     "lineup": null,
-    "organizer": null,
+    "organizer": "Jakarta one running series",
     "ticket_url": "https://id.bookmyshow.com/en/collections/onerunningseries",
     "mountain": null,
     "altitude_mdpl": null,
