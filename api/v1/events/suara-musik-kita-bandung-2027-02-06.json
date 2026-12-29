@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-29T20:03:55.250902+00:00",
+    "data_hash": "9de5326e8aa1"
+  },
+  "data": {
+    "id": "a2469345-a5de-49e7-9a4f-2dae034b88bc",
+    "slug": "suara-musik-kita-bandung-2027-02-06",
+    "title": "Suara Musik Kita Bandung 2027",
+    "title_en": "Suara Musik Kita Bandung 2027",
+    "category": "konser",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "Laswi Heritage, Kota Bandung",
+    "event_date": "2027-02-06",
+    "end_date": null,
+    "price_label": "Festival Rp85.000-Rp150.000 · VIP Rp150.000-Rp300.000",
+    "description": "Suara Musik Kita Bandung 2027 digelar Sabtu, 6 Februari 2027 di Laswi Heritage, Kota Bandung. Ini adalah edisi Bandung dari festival musik Suara Musik Kita yang digagas oleh Sabtu Minggu Kerja, yang mengusung semangat kebersamaan: tempat bernyanyi bersama, merayakan momen, dan menciptakan kenangan bersama, sambil merayakan energi komunitas lokal.\n\nPenampil yang sudah diumumkan di tahap 1: .Feast, Kale, dan The Adams, dengan nama lain yang akan menyusul. Tiket dijual lewat TixLane dengan beberapa tahap harga. Kategori Festival: Early Bird Rp85.000, Presale 1 Rp100.000, Presale 2 Rp125.000, dan Normal Rp150.000. Kategori VIP: Early Bird Rp150.000, Presale 1 Rp200.000, Presale 2 Rp250.000, dan Normal Rp300.000. Harga dan ketersediaan tiap tahap dapat berubah, jadi cek halaman tiket resmi. Diselenggarakan oleh Sabtu Minggu Kerja.",
+    "description_en": "Suara Musik Kita Bandung 2027 takes place on Saturday, 6 February 2027 at Laswi Heritage, Bandung. This is the Bandung edition of the Suara Musik Kita music festival initiated by Sabtu Minggu Kerja, built on a spirit of togetherness: a place to sing along, celebrate, and create memories together while celebrating the energy of the local community.\n\nPhase 1 performers announced so far: .Feast, Kale, and The Adams, with more names to be announced. Tickets are sold via TixLane in several price phases. Festival category: Early Bird Rp85,000, Presale 1 Rp100,000, Presale 2 Rp125,000, and Normal Rp150,000. VIP category: Early Bird Rp150,000, Presale 1 Rp200,000, Presale 2 Rp250,000, and Normal Rp300,000. Prices and availability of each phase may change, so check the official ticket page. Organized by Sabtu Minggu Kerja.",
+    "lineup": ".Feast\nKale\nThe Adams",
+    "organizer": "Sabtu Minggu Kerja",
+    "ticket_url": "https://tixlane.id/event/suara-musik-kita-bandung-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/suara-musik-kita-bandung-2027-02-06",
+    "url_en": "https://gowithdme.com/en/e/suara-musik-kita-bandung-2027-02-06"
+  }
+}
