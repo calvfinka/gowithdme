@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-29T00:09:55.311767+00:00",
+    "data_hash": "8abb1e9b08a6"
+  },
+  "data": {
+    "id": "a7d2989d-3db6-48e8-a9d0-6f0ac5cc657f",
+    "slug": "tony-ann-asia-tour-2027-bandung-2027-06-03",
+    "title": "Tony Ann Asia Tour 2027 - Bandung",
+    "title_en": "Tony Ann Asia Tour 2027 - Bandung",
+    "category": "konser",
+    "genre": "Klasik",
+    "city": "Bandung",
+    "venue": "Cornerstone Auditorium, Paskal Hypersquare, Jl. Pasir Kaliki No.25-27, Bandung",
+    "event_date": "2027-06-03",
+    "end_date": null,
+    "price_label": "Mulai Rp750.000",
+    "description": "Pianis dan komposer asal Kanada Tony Ann tampil di Cornerstone Auditorium, Paskal Hypersquare, Bandung, Kamis, 3 Juni 2027 pukul 19.00 WIB. Ia dikenal lewat karya ICARUS.\n\nBandung adalah bagian dari tur Asia 2027 yang di Indonesia juga singgah di Yogyakarta, Bali, dan Jakarta. Tiket mulai Rp750.000 lewat Megatix.",
+    "description_en": "Canadian pianist and composer Tony Ann performs at Cornerstone Auditorium, Paskal Hypersquare, Bandung, on Thursday, 3 June 2027 at 19:00 WIB. He is known for the piece ICARUS.\n\nBandung is part of his 2027 Asia tour, which also visits Yogyakarta, Bali and Jakarta in Indonesia. Tickets start at Rp750,000 via Megatix.",
+    "lineup": "Tony Ann",
+    "organizer": "MAC Events x JUNZI Arts",
+    "ticket_url": "https://megatix.co.id/events/tony-ann-bandung-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/tony-ann-asia-tour-2027-bandung-2027-06-03",
+    "url_en": "https://gowithdme.com/en/e/tony-ann-asia-tour-2027-bandung-2027-06-03"
+  }
+}

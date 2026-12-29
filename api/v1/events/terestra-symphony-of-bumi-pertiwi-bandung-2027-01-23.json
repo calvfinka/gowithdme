@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-29T00:09:55.311767+00:00",
+    "data_hash": "8abb1e9b08a6"
+  },
+  "data": {
+    "id": "f748a495-b672-4f9d-8710-d3954552c128",
+    "slug": "terestra-symphony-of-bumi-pertiwi-bandung-2027-01-23",
+    "title": "TERESTRA: Symphony of Bumi Pertiwi",
+    "title_en": "TERESTRA: Symphony of Bumi Pertiwi",
+    "category": "konser",
+    "genre": "Klasik",
+    "city": "Bandung",
+    "venue": "Gedung Achmad Sanusi UPI, Bandung",
+    "event_date": "2027-01-23",
+    "end_date": null,
+    "price_label": "Mulai Rp65.000",
+    "description": "TERESTRA: Symphony of Bumi Pertiwi adalah konser orkestra yang menampilkan Orkestra Bumi Siliwangi, Sabtu, 23 Januari 2027 di Gedung Achmad Sanusi UPI, Bandung. Diselenggarakan Pendidikan Seni Musik UPI, dengan format penonton duduk di kursi.\n\nTiket mulai Rp65.000 lewat Tixtune. Jam pertunjukan belum kami temukan, jadi cek halaman tiket sebelum berangkat.",
+    "description_en": "TERESTRA: Symphony of Bumi Pertiwi is an orchestral concert featuring Orkestra Bumi Siliwangi on Saturday, 23 January 2027 at Gedung Achmad Sanusi UPI, Bandung. Organised by the UPI Music Education programme, with seated admission.\n\nTickets start at Rp65,000 via Tixtune. We have not found the show time, so check the ticket page before you go.",
+    "lineup": "Orkestra Bumi Siliwangi",
+    "organizer": "Pendidikan Seni Musik UPI",
+    "ticket_url": "https://tixtune.com/events/terestra-concert-2027",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/terestra-symphony-of-bumi-pertiwi-bandung-2027-01-23",
+    "url_en": "https://gowithdme.com/en/e/terestra-symphony-of-bumi-pertiwi-bandung-2027-01-23"
+  }
+}
