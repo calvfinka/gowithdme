@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T11:47:52.592692+00:00",
+    "data_hash": "d8fac663bd51"
+  },
+  "data": {
+    "id": "5010f763-d853-42ba-8433-568a6a02079d",
+    "slug": "people-land-cirebon-2027-06-05",
+    "title": "People Land Cirebon 2027",
+    "title_en": "People Land Cirebon 2027",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Cirebon",
+    "venue": "Venue menyusul, Cirebon",
+    "event_date": "2027-06-05",
+    "end_date": null,
+    "price_label": "Cek harga di Goers",
+    "description": "People Land Cirebon adalah festival musik persembahan Sound Groove pada Sabtu, 5 Juni 2027, di Cirebon (venue menyusul). Acara berlangsung pukul 10.00–22.00 WIB.\n\nLineup akan diumumkan penyelenggara.\n\nTiket dijual lewat Goers, tautannya ada di bio Instagram @people.land.",
+    "description_en": "People Land Cirebon is a music festival by Sound Groove on Saturday, 5 June 2027, in Cirebon (venue to be announced). It runs 10:00–22:00 WIB.\n\nThe lineup will be announced by the organiser.\n\nTickets are sold on Goers via the link in the @people.land Instagram bio.",
+    "lineup": null,
+    "organizer": "Sound Groove",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/people-land-cirebon-2027-06-05",
+    "url_en": "https://gowithdme.com/en/e/people-land-cirebon-2027-06-05"
+  }
+}
