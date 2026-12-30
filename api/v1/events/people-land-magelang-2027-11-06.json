@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T00:13:48.801358+00:00",
+    "data_hash": "bda4d82c756b"
+  },
+  "data": {
+    "id": "6430e575-b20e-46de-a918-68eab0d21b4e",
+    "slug": "people-land-magelang-2027-11-06",
+    "title": "People Land Magelang 2027",
+    "title_en": "People Land Magelang 2027",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Magelang",
+    "venue": "Venue menyusul, Magelang",
+    "event_date": "2027-11-06",
+    "end_date": null,
+    "price_label": "Cek harga di Goers",
+    "description": "People Land Magelang adalah festival musik persembahan Sound Groove pada Sabtu, 6 November 2027, di Magelang (venue menyusul).\n\nPerunggu diumumkan sebagai lineup pertama. Penampil lain menyusul.\n\nTiket dijual lewat Goers, tautannya ada di bio Instagram @people.land.",
+    "description_en": "People Land Magelang is a music festival by Sound Groove on Saturday, 6 November 2027, in Magelang (venue to be announced).\n\nPerunggu is the first announced act. More to be announced.\n\nTickets are sold on Goers via the link in the @people.land Instagram bio.",
+    "lineup": "Perunggu",
+    "organizer": "Sound Groove",
+    "ticket_url": null,
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/people-land-magelang-2027-11-06",
+    "url_en": "https://gowithdme.com/en/e/people-land-magelang-2027-11-06"
+  }
+}

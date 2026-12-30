@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T00:13:48.801358+00:00",
+    "data_hash": "bda4d82c756b"
+  },
+  "data": {
+    "id": "9ea6025e-9a97-4507-a8d4-a0b93f5e11ad",
+    "slug": "people-land-tasikmalaya-2027-09-04",
+    "title": "People Land Tasikmalaya 2027",
+    "title_en": "People Land Tasikmalaya 2027",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Tasikmalaya",
+    "venue": "Venue menyusul, Tasikmalaya",
+    "event_date": "2027-09-04",
+    "end_date": null,
+    "price_label": "Cek harga di Goers",
+    "description": "People Land Tasikmalaya adalah festival musik persembahan Sound Groove pada Sabtu, 4 September 2027, di Tasikmalaya (venue menyusul). Acara berlangsung pukul 10.00–22.00 WIB.\n\nLineup akan diumumkan penyelenggara.\n\nTiket dijual lewat Goers.",
+    "description_en": "People Land Tasikmalaya is a music festival by Sound Groove on Saturday, 4 September 2027, in Tasikmalaya (venue to be announced). It runs 10:00–22:00 WIB.\n\nThe lineup will be announced by the organiser.\n\nTickets are sold on Goers.",
+    "lineup": null,
+    "organizer": "Sound Groove",
+    "ticket_url": "https://goers.id/peoplelandtasikmalaya",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/people-land-tasikmalaya-2027-09-04",
+    "url_en": "https://gowithdme.com/en/e/people-land-tasikmalaya-2027-09-04"
+  }
+}

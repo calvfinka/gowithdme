@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T00:13:48.801358+00:00",
+    "data_hash": "bda4d82c756b"
+  },
+  "data": {
+    "id": "7af3152e-99d8-402f-89a0-39221a41ddea",
+    "slug": "people-land-purwokerto-2027-04-03",
+    "title": "People Land Purwokerto 2027",
+    "title_en": "People Land Purwokerto 2027",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Purwokerto",
+    "venue": "GOR Satria, Purwokerto",
+    "event_date": "2027-04-03",
+    "end_date": null,
+    "price_label": "Cek harga di Goers",
+    "description": "People Land Purwokerto adalah festival musik persembahan Sound Groove pada Sabtu, 3 April 2027, di GOR Satria, Purwokerto. Acara berlangsung pukul 10.00–22.00 WIB.\n\nLineup yang sudah diumumkan: Denny Caknan, for Revenge, The Panturas, dan Om Abidin x Aldi Taher. Penampil lain menyusul.\n\nTiket kategori Festival dan VIP tersedia di Goers. Harga mengikuti tahap penjualan, cek harga terbaru sebelum membeli.",
+    "description_en": "People Land Purwokerto is a music festival by Sound Groove on Saturday, 3 April 2027, in GOR Satria, Purwokerto. It runs 10:00–22:00 WIB.\n\nAnnounced acts: Denny Caknan, for Revenge, The Panturas and Om Abidin x Aldi Taher. More to be announced.\n\nFestival and VIP tickets are on Goers. Prices depend on the sales phase, so check the current price before buying.",
+    "lineup": "Denny Caknan\nfor Revenge\nThe Panturas\nOm Abidin x Aldi Taher",
+    "organizer": "Sound Groove",
+    "ticket_url": "https://www.goersapp.com/events/schedules/people-land-purwokerto-created-by-sound-groove-festival--peopleland/2027-04-03",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/people-land-purwokerto-2027-04-03",
+    "url_en": "https://gowithdme.com/en/e/people-land-purwokerto-2027-04-03"
+  }
+}
