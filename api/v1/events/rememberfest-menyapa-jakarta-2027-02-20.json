@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-30T11:47:52.592692+00:00",
-    "data_hash": "d8fac663bd51"
+    "data_hash": "ed9d781aefc3"
   },
   "data": {
     "id": "6a64d922-c0d3-416c-b287-1d31cf4b5119",
@@ -25,10 +25,10 @@
     "venue": "Open Space JIExpo & Gambir Expo Kemayoran, Jakarta",
     "event_date": "2027-02-20",
     "end_date": "2027-02-21",
-    "price_label": "Harga belum diumumkan",
-    "description": "Rememberfest Menyapa digelar dua hari, 20–21 Februari 2027 di Open Space JIExpo dan Gambir Expo Kemayoran, Jakarta. The Jeblogs sudah diumumkan sebagai penampil, dan nama-nama lain akan menyusul. Tiket tersedia di Goers, Artatix, dan detikevent.",
-    "description_en": "Rememberfest Menyapa runs for two days, 20–21 February 2027, at Open Space JIExpo and Gambir Expo Kemayoran, Jakarta. The Jeblogs are the first announced performer, with more names to follow. Tickets are available on Goers, Artatix, and detikevent.",
-    "lineup": "The Jeblogs\nSalman Al Jugjawy\nPerunggu\nOpick\nUngu\nRumahsakit\nNasida Ria\nMurphy Radio\nKerispatih x Sammy Simorangkir\nColorcode\nLine-up lainnya (Phase 2) menyusul",
+    "price_label": "Presale 1: 1 Day Pass Rp115.000 · 2 Day Pass Rp200.000",
+    "description": "Rememberfest Menyapa digelar dua hari, 20-21 Februari 2027, di Open Space JIExpo dan Gambir Expo Kemayoran, Jakarta.\n\nHari 1 (20 Februari): Kerispatih x Sammy Simorangkir, Ungu, Pamungkas, Opick, Nasida Ria, La Luna, Salman Al Jugjawy, dan special show Haddad Alwi.\n\nHari 2 (21 Februari): The Jeblogs, Wali, Colorcode, 510, Perunggu, Dongker, Jojo Ali Yusuf, Rumahsakit, dan Murphy Radio.\n\nPenampil lainnya menyusul.\n\nTiket Presale 1:\n1 Day Pass Rp115.000\n2 Day Pass Rp200.000\n\nTiket tersedia di Goers, Artatix, dan detikevent.",
+    "description_en": "Rememberfest Menyapa runs for two days, 20-21 February 2027, at Open Space JIExpo and Gambir Expo Kemayoran, Jakarta.\n\nDay 1 (20 February): Kerispatih x Sammy Simorangkir, Ungu, Pamungkas, Opick, Nasida Ria, La Luna, Salman Al Jugjawy and a special show by Haddad Alwi.\n\nDay 2 (21 February): The Jeblogs, Wali, Colorcode, 510, Perunggu, Dongker, Jojo Ali Yusuf, Rumahsakit and Murphy Radio.\n\nMore performers to be announced.\n\nPresale 1 tickets:\n1 Day Pass Rp115,000\n2 Day Pass Rp200,000\n\nTickets are available on Goers, Artatix and detikevent.",
+    "lineup": "Kerispatih x Sammy Simorangkir\nUngu\nPamungkas\nOpick\nNasida Ria\nLa Luna\nSalman Al Jugjawy\nHaddad Alwi\nThe Jeblogs\nWali\nColorcode\n510\nPerunggu\nDongker\nJojo Ali Yusuf\nRumahsakit\nMurphy Radio\nLine-up lainnya menyusul",
     "organizer": "remember fest",
     "ticket_url": "https://www.goersapp.com/events/remember-menyapa-jakarta--upd3bn",
     "mountain": null,
