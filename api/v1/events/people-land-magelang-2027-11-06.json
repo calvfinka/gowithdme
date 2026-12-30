@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-30T10:34:24.247738+00:00",
-    "data_hash": "328038cec55f"
+    "data_updated_at": "2026-12-30T10:38:23.853784+00:00",
+    "data_hash": "e43f40bf898c"
   },
   "data": {
     "id": "6430e575-b20e-46de-a918-68eab0d21b4e",
@@ -30,7 +30,7 @@
     "description_en": "People Land Magelang is a music festival by Sound Groove on Saturday, 6 November 2027, in Magelang (venue to be announced).\n\nPerunggu is the first announced act. More to be announced.\n\nTickets are sold on Goers via the link in the @people.land Instagram bio.",
     "lineup": "Perunggu",
     "organizer": "Sound Groove",
-    "ticket_url": null,
+    "ticket_url": "https://www.goersapp.com/events/people-land-magelang-created-by-sound-groove-festival--peoplelandmagelang",
     "mountain": null,
     "altitude_mdpl": null,
     "difficulty": null,
