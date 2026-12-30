@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T00:04:38.453428+00:00",
+    "data_hash": "fb99ce961c58"
+  },
+  "data": {
+    "id": "503f86eb-1030-48a7-87c6-f038f4b7e781",
+    "slug": "segara-euphoria-bojonegoro-2027-01-22",
+    "title": "SEGARA EUPHORIA 2027 - Bojonegoro",
+    "title_en": "SEGARA EUPHORIA 2027 - Bojonegoro",
+    "category": "festival",
+    "genre": null,
+    "city": "Bojonegoro",
+    "venue": "Halaman GOR Utama Bojonegoro",
+    "event_date": "2027-01-22",
+    "end_date": "2027-01-23",
+    "price_label": "Cek harga di JagadTix",
+    "description": "SEGARA EUPHORIA adalah festival musik dua hari yang digelar Segara Entertainment pada Jumat–Sabtu, 22–23 Januari 2027, di Halaman GOR Utama Bojonegoro, pukul 15.00–23.00 WIB. Konsepnya pengalaman musik bersama untuk Gen Z dan milenial muda, dengan visual, suasana, dan interaksi penonton.\n\nLineup: Keisya Levronka, 510, Dongker, Stand Here Alone, Sal Priadi, Souljah, The Milo, dan Threesixty. Bintang tamu lain akan diumumkan menyusul.\n\nPilihan tiket: 22 Jan Pass, 23 Jan Pass, dan 2 Days Pass lewat JagadTix.\n\nFasilitas: area parkir, makanan dan minuman, medis, musala, photobooth, toilet, dan area permainan.",
+    "description_en": "SEGARA EUPHORIA is a two-day music festival by Segara Entertainment on Friday–Saturday, 22–23 January 2027, in the grounds of GOR Utama Bojonegoro, 15:00–23:00 WIB. It is designed as a shared music experience for Gen Z and young millennials, with visuals, ambience and audience interaction.\n\nLineup: Keisya Levronka, 510, Dongker, Stand Here Alone, Sal Priadi, Souljah, The Milo and Threesixty. More guest stars will be announced.\n\nTicket options: 22 Jan Pass, 23 Jan Pass and 2 Days Pass via JagadTix.\n\nFacilities: parking, food and drinks, medical post, prayer room, photobooth, toilets and games.",
+    "lineup": "Keisya Levronka\n510\nDongker\nStand Here Alone\nSal Priadi\nSouljah\nThe Milo\nThreesixty",
+    "organizer": "Segara Entertainment",
+    "ticket_url": "https://jagadtix.id/event/segara-euphoria",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/segara-euphoria-bojonegoro-2027-01-22",
+    "url_en": "https://gowithdme.com/en/e/segara-euphoria-bojonegoro-2027-01-22"
+  }
+}
