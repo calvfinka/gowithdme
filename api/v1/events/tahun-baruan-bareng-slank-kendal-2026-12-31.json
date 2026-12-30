@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-30T10:38:23.853784+00:00",
-    "data_hash": "e43f40bf898c"
+    "data_hash": "2a52a323095c"
   },
   "data": {
     "id": "3a909c99-8e31-429c-994f-1541771784d4",
@@ -26,10 +26,10 @@
     "event_date": "2026-12-31",
     "end_date": null,
     "price_label": "Gratis",
-    "description": "Slank mengajak Slankers dan warga Kendal merayakan malam tahun baru pada Kamis, 31 Desember 2026, di Halaman Stadion Utama Kebondalem. Gratis dan terbuka untuk umum.\n\nSoal jam, poster Slank mencantumkan 23.00 WIB, sedangkan Kompas menulis konser mulai sekitar 20.00–21.00 WIB dan Bupati Kendal menyebut acara direncanakan selesai sekitar 22.30 WIB. Datang lebih awal dan pantau pengumuman resmi.\n\nTidak ada pesta kembang api. Ada juga pentas seni budaya Kendal dan pertunjukan drone.",
-    "description_en": "Slank invite Slankers and Kendal residents to see in the new year on Thursday, 31 December 2026, in the grounds of Kebondalem Main Stadium. Free and open to the public.\n\nOn timing, Slank’s poster says 23:00 WIB, while Kompas reports a start around 20:00–21:00 and the Regent of Kendal says the event is planned to end around 22:30. Arrive early and check official updates.\n\nThere will be no fireworks. Local arts performances and a drone show are also planned.",
-    "lineup": "Slank",
-    "organizer": "Pemerintah Kabupaten Kendal",
+    "description": "Event Music Akhir Tahun 2026 Kabupaten Kendal: tahun baruan bareng Slank pada Kamis, 31 Desember 2026, pukul 20.00 WIB sampai selesai, di Stadion Utama Kebondalem, Kendal. Gratis.\n\nSpecial guest star: Slank. Band pembuka: Xena dan Simbian. Ada juga pentas seni budaya Kendal dan pertunjukan drone, tanpa pesta kembang api.\n\nBupati Kendal menyebut acara direncanakan selesai sekitar 22.30 WIB, sebelum pergantian tahun.\n\nJaga ketertiban selama acara, buang sampah pada tempatnya, dan jaga keselamatan diri maupun sesama pengunjung.",
+    "description_en": "Kendal’s 2026 Year-End Music Event: see out the year with Slank on Thursday, 31 December 2026, from 20:00 WIB, at Kebondalem Main Stadium, Kendal. Free entry.\n\nSpecial guest star: Slank. Opening bands: Xena and Simbian. There are also local arts performances and a drone show, with no fireworks.\n\nThe Regent of Kendal says the event is planned to end around 22:30 WIB, before midnight.\n\nPlease keep order, put rubbish in the bins and look after your own and others’ safety.",
+    "lineup": "Slank\nXena\nSimbian",
+    "organizer": "Pemerintah Kabupaten Kendal (Disporapar)",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,
