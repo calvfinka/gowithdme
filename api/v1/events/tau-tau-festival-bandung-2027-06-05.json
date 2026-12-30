@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T11:29:36.288674+00:00",
+    "data_hash": "f3f3788e97fa"
+  },
+  "data": {
+    "id": "f0992615-2dfb-4eeb-af02-c9dbd1d72e58",
+    "slug": "tau-tau-festival-bandung-2027-06-05",
+    "title": "Tau Tau Festival 2027",
+    "title_en": "Tau Tau Festival 2027",
+    "category": "festival",
+    "genre": "Festival campuran",
+    "city": "Bandung",
+    "venue": "Laswi Heritage, Bandung",
+    "event_date": "2027-06-05",
+    "end_date": "2027-06-06",
+    "price_label": "Mulai Rp85.000",
+    "description": "Tau Tau Festival Vol. 6 digelar Sabtu–Minggu, 5–6 Juni 2027, pukul 14.00–23.00 WIB di Laswi Heritage, Bandung, oleh Seraya Group.\n\nHari 1: Perunggu, Tekad membawakan Dongker, dan Jo Soegono.\nHari 2: for Revenge, Alkateri, dan Arash Buana.\nMasih ada penampil lain yang menyusul.\n\nTiket Presale 1 (per orang):\nReguler harian: Rp110.000 (sendiri), Rp95.000 (berdua), Rp85.000 (berempat)\nVIP harian: Rp135.000 (sendiri), Rp125.000 (berdua), Rp110.000 (berempat)\n2 Day Pass: Reguler Rp190.000, VIP Rp250.000\n\nHarga belum termasuk pajak dan biaya admin, serta bisa berubah mengikuti tahap penjualan. Tiket dibuka 30 Desember 2026 pukul 12.00 WIB.",
+    "description_en": "Tau Tau Festival Vol. 6 takes place on Saturday–Sunday, 5–6 June 2027, 14:00–23:00 WIB at Laswi Heritage, Bandung, organised by Seraya Group.\n\nDay 1: Perunggu, Tekad performing Dongker songs, and Jo Soegono.\nDay 2: for Revenge, Alkateri and Arash Buana.\nMore acts to be announced.\n\nPresale 1 tickets (per person):\nSingle-day Regular: Rp110,000 (solo), Rp95,000 (pair), Rp85,000 (group of four)\nSingle-day VIP: Rp135,000 (solo), Rp125,000 (pair), Rp110,000 (group of four)\n2 Day Pass: Regular Rp190,000, VIP Rp250,000\n\nPrices exclude tax and admin fees and may change between sales phases. Sales opened on 30 December 2026 at 12:00 WIB.",
+    "lineup": "Perunggu\nTekad (membawakan Dongker)\nJo Soegono\nfor Revenge\nAlkateri\nArash Buana",
+    "organizer": "Seraya Group",
+    "ticket_url": "https://tiketmart.com/id/event/cmpv2qeq63b30u41caxfok76n",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/tau-tau-festival-bandung-2027-06-05",
+    "url_en": "https://gowithdme.com/en/e/tau-tau-festival-bandung-2027-06-05"
+  }
+}
