@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T10:34:24.247738+00:00",
+    "data_hash": "328038cec55f"
+  },
+  "data": {
+    "id": "fb8b259a-4675-49cf-9966-e302124cccef",
+    "slug": "sound-of-love-banda-aceh-2027-01-17",
+    "title": "Sound Of Love",
+    "title_en": null,
+    "category": "konser",
+    "genre": null,
+    "city": "Banda Aceh",
+    "venue": "Taman Budaya Aceh",
+    "event_date": "2027-01-17",
+    "end_date": null,
+    "price_label": "Mulai Rp135.050",
+    "description": null,
+    "description_en": null,
+    "lineup": "Perunggu",
+    "organizer": "Attractivemedia",
+    "ticket_url": "https://artatix.co.id/event/sound_of_love",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/sound-of-love-banda-aceh-2027-01-17",
+    "url_en": "https://gowithdme.com/en/e/sound-of-love-banda-aceh-2027-01-17"
+  }
+}
