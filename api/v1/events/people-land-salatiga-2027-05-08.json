@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-30T00:08:40.879311+00:00",
+    "data_hash": "40e34dd30eb6"
+  },
+  "data": {
+    "id": "481fdacc-8123-4314-9876-07bb4d6d19d4",
+    "slug": "people-land-salatiga-2027-05-08",
+    "title": "People Land Salatiga 2027",
+    "title_en": "People Land Salatiga 2027",
+    "category": "festival",
+    "genre": null,
+    "city": "Salatiga",
+    "venue": "Venue menyusul, Salatiga",
+    "event_date": "2027-05-08",
+    "end_date": null,
+    "price_label": "Mulai Rp125.000",
+    "description": "People Land Salatiga adalah festival musik persembahan Sound Groove pada Sabtu, 8 Mei 2027, pukul 10.00–22.00 WIB.\n\nDongker diumumkan sebagai lineup pertama. Penampil lain dan venue akan diumumkan menyusul.\n\nTiket Early Bird di Goers:\nFestival Rp125.000\nVIP Rp150.000\n\nHarga belum termasuk pajak dan biaya platform, maksimal 10 tiket per pengguna. Harga early bird bisa berubah.",
+    "description_en": "People Land Salatiga is a music festival by Sound Groove on Saturday, 8 May 2027, 10:00–22:00 WIB.\n\nDongker is the first announced act. More performers and the venue will be announced.\n\nEarly Bird tickets on Goers:\nFestival Rp125,000\nVIP Rp150,000\n\nPrices exclude tax and platform fees, with a maximum of 10 tickets per user. Early bird prices may change.",
+    "lineup": "Dongker",
+    "organizer": "Sound Groove",
+    "ticket_url": "https://www.goersapp.com/events/schedules/people-land-salatiga-created-by-sound-groove-festival--peoplelandsalatiga/2027-05-08",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/people-land-salatiga-2027-05-08",
+    "url_en": "https://gowithdme.com/en/e/people-land-salatiga-2027-05-08"
+  }
+}
