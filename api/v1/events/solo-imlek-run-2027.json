@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-31T22:45:12.120244+00:00",
-    "data_hash": "577a57744991"
+    "data_hash": "619a098e34b4"
   },
   "data": {
     "id": "7e9f7068-68ae-473f-9366-cee45199a1d2",
@@ -27,9 +27,9 @@
     "end_date": "2027-02-07",
     "price_label": "Cek harga di penyelenggara",
     "description": "Solo Imlek Run 2027 adalah acara lari di Solo. Jarak: 5K. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
-    "description_en": null,
+    "description_en": "Solo Imlek Run 2027 takes place on Sunday, 7 February 2027, with the start and finish at Surakarta City Hall (Balai Kota Surakarta), Solo. This Chinese New Year-themed run has been held for three consecutive years as part of the Lunar New Year celebrations in Solo.\n\nCategories: 5K Fun Run and 2.5K Family Run. Flag-off times have not been announced. The Fun Run package includes an official jersey, race bib, a Lunar New Year finisher medal, refreshments, and a water station.\n\nRegistration: the regular price for the 5K Fun Run is Rp168,000, themed around the lucky number 168. The two early-bird waves are sold out. Race packs can only be collected at the times and place set by the organizer, and there is no race-pack collection on race day. Participants are asked to arrive at Balai Kota Surakarta 30–45 minutes before their category's flag-off. Beware of scams: register only through the organizer's official channels.",
     "lineup": null,
-    "organizer": null,
+    "organizer": "PT Radio Rama Metta",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,
