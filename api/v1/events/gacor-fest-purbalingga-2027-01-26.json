@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-31T10:26:33.957753+00:00",
+    "data_hash": "04c12a67676f"
+  },
+  "data": {
+    "id": "50ce3062-9b8a-4f8c-9d84-a62ba3fa7d8e",
+    "slug": "gacor-fest-purbalingga-2027-01-26",
+    "title": "Gacor Fest Purbalingga 2027",
+    "title_en": "Gacor Fest Purbalingga 2027",
+    "category": "konser",
+    "genre": null,
+    "city": "Purbalingga",
+    "venue": "GOR Goentoer Darjono, Purbalingga",
+    "event_date": "2027-01-26",
+    "end_date": null,
+    "price_label": "Mulai Rp50.000",
+    "description": "Gacor Fest digelar Selasa, 26 Januari 2027 pukul 15.00-23.00 WIB di GOR Goentoer Darjono, Purbalingga, menampilkan Laluna Music Entertainment.\n\nTiket mulai Rp50.000 lewat Artatix, maksimal 5 tiket per transaksi.\n\nKetentuan penting: anak di bawah 12 tahun tidak diperbolehkan masuk, ibu hamil tidak disarankan datang, tiket tidak dapat dipindahtangankan, dan penukaran tiket wajib membawa e-ticket serta identitas asli.\n\nInfo: WhatsApp 088-9136-1983.",
+    "description_en": "Gacor Fest takes place on Tuesday, 26 January 2027, 15:00-23:00 WIB at GOR Goentoer Darjono, Purbalingga, featuring Laluna Music Entertainment.\n\nTickets start at Rp50,000 on Artatix, with a maximum of 5 per transaction.\n\nKey rules: no entry for children under 12, attendance is not advised for pregnant women, tickets are non-transferable, and an e-ticket plus original ID are required for redemption.\n\nInfo: WhatsApp 088-9136-1983.",
+    "lineup": "Laluna",
+    "organizer": "Erajaya Promosindo",
+    "ticket_url": "https://artatix.co.id/event/gacor_fest",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/gacor-fest-purbalingga-2027-01-26",
+    "url_en": "https://gowithdme.com/en/e/gacor-fest-purbalingga-2027-01-26"
+  }
+}

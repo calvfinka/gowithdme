@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-31T10:26:33.957753+00:00",
+    "data_hash": "04c12a67676f"
+  },
+  "data": {
+    "id": "ae24bd14-64aa-4d4d-bd20-1bfc2739a4d9",
+    "slug": "bestieval-purwokerto-vol-3-2027-03-20",
+    "title": "Bestieval Purwokerto Vol. 3",
+    "title_en": "Bestieval Purwokerto Vol. 3",
+    "category": "konser",
+    "genre": null,
+    "city": "Purwokerto",
+    "venue": "Halaman GOR Satria, Purwokerto",
+    "event_date": "2027-03-20",
+    "end_date": null,
+    "price_label": "Mulai Rp100.000",
+    "description": "Bestieval Purwokerto Vol. 3 digelar Sabtu, 20 Maret 2027 pukul 14.00-23.00 WIB di Halaman GOR Satria, Purwokerto, menampilkan NDX AKA dan Ndarboy.\n\nTiket mulai Rp100.000 lewat Artatix.\n\nKetentuan penting: nama pembeli harus sama dengan kartu identitas, tiket tidak dapat dibatalkan, ditukar, atau dipindahtangankan, dan penukaran wajib membawa identitas yang sesuai dengan e-ticket.",
+    "description_en": "Bestieval Purwokerto Vol. 3 takes place on Saturday, 20 March 2027, 14:00-23:00 WIB at the GOR Satria grounds, Purwokerto, featuring NDX AKA and Ndarboy.\n\nTickets start at Rp100,000 on Artatix.\n\nKey rules: the buyer name must match your ID, tickets cannot be cancelled, exchanged or transferred, and you must bring the matching ID for redemption.",
+    "lineup": "NDX AKA\nNdarboy",
+    "organizer": "Bestieval Indonesia Concert",
+    "ticket_url": "https://artatix.co.id/event/bestieval_purwokerto_vol3",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/bestieval-purwokerto-vol-3-2027-03-20",
+    "url_en": "https://gowithdme.com/en/e/bestieval-purwokerto-vol-3-2027-03-20"
+  }
+}
