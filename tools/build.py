@@ -173,6 +173,7 @@ location.replace(l+"/{t}"+location.search+location.hash)}})()</script></head>
     open(f"{ROOT}/{p}.html","w",encoding="utf-8").write(h)
 # ---- halaman statis per event (data/events.json dari tools/gen_events.py): Event JSON-LD + teks yang bisa dibaca bot ----
 import html as _h
+from urllib.parse import quote
 import guide
 from datetime import date as _date
 EV=[]
@@ -464,8 +465,19 @@ def ev_page(l,e):
     rel=guide.related(l,e,EV,_NOW,split_lineup,_akey)
     relh=(f'<h2>{G["related"]}</h2><ul>'+"".join(f'<li><a href="{esc(x["slug"])}">{esc(x["title"])}</a> <small>{esc(fdate(l,x["event_date"]))}{(" · "+esc(x["city"])) if x.get("city") else ""} · {esc(" · ".join(why))}</small></li>' for x,why in rel)+f'</ul><p><a href="../event-terdekat">{G["rel_more"]}</a></p>') if rel else f'<h2>{G["related"]}</h2><p>{G["rel_none"]}</p><p><a href="../event">{G["rel_more"]}</a></p>'
     _jc,_jl_p=_jl.event_links(JP,l,e)
+    # RSVP + bagikan: bilah sticky sebagai anak terakhir <main>, jadi tidak pernah menutupi footer
+    su=quote(u,safe=""); st_=quote(title+" "+u,safe="")
+    off=past or e.get("dibatalkan")
+    rsvp=('<div class="rsvp-bar"'+("" if off else f' data-id="{esc(e["id"])}" data-slug="{esc(e["slug"])}"')+'>'
+      +("" if off else '<p class="rsvp-count" aria-live="polite"></p><p class="rsvp-msg" role="alert" hidden></p>')
+      +'<div class="rsvp-row">'+("" if off else f'<button type="button" class="rsvp-btn" aria-pressed="false">{"Aku mau datang" if l=="id" else "I want to go"}</button>')
+      +f'<a class="rsvp-sh" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text={st_}">WhatsApp</a>'
+      +f'<a class="rsvp-sh" target="_blank" rel="noopener noreferrer" href="https://www.threads.com/intent/post?text={st_}">Threads</a></div></div>')
+    js="" if off else (f'<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>'
+      f'<script defer src="../../js/config.js?v={VER}"></script><script defer src="../../js/supa.js?v={VER}"></script><script defer src="../../js/rsvp.js?v={VER}"></script>')
     return f"""<!DOCTYPE html>
-<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rsvp.css?v={VER}">{js}
 <title>{esc(stitle)} | GoWithDME</title><meta name="description" content="{esc(meta_desc(l,e,desc,where,sd,ed))}">
 {ev_head_links(l,e,u)}
 {ogm}
@@ -476,6 +488,7 @@ def ev_page(l,e):
 {f'<img src="{esc(pimg)}" alt="{esc(title)}" loading="eager">' if pimg else ""}{''.join(f'<img src="{esc(x)}" alt="{esc(title)}" loading="lazy">' for x in exs)}
 <div class="c">{esc(cat)}{(" · "+esc(e["genre"])) if e.get("genre") else ""}</div>
 <h1>{esc(title)}</h1>{banner}<dl>{dl}</dl><p>{esc(desc)}</p><p>{btn}</p>{rundown_html(l,e)}{routeh}{tipsh}{faq}{relh}{_jl_p}<p><small>{t["note"]}</small></p>
+{rsvp}
 </main>
 {_fs_event(l,e,rel)}</body></html>
 """

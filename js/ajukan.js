@@ -8,6 +8,7 @@ var ST={draft:tr("sj_st_pending"),pending:tr("sj_st_pending"),published:tr("sj_s
 var GENRES=["Pop","Rock","Indie","EDM","Hip-hop","Dangdut","Jazz","Festival campuran","Lainnya"];
 var v=function(k){return $("a_"+k).value.trim()};
 function tdy(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta"}).format(new Date())}
+function pageUrl(slug){return location.origin+location.pathname.replace(/[^\/]*$/,"")+"e/"+encodeURIComponent(slug)}
 function dirUrl(c,slug){return location.origin+location.pathname.replace(/[^\/]*$/,"")+(c==="naikgunung"?"gunung":"event")+"?e="+encodeURIComponent(slug)}
 function fdate(s){try{return new Date(s+"T00:00:00").toLocaleDateString(tr("locale"),{day:"numeric",month:"short",year:"numeric"})}catch(e){return s}}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2600)}
@@ -125,16 +126,25 @@ function itemHtml(s){var e=s.events;if(!e)return"";var bad=e.status==="rejected"
   return'<div class="it"><div class="th"></div><div class="ib"><b>'+esc(e.title)+'</b>'
    +'<div class="meta">'+esc(CAT[e.category]||e.category)+' · '+esc(e.cities&&e.cities.name||"")+' · '+esc(fdate(e.event_date))+' <span class="badge '+(ok?"pub":"")+'">'+esc(ST[e.status]||e.status)+'</span></div>'
    +(bad?'<div class="meta" style="color:var(--err)">'+esc(tr("sj_reason"))+': '+esc(s.reject_reason||"-")+'</div>':'')
+   +(ok?rsvpHtml(e):'')
    +'<div class="row" style="margin-top:6px">'
-   +(ok?'<a class="btn ghost sm" href="'+esc(dirUrl(e.category,e.slug))+'">'+esc(tr("sj_view"))+'</a><button class="btn ghost sm" type="button" data-a="share" data-id="'+e.id+'">'+esc(tr("share"))+'</button>':'')
+   +(ok?'<a class="btn ghost sm" href="'+esc(dirUrl(e.category,e.slug))+'">'+esc(tr("sj_view"))+'</a><button class="btn ghost sm" type="button" data-a="share" data-id="'+e.id+'">'+esc(tr("sj_rsvp_share"))+'</button>':'')
    +(bad?'<button class="btn ghost sm" type="button" data-a="reuse" data-id="'+e.id+'">'+esc(tr("sj_reuse"))+'</button>':'')
    +(ok?'':'<button class="btn ghost sm" type="button" data-a="del" data-id="'+e.id+'">'+esc(tr("sj_withdraw"))+'</button>')
    +'</div></div></div>'}
-var mine=[];
+var mine=[],stats={};
+function rsvpHtml(e){var s=stats[e.id];if(!s)return"";
+  var h='<div class="meta rsvp-n"><b>'+esc(s.total?tr("sj_rsvp_n",{n:s.total}):tr("sj_rsvp_0"))+'</b></div>';
+  (s.cities||[]).forEach(function(c){var p=s.total?Math.round(c.jumlah/s.total*100):0;
+    h+='<div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(c.kota==="Lainnya"?tr("sj_rsvp_other"):c.kota)+'</span><span>'+(+c.jumlah)+'</span></div>'
+      +'<div style="height:6px;border-radius:4px;background:#1D9E75;width:'+p+'%"></div>'});
+  return h+'<div class="meta">'+esc(tr("sj_rsvp_wait"))+'</div>'}
 function loadMine(){return sb.from("event_submissions").select("reject_reason,created_at,events(id,title,slug,category,event_date,status,cities(name))").eq("user_id",me.user.id).order("created_at",{ascending:false}).then(function(r){
-  mine=r.data||[];$("mine").innerHTML=mine.length?mine.map(itemHtml).join(""):'<div class="empty">'+esc(tr("sj_none"))+'</div>'})}
+  mine=r.data||[];
+  return sb.rpc("my_event_rsvp_stats").then(function(x){stats={};((x&&!x.error&&x.data)||[]).forEach(function(s){stats[s.event_id]=s});drawMine()},function(){stats={};drawMine()})})}
+function drawMine(){$("mine").innerHTML=mine.length?mine.map(itemHtml).join(""):'<div class="empty">'+esc(tr("sj_none"))+'</div>'}
 $("mine").onclick=function(ev){var b=ev.target.closest("[data-a]");if(!b)return;var id=b.dataset.id,s=mine.filter(function(x){return x.events&&x.events.id===id})[0];if(!s)return;
-  if(b.dataset.a==="share"&&window.IB_Share){var e=s.events;return IB_Share.open({title:e.title,text:tr("share_text2",{t:e.title}),url:dirUrl(e.category,e.slug)})}
+  if(b.dataset.a==="share"&&window.IB_Share){var e=s.events;return IB_Share.open({title:e.title,text:tr("share_text2",{t:e.title}),url:pageUrl(e.slug)})}
   if(b.dataset.a==="del"){
     var dlg=document.createElement("dialog");dlg.className="aqd";
     dlg.innerHTML='<form method="dialog" class="aqf"><h3>'+esc(tr("sj_withdraw"))+'</h3><p>'+esc(tr("sj_sure"))+'</p><div class="row"><button class="btn ghost sm" value="no" formnovalidate>'+esc(tr("k_cancel")||"Batal")+'</button><button class="btn pri sm" value="ok">'+esc(tr("k_yes")||"Ya")+'</button></div></form>';

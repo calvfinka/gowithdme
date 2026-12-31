@@ -1,0 +1,14 @@
+/* Bilah RSVP di halaman event statis (/id/e, /en/e). Sticky (bukan fixed): berhenti di akhir <main>, di atas footer. */
+.rsvp-bar{position:sticky;bottom:0;z-index:20;margin:24px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #dfe5e2}
+/* aplikasi terpasang: naik di atas navigasi bawah dan tombol bulatnya */
+html.gwm-static .rsvp-bar{bottom:calc(var(--pw-bot) + 22px);padding-bottom:10px}
+.rsvp-count,.rsvp-msg{margin:0 0 6px;font-size:.85rem;text-align:center;color:#5b6a63}
+.rsvp-msg{color:#a12a1a}
+.rsvp-count:empty{display:none}
+.rsvp-row{display:flex;gap:8px}
+.rsvp-btn,.rsvp-sh{box-sizing:border-box;min-height:46px;border-radius:10px;border:1px solid #0E5A46;font:600 .9rem/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.rsvp-btn{flex:1 1 auto;background:#0E5A46;color:#fff;padding:8px 4px}
+.rsvp-btn[aria-pressed="true"]{background:#e4f1ec;color:#0E5A46}
+.rsvp-btn:disabled{opacity:.6}
+main .rsvp-row a.rsvp-sh{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:0 8px;color:#0E5A46;text-decoration:none;font-size:.8rem}
+main .rsvp-row .rsvp-btn~a.rsvp-sh{flex:0 0 auto}
