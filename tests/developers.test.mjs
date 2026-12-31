@@ -83,10 +83,10 @@ test("pingView: sukses, galat memakai reason, kuota habis", () => {
   assert.deepEqual([q.daily, q.minute], [0, null]);
 });
 const API = await import("../supabase/functions/api/core.js");
-test("sample: meta sama dengan API asli, endpoint ada dan tanpa scope artists:read", () => {
+test("sample: meta sama dengan API asli, endpoint ada di API", () => {
   for (const p of C.ENDPOINTS) {
     const r = API.route("/functions/v1/api" + p);
-    assert.ok(r, p); assert.notEqual(r.scope, "artists:read");
+    assert.ok(r, p);
     const s = C.sample(p), o = JSON.parse(s), real = API.meta();
     for (const k of Object.keys(real)) assert.deepEqual(o.meta[k], real[k], p + " meta." + k);
     assert.equal(/gwd_live_/.test(s), false);

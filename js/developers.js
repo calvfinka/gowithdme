@@ -4,7 +4,7 @@
 var tr=window.IB_T||function(k){return k};
 var C=window.IB_DevCore;
 if(!window.sb||!C){msg(!window.supabase?tr("a_lib"):!(window.IB_CONFIG&&IB_CONFIG.SUPABASE_URL)?tr("a_cfg"):tr("a_notready"),"err");return}
-var me=null,apps=[],keys={},usage=null,usageState="load",busy=false;
+var canName=false,me=null,apps=[],keys={},usage=null,usageState="load",busy=false;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2600)}
 function fdate(s){try{return new Date(s).toLocaleDateString(tr("locale"),{day:"numeric",month:"short",year:"numeric"})}catch(e){return s||""}}
 function num(n){return n==null?"-":Number(n).toLocaleString(tr("numloc"))}
@@ -15,11 +15,12 @@ var SN={"events:read":tr("dvj_sn_events"),"mountains:read":tr("dvj_sn_mtn"),"art
 function live(k){return C.keyState(k)==="active"}
 function keyHtml(k){
   var st=C.keyState(k);
-  return'<div class="dv-key"><div><code>'+esc(C.prefixLabel(k.key_prefix))+'</code>'
+  return'<div class="dv-key"><div>'+(k.name?'<div class="dv-kname">'+esc(k.name)+'</div><code class="dv-small">':'<code>')+esc(C.prefixLabel(k.key_prefix))+'</code>'
    +' <span class="badge '+(st==="active"?"pub":"")+'">'+esc(KS[st])+'</span>'
    +'<div class="meta">'+esc(tr("dvj_k_created"))+' '+esc(fdate(k.created_at))
    +' · '+esc(k.expires_at?tr("dvj_k_exp")+" "+fdate(k.expires_at):tr("dvj_k_noexp"))
    +' · '+esc(k.last_used_at?tr("dvj_k_used")+" "+fdate(k.last_used_at):tr("dvj_k_unused"))+'</div></div>'
+   +(canName?'<button class="btn ghost sm" type="button" data-a="rename" data-id="'+esc(k.id)+'">'+esc(tr(k.name?"dvj_rename":"dvj_name_add"))+'</button>':'')
    +(st==="active"?'<button class="btn ghost sm" type="button" data-a="revoke" data-id="'+esc(k.id)+'">'+esc(tr("dvj_revoke"))+'</button>':'')+chartHtml(k)+'</div>';
 }
 function fday(d){try{return new Date(d+"T00:00:00Z").toLocaleDateString(tr("locale"),{day:"numeric",month:"numeric",timeZone:"UTC"})}catch(e){return d.slice(5)}}
@@ -72,8 +73,10 @@ function load(){
      if(!picked){picked=true;if(!apps.length)showTab("new")}
      var ids=apps.filter(function(a){return a.status==="approved"}).map(function(a){return a.id});
      if(!ids.length){render();return}
-     return sb.from("api_keys").select("id,app_id,key_prefix,created_at,expires_at,revoked_at,last_used_at").in("app_id",ids).order("created_at",{ascending:false})
-      .then(function(k){(k.data||[]).forEach(function(x){(keys[x.app_id]=keys[x.app_id]||[]).push(x)});render();return loadUsage()});
+     var get=function(extra){return sb.from("api_keys").select("id,app_id,key_prefix,created_at,expires_at,revoked_at,last_used_at"+extra).in("app_id",ids).order("created_at",{ascending:false})};
+     // kolom name baru ada setelah supabase/api_key_name.sql dipasang; tanpa itu daftar tetap tampil, tanpa fitur nama
+     return get(",name").then(function(k){canName=!k.error;return k.error?get(""):k})
+      .then(function(k){if(k.error)msg(k.error.message,"err");(k.data||[]).forEach(function(x){(keys[x.app_id]=keys[x.app_id]||[]).push(x)});render();return loadUsage()});
    });
 }
 
@@ -103,6 +106,24 @@ function confirmDlg(title,text,yes,cb){
   dlg.showModal();
 }
 
+function renameDlg(id){
+  var k=null;Object.keys(keys).forEach(function(a){keys[a].forEach(function(x){if(x.id===id)k=x})});if(!k)return;
+  var dlg=document.createElement("dialog");dlg.className="aqd";
+  dlg.innerHTML='<form method="dialog" class="aqf"><h3>'+esc(tr("dvj_name_h"))+'</h3><p>'+esc(tr("dvj_name_p"))+'</p>'
+   +'<input class="dv-keybox" type="text" maxlength="40" autocomplete="off" aria-label="'+esc(tr("dvj_name_h"))+'">'
+   +'<div class="row" style="margin-top:10px"><button class="btn ghost sm" value="no" formnovalidate>'+esc(tr("k_cancel")||"Batal")+'</button><button class="btn pri sm" value="ok">'+esc(tr("dvj_name_save"))+'</button></div></form>';
+  document.body.appendChild(dlg);
+  var inp=dlg.querySelector("input");inp.value=k.name||"";
+  dlg.addEventListener("close",function(){
+    var ok=dlg.returnValue==="ok",name=inp.value.trim();dlg.remove();if(!ok)return;
+    busy=true;
+    sb.rpc("api_key_rename",{p_key:id,p_name:name}).then(function(r){busy=false;
+      if(r.error||!r.data)return msg(r.error?r.error.message:tr("dvj_name_fail"),"err");
+      msg("");toast(tr("dvj_name_saved"));load()});
+  });
+  dlg.showModal();inp.focus();
+}
+
 $("apps").onclick=function(ev){
   var b=ev.target.closest("[data-a]");if(!b||busy)return;var id=b.dataset.id;
   if(b.dataset.a==="issue"){
@@ -113,6 +134,8 @@ $("apps").onclick=function(ev){
       if(!C.looksLikeKey(r.data)){load();return msg(tr("dvj_key_bad"),"err")}
       showKey(r.data);
     });
+  }else if(b.dataset.a==="rename"){
+    renameDlg(id);
   }else if(b.dataset.a==="revoke"){
     confirmDlg(tr("dvj_revoke"),tr("dvj_revoke_sure"),tr("dvj_revoke_yes"),function(){
       busy=true;
@@ -132,7 +155,7 @@ function copyText(text,done){
 var exEp="/ping";
 function press(id,attr,val){[].forEach.call(document.querySelectorAll("#"+id+" [data-"+attr+"]"),function(b){b.setAttribute("aria-pressed",String(b.dataset[attr]===val))})}
 function renderExamples(){
-  $("dvCode").innerHTML='<div class="dv-ex"><div class="dv-exh"><code>'+esc(exEp)+'</code><button class="btn ghost sm" type="button" data-copy="1">'+esc(tr("dvj_copy"))+'</button></div><pre><code>'+esc(C.example(exLang,BASE,exEp))+'</code></pre></div>'
+  $("dvCode").innerHTML=(exEp==="/artists/top"?'<div class="dv-out" style="margin:0 0 10px">'+esc(tr("dvj_art_note"))+'</div>':'')+'<div class="dv-ex"><div class="dv-exh"><code>'+esc(exEp)+'</code><button class="btn ghost sm" type="button" data-copy="1">'+esc(tr("dvj_copy"))+'</button></div><pre><code>'+esc(C.example(exLang,BASE,exEp))+'</code></pre></div>'
    +'<div class="dv-ex"><div class="dv-exh"><b>'+esc(tr("dvj_resp"))+'</b><button class="btn ghost sm" type="button" data-copy="resp">'+esc(tr("dvj_copy"))+'</button></div><pre class="dv-resp"><code>'+esc(C.sample(exEp))+'</code></pre></div>';
   press("dvTabs","lang",exLang);press("dvEps","ep",exEp);
 }

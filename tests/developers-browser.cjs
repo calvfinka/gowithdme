@@ -14,11 +14,12 @@ const K1 = { id: "k1", app_id: "a1", key_prefix: "ab12cd34", created_at: iso(-4)
 const K2 = { id: "k2", app_id: "a1", key_prefix: "ee99ee99", created_at: iso(-3), expires_at: null, revoked_at: iso(-2), last_used_at: null };
 const K3 = { id: "k3", app_id: "a1", key_prefix: "ff00ff00", created_at: iso(-2), expires_at: null, revoked_at: null, last_used_at: null };
 const stub = `window.supabase={createClient:function(){
- var M=window.__M||{};
+ var M=window.__M||{};var cols="";
  function chain(table){var q={table:table,f:[]},one=false;
   var o=new Proxy({},{get:function(t,k){
-   if(k==="then")return function(f,g){var rows=(M.tables&&M.tables[table])||[];(window.__q=window.__q||[]).push(q);return Promise.resolve({data:one?(rows[0]||null):rows,error:null}).then(f,g)};
+   if(k==="then")return function(f,g){var rows=(M.tables&&M.tables[table])||[];(window.__q=window.__q||[]).push(q);if(M.noName&&table==="api_keys"&&/name/.test(cols))return Promise.resolve({data:null,error:{message:"column api_keys.name does not exist"}}).then(f,g);return Promise.resolve({data:one?(rows[0]||null):rows,error:null}).then(f,g)};
    if(k==="single"||k==="maybeSingle")return function(){one=true;return o};
+   if(k==="select")return function(c){cols=String(c||"");return o};
    if(k==="eq"||k==="in")return function(c,v){q.f.push([k,c,v]);return o};
    return function(){return o}}});return o}
  function R(d){return Promise.resolve({data:d,error:null})}
@@ -157,7 +158,7 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
   await t.pg.click('#dvCode [data-copy="1"]');
   await t.pg.click('#dvEps [data-ep="/events"]');
   ok((await t.pg.textContent("#dvCode")).includes("/events?limit=5"), "Contoh: pilihan data event");
-  for (const ep of ["/ping", "/events", "/mountains", "/cities", "/categories"]) {
+  for (const ep of ["/ping", "/events", "/mountains", "/cities", "/categories", "/artists/top"]) {
     await t.pg.click('#dvEps [data-ep="' + ep + '"]');
     const r = await t.pg.evaluate(() => { const p = document.querySelector(".dv-resp"); return { j: p.textContent, wide: p.getBoundingClientRect().right <= innerWidth + 1, ox: getComputedStyle(p).overflowX }; });
     ok(!!JSON.parse(r.j).meta.attribution && r.wide && r.ox === "auto", "Hasil " + ep + ": JSON valid, ada attribution, bisa digeser, muat di layar");
@@ -186,6 +187,19 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
 
   t = await open("/id/developers", { session: true, tables: { api_apps: [] } });
   ok(await vis(t.pg, "#tab_new") && !(await vis(t.pg, "#tab_keys")), "Tanpa aplikasi: langsung ke form");
+  await t.ctx.close();
+
+  // Nama kunci
+  t = await open("/id/developers", { session: true, tables: { api_apps: [APPS[0]], api_keys: [{ ...K1, name: "<b>Server utama</b>" }, K3] }, rpc: { api_key_rename: { data: true, error: null } } });
+  ok((await t.pg.textContent(".dv-kname")) === "<b>Server utama</b>" && (await t.pg.locator(".dv-kname b").count()) === 0, "Nama kunci: tampil besar sebagai teks");
+  await t.pg.locator('#apps [data-a="rename"]').nth(1).click();
+  ok((await t.pg.getAttribute("dialog[open] input", "maxlength")) === "40", "Nama kunci: maksimal 40 karakter");
+  await t.pg.fill("dialog[open] input", "  Uji coba "); await t.pg.click("dialog[open] button.pri"); await t.pg.waitForTimeout(400);
+  ok(JSON.stringify((await calls(t.pg)).filter((c) => c.n === "api_key_rename")) === JSON.stringify([{ n: "api_key_rename", a: { p_key: "k3", p_name: "Uji coba" } }]), "Nama kunci: memanggil api_key_rename");
+  ok(t.errs.length === 0, "Nama kunci: tanpa error JS " + t.errs.join("|"));
+  await t.ctx.close();
+  t = await open("/id/developers", { session: true, noName: true, tables: { api_apps: [APPS[0]], api_keys: [K1] } });
+  ok((await t.pg.locator('#apps [data-a="revoke"]').count()) === 1 && (await t.pg.locator('#apps [data-a="rename"]').count()) === 0, "Sebelum SQL nama dipasang: kunci tetap tampil, tanpa tombol nama");
   await t.ctx.close();
 
   // 9) Fungsi SQL belum dipasang: halaman tetap jalan

@@ -57,8 +57,8 @@ function usageView(u,keyId){
 
 /* Contoh kode. Selalu memakai placeholder: fungsi ini tidak menerima kunci sama sekali. */
 var PLACEHOLDER="gwd_live_...";
-var ENDPOINTS=["/ping","/events","/mountains","/cities","/categories"];
-var PAGED={"/events":1,"/mountains":1};
+var ENDPOINTS=["/ping","/events","/mountains","/cities","/categories","/artists/top"];
+var PAGED={"/events":1,"/mountains":1,"/artists/top":1};
 function example(lang,base,path){
   var url=base+path+(PAGED[path]?"?limit=5":"");
   if(lang==="curl")return'curl "'+url+'" \\\n  -H "Authorization: Bearer '+PLACEHOLDER+'"';
@@ -82,6 +82,9 @@ function sample(path){
   else if(path==="/mountains")o={meta:m({total:1,limit:5,offset:0}),data:[{slug:"gunung-contoh",name:"Gunung Contoh",province:"Jawa Barat",altitude_mdpl:2000}]};
   else if(path==="/cities")o={meta:m({total:2}),data:[{name:"Bandung",events:12},{name:"Surabaya",events:8}]};
   else if(path==="/categories")o={meta:m({total:2}),data:[{name:"konser",events:20},{name:"lari",events:7}]};
+  else if(path==="/artists/top")o={meta:m({total:1,limit:5,offset:0}),data:[{rank:1,name:"Band Contoh A",events:4,cities:3,top_city:"Bandung",
+    next_event:{slug:"contoh-festival-musik",date:"2027-03-20",url:"https://gowithdme.com/id/e/contoh-festival-musik"},
+    artist_url:"https://artis.gowithdme.com/id/band-contoh-a"}]};
   else return"";
   return JSON.stringify(o,null,2);
 }
