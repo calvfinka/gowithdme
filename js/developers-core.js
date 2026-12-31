@@ -57,11 +57,33 @@ function usageView(u,keyId){
 
 /* Contoh kode. Selalu memakai placeholder: fungsi ini tidak menerima kunci sama sekali. */
 var PLACEHOLDER="gwd_live_...";
-var ENDPOINTS=["/ping","/events","/mountains"];
+var ENDPOINTS=["/ping","/events","/mountains","/cities","/categories"];
+var PAGED={"/events":1,"/mountains":1};
 function example(lang,base,path){
-  var url=base+path+(path==="/ping"?"":"?limit=5");
+  var url=base+path+(PAGED[path]?"?limit=5":"");
   if(lang==="curl")return'curl "'+url+'" \\\n  -H "Authorization: Bearer '+PLACEHOLDER+'"';
   return'const res = await fetch("'+url+'", {\n  headers: { Authorization: "Bearer '+PLACEHOLDER+'" }\n});\nconst body = await res.json();\nif (!res.ok) console.error(res.status, body.error.reason, body.error.message);\nelse console.log(body);';
+}
+
+/* Contoh hasil jawaban. Bentuk mengikuti supabase/functions/api (dan fungsi SQL-nya); isinya data karangan. */
+function sample(path){
+  var meta={api_version:"v1",source:"GoWithDME",
+    attribution:{required:true,text:"Sumber data: GoWithDME (gowithdme.com)",text_en:"Data source: GoWithDME (gowithdme.com)",url:"https://gowithdme.com"},
+    terms:"https://docs.gowithdme.com/developer/api-event/"};
+  function m(x){for(var k in x)meta[k]=x[k];return meta}
+  var o;
+  if(path==="/ping")o={meta:meta,ok:true,app:"Aplikasi Contoh",daily_remaining:999};
+  else if(path==="/events")o={meta:m({total:1,limit:5,offset:0}),data:[{
+    id:"00000000-0000-0000-0000-000000000000",slug:"contoh-festival-musik",title:"Contoh Festival Musik",title_en:"Sample Music Festival",
+    category:"festival",genre:"Pop",city:"Bandung",venue:"Lapangan Contoh",event_date:"2027-03-20",end_date:"2027-03-21",price_label:"Mulai Rp100.000",
+    description:"Deskripsi contoh.",description_en:"Sample description.",lineup:"Band Contoh A, Band Contoh B",organizer:"Penyelenggara Contoh",
+    ticket_url:"https://example.com/tiket",mountain:null,altitude_mdpl:null,difficulty:null,duration:null,
+    url:"https://gowithdme.com/id/e/contoh-festival-musik",url_en:"https://gowithdme.com/en/e/contoh-festival-musik"}]};
+  else if(path==="/mountains")o={meta:m({total:1,limit:5,offset:0}),data:[{slug:"gunung-contoh",name:"Gunung Contoh",province:"Jawa Barat",altitude_mdpl:2000}]};
+  else if(path==="/cities")o={meta:m({total:2}),data:[{name:"Bandung",events:12},{name:"Surabaya",events:8}]};
+  else if(path==="/categories")o={meta:m({total:2}),data:[{name:"konser",events:20},{name:"lari",events:7}]};
+  else return"";
+  return JSON.stringify(o,null,2);
 }
 
 /* Ringkasan jawaban /ping. header = nilai X-RateLimit-Remaining (sisa per menit, atau 0 saat ditolak). */
@@ -72,6 +94,6 @@ function pingView(status,body,header){
   return{ok:ok,status:status,daily:daily,minute:minute,reason:e.reason||null,message:e.message||null};
 }
 
-var api={usageView:usageView,example:example,pingView:pingView,ENDPOINTS:ENDPOINTS,SCOPES:SCOPES,validate:validate,keyState:keyState,activeCount:activeCount,canIssue:canIssue,prefixLabel:prefixLabel,looksLikeKey:looksLikeKey};
+var api={sample:sample,usageView:usageView,example:example,pingView:pingView,ENDPOINTS:ENDPOINTS,SCOPES:SCOPES,validate:validate,keyState:keyState,activeCount:activeCount,canIssue:canIssue,prefixLabel:prefixLabel,looksLikeKey:looksLikeKey};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.IB_DevCore=api;
 })(typeof window!=="undefined"?window:globalThis);

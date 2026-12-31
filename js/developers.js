@@ -59,8 +59,8 @@ function appHtml(a){
    +(bad?'<div class="meta" style="color:var(--err)">'+esc(tr("dvj_reason"))+': '+esc(a.review_note||"-")+'</div>':'')
    +(ok?ks.filter(live).map(keyHtml).join("")
      +(ks.length>ks.filter(live).length?'<details class="dv-old"><summary>'+esc(tr("dvj_old",{n:num(ks.length-ks.filter(live).length)}))+'</summary>'+ks.filter(function(k){return!live(k)}).map(keyHtml).join("")+'</details>':'')
-     +'<div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-a="issue" data-id="'+esc(a.id)+'"'+(C.canIssue(a,ks)?"":" disabled")+'>'+esc(tr("dvj_issue"))+'</button>'
-     +(C.canIssue(a,ks)?'':'<span class="meta">'+esc(tr("dvj_max_keys"))+'</span>')+'</div>':'')
+     +'<div style="margin-top:8px"><button class="btn sm" type="button" data-a="issue" data-id="'+esc(a.id)+'"'+(C.canIssue(a,ks)?"":' disabled aria-describedby="why_'+esc(a.id)+'"')+'>'+esc(tr("dvj_issue"))+'</button>'
+     +(C.canIssue(a,ks)?'':'<div class="meta" style="margin-top:6px" id="why_'+esc(a.id)+'">'+esc(tr("dvj_max_keys"))+'</div>')+'</div>':'')
    +'</div>';
 }
 function render(){$("apps").innerHTML=quotaHtml()+(apps.length?apps.map(appHtml).join(""):'<div class="empty">'+esc(tr("dvj_none"))+'</div>')}
@@ -132,12 +132,13 @@ function copyText(text,done){
 var exEp="/ping";
 function press(id,attr,val){[].forEach.call(document.querySelectorAll("#"+id+" [data-"+attr+"]"),function(b){b.setAttribute("aria-pressed",String(b.dataset[attr]===val))})}
 function renderExamples(){
-  $("dvCode").innerHTML='<div class="dv-ex"><div class="dv-exh"><code>'+esc(exEp)+'</code><button class="btn ghost sm" type="button" data-copy="1">'+esc(tr("dvj_copy"))+'</button></div><pre><code>'+esc(C.example(exLang,BASE,exEp))+'</code></pre></div>';
+  $("dvCode").innerHTML='<div class="dv-ex"><div class="dv-exh"><code>'+esc(exEp)+'</code><button class="btn ghost sm" type="button" data-copy="1">'+esc(tr("dvj_copy"))+'</button></div><pre><code>'+esc(C.example(exLang,BASE,exEp))+'</code></pre></div>'
+   +'<div class="dv-ex"><div class="dv-exh"><b>'+esc(tr("dvj_resp"))+'</b><button class="btn ghost sm" type="button" data-copy="resp">'+esc(tr("dvj_copy"))+'</button></div><pre class="dv-resp"><code>'+esc(C.sample(exEp))+'</code></pre></div>';
   press("dvTabs","lang",exLang);press("dvEps","ep",exEp);
 }
 $("dvTabs").onclick=function(ev){var b=ev.target.closest("[data-lang]");if(b){exLang=b.dataset.lang;renderExamples()}};
 $("dvEps").onclick=function(ev){var b=ev.target.closest("[data-ep]");if(b){exEp=b.dataset.ep;renderExamples()}};
-$("dvCode").onclick=function(ev){if(ev.target.closest("[data-copy]"))copyText(C.example(exLang,BASE,exEp),function(){toast(tr("dvj_ex_copied"))})};
+$("dvCode").onclick=function(ev){var b=ev.target.closest("[data-copy]");if(b)copyText(b.dataset.copy==="resp"?C.sample(exEp):C.example(exLang,BASE,exEp),function(){toast(tr("dvj_ex_copied"))})};
 renderExamples();
 
 /* ---- tab halaman ---- */

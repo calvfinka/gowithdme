@@ -19,6 +19,8 @@
 .dv-tabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
 .dv-nav{margin:12px 0 16px}
 .dv-nav .btn{flex:1;padding:0 6px;white-space:normal}
+.dv-app .btn:disabled{background:var(--field,#ededf0);color:var(--mute,#6e6e73);border-color:var(--line,#e5e5ea);opacity:1;cursor:not-allowed;filter:none}
+.dv-ex pre.dv-resp{max-height:340px;overflow:auto}
 .dv-old{margin-top:8px}
 .dv-old summary,.dv-rules summary{cursor:pointer;padding:10px 0;font-weight:600}
 .dv-steps{padding-left:20px}
@@ -66,6 +68,8 @@
       <button class="btn ghost" type="button" data-ep="/ping" aria-pressed="true">{{dv_ep_ping}}</button>
       <button class="btn ghost" type="button" data-ep="/events" aria-pressed="false">{{dv_sc_events}}</button>
       <button class="btn ghost" type="button" data-ep="/mountains" aria-pressed="false">{{dv_sc_mtn}}</button>
+      <button class="btn ghost" type="button" data-ep="/cities" aria-pressed="false">{{dv_ep_cities}}</button>
+      <button class="btn ghost" type="button" data-ep="/categories" aria-pressed="false">{{dv_ep_cats}}</button>
     </div>
     <div class="dv-tabs" id="dvTabs" role="group" aria-label="{{dv_ex_h}}">
       <button class="btn ghost" type="button" data-lang="curl" aria-pressed="true">curl</button>

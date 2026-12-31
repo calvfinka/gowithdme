@@ -116,7 +116,10 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
 
   // 6) Dua kunci aktif: tombol Buat kunci nonaktif; galat RPC ditampilkan
   t = await open("/id/developers", { session: true, tables: { profiles: [{ id: "u1", nickname: "Budi" }], api_apps: [APPS[0]], api_keys: [K1, K3] }, rpc: { api_app_submit: { data: null, error: { message: "Kamu sudah mengajukan aplikasi dengan nama itu." } } } });
-  ok(await t.pg.locator('#apps [data-a="issue"]').isDisabled() && (await t.pg.textContent("#apps")).includes("Sudah ada 2 kunci aktif"), "2 kunci aktif: tombol Buat kunci nonaktif dengan keterangan");
+  ok(await t.pg.locator('#apps [data-a="issue"]').isDisabled() && (await t.pg.textContent("#apps")).includes("Sudah 2 kunci aktif. Cabut satu dulu"), "2 kunci aktif: tombol Buat kunci nonaktif dengan keterangan");
+  const dis = await t.pg.evaluate(() => { const b = document.querySelector('#apps [data-a="issue"]'); b.focus(); b.click(); return { focus: document.activeElement === b, bg: getComputedStyle(b).backgroundColor, why: !!document.getElementById(b.getAttribute("aria-describedby")) }; });
+  const rgb = dis.bg.match(/\d+/g).map(Number);
+  ok(!dis.focus && dis.why && Math.max(...rgb.slice(0, 3)) - Math.min(...rgb.slice(0, 3)) < 10 && (await calls(t.pg)).filter((c) => c.n === "api_key_issue").length === 0, "Tombol disabled: abu-abu, tak bisa fokus/klik, ada alasan " + dis.bg);
   await t.pg.click('#dvNav [data-tab="new"]'); await t.pg.fill("#d_name", "Aplikasi Baru"); await t.pg.fill("#d_url", "https://baru.example.id");
   await t.pg.fill("#d_purpose", "Menampilkan jadwal konser terdekat di aplikasi komunitas kami."); await next(t.pg); await t.pg.fill("#d_est", "300"); await next(t.pg); await t.pg.fill("#d_chan", "@budi_dev");
   await t.pg.check("#d_ok"); await t.pg.click("#d_send"); await t.pg.waitForTimeout(400);
@@ -147,13 +150,19 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
   const txt = await t.pg.textContent("#apps");
   ok(/1\.970 dari 2\.000/.test(txt) && txt.includes("Hari ini: 13") && txt.includes("7 hari terakhir: 30") && (await t.pg.locator(".dv-bar").count()) === 7 && (await t.pg.locator(".dv-old").count()) === 1, "Pemakaian: sisa kuota, hari ini, 7 hari, 7 batang");
   await t.pg.click('#dvNav [data-tab="use"]');
-  ok((await t.pg.locator("#dvCode pre").count()) === 1 && (await t.pg.textContent("#dvCode")).includes("curl "), "Contoh: satu blok curl");
+  ok((await t.pg.locator("#dvCode pre").count()) === 2 && (await t.pg.textContent("#dvCode")).includes("curl "), "Contoh: blok curl dan hasil jawaban");
   await t.pg.click('#dvTabs [data-lang="js"]');
   const code = await t.pg.textContent("#dvCode");
   ok(code.includes("await fetch(") && code.includes("gwd_live_...") && !code.includes(KEY), "Contoh: tab JavaScript, hanya placeholder");
-  await t.pg.click('#dvCode [data-copy]');
+  await t.pg.click('#dvCode [data-copy="1"]');
   await t.pg.click('#dvEps [data-ep="/events"]');
   ok((await t.pg.textContent("#dvCode")).includes("/events?limit=5"), "Contoh: pilihan data event");
+  for (const ep of ["/ping", "/events", "/mountains", "/cities", "/categories"]) {
+    await t.pg.click('#dvEps [data-ep="' + ep + '"]');
+    const r = await t.pg.evaluate(() => { const p = document.querySelector(".dv-resp"); return { j: p.textContent, wide: p.getBoundingClientRect().right <= innerWidth + 1, ox: getComputedStyle(p).overflowX }; });
+    ok(!!JSON.parse(r.j).meta.attribution && r.wide && r.ox === "auto", "Hasil " + ep + ": JSON valid, ada attribution, bisa digeser, muat di layar");
+  }
+  await t.pg.click('#dvCode [data-copy="resp"]');
   await t.pg.click('#dvNav [data-tab="keys"]');
   await t.pg.fill("#d_try", "bukan-kunci"); await t.pg.click("#dvTryBtn");
   ok(sent.length === 0, "Coba API: format salah tidak dikirim");

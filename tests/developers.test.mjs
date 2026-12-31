@@ -82,3 +82,16 @@ test("pingView: sukses, galat memakai reason, kuota habis", () => {
   const q = C.pingView(429, { error: { reason: "daily_quota" } }, "0");
   assert.deepEqual([q.daily, q.minute], [0, null]);
 });
+const API = await import("../supabase/functions/api/core.js");
+test("sample: meta sama dengan API asli, endpoint ada dan tanpa scope artists:read", () => {
+  for (const p of C.ENDPOINTS) {
+    const r = API.route("/functions/v1/api" + p);
+    assert.ok(r, p); assert.notEqual(r.scope, "artists:read");
+    const s = C.sample(p), o = JSON.parse(s), real = API.meta();
+    for (const k of Object.keys(real)) assert.deepEqual(o.meta[k], real[k], p + " meta." + k);
+    assert.equal(/gwd_live_/.test(s), false);
+  }
+});
+test("example: daftar kota dan kategori tanpa parameter", () => {
+  for (const p of ["/cities", "/categories"]) assert.ok(C.example("curl", "https://x.test/api", p).includes('/api' + p + '"'));
+});
