@@ -31,7 +31,7 @@ function mount(e,box){
     var qs=sb.from("event_social").select("*").eq("event_id",e.id).maybeSingle();
     var qm=me?sb.from("event_interests").select("event_id").eq("event_id",e.id).eq("user_id",me.id).maybeSingle():Promise.resolve({data:null});
     Promise.all([qi,qs,qm]).then(function(x){
-      var L=x[0].data||[],ids=L.map(function(i){return i.id}),soc=x[1].data||{interested:0},mineInt=!!x[2].data;
+      var L=x[0].data||[],ids=L.map(function(i){return i.id}),soc=x[1].data||{interested:0,gone:!x[1].error},mineInt=!!x[2].data;
       var mem=me&&ids.length?sb.from("invitation_members").select("invitation_id,user_id,status,message,profiles(nickname)").in("invitation_id",ids):Promise.resolve({data:[]});
       var con=me&&ids.length?sb.from("invitation_contacts").select("*").in("invitation_id",ids):Promise.resolve({data:[]});
       Promise.all([mem,con]).then(function(y){draw(e,box,me,L,y[0].data||[],y[1].data||[],soc,mineInt)})
@@ -59,10 +59,26 @@ function card(e,me,i,M,C){
    (i.meeting_point?' · '+tr("aj_meet_lbl")+': '+esc(i.meeting_point):'')+(i.cost_share?' · '+tr("aj_cost_lbl")+': '+esc(i.cost_share):'')+'</div>'+(i.note?'<p>'+esc(i.note)+'</p>':'')+
    '<div class="row">'+wl+a+'<button class="btn line sm ajsh" type="button" data-x="share" data-i="'+i.id+'">'+tr("share")+'</button>'+rep+'</div>'+rq+ed+'</div>'}
 
+/* Tombol RSVP besar di bilah bawah pop-up (#rsvpPop, dibuat oleh app.js). */
+function drawRsvp(e,box,me,soc,mineInt,n){
+  var el=document.getElementById("rsvpPop");if(!el)return;
+  if(soc.gone){el.innerHTML="";return}   /* event sudah selesai */
+  el.innerHTML='<p class="rsvp-pop-n" aria-live="polite">'+esc(n?tr("aj_interest_n",{n:n}):tr("aj_interest_0"))+'</p><button class="btn pri rsvp-pop-b" type="button" aria-pressed="'+mineInt+'">'+esc(tr(mineInt?"aj_interest_on":"aj_interest"))+'</button>';
+  var b=el.querySelector("button");
+  function set(on){b.disabled=true;return run(sb.rpc("set_interest",{p_event:e.id,p_on:on}),tr(on?"aj_interest_added":"aj_interest_off"),function(){mount(e,box);refresh()}).then(function(ok){if(!ok)b.disabled=false})}
+  b.onclick=function(){
+    if(me)return set(!mineInt);
+    var to=location.pathname+"?e="+encodeURIComponent(e.slug||e.id);
+    if(window.IB_Intent)IB_Intent.save(e.id,to);
+    var page=location.pathname.replace(/\.html$/,"").split("/").pop()||"index";
+    location.href="login?next="+encodeURIComponent(page+"?e="+encodeURIComponent(e.slug||e.id))};
+  if(me&&window.IB_Intent&&IB_Intent.take(e.id)&&!mineInt)set(true);
+}
+
 function draw(e,box,me,L,M,C,soc,mineInt){
   var h='<h3>'+tr("aj_h",{n:L.length})+'</h3>';
   var n=+soc.interested||0;
-  h+='<div class="aji"><button class="btn line sm" data-x="interest" aria-pressed="'+mineInt+'">'+tr(mineInt?"aj_interest_on":"aj_interest")+'</button>'+(n?' <span class="meta">'+tr("aj_interest_n",{n:n})+'</span>':'')+'</div>';
+  drawRsvp(e,box,me,soc,mineInt,n);
   h+=L.length?L.map(function(i){return card(e,me,i,M,C)}).join(""):'<p class="meta">'+tr("aj_none")+'</p>';
   h+='<button class="btn" data-x="new">'+tr("aj_new")+'</button><form class="ajf nw" hidden>'+(window.IB_ProbNote?IB_ProbNote("inv",me):"")+(n?'<p class="meta">'+tr("aj_hint_new",{n:n})+'</p>':'')+
    '<label class="f">'+tr("aj_f_title")+'<input name="t" maxlength="80" minlength="5" placeholder="'+tr("aj_f_title_ph")+'" required></label>'+
@@ -74,10 +90,9 @@ function draw(e,box,me,L,M,C,soc,mineInt){
   var again=function(){mount(e,box);refresh()};
   box.onclick=function(ev){var b=ev.target.closest("[data-x]");if(!b)return;var x=b.dataset.x,i=b.dataset.i;
     if(x==="share"){var ij=L.filter(function(z){return z.id===i})[0];if(ij&&window.IB_Share){var u=new URL(location.href);u.searchParams.set("e",e.slug||e.id);IB_Share.open({title:ij.title,text:tr("aj_share_text",{t:ij.title,e:e.title}),url:u.origin+u.pathname+u.search})}return}
-    if(x==="login"||(!me&&(x==="new"||x==="interest")))return needLogin(e);
+    if(x==="login"||(!me&&x==="new"))return needLogin(e);
     if(x==="new"){var f=box.querySelector("form.nw");f.hidden=!f.hidden;return}
     if(x==="edit"){var ef=box.querySelector('form.ed[data-i="'+i+'"]');if(ef)ef.hidden=!ef.hidden;return}
-    if(x==="interest")return run(sb.rpc("set_interest",{p_event:e.id,p_on:!mineInt}),tr(mineInt?"aj_interest_off":"aj_interest_added"),again);
     if(x==="join")return gate().then(function(go){if(!go)return;return ask({title:tr("aj_msg_h"),input:{ph:tr("aj_msg_ph"),max:200},ok:tr("aj_send")}).then(function(v){if(v===null)return;
       if(window.IB_WordFilter&&v){var wf=IB_WordFilter.enforce(v,{userId:me&&me.id,userLabel:(me&&(me.user_metadata&&me.user_metadata.full_name||me.email))||"Anggota",context:"invitation_join"});if(!wf.ok)return toast(wf.message)}
       run(sb.rpc("request_join",{p_inv:i,p_msg:v}),tr("aj_sent"),again)})});

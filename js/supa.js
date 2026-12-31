@@ -85,3 +85,22 @@ window.sb=(window.supabase&&C.SUPABASE_URL&&C.SUPABASE_ANON_KEY)?window.supabase
     });
   };
 })();
+
+/* Niat RSVP tamu + jalan pulang setelah login. Berlaku untuk semua cara masuk, termasuk bila ?next hilang (OAuth, tautan email). */
+(function(){
+  var K="gwm_rsvp",TTL=36e5;
+  function read(){try{var v=JSON.parse(localStorage.getItem(K)||"null");return v&&Date.now()-v.t<TTL&&/^\/(?!\/)/.test(v.to||"")?v:null}catch(e){return null}}
+  function write(v){try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch(e){}}
+  window.IB_Intent={
+    save:function(id,to){write({id:id,to:to,t:Date.now()})},
+    take:function(id){var v=read();if(!v||v.id!==id)return false;write(null);return true}};
+  if(!window.sb||!read())return;
+  function key(u){var a=new URL(u,location.origin);return a.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")+"|"+(a.searchParams.get("e")||"")}
+  var onLogin=/\/login(\.html)?$/.test(location.pathname);
+  function go(){
+    var v=read();if(!v||v.r||key(location.href)===key(v.to))return;
+    if(onLogin&&window.IB_ONB_TO)return;   /* kartu pilih kota masih tampil: auth.js yang melanjutkan */
+    v.r=1;write(v);location.replace(v.to)}
+  /* di halaman login, beri auth.js waktu lebih dulu */
+  sb.auth.onAuthStateChange(function(ev,s){if(s)setTimeout(go,onLogin?4000:0)});
+})();

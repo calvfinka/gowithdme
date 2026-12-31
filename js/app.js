@@ -405,16 +405,18 @@ function openEv(id,buddy){
    '<li>'+ic(CICON[e.category]||"mic")+'<span>'+esc(CAT[e.category]||e.category)+(inf?' · '+esc(inf):'')+'</span></li>'+
    (e.organizer||e.quota?'<li>'+ic("note")+'<span>'+(e.organizer?esc(tr("organizer"))+': '+orgLinks(e):'')+(e.organizer&&e.quota?' · ':'')+(e.quota?esc(tr("quota"))+': '+esc(e.quota)+' '+esc(tr("aj_people")):'')+'</span></li>':'')+
    '</ul>'+(areas?'<p class="meta"><b>'+esc(tr("ev_areas_lbl",{c:e.city}))+'</b> '+esc(areas.join(" · "))+'</p>':'')+(e.is_community?'<p class="meta"><span class="cmty">'+esc(tr("community"))+'</span> '+esc(tr("community_note"))+'</p>':'')+
-   (e.lineup?'<p><b>'+tr("lineup")+'</b> '+esc(e.lineup)+'</p>':'')+(dsc(e)?fmtDesc(dsc(e)):'<p>'+esc(tr("nodesc"))+'</p>')+'<div class="pact">'
-   +'<button class="btn buddy-d" type="button" id="dBuddy">'+ic("users")+tr("buddy_btn_d")+'</button>'
-   +(tixUrl?'<a class="btn" id="dTicketLink" target="_blank" rel="noopener noreferrer" href="'+esc(tixUrl)+'">'+tr("ticket")+'</a>':'<span class="btn line" style="opacity:.6">'+tr("noticket")+'</span>') 
-   +'</div><div class="row">'
+   (e.lineup?'<p><b>'+tr("lineup")+'</b> '+esc(e.lineup)+'</p>':'')+(dsc(e)?fmtDesc(dsc(e)):'<p>'+esc(tr("nodesc"))+'</p>')+'<div class="row">'
    +(waDigits(e.contact_wa)?'<a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+waDigits(e.contact_wa)+'?text='+encodeURIComponent(tr("wa_hello",{t:ttl(e)}))+'">'+tr("wa_contact")+'</a>':'')
    +(igHandle(e.source_ig)?'<a class="btn line" target="_blank" rel="noopener noreferrer" href="https://instagram.com/'+encodeURIComponent(igHandle(e.source_ig))+'">'+tr("source")+esc(igHandle(e.source_ig))+'</a>':'')
    +'<a class="btn line" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((e.venue||"")+" "+(e.city||""))+'">'+ic("pin")+tr("map")+'</a>'
    +(e.slug?'<a class="btn line" href="e/'+encodeURIComponent(e.slug)+'">'+tr("guide")+'</a>':'')
    +'<button class="btn line" type="button" id="dIcs">'+ic("cal")+tr("cal")+'</button><button class="btn line" type="button" id="dShare">'+ic("share")+tr("share")+'</button>'
-   +'<button class="btn line" type="button" id="close">'+tr("close")+'</button></div><div class="ad-slot" data-ad-slot="event_detail" hidden></div><div id="ajk" class="ajk"></div><div id="fe" class="fe"></div></div>';
+   +'<button class="btn line" type="button" id="close">'+tr("close")+'</button></div><div class="ad-slot" data-ad-slot="event_detail" hidden></div><div id="ajk" class="ajk"></div><div id="fe" class="fe"></div>'
+   +'<div class="pact"><div id="rsvpPop" class="rsvp-pop"></div>'
+   +'<button class="btn buddy-d" type="button" id="dBuddy">'+ic("users")+tr("buddy_btn_d")+'</button>'
+   +(tixUrl?'<a class="btn" id="dTicketLink" target="_blank" rel="noopener noreferrer" href="'+esc(tixUrl)+'">'+tr("ticket")+'</a>':'<span class="btn line" style="opacity:.6">'+tr("noticket")+'</span>') 
+   
+   +'</div></div>';
   $("dlg").showModal();
   if(history.replaceState){var u=new URL(location.href);u.searchParams.set("e",e.slug||e.id);u.searchParams.delete("teman");history.replaceState(null,"",u.pathname+u.search)}
   $("close").onclick=function(){$("dlg").close()};$("dX").onclick=function(){$("dlg").close()};

@@ -101,3 +101,10 @@ html[data-tier="low"] .topbar.scrolled{box-shadow:0 1px 0 var(--line)}
 /* Tiga tautan mulai di beranda */
 .nv-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:560px}
 .nv-go .btn{height:auto;min-height:44px;padding:8px 10px;font-size:14.5px;line-height:1.2;text-align:center;white-space:normal}
+
+/* RSVP di bilah bawah pop-up event */
+.rsvp-pop{flex:1 0 100%}
+.rsvp-pop-n{margin:0 0 6px!important;text-align:center;font-size:13px}
+.db .pact .rsvp-pop-b{width:100%;min-height:50px;font-size:16px;justify-content:center;background:#0E5A46;border-color:#0E5A46;color:#fff}
+.db .pact .rsvp-pop-b[aria-pressed="true"]{background:#e4f1ec;color:#0E5A46}
+.db .pact .btn.buddy-d,.db .pact #dTicketLink,.db .pact span.btn{flex:1 1 120px;font-size:13px}

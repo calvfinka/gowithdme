@@ -351,7 +351,7 @@ J.update({
 "sj_rsvp_n": ("{n} orang mau datang", "{n} going"), "sj_rsvp_0": ("Belum ada yang mau datang. Bagikan eventmu.", "No one yet. Share your event."),
 "sj_rsvp_share": ("Bagikan event", "Share event"), "sj_rsvp_other": ("Lainnya", "Other"),
 "sj_rsvp_wait": ("Halaman publik bisa butuh sekitar 1 jam setelah disetujui.", "The public page can take about an hour after approval."),
-"aj_interest": ("Aku mau datang", "I want to go"),
+"aj_interest": ("Aku mau datang", "I want to go"), "aj_interest_0": ("Jadi yang pertama mau datang", "Be the first to go"),
 "aj_interest_on": ("Kamu mau datang ✓", "You're going ✓"),
 "aj_interest_n": ("{n} orang mau datang", "{n} going"),
 "aj_interest_added": ("Ditandai. Cek Ajakan saya kalau ada ajakan baru.", "Marked. Check My invites when a new invite appears."),
