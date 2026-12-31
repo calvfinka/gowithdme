@@ -11,8 +11,8 @@
     },
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
-    "data_updated_at": "2026-12-31T10:26:33.957753+00:00",
-    "data_hash": "04c12a67676f"
+    "data_updated_at": "2026-12-31T10:30:26.729366+00:00",
+    "data_hash": "ae38e4aca183"
   },
   "data": {
     "id": "ae24bd14-64aa-4d4d-bd20-1bfc2739a4d9",
@@ -28,7 +28,7 @@
     "price_label": "Mulai Rp100.000",
     "description": "Bestieval Purwokerto Vol. 3 digelar Sabtu, 20 Maret 2027 pukul 14.00-23.00 WIB di Halaman GOR Satria, Purwokerto, menampilkan NDX AKA dan Ndarboy.\n\nTiket mulai Rp100.000 lewat Artatix.\n\nKetentuan penting: nama pembeli harus sama dengan kartu identitas, tiket tidak dapat dibatalkan, ditukar, atau dipindahtangankan, dan penukaran wajib membawa identitas yang sesuai dengan e-ticket.",
     "description_en": "Bestieval Purwokerto Vol. 3 takes place on Saturday, 20 March 2027, 14:00-23:00 WIB at the GOR Satria grounds, Purwokerto, featuring NDX AKA and Ndarboy.\n\nTickets start at Rp100,000 on Artatix.\n\nKey rules: the buyer name must match your ID, tickets cannot be cancelled, exchanged or transferred, and you must bring the matching ID for redemption.",
-    "lineup": "NDX AKA\nNdarboy",
+    "lineup": "NDX AKA\nNdarboy Genk",
     "organizer": "Bestieval Indonesia Concert",
     "ticket_url": "https://artatix.co.id/event/bestieval_purwokerto_vol3",
     "mountain": null,

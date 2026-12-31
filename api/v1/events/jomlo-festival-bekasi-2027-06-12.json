@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2026-12-31T10:30:26.729366+00:00",
+    "data_hash": "ae38e4aca183"
+  },
+  "data": {
+    "id": "31e24eef-4122-4966-b469-b020ad65dd45",
+    "slug": "jomlo-festival-bekasi-2027-06-12",
+    "title": "Jomlo Festival 2027 Chapter Bekasi",
+    "title_en": "Jomlo Festival 2027 Chapter Bekasi",
+    "category": "festival",
+    "genre": null,
+    "city": "Bekasi",
+    "venue": "Cikarang, Bekasi (venue menyusul)",
+    "event_date": "2027-06-12",
+    "end_date": null,
+    "price_label": "Presale 1: Jomlo Area Rp99.999 · Bolo Area Rp191.919",
+    "description": "Jomlo Festival 2027 Chapter Bekasi digelar Sabtu, 12 Juni 2027, mengusung konsep 100% koplo.\n\nPenampil: NDX AKA, Denny Caknan, Guyon Waton, Wika Salim, Aftershine, Lavora, dan bintang tamu kejutan.\n\nTiket Presale 1:\nJomlo Area Rp99.999\nBolo Area Rp191.919\nHarga belum termasuk biaya admin.\n\nTiket tersedia di Artatix.",
+    "description_en": "Jomlo Festival 2027 Chapter Bekasi takes place on Saturday, 12 June 2027, with a 100% koplo concept.\n\nLineup: NDX AKA, Denny Caknan, Guyon Waton, Wika Salim, Aftershine, Lavora and a mystery guest.\n\nPresale 1 tickets:\nJomlo Area Rp99,999\nBolo Area Rp191,919\nPrices exclude the admin fee.\n\nTickets are available on Artatix.",
+    "lineup": "NDX AKA\nDenny Caknan\nGuyon Waton\nWika Salim\nAftershine\nLavora",
+    "organizer": "Kontener Production",
+    "ticket_url": "https://jomlofest.artatix.co.id",
+    "mountain": null,
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": null,
+    "url": "https://gowithdme.com/id/e/jomlo-festival-bekasi-2027-06-12",
+    "url_en": "https://gowithdme.com/en/e/jomlo-festival-bekasi-2027-06-12"
+  }
+}
