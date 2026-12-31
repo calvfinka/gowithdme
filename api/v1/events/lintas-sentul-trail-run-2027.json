@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-31T10:30:26.729366+00:00",
-    "data_hash": "4f55b165bb99"
+    "data_hash": "429073e1dad1"
   },
   "data": {
     "id": "8815cb90-822f-428a-ba52-722be412e747",
@@ -29,7 +29,7 @@
     "description": "Lintas Sentul Trail Run 2027 adalah acara lari di Bogor. Jarak: trail, cek pilihan jarak ke penyelenggara. Cek jadwal, lokasi, dan pendaftaran di kanal resmi penyelenggara.",
     "description_en": null,
     "lineup": null,
-    "organizer": null,
+    "organizer": "KORMI",
     "ticket_url": null,
     "mountain": null,
     "altitude_mdpl": null,
