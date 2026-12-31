@@ -98,12 +98,14 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
   ok(JSON.stringify((await calls(t.pg)).filter((c) => c.n === "api_key_revoke")) === JSON.stringify([{ n: "api_key_revoke", a: { p_key: "k1" } }]), "Cabut: konfirmasi lalu api_key_revoke dengan p_key yang benar");
 
   // 5) Form: validasi klien (tanpa RPC), lalu kirim benar
+  const next = (pg) => pg.click("#d_next");
+  await t.pg.click('#dvNav [data-tab="new"]');
   await t.pg.fill("#d_name", "Aplikasi Baru"); await t.pg.fill("#d_url", "https://baru.example.id");
-  await t.pg.fill("#d_purpose", "terlalu pendek"); await t.pg.fill("#d_est", "300"); await t.pg.fill("#d_chan", "08123456789");
-  await t.pg.check("#d_ok"); await t.pg.click("#d_send");
+  await t.pg.fill("#d_purpose", "terlalu pendek"); await next(t.pg);
   ok((await t.pg.textContent("#msg")).includes("minimal 40 karakter") && (await calls(t.pg)).filter((c) => c.n === "api_app_submit").length === 0, "Form: tujuan pendek ditolak di klien, RPC tidak dipanggil");
   await t.pg.fill("#d_purpose", "Menampilkan jadwal konser terdekat di aplikasi komunitas kami.");
-  await t.pg.uncheck("#d_ok"); await t.pg.click("#d_send");
+  await next(t.pg); await t.pg.fill("#d_est", "300"); await next(t.pg);
+  await t.pg.fill("#d_chan", "08123456789"); await t.pg.click("#d_send");
   ok((await t.pg.textContent("#msg")).includes("Centang persetujuan"), "Form: tanpa centang persetujuan ditolak");
   await t.pg.check("#d_ok"); await t.pg.click("#d_send"); await t.pg.waitForTimeout(500);
   const sub = (await calls(t.pg)).filter((c) => c.n === "api_app_submit");
@@ -115,8 +117,8 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
   // 6) Dua kunci aktif: tombol Buat kunci nonaktif; galat RPC ditampilkan
   t = await open("/id/developers", { session: true, tables: { profiles: [{ id: "u1", nickname: "Budi" }], api_apps: [APPS[0]], api_keys: [K1, K3] }, rpc: { api_app_submit: { data: null, error: { message: "Kamu sudah mengajukan aplikasi dengan nama itu." } } } });
   ok(await t.pg.locator('#apps [data-a="issue"]').isDisabled() && (await t.pg.textContent("#apps")).includes("Sudah ada 2 kunci aktif"), "2 kunci aktif: tombol Buat kunci nonaktif dengan keterangan");
-  await t.pg.fill("#d_name", "Aplikasi Baru"); await t.pg.fill("#d_url", "https://baru.example.id");
-  await t.pg.fill("#d_purpose", "Menampilkan jadwal konser terdekat di aplikasi komunitas kami."); await t.pg.fill("#d_est", "300"); await t.pg.fill("#d_chan", "@budi_dev");
+  await t.pg.click('#dvNav [data-tab="new"]'); await t.pg.fill("#d_name", "Aplikasi Baru"); await t.pg.fill("#d_url", "https://baru.example.id");
+  await t.pg.fill("#d_purpose", "Menampilkan jadwal konser terdekat di aplikasi komunitas kami."); await next(t.pg); await t.pg.fill("#d_est", "300"); await next(t.pg); await t.pg.fill("#d_chan", "@budi_dev");
   await t.pg.check("#d_ok"); await t.pg.click("#d_send"); await t.pg.waitForTimeout(400);
   ok((await t.pg.textContent("#msg")).includes("sudah mengajukan aplikasi dengan nama itu"), "Galat dari database ditampilkan apa adanya");
   await t.ctx.close();
@@ -125,7 +127,7 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
   t = await open("/en/developers", M, "en-GB");
   html = await t.pg.innerHTML("#apps");
   ok(html.includes("Approved") && html.includes("Awaiting review") && html.includes("Rejected") && html.includes("60 requests per minute"), "EN: status dan batas berbahasa Inggris");
-  ok((await t.pg.textContent("h1")) === "Developer API" && (await t.pg.textContent("#fApp button[type=submit]")) === "Submit app", "EN: judul dan tombol berbahasa Inggris");
+  ok((await t.pg.textContent("h1")) === "Developer API" && (await t.pg.textContent("#d_send")) === "Submit app", "EN: judul dan tombol berbahasa Inggris");
   ok(t.errs.length === 0, "EN: tanpa error JS " + t.errs.join("|"));
   if (process.env.SHOTS) await t.pg.screenshot({ path: path.join(__dirname, "shots", "developers-en.png"), fullPage: true });
   await t.ctx.close();
@@ -143,12 +145,16 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
     return r.fulfill({ status: reply.status, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "X-RateLimit-Remaining", "x-ratelimit-remaining": reply.left }, body: JSON.stringify(reply.body) });
   });
   const txt = await t.pg.textContent("#apps");
-  ok(/1\.970 dari 2\.000/.test(txt) && txt.includes("Hari ini: 13") && txt.includes("7 hari terakhir: 30") && (await t.pg.locator(".dv-bar").count()) === 7, "Pemakaian: sisa kuota, hari ini, 7 hari, 7 batang");
-  ok((await t.pg.locator("#dvCode pre").count()) === 3 && (await t.pg.textContent("#dvCode")).includes("curl "), "Contoh: 3 blok curl");
+  ok(/1\.970 dari 2\.000/.test(txt) && txt.includes("Hari ini: 13") && txt.includes("7 hari terakhir: 30") && (await t.pg.locator(".dv-bar").count()) === 7 && (await t.pg.locator(".dv-old").count()) === 1, "Pemakaian: sisa kuota, hari ini, 7 hari, 7 batang");
+  await t.pg.click('#dvNav [data-tab="use"]');
+  ok((await t.pg.locator("#dvCode pre").count()) === 1 && (await t.pg.textContent("#dvCode")).includes("curl "), "Contoh: satu blok curl");
   await t.pg.click('#dvTabs [data-lang="js"]');
   const code = await t.pg.textContent("#dvCode");
   ok(code.includes("await fetch(") && code.includes("gwd_live_...") && !code.includes(KEY), "Contoh: tab JavaScript, hanya placeholder");
-  await t.pg.click('#dvCode [data-copy="/ping"]');
+  await t.pg.click('#dvCode [data-copy]');
+  await t.pg.click('#dvEps [data-ep="/events"]');
+  ok((await t.pg.textContent("#dvCode")).includes("/events?limit=5"), "Contoh: pilihan data event");
+  await t.pg.click('#dvNav [data-tab="keys"]');
   await t.pg.fill("#d_try", "bukan-kunci"); await t.pg.click("#dvTryBtn");
   ok(sent.length === 0, "Coba API: format salah tidak dikirim");
   await t.pg.fill("#d_try", KEY); await t.pg.click("#dvTryBtn"); await t.pg.waitForTimeout(500);
@@ -164,9 +170,13 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
   ok((await t.pg.inputValue("#d_try")) === "", "Coba API: kunci hilang saat halaman ditutup");
   const over = await t.pg.evaluate(() => [...document.querySelectorAll("#wrap *")].filter((e) => !e.closest("pre") && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.tagName + "." + e.className).slice(0, 5));
   ok(over.length === 0, "HP 320px: tidak ada yang melebar keluar layar " + over.join());
-  ok((await t.pg.evaluate(() => [...document.querySelectorAll("#dvCode .btn, #dvTryBtn, #dvTabs .btn")].every((e) => e.getBoundingClientRect().height >= 44))), "HP: tombol minimal 44px");
+  ok((await t.pg.evaluate(() => [...document.querySelectorAll("#wrap .btn")].filter((e) => e.offsetParent).every((e) => e.getBoundingClientRect().height >= 44))), "HP: tombol minimal 44px");
   if (process.env.SHOTS) await t.pg.screenshot({ path: path.join(__dirname, "shots", "developers-hp.png"), fullPage: true });
   ok(t.errs.length === 0, "Fitur baru: tanpa error JS " + t.errs.join("|"));
+  await t.ctx.close();
+
+  t = await open("/id/developers", { session: true, tables: { api_apps: [] } });
+  ok(await vis(t.pg, "#tab_new") && !(await vis(t.pg, "#tab_keys")), "Tanpa aplikasi: langsung ke form");
   await t.ctx.close();
 
   // 9) Fungsi SQL belum dipasang: halaman tetap jalan

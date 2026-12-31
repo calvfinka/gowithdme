@@ -11,6 +11,8 @@ function num(n){return n==null?"-":Number(n).toLocaleString(tr("numloc"))}
 var ST={pending:tr("dvj_st_pending"),approved:tr("dvj_st_approved"),rejected:tr("dvj_st_rejected"),suspended:tr("dvj_st_suspended")};
 var KS={active:tr("dvj_k_active"),revoked:tr("dvj_k_revoked"),expired:tr("dvj_k_expired")};
 
+var SN={"events:read":tr("dvj_sn_events"),"mountains:read":tr("dvj_sn_mtn"),"artists:read":tr("dvj_sn_art")};
+function live(k){return C.keyState(k)==="active"}
 function keyHtml(k){
   var st=C.keyState(k);
   return'<div class="dv-key"><div><code>'+esc(C.prefixLabel(k.key_prefix))+'</code>'
@@ -25,6 +27,7 @@ function chartHtml(k){
   if(usageState!=="ok")return"";
   var u=C.usageView(usage,k.id);
   if(!u||(C.keyState(k)!=="active"&&!u.week))return"";
+  if(!u.week)return'<div class="dv-use meta">'+esc(tr("dvj_u_none"))+'</div>';
   var label=tr("dvj_u_today")+": "+num(u.today)+" · "+tr("dvj_u_week")+": "+num(u.week);
   return'<div class="dv-use"><div class="meta">'+esc(label)+'</div><div class="dv-bars" role="img" aria-label="'
    +esc(u.days.map(function(d){return fday(d.date)+" = "+num(d.n)}).join(", "))+'">'
@@ -50,11 +53,12 @@ function appHtml(a){
   return'<div class="dv-app"><h3>'+esc(a.name)+'</h3>'
    +'<div class="meta"><span class="badge '+(ok?"pub":"")+'">'+esc(ST[a.status]||a.status)+'</span> · '+esc(fdate(a.created_at))
    +(a.site_url?' · '+esc(a.site_url):'')+'</div>'
-   +'<div class="meta">'+esc(tr("dvj_scopes"))+': '+esc((ok?a.scopes:a.scopes_wanted||[]).join(", ")||"-")+'</div>'
+   +'<div class="meta">'+esc(tr("dvj_scopes"))+': '+esc((ok?a.scopes:a.scopes_wanted||[]).map(function(s){return SN[s]||s}).join(", ")||"-")+'</div>'
    +(ok?'<div class="meta">'+esc(tr("dvj_limits",{m:num(a.rate_per_min),d:num(a.daily_quota)}))+'</div>':'')
    +(a.status==="pending"?'<div class="meta">'+esc(tr("dvj_wait"))+'</div>':'')
    +(bad?'<div class="meta" style="color:var(--err)">'+esc(tr("dvj_reason"))+': '+esc(a.review_note||"-")+'</div>':'')
-   +(ok?ks.map(keyHtml).join("")
+   +(ok?ks.filter(live).map(keyHtml).join("")
+     +(ks.length>ks.filter(live).length?'<details class="dv-old"><summary>'+esc(tr("dvj_old",{n:num(ks.length-ks.filter(live).length)}))+'</summary>'+ks.filter(function(k){return!live(k)}).map(keyHtml).join("")+'</details>':'')
      +'<div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-a="issue" data-id="'+esc(a.id)+'"'+(C.canIssue(a,ks)?"":" disabled")+'>'+esc(tr("dvj_issue"))+'</button>'
      +(C.canIssue(a,ks)?'':'<span class="meta">'+esc(tr("dvj_max_keys"))+'</span>')+'</div>':'')
    +'</div>';
@@ -65,6 +69,7 @@ function load(){
    .then(function(r){
      if(r.error){msg(r.error.message,"err");return}
      apps=r.data||[];keys={};
+     if(!picked){picked=true;if(!apps.length)showTab("new")}
      var ids=apps.filter(function(a){return a.status==="approved"}).map(function(a){return a.id});
      if(!ids.length){render();return}
      return sb.from("api_keys").select("id,app_id,key_prefix,created_at,expires_at,revoked_at,last_used_at").in("app_id",ids).order("created_at",{ascending:false})
@@ -124,15 +129,39 @@ function copyText(text,done){
   var fallback=function(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))done()}catch(e){}t.remove()};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fallback);else fallback();
 }
+var exEp="/ping";
+function press(id,attr,val){[].forEach.call(document.querySelectorAll("#"+id+" [data-"+attr+"]"),function(b){b.setAttribute("aria-pressed",String(b.dataset[attr]===val))})}
 function renderExamples(){
-  $("dvCode").innerHTML=C.ENDPOINTS.map(function(p){
-    return'<div class="dv-ex"><div class="dv-exh"><code>'+esc(p)+'</code><button class="btn ghost sm" type="button" data-copy="'+esc(p)+'">'+esc(tr("dvj_copy"))+'</button></div><pre><code>'+esc(C.example(exLang,BASE,p))+'</code></pre></div>';
-  }).join("");
-  [].forEach.call(document.querySelectorAll("#dvTabs [data-lang]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===exLang))});
+  $("dvCode").innerHTML='<div class="dv-ex"><div class="dv-exh"><code>'+esc(exEp)+'</code><button class="btn ghost sm" type="button" data-copy="1">'+esc(tr("dvj_copy"))+'</button></div><pre><code>'+esc(C.example(exLang,BASE,exEp))+'</code></pre></div>';
+  press("dvTabs","lang",exLang);press("dvEps","ep",exEp);
 }
 $("dvTabs").onclick=function(ev){var b=ev.target.closest("[data-lang]");if(b){exLang=b.dataset.lang;renderExamples()}};
-$("dvCode").onclick=function(ev){var b=ev.target.closest("[data-copy]");if(b)copyText(C.example(exLang,BASE,b.dataset.copy),function(){toast(tr("dvj_ex_copied"))})};
+$("dvEps").onclick=function(ev){var b=ev.target.closest("[data-ep]");if(b){exEp=b.dataset.ep;renderExamples()}};
+$("dvCode").onclick=function(ev){if(ev.target.closest("[data-copy]"))copyText(C.example(exLang,BASE,exEp),function(){toast(tr("dvj_ex_copied"))})};
 renderExamples();
+
+/* ---- tab halaman ---- */
+var picked=false;
+function showTab(t){["keys","use","new"].forEach(function(x){$("tab_"+x).hidden=x!==t});press("dvNav","tab",t)}
+$("dvNav").onclick=function(ev){var b=ev.target.closest("[data-tab]");if(b){picked=true;msg("");showTab(b.dataset.tab)}};
+
+/* ---- form daftar: tiga langkah ---- */
+var step=1,STEP={name:1,url:1,purpose:1,scopes:2,est:2,cname:3,email:3,chan:3};
+function showStep(n){
+  step=n;
+  [].forEach.call(document.querySelectorAll("#fApp [data-step]"),function(f){f.hidden=+f.dataset.step!==n});
+  $("d_back").hidden=n===1;$("d_next").hidden=n===3;$("d_send").hidden=n!==3;
+  $("dvStepNo").textContent=tr("dvj_step",{n:n});
+}
+function formData(){
+  var sc=[].map.call(document.querySelectorAll("#d_scopes input:checked"),function(i){return i.value});
+  return C.validate({name:$("d_name").value,url:$("d_url").value,purpose:$("d_purpose").value,cname:$("d_cname").value,email:$("d_email").value,chan:$("d_chan").value,est:$("d_est").value,scopes:sc});
+}
+function invalid(r){showStep(STEP[r.field]);msg(tr(r.key),"err");var el=$("d_"+r.field);if(el&&el.focus)el.focus({preventScroll:true});$("msg").scrollIntoView({block:"center"})}
+function next(){var r=formData();if(!r.ok&&STEP[r.field]<=step)return invalid(r);msg("");showStep(step+1)}
+$("d_next").onclick=next;
+$("d_back").onclick=function(){msg("");showStep(step-1)};
+showStep(1);
 
 /* ---- coba API: hanya GET /ping ke endpoint resmi. Kunci hanya ada di kolom input, tidak disimpan. ---- */
 var tryKey=$("d_try"),tryOut=$("dvTryOut"),trying=false;
@@ -163,20 +192,19 @@ tryKey.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefau
 window.addEventListener("pagehide",function(){tryKey.value="";tryOut.textContent="";tryOut.hidden=true});
 
 /* ---- form daftar aplikasi ---- */
-var v=function(k){return $("d_"+k).value};
 $("d_purpose").addEventListener("input",function(){$("ccPur").textContent=$("d_purpose").value.length});
 $("fApp").addEventListener("submit",function(ev){
   ev.preventDefault();if(busy)return;
-  var sc=[].map.call(document.querySelectorAll("#d_scopes input:checked"),function(i){return i.value});
-  var r=C.validate({name:v("name"),url:v("url"),purpose:v("purpose"),cname:v("cname"),email:v("email"),chan:v("chan"),est:v("est"),scopes:sc});
-  if(!r.ok){msg(tr(r.key),"err");var el=$("d_"+r.field);if(el&&el.focus)el.focus();return}
+  if(step<3)return next();  // tombol Enter di keyboard HP
+  var r=formData();
+  if(!r.ok)return invalid(r);
   if(!$("d_ok").checked)return msg(tr("dvj_e_consent"),"err");
   var x=r.v;busy=true;$("d_send").disabled=true;
   sb.rpc("api_app_submit",{p_name:x.name,p_url:x.url,p_purpose:x.purpose,p_contact_name:x.cname,p_contact_email:x.email,p_contact_channel:x.chan,p_est_daily:x.est,p_scopes:x.scopes})
    .then(function(res){busy=false;$("d_send").disabled=false;
      if(res.error)return msg(res.error.message,"err");
      msg("");$("fApp").reset();$("ccPur").textContent="0";$("d_email").value=(me.user.email||"");$("d_cname").value=(me.profile&&me.profile.nickname)||"";
-     toast(tr("dvj_sent"));load()});
+     toast(tr("dvj_sent"));showStep(1);showTab("keys");load()});
 });
 
 getMe().then(function(m){me=m;$("guest").hidden=!!m;$("wrap").hidden=!m;if(!m)return;
