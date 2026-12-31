@@ -10,6 +10,24 @@
 .dv-keybox{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;padding:10px;border:1px solid var(--line,#ccc);border-radius:8px;box-sizing:border-box}
 .dv-sc{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
 .dv-sc label{display:flex;gap:6px;align-items:flex-start}
+.dv-app,.dv-app *{min-width:0;overflow-wrap:anywhere}
+.dv-use{flex:0 0 100%}
+.dv-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px;margin-top:6px}
+.dv-bar{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.68rem;color:var(--mute,#666)}
+.dv-bar i{display:flex;align-items:flex-end;width:100%;height:56px;background:var(--field,#eee);border-radius:4px;overflow:hidden}
+.dv-bar b{display:block;width:100%;background:var(--brand,#0f5c48)}
+.dv-tabs{display:flex;gap:8px;margin:0 0 10px}
+.dv-tabs [aria-pressed="true"]{background:var(--sel,#e3efe9);color:var(--brand,#0f5c48);border-color:var(--brand,#0f5c48)}
+.dv-ex{margin:0 0 12px;min-width:0}
+.dv-exh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.dv-ex pre{margin:0;max-width:100%;overflow-x:auto;background:var(--field,#eee);border-radius:8px;padding:10px;font-size:.8rem;-webkit-overflow-scrolling:touch}
+.dv-out{margin-top:10px;padding:10px;border-radius:8px;border:1px solid var(--line,#ccc);overflow-wrap:anywhere}
+.dv-out.bad{border-color:var(--err,#c62828);color:var(--err,#c62828)}
+@media (max-width:640px){
+  .dv-key{flex-direction:column;align-items:stretch}
+  #wrap .btn{min-height:44px}
+  .dv-tabs .btn{flex:1}
+}
 </style>
 {{hreflang}}</head><body>
 {{>icons}}{{>bar}}
@@ -26,6 +44,20 @@
   </div>
 
   <section id="appsBox"><h2>{{dv_apps_h}}</h2><div id="apps"></div></section>
+
+  <section style="margin-top:28px"><h2>{{dv_ex_h}}</h2>
+  <p class="meta">{{dv_ex_p}}</p>
+  <div class="dv-tabs" id="dvTabs" role="group" aria-label="{{dv_ex_h}}">
+    <button class="btn ghost" type="button" data-lang="curl" aria-pressed="true">curl</button>
+    <button class="btn ghost" type="button" data-lang="js" aria-pressed="false">JavaScript</button>
+  </div>
+  <div id="dvCode"></div></section>
+
+  <section style="margin-top:28px"><h2>{{dv_try_h}}</h2>
+  <p class="meta">{{dv_try_p}}</p>
+  <label class="f"><span>{{dv_try_l}}</span><input id="d_try" class="dv-keybox" type="password" maxlength="80" placeholder="gwd_live_..." autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
+  <button class="btn block" id="dvTryBtn" type="button">{{dv_try_btn}}</button>
+  <div id="dvTryOut" class="dv-out" role="status" hidden></div></section>
 
   <section style="margin-top:28px"><h2>{{dv_new_h}}</h2>
   <form id="fApp" novalidate>

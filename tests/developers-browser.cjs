@@ -130,6 +130,50 @@ const ok = (c, m) => { console.log((c ? "ok   " : "GAGAL ") + m); if (!c) fail =
   if (process.env.SHOTS) await t.pg.screenshot({ path: path.join(__dirname, "shots", "developers-en.png"), fullPage: true });
   await t.ctx.close();
 
+  // 8) Pemakaian, contoh kode, coba API (layar HP sempit)
+  const today = new Date().toISOString().slice(0, 10);
+  const U = { today, quota: { limit: 2000, used: 30, remaining: 1970 }, keys: { k1: [1, 0, 5, 2, 0, 9, 13] } };
+  t = await open("/id/developers", { ...M, rpc: { api_usage_mine: { data: U, error: null } } });
+  await t.pg.setViewportSize({ width: 320, height: 700 });
+  const sent = [];
+  let reply = { status: 200, body: { ok: true, daily_remaining: 1969 }, left: "59" };
+  await t.pg.route("**/functions/v1/api/**", (r) => {
+    if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization" } });
+    sent.push({ url: r.request().url(), auth: r.request().headers().authorization });
+    return r.fulfill({ status: reply.status, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "X-RateLimit-Remaining", "x-ratelimit-remaining": reply.left }, body: JSON.stringify(reply.body) });
+  });
+  const txt = await t.pg.textContent("#apps");
+  ok(/1\.970 dari 2\.000/.test(txt) && txt.includes("Hari ini: 13") && txt.includes("7 hari terakhir: 30") && (await t.pg.locator(".dv-bar").count()) === 7, "Pemakaian: sisa kuota, hari ini, 7 hari, 7 batang");
+  ok((await t.pg.locator("#dvCode pre").count()) === 3 && (await t.pg.textContent("#dvCode")).includes("curl "), "Contoh: 3 blok curl");
+  await t.pg.click('#dvTabs [data-lang="js"]');
+  const code = await t.pg.textContent("#dvCode");
+  ok(code.includes("await fetch(") && code.includes("gwd_live_...") && !code.includes(KEY), "Contoh: tab JavaScript, hanya placeholder");
+  await t.pg.click('#dvCode [data-copy="/ping"]');
+  await t.pg.fill("#d_try", "bukan-kunci"); await t.pg.click("#dvTryBtn");
+  ok(sent.length === 0, "Coba API: format salah tidak dikirim");
+  await t.pg.fill("#d_try", KEY); await t.pg.click("#dvTryBtn"); await t.pg.waitForTimeout(500);
+  let out = await t.pg.textContent("#dvTryOut");
+  ok(sent.length === 1 && sent[0].url.endsWith("/functions/v1/api/ping") && sent[0].auth === "Bearer " + KEY && out.includes("200") && out.includes("1.969"), "Coba API: hanya ke /ping, status dan sisa kuota");
+  reply = { status: 401, body: { error: { code: 401, reason: "invalid_key", message: "Kunci tidak valid atau sudah dicabut." } }, left: "" };
+  await t.pg.click("#dvTryBtn"); await t.pg.waitForTimeout(500);
+  out = await t.pg.textContent("#dvTryOut");
+  ok(out.includes("401") && out.includes("reason: invalid_key") && out.includes("sudah dicabut"), "Coba API: galat menampilkan reason dan message");
+  const st = await t.pg.evaluate((k) => ({ store: (JSON.stringify(localStorage) + JSON.stringify(sessionStorage)).includes(k), type: document.querySelector("#d_try").type }), KEY);
+  ok(!st.store && st.type === "password", "Coba API: kunci tidak disimpan, kolom password");
+  await t.pg.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+  ok((await t.pg.inputValue("#d_try")) === "", "Coba API: kunci hilang saat halaman ditutup");
+  const over = await t.pg.evaluate(() => [...document.querySelectorAll("#wrap *")].filter((e) => !e.closest("pre") && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.tagName + "." + e.className).slice(0, 5));
+  ok(over.length === 0, "HP 320px: tidak ada yang melebar keluar layar " + over.join());
+  ok((await t.pg.evaluate(() => [...document.querySelectorAll("#dvCode .btn, #dvTryBtn, #dvTabs .btn")].every((e) => e.getBoundingClientRect().height >= 44))), "HP: tombol minimal 44px");
+  if (process.env.SHOTS) await t.pg.screenshot({ path: path.join(__dirname, "shots", "developers-hp.png"), fullPage: true });
+  ok(t.errs.length === 0, "Fitur baru: tanpa error JS " + t.errs.join("|"));
+  await t.ctx.close();
+
+  // 9) Fungsi SQL belum dipasang: halaman tetap jalan
+  t = await open("/id/developers", { ...M, rpc: { api_usage_mine: { data: null, error: { message: "function not found" } } } });
+  ok((await t.pg.textContent("#apps")).includes("Grafik pemakaian belum tersedia") && (await t.pg.locator('#apps [data-a="revoke"]').count()) === 1, "Tanpa fungsi SQL: keterangan tampil, kunci tetap bisa dikelola");
+  await t.ctx.close();
+
   await b.close(); srv.kill();
   console.log(fail ? "\nADA YANG GAGAL" : "\nSEMUA LULUS");
   process.exit(fail);

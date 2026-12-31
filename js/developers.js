@@ -4,7 +4,7 @@
 var tr=window.IB_T||function(k){return k};
 var C=window.IB_DevCore;
 if(!window.sb||!C){msg(!window.supabase?tr("a_lib"):!(window.IB_CONFIG&&IB_CONFIG.SUPABASE_URL)?tr("a_cfg"):tr("a_notready"),"err");return}
-var me=null,apps=[],keys={},busy=false;
+var me=null,apps=[],keys={},usage=null,usageState="load",busy=false;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2600)}
 function fdate(s){try{return new Date(s).toLocaleDateString(tr("locale"),{day:"numeric",month:"short",year:"numeric"})}catch(e){return s||""}}
 function num(n){return n==null?"-":Number(n).toLocaleString(tr("numloc"))}
@@ -18,7 +18,32 @@ function keyHtml(k){
    +'<div class="meta">'+esc(tr("dvj_k_created"))+' '+esc(fdate(k.created_at))
    +' · '+esc(k.expires_at?tr("dvj_k_exp")+" "+fdate(k.expires_at):tr("dvj_k_noexp"))
    +' · '+esc(k.last_used_at?tr("dvj_k_used")+" "+fdate(k.last_used_at):tr("dvj_k_unused"))+'</div></div>'
-   +(st==="active"?'<button class="btn ghost sm" type="button" data-a="revoke" data-id="'+esc(k.id)+'">'+esc(tr("dvj_revoke"))+'</button>':'')+'</div>';
+   +(st==="active"?'<button class="btn ghost sm" type="button" data-a="revoke" data-id="'+esc(k.id)+'">'+esc(tr("dvj_revoke"))+'</button>':'')+chartHtml(k)+'</div>';
+}
+function fday(d){try{return new Date(d+"T00:00:00Z").toLocaleDateString(tr("locale"),{day:"numeric",month:"numeric",timeZone:"UTC"})}catch(e){return d.slice(5)}}
+function chartHtml(k){
+  if(usageState!=="ok")return"";
+  var u=C.usageView(usage,k.id);
+  if(!u||(C.keyState(k)!=="active"&&!u.week))return"";
+  var label=tr("dvj_u_today")+": "+num(u.today)+" · "+tr("dvj_u_week")+": "+num(u.week);
+  return'<div class="dv-use"><div class="meta">'+esc(label)+'</div><div class="dv-bars" role="img" aria-label="'
+   +esc(u.days.map(function(d){return fday(d.date)+" = "+num(d.n)}).join(", "))+'">'
+   +u.days.map(function(d){return'<div class="dv-bar"><span>'+esc(num(d.n))+'</span><i><b style="height:'+(u.max?Math.round(d.n/u.max*100):0)+'%"></b></i><span>'+esc(fday(d.date))+'</span></div>'}).join("")
+   +'</div></div>';
+}
+function quotaHtml(){
+  if(!apps.some(function(a){return a.status==="approved"}))return"";
+  if(usageState==="err")return'<p class="meta">'+esc(tr("dvj_u_na"))+'</p>';
+  var q=usageState==="ok"&&usage&&usage.quota;
+  if(!q)return"";
+  return'<div class="dv-app"><b>'+esc(tr("dvj_u_left",{r:num(q.remaining),l:num(q.limit)}))+'</b><div class="meta">'+esc(tr("dvj_u_shared"))+'</div></div>';
+}
+function loadUsage(){
+  if(!apps.some(function(a){return a.status==="approved"}))return;
+  return sb.rpc("api_usage_mine").then(function(r){
+    if(r.error||!r.data){usageState="err";usage=null}else{usageState="ok";usage=r.data}
+    render();
+  },function(){usageState="err";render()});
 }
 function appHtml(a){
   var ks=keys[a.id]||[],ok=a.status==="approved",bad=a.status==="rejected"||a.status==="suspended";
@@ -34,7 +59,7 @@ function appHtml(a){
      +(C.canIssue(a,ks)?'':'<span class="meta">'+esc(tr("dvj_max_keys"))+'</span>')+'</div>':'')
    +'</div>';
 }
-function render(){$("apps").innerHTML=apps.length?apps.map(appHtml).join(""):'<div class="empty">'+esc(tr("dvj_none"))+'</div>'}
+function render(){$("apps").innerHTML=quotaHtml()+(apps.length?apps.map(appHtml).join(""):'<div class="empty">'+esc(tr("dvj_none"))+'</div>')}
 function load(){
   return sb.from("api_apps").select("id,name,site_url,status,scopes,scopes_wanted,rate_per_min,daily_quota,review_note,created_at").eq("owner_id",me.user.id).order("created_at",{ascending:false})
    .then(function(r){
@@ -43,7 +68,7 @@ function load(){
      var ids=apps.filter(function(a){return a.status==="approved"}).map(function(a){return a.id});
      if(!ids.length){render();return}
      return sb.from("api_keys").select("id,app_id,key_prefix,created_at,expires_at,revoked_at,last_used_at").in("app_id",ids).order("created_at",{ascending:false})
-      .then(function(k){(k.data||[]).forEach(function(x){(keys[x.app_id]=keys[x.app_id]||[]).push(x)});render()});
+      .then(function(k){(k.data||[]).forEach(function(x){(keys[x.app_id]=keys[x.app_id]||[]).push(x)});render();return loadUsage()});
    });
 }
 
@@ -92,6 +117,50 @@ $("apps").onclick=function(ev){
     });
   }
 };
+
+/* ---- contoh kode ---- */
+var BASE=String(IB_CONFIG.SUPABASE_URL).replace(/\/+$/,"")+"/functions/v1/api",exLang="curl";
+function copyText(text,done){
+  var fallback=function(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))done()}catch(e){}t.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fallback);else fallback();
+}
+function renderExamples(){
+  $("dvCode").innerHTML=C.ENDPOINTS.map(function(p){
+    return'<div class="dv-ex"><div class="dv-exh"><code>'+esc(p)+'</code><button class="btn ghost sm" type="button" data-copy="'+esc(p)+'">'+esc(tr("dvj_copy"))+'</button></div><pre><code>'+esc(C.example(exLang,BASE,p))+'</code></pre></div>';
+  }).join("");
+  [].forEach.call(document.querySelectorAll("#dvTabs [data-lang]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===exLang))});
+}
+$("dvTabs").onclick=function(ev){var b=ev.target.closest("[data-lang]");if(b){exLang=b.dataset.lang;renderExamples()}};
+$("dvCode").onclick=function(ev){var b=ev.target.closest("[data-copy]");if(b)copyText(C.example(exLang,BASE,b.dataset.copy),function(){toast(tr("dvj_ex_copied"))})};
+renderExamples();
+
+/* ---- coba API: hanya GET /ping ke endpoint resmi. Kunci hanya ada di kolom input, tidak disimpan. ---- */
+var tryKey=$("d_try"),tryOut=$("dvTryOut"),trying=false;
+function tryShow(lines,bad){
+  tryOut.hidden=false;tryOut.className="dv-out"+(bad?" bad":"");
+  tryOut.innerHTML=lines.map(function(l){return'<div>'+esc(l)+'</div>'}).join("");
+}
+function tryPing(){
+  if(trying)return;
+  var key=tryKey.value.trim();
+  if(!C.looksLikeKey(key))return tryShow([tr("dvj_try_format")],true);
+  trying=true;$("dvTryBtn").disabled=true;tryShow([tr("dvj_try_wait")]);
+  fetch(BASE+"/ping",{headers:{Authorization:"Bearer "+key},cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"})
+   .then(function(res){
+     return res.json().catch(function(){return null}).then(function(body){
+       var v=C.pingView(res.status,body,res.headers.get("X-RateLimit-Remaining"));
+       var lines=[tr("dvj_try_status")+": "+v.status+(v.ok?" OK":"")];
+       if(v.daily!=null)lines.push(tr("dvj_try_daily")+": "+num(v.daily));
+       if(v.minute!=null)lines.push(tr("dvj_try_minute")+": "+num(v.minute));
+       if(!v.ok){lines.push("reason: "+(v.reason||"-"));if(v.message)lines.push(v.message)}
+       tryShow(lines,!v.ok);
+     });
+   },function(){tryShow([tr("dvj_try_net")],true)})
+   .then(function(){key=null;trying=false;$("dvTryBtn").disabled=false;if(me)loadUsage()});
+}
+$("dvTryBtn").onclick=tryPing;
+tryKey.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();tryPing()}});
+window.addEventListener("pagehide",function(){tryKey.value="";tryOut.textContent="";tryOut.hidden=true});
 
 /* ---- form daftar aplikasi ---- */
 var v=function(k){return $("d_"+k).value};

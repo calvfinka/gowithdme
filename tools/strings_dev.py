@@ -16,6 +16,12 @@ S.update({
 "dv_docs": ("Baca dokumentasi API", "Read the API documentation"),
 "dv_apps_h": ("Aplikasi saya", "My apps"),
 "dv_new_h": ("Daftarkan aplikasi", "Register an app"),
+"dv_ex_h": ("Contoh kode", "Code examples"),
+"dv_ex_p": ("Ganti gwd_live_... dengan kuncimu. Jalankan dari server, jangan taruh kunci di kode situs publik. /mountains memerlukan izin mountains:read.", "Replace gwd_live_... with your key. Run it on your server and never put the key in public website code. /mountains requires the mountains:read scope."),
+"dv_try_h": ("Coba API", "Try the API"),
+"dv_try_p": ("Menguji kunci ke /ping. Kunci tidak disimpan dan hanya dikirim ke API GoWithDME. Tiap percobaan yang diterima memakai 1 kuota.", "Tests your key against /ping. The key is not stored and is sent only to the GoWithDME API. Each accepted request uses 1 unit of quota."),
+"dv_try_l": ("Kunci API", "API key"),
+"dv_try_btn": ("Coba /ping", "Try /ping"),
 "dv_f1": ("Tentang aplikasi", "About your app"),
 "dv_f2": ("Data yang dibutuhkan", "Data you need"),
 "dv_f3": ("Kontak", "Contact"),
@@ -38,6 +44,15 @@ S.update({
 })
 
 J.update({
+"dvj_u_today": ("Hari ini", "Today"), "dvj_u_week": ("7 hari terakhir", "Last 7 days"),
+"dvj_u_left": ("Sisa kuota hari ini: {r} dari {l}", "Quota left today: {r} of {l}"),
+"dvj_u_shared": ("Kuota dipakai bersama oleh semua aplikasi dan kunci di akunmu. Berganti hari pukul 00.00 WIB.", "The quota is shared by all apps and keys on your account. It resets at 00:00 Jakarta time."),
+"dvj_u_na": ("Grafik pemakaian belum tersedia.", "Usage charts are not available yet."),
+"dvj_ex_copied": ("Contoh kode disalin", "Example copied"),
+"dvj_try_wait": ("Mengirim…", "Sending…"), "dvj_try_status": ("Status", "Status"),
+"dvj_try_daily": ("Sisa kuota harian", "Daily quota left"), "dvj_try_minute": ("Sisa per menit", "Left this minute"),
+"dvj_try_format": ("Format kunci tidak sesuai: gwd_live_ diikuti 48 karakter. Tidak ada yang dikirim.", "That key format is wrong: gwd_live_ followed by 48 characters. Nothing was sent."),
+"dvj_try_net": ("Tidak bisa menghubungi API. Cek koneksi internetmu.", "Could not reach the API. Check your internet connection."),
 "dvj_st_pending": ("Menunggu tinjauan", "Awaiting review"), "dvj_st_approved": ("Disetujui", "Approved"),
 "dvj_st_rejected": ("Ditolak", "Rejected"), "dvj_st_suspended": ("Ditangguhkan", "Suspended"),
 "dvj_k_active": ("Aktif", "Active"), "dvj_k_revoked": ("Dicabut", "Revoked"), "dvj_k_expired": ("Kedaluwarsa", "Expired"),

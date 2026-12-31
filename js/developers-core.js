@@ -47,6 +47,31 @@ function prefixLabel(p){return"gwd_live_"+String(p||"")+"…"}
 /* Kunci hanya boleh disalin bila berbentuk gwd_live_ + 48 heks. */
 function looksLikeKey(k){return/^gwd_live_[0-9a-f]{48}$/.test(String(k||""))}
 
-var api={SCOPES:SCOPES,validate:validate,keyState:keyState,activeCount:activeCount,canIssue:canIssue,prefixLabel:prefixLabel,looksLikeKey:looksLikeKey};
+/* Pemakaian satu kunci dari hasil api_usage_mine: days = 7 angka (terlama dulu), date = "YYYY-MM-DD" hari ini (WIB). */
+function usageView(u,keyId){
+  var raw=(u&&u.keys&&u.keys[keyId])||[],end=Date.parse(((u&&u.today)||"")+"T00:00:00Z"),days=[],i;
+  if(!isFinite(end))return null;
+  for(i=0;i<7;i++)days.push({date:new Date(end-(6-i)*864e5).toISOString().slice(0,10),n:Number(raw[i])||0});
+  return{days:days,today:days[6].n,week:days.reduce(function(s,d){return s+d.n},0),max:Math.max.apply(null,days.map(function(d){return d.n}))};
+}
+
+/* Contoh kode. Selalu memakai placeholder: fungsi ini tidak menerima kunci sama sekali. */
+var PLACEHOLDER="gwd_live_...";
+var ENDPOINTS=["/ping","/events","/mountains"];
+function example(lang,base,path){
+  var url=base+path+(path==="/ping"?"":"?limit=5");
+  if(lang==="curl")return'curl "'+url+'" \\\n  -H "Authorization: Bearer '+PLACEHOLDER+'"';
+  return'const res = await fetch("'+url+'", {\n  headers: { Authorization: "Bearer '+PLACEHOLDER+'" }\n});\nconst body = await res.json();\nif (!res.ok) console.error(res.status, body.error.reason, body.error.message);\nelse console.log(body);';
+}
+
+/* Ringkasan jawaban /ping. header = nilai X-RateLimit-Remaining (sisa per menit, atau 0 saat ditolak). */
+function pingView(status,body,header){
+  var e=(body&&body.error)||{},ok=status===200&&!!body&&body.ok===true;
+  var daily=ok&&body.daily_remaining!=null?body.daily_remaining:(e.reason==="daily_quota"?0:null);
+  var minute=e.reason==="daily_quota"||header==null||header===""?null:Number(header);
+  return{ok:ok,status:status,daily:daily,minute:minute,reason:e.reason||null,message:e.message||null};
+}
+
+var api={usageView:usageView,example:example,pingView:pingView,ENDPOINTS:ENDPOINTS,SCOPES:SCOPES,validate:validate,keyState:keyState,activeCount:activeCount,canIssue:canIssue,prefixLabel:prefixLabel,looksLikeKey:looksLikeKey};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.IB_DevCore=api;
 })(typeof window!=="undefined"?window:globalThis);

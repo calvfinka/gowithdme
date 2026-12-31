@@ -61,3 +61,24 @@ test("looksLikeKey dan prefixLabel", () => {
   assert.equal(C.looksLikeKey(null), false);
   assert.equal(C.prefixLabel("a1b2c3d4"), "gwd_live_a1b2c3d4…");
 });
+test("usageView: 7 hari, terlama dulu, hari ini terakhir; kunci tanpa data = nol", () => {
+  const u = { today: "2027-01-02", keys: { k1: [1, 0, 2, 0, 0, 3, 4] } };
+  const v = C.usageView(u, "k1");
+  assert.deepEqual([v.days[0].date, v.days[6].date, v.today, v.week, v.max], ["2026-12-27", "2027-01-02", 4, 10, 4]);
+  assert.equal(C.usageView(u, "lain").week, 0);
+  assert.equal(C.usageView(null, "k1"), null);
+});
+test("example: selalu placeholder, tiap endpoint, curl dan fetch", () => {
+  for (const p of C.ENDPOINTS) for (const lang of ["curl", "js"]) {
+    const s = C.example(lang, "https://x.test/api", p);
+    assert.ok(s.includes("Bearer gwd_live_...") && s.includes("https://x.test/api" + p), lang + p);
+    assert.equal(/gwd_live_[0-9a-f]{8}/.test(s), false);
+  }
+});
+test("pingView: sukses, galat memakai reason, kuota habis", () => {
+  assert.deepEqual(C.pingView(200, { ok: true, daily_remaining: 7 }, "59"), { ok: true, status: 200, daily: 7, minute: 59, reason: null, message: null });
+  const e = C.pingView(401, { error: { reason: "invalid_key", message: "x" } }, null);
+  assert.deepEqual([e.ok, e.reason, e.message, e.daily], [false, "invalid_key", "x", null]);
+  const q = C.pingView(429, { error: { reason: "daily_quota" } }, "0");
+  assert.deepEqual([q.daily, q.minute], [0, null]);
+});
