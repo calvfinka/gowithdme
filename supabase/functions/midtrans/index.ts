@@ -42,6 +42,8 @@ async function pay(req: Request) {
   try { code = String((await req.json())?.code ?? ""); } catch { /* body kosong */ }
   if (!/^[A-Za-z0-9_-]{6,60}$/.test(code)) return reply(req, { error: "kode order tidak valid" }, 400);
 
+  if (code.startsWith("GWDAPI-")) return await payApi(req, code);
+
   const { data: lead } = await db.from("sponsorship_leads").select("package, weeks, pay_status").eq("order_code", code).maybeSingle();
   if (!lead) return reply(req, { error: "order tidak ditemukan" }, 404);
   if (lead.pay_status === "paid") return reply(req, { error: "order ini sudah lunas" }, 409);
@@ -67,6 +69,31 @@ async function pay(req: Request) {
   return reply(req, { token: j.token, redirect_url: j.redirect_url, order_id: orderId, amount });
 }
 
+// Paket API developer: harga diambil dari order di database, bukan dari browser.
+async function payApi(req: Request, code: string) {
+  const { data: o } = await db.from("api_orders").select("plan, amount_idr, status").eq("order_code", code).maybeSingle();
+  if (!o) return reply(req, { error: "order tidak ditemukan" }, 404);
+  if (o.status === "paid") return reply(req, { error: "order ini sudah lunas" }, 409);
+  const amount = Number(o.amount_idr);
+  const orderId = buildOrderId(code, 1);
+  const r = await fetch(SNAP_URL, {
+    method: "POST",
+    headers: { Authorization: AUTH, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      transaction_details: { order_id: orderId, gross_amount: amount },
+      item_details: [{ id: `api_${o.plan}`, price: amount, quantity: 1, name: `GoWithDME API ${o.plan}` }],
+      expiry: { unit: "hours", duration: 24 },
+      callbacks: { finish: `${SITE}/id/developers` },
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.token) {
+    console.error("midtrans snap api gagal", r.status);
+    return reply(req, { error: "Midtrans menolak permintaan. Coba lagi sebentar." }, 502);
+  }
+  return reply(req, { token: j.token, redirect_url: j.redirect_url, order_id: orderId, amount });
+}
+
 async function notify(req: Request) {
   const n = await req.json().catch(() => null);
   if (!n || !n.order_id) return reply(req, { error: "bad request" }, 400);
@@ -80,6 +107,11 @@ async function notify(req: Request) {
 
   const code = codeFromOrderId(s.order_id);
   const status = mapStatus(s);
+  if (code.startsWith("GWDAPI-")) {
+    const { data, error: e } = await db.rpc("api_order_record", { p_code: code, p_status: status, p_paid_idr: grossToIdr(s.gross_amount) });
+    if (e) { console.error("api_order_record", e.message); return reply(req, { error: "db" }, 500); }
+    return reply(req, { ok: !!data, status });
+  }
   const { data: ok, error } = await db.rpc("midtrans_record", {
     p_code: code, p_order_id: s.order_id, p_status: status, p_paid_idr: grossToIdr(s.gross_amount), p_type: s.payment_type ?? null,
   });

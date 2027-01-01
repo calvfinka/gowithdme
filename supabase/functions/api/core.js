@@ -56,6 +56,7 @@ export const REASON_TEXT = {
   scope_denied: "Kunci ini tidak punya izin (scope) untuk endpoint tersebut.",
   rate_limited: "Terlalu banyak permintaan per menit.",
   daily_quota: "Kuota harian habis.",
+  plan_expired: "Masa trial atau paket sudah habis. Perpanjang di https://gowithdme.com/id/developers.",
 };
 
 export function meta(extra = {}) {

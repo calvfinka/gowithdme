@@ -55,7 +55,6 @@ function appHtml(a){
    +'<div class="meta"><span class="badge '+(ok?"pub":"")+'">'+esc(ST[a.status]||a.status)+'</span> · '+esc(fdate(a.created_at))
    +(a.site_url?' · '+esc(a.site_url):'')+'</div>'
    +'<div class="meta">'+esc(tr("dvj_scopes"))+': '+esc((ok?a.scopes:a.scopes_wanted||[]).map(function(s){return SN[s]||s}).join(", ")||"-")+'</div>'
-   +(ok?'<div class="meta">'+esc(tr("dvj_limits",{m:num(a.rate_per_min),d:num(a.daily_quota)}))+'</div>':'')
    +(a.status==="pending"?'<div class="meta">'+esc(tr("dvj_wait"))+'</div>':'')
    +(bad?'<div class="meta" style="color:var(--err)">'+esc(tr("dvj_reason"))+': '+esc(a.review_note||"-")+'</div>':'')
    +(ok?ks.filter(live).map(keyHtml).join("")
