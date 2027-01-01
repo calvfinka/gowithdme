@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2026-12-31T22:45:12.120244+00:00",
-    "data_hash": "158c6c748a2e"
+    "data_hash": "48b1e25b1acd"
   },
   "data": {
     "id": "de838268-af74-4691-9756-e9299ea2c067",
@@ -26,9 +26,9 @@
     "event_date": "2027-04-17",
     "end_date": "2027-04-18",
     "price_label": "Mulai Rp135.000",
-    "description": "Euphoria Life Festival 2027 berlangsung dua hari di Bandung, 17-18 April 2027, menghadirkan Lomba Sihir, Rumahsakit, Slo, Naykilla, dan musisi lainnya.",
-    "description_en": "Euphoria Life Festival 2027 is a two-day music festival in Bandung, 17-18 April 2027, featuring Lomba Sihir, Rumahsakit, Slo, Naykilla, and more.",
-    "lineup": "Perunggu\nLomba Sihir\nRumahsakit\n510\nAlkateri\nThe Jeblogs\nKalé\nNDX AKA\nPamungkas\nHIVI!\nLavora\nNaykilla\nAjeng Febria\nGuyon Waton\nSlo",
+    "description": "Euphoria Life Festival 2027 berlangsung dua hari di Bandung, 17-18 April 2027, menghadirkan Lomba Sihir, Rumahsakit, Perunggu, Naykilla, dan musisi lainnya.",
+    "description_en": "Euphoria Life Festival 2027 is a two-day music festival in Bandung, 17-18 April 2027, featuring Lomba Sihir, Rumahsakit, Perunggu, Naykilla, and more.",
+    "lineup": "Perunggu\nLomba Sihir\nRumahsakit\n510\nAlkateri\nThe Jeblogs\nKalé\nNDX AKA\nPamungkas\nHIVI!\nLavora\nNaykilla\nAjeng Febria\nGuyon Waton",
     "organizer": "SMC Creator",
     "ticket_url": "https://snaptix.id/events/euphoria-life-festival-2027",
     "mountain": null,
