@@ -12,7 +12,7 @@
     "terms": "https://docs.gowithdme.com/developer/api-event/",
     "count": 1,
     "data_updated_at": "2027-01-02T03:03:11.06573+00:00",
-    "data_hash": "37480e6e275e"
+    "data_hash": "c84321c0dfd8"
   },
   "data": {
     "id": "0b62532c-b73f-427d-a5d7-b99f21d2a476",
@@ -26,10 +26,10 @@
     "event_date": "2027-01-09",
     "end_date": "2027-01-09",
     "price_label": "Mulai Rp85.000",
-    "description": "Sing Along Festival di Surabaya Expo Center, 9 Januari 2027, dengan Lomba Sihir, 510, dan The Jeblogs.\n\nFeel the Vibe. Sing Together Sing A Long Fest 2027 hadir sebagai ruang ekspresi anak muda yang seru, bebas, dan penuh warna. Bukan sekadar konser, tapi festival musik yang menghadirkan pengalaman lengkap dari sing along bareng idola, kulineran, hingga berburu foto dan merchandise eksklusif.",
-    "description_en": "Sing Along Festival at Surabaya Expo Center, 9 January 2027, featuring Lomba Sihir, 510, and The Jeblogs.",
-    "lineup": "Lomba Sihir, 510, The Jeblogs",
-    "organizer": "Subculture Agression",
+    "description": "Sing Along Festival di Surabaya Expo Center, Sabtu 9 Januari 2027, pukul 14.00-23.00 WIB. Lineup: Perunggu, Hindia, .Feast, Lomba Sihir, K3BI, 510, Last Child, dan The Jeblogs. Tiket mulai Rp85.000 di Findtix.\n\nFeel the Vibe. Sing Together Sing A Long Fest 2027 hadir sebagai ruang ekspresi anak muda yang seru, bebas, dan penuh warna. Bukan sekadar konser, tapi festival musik yang menghadirkan pengalaman lengkap dari sing along bareng idola, kulineran, hingga berburu foto dan merchandise eksklusif.",
+    "description_en": "Sing Along Festival at Surabaya Expo Center, Saturday 9 January 2027, 14:00-23:00 WIB. Lineup: Perunggu, Hindia, .Feast, Lomba Sihir, K3BI, 510, Last Child and The Jeblogs. Tickets from Rp85,000 on Findtix.",
+    "lineup": "Perunggu, Hindia, .Feast, Lomba Sihir, K3BI, 510, Last Child, The Jeblogs",
+    "organizer": "Space And Future Creative",
     "ticket_url": "https://findtix.id/event/01a08aff-2b07-7af3-887f-f8ad0d87e9bf/checkout",
     "mountain": null,
     "altitude_mdpl": null,
