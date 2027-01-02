@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2027-01-02T03:03:11.06573+00:00",
+    "data_hash": "0c57fc314903"
+  },
+  "data": {
+    "id": "f05c5511-1ce4-4014-bda6-a99b1e522d01",
+    "slug": "atlantik-traveller-open-trip-ranu-kumbolo-januari-2027",
+    "title": "Open Trip Ranu Kumbolo - Atlantik Traveller Indonesia",
+    "title_en": "Open Trip Ranu Kumbolo - Atlantik Traveller Indonesia",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Tasikmalaya",
+    "venue": "Ranu Kumbolo (Semeru); start Bandung, Garut, Tasikmalaya, Ciamis",
+    "event_date": "2027-01-14",
+    "end_date": "2027-01-29",
+    "price_label": "Rp1.200.000 – Rp1.800.000",
+    "description": "Open trip Ranu Kumbolo bersama Atlantik Traveller Indonesia.\n\nJadwal: Kamis–Minggu 14–17 Januari 2027 • Selasa–Jumat 26–29 Januari 2027 (kuota terbatas).\nHarga per orang: Rp1.800.000 (all meeting point) • Rp1.200.000 (Stasiun Malang).\nStart: Bandung, Garut, Tasikmalaya, Ciamis.\n\nDetail include dan itinerary: hubungi admin. Pendaftaran: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "description_en": "Open trip to Ranu Kumbolo with Atlantik Traveller Indonesia.\n\nSchedule: Thursday–Sunday 14–17 January 2027 • Tuesday–Friday 26–29 January 2027 (limited quota).\nPrice per person: IDR 1,800,000 (all meeting points) • IDR 1,200,000 (Stasiun Malang).\nStart: Bandung, Garut, Tasikmalaya, Ciamis.\n\nFor inclusions and itinerary, contact the admin. Registration: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "lineup": null,
+    "organizer": "Atlantik Traveller Indonesia",
+    "ticket_url": "https://wa.me/6281935235393",
+    "mountain": "Ranu Kumbolo (Gunung Semeru)",
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": "Camp 4 hari",
+    "url": "https://gowithdme.com/id/e/atlantik-traveller-open-trip-ranu-kumbolo-januari-2027",
+    "url_en": "https://gowithdme.com/en/e/atlantik-traveller-open-trip-ranu-kumbolo-januari-2027"
+  }
+}

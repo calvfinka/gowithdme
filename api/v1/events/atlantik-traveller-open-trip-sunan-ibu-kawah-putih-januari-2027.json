@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2027-01-02T03:03:11.06573+00:00",
+    "data_hash": "0c57fc314903"
+  },
+  "data": {
+    "id": "5e88441e-f3ee-4dd4-b56b-35518db5cf91",
+    "slug": "atlantik-traveller-open-trip-sunan-ibu-kawah-putih-januari-2027",
+    "title": "Open Trip Sunan Ibu Kawah Putih - Atlantik Traveller Indonesia",
+    "title_en": "Open Trip Sunan Ibu Kawah Putih - Atlantik Traveller Indonesia",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Tasikmalaya",
+    "venue": "Sunan Ibu Kawah Putih; start Jakarta, Bekasi, Cikarang, Karawang, Bandung, Garut, Tasikmalaya, Ciamis",
+    "event_date": "2027-01-09",
+    "end_date": "2027-01-30",
+    "price_label": "Rp370.000 (beda harga tiap kota)",
+    "description": "One Day Trip (ODT) ke Sunan Ibu Kawah Putih bersama Atlantik Traveller Indonesia.\n\nJadwal Januari 2027 (tanggal trekking; keberangkatan H-1, misalnya pilih tgl 3 untuk keberangkatan tgl 2 malam): Weekend 2, 9, 17, 30 • Weekday 12, 21, 28.\nHarga per orang: Rp370.000 (tiap kota beda harga).\nStart: Jakarta, Bekasi, Cikarang, Karawang, Bandung, Garut, Tasikmalaya, Ciamis.\n\nDetail include, itinerary, dan titik kumpul: hubungi admin. Pendaftaran: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "description_en": "One Day Trip (ODT) to Sunan Ibu Kawah Putih with Atlantik Traveller Indonesia.\n\nJanuary 2027 schedule (trekking dates; departure is the day before, e.g. choose the 3rd to depart on the night of the 2nd): Weekend 2, 9, 17, 30 • Weekday 12, 21, 28.\nPrice per person: IDR 370,000 (price varies by city).\nStart: Jakarta, Bekasi, Cikarang, Karawang, Bandung, Garut, Tasikmalaya, Ciamis.\n\nFor inclusions, itinerary and meeting points, contact the admin. Registration: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "lineup": null,
+    "organizer": "Atlantik Traveller Indonesia",
+    "ticket_url": "https://wa.me/6281935235393",
+    "mountain": "Sunan Ibu Kawah Putih",
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": "One Day Trip (ODT)",
+    "url": "https://gowithdme.com/id/e/atlantik-traveller-open-trip-sunan-ibu-kawah-putih-januari-2027",
+    "url_en": "https://gowithdme.com/en/e/atlantik-traveller-open-trip-sunan-ibu-kawah-putih-januari-2027"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2027-01-02T03:03:11.06573+00:00",
+    "data_hash": "0c57fc314903"
+  },
+  "data": {
+    "id": "b5467862-ea58-4998-95d6-c7d631d88292",
+    "slug": "atlantik-traveller-jadwal-open-trip-januari-2027",
+    "title": "Jadwal Open Trip Januari 2027 - Atlantik Traveller Indonesia",
+    "title_en": "Open Trip Schedule January 2027 - Atlantik Traveller Indonesia",
+    "category": "naikgunung",
+    "genre": "Pendakian",
+    "city": "Tasikmalaya",
+    "venue": "Meeting point Jakarta, Bekasi, Cikarang, Karawang, Bandung, Garut, Tasikmalaya & Ciamis",
+    "event_date": "2027-01-05",
+    "end_date": "2027-01-31",
+    "price_label": "Mulai Rp150.000",
+    "description": "Jadwal open trip Januari 2027 dari Atlantik Traveller Indonesia: One Day Trip (ODT) dan Camp 2D1N. Tanggal pada jadwal ODT adalah tanggal trekking; keberangkatan H-1 (misalnya pilih tgl 3 untuk keberangkatan tgl 2 malam). Detail include dan itinerary langsung hubungi admin.\n\nONE DAY TRIP (ODT) — start Jakarta, Bekasi, Cikarang, Karawang, Bandung, Garut, Tasikmalaya, Ciamis (tiap kota beda harga)\n• Gunung Galunggung — Rp370.000: Weekend 1, 2, 3, 9, 10, 16, 17, 23, 24, 30, 31 • Weekday 5, 14, 19, 28\n• Gunung Papandayan — Rp370.000: Weekend 1, 2, 3, 9, 10, 16, 17, 23, 24, 30, 31 • Weekday 5, 7, 14, 21, 26\n• Gunung Pangradinan — Rp370.000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Sunan Ibu Kawah Putih — Rp370.000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Talaga Bodas via Cisayong — Rp370.000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Gunung Sagara — Rp370.000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Gunung Cikuray — Rp370.000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Arung Jeram Ciwulan — Rp225.000: Weekend 31 Januari\n• Body Rafting Citumang — Rp350.000: Weekend 2, 17, 30 • Weekday 12, 28\n• Jeep Adventure Galunggung (short trip) — Rp150.000: Weekend setiap Sabtu–Minggu • Weekday setiap Selasa–Kamis\n\nCAMP 2D1N — start Bandung, Garut, Tasikmalaya, Ciamis\n• Gunung Slamet — Rp698.000: 8–10 Januari\n• Gunung Prau — Rp698.000: 8–10 Januari\n• Gunung Sindoro — Rp698.000: 15–17 Januari\n• Gunung Sumbing — Rp698.000: 15–17 Januari\n• Ranu Kumbolo — Rp1.800.000 (all meeting point) / Rp1.200.000 (Stasiun Malang): Kamis–Minggu 14–17 Januari • Selasa–Jumat 26–29 Januari (kuota terbatas)\n\nPendaftaran: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "description_en": "January 2027 open trip schedule from Atlantik Traveller Indonesia: One Day Trip (ODT) and Camp 2D1N. ODT dates are trekking dates; departure is the day before (e.g. choose the 3rd to depart on the night of the 2nd). For inclusions and itinerary, contact the admin.\n\nONE DAY TRIP (ODT) — start Jakarta, Bekasi, Cikarang, Karawang, Bandung, Garut, Tasikmalaya, Ciamis (price varies by city)\n• Mount Galunggung — IDR 370,000: Weekend 1, 2, 3, 9, 10, 16, 17, 23, 24, 30, 31 • Weekday 5, 14, 19, 28\n• Mount Papandayan — IDR 370,000: Weekend 1, 2, 3, 9, 10, 16, 17, 23, 24, 30, 31 • Weekday 5, 7, 14, 21, 26\n• Mount Pangradinan — IDR 370,000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Sunan Ibu Kawah Putih — IDR 370,000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Talaga Bodas via Cisayong — IDR 370,000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Mount Sagara — IDR 370,000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Mount Cikuray — IDR 370,000: Weekend 2, 9, 17, 30 • Weekday 12, 21, 28\n• Ciwulan River Rafting — IDR 225,000: Weekend 31 January\n• Body Rafting Citumang — IDR 350,000: Weekend 2, 17, 30 • Weekday 12, 28\n• Jeep Adventure Galunggung (short trip) — IDR 150,000: every Saturday–Sunday • every Tuesday–Thursday\n\nCAMP 2D1N — start Bandung, Garut, Tasikmalaya, Ciamis\n• Mount Slamet — IDR 698,000: 8–10 January\n• Mount Prau — IDR 698,000: 8–10 January\n• Mount Sindoro — IDR 698,000: 15–17 January\n• Mount Sumbing — IDR 698,000: 15–17 January\n• Ranu Kumbolo — IDR 1,800,000 (all meeting points) / IDR 1,200,000 (Stasiun Malang): Thursday–Sunday 14–17 January • Tuesday–Friday 26–29 January (limited quota)\n\nRegistration: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "lineup": null,
+    "organizer": "Atlantik Traveller Indonesia",
+    "ticket_url": "https://wa.me/6281935235393",
+    "mountain": "Galunggung, Papandayan, Slamet, Prau, Sindoro, Sumbing, Ranu Kumbolo & lainnya",
+    "altitude_mdpl": null,
+    "difficulty": null,
+    "duration": "One Day Trip (ODT) / Camp",
+    "url": "https://gowithdme.com/id/e/atlantik-traveller-jadwal-open-trip-januari-2027",
+    "url_en": "https://gowithdme.com/en/e/atlantik-traveller-jadwal-open-trip-januari-2027"
+  }
+}

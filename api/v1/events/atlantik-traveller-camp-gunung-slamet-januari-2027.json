@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "api_version": "v1",
+    "source": "GoWithDME",
+    "attribution": {
+      "required": true,
+      "text": "Sumber data: GoWithDME (gowithdme.com)",
+      "text_en": "Data source: GoWithDME (gowithdme.com)",
+      "url": "https://gowithdme.com",
+      "how": "Tampilkan teks ini dan tautan ke gowithdme.com di aplikasi atau situsmu. Bila menampilkan sebuah event, tautkan juga ke field url event itu."
+    },
+    "terms": "https://docs.gowithdme.com/developer/api-event/",
+    "count": 1,
+    "data_updated_at": "2027-01-02T03:03:11.06573+00:00",
+    "data_hash": "0c57fc314903"
+  },
+  "data": {
+    "id": "3aa1579c-e01a-4002-80ae-bc356c714c6e",
+    "slug": "atlantik-traveller-camp-gunung-slamet-januari-2027",
+    "title": "Open Trip Gunung Slamet - Atlantik Traveller Indonesia",
+    "title_en": "Open Trip Mount Slamet - Atlantik Traveller Indonesia",
+    "category": "naikgunung",
+    "genre": null,
+    "city": "Tasikmalaya",
+    "venue": "Gunung Slamet; start Bandung, Garut, Tasikmalaya, Ciamis",
+    "event_date": "2027-01-08",
+    "end_date": "2027-01-10",
+    "price_label": "Rp698.000",
+    "description": "Open trip Camp 2D1N ke Gunung Slamet bersama Atlantik Traveller Indonesia.\n\nJadwal: 8–10 Januari 2027.\nHarga per orang: Rp698.000.\nStart: Bandung, Garut, Tasikmalaya, Ciamis.\n\nDetail include dan itinerary: hubungi admin. Pendaftaran: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "description_en": "Camp 2D1N open trip to Mount Slamet with Atlantik Traveller Indonesia.\n\nSchedule: 8–10 January 2027.\nPrice per person: IDR 698,000.\nStart: Bandung, Garut, Tasikmalaya, Ciamis.\n\nFor inclusions and itinerary, contact the admin. Registration: WhatsApp 0819-3523-5393 • IG/TikTok @atlantik_traveller_id.",
+    "lineup": null,
+    "organizer": "Atlantik Traveller Indonesia",
+    "ticket_url": "https://wa.me/6281935235393",
+    "mountain": "Gunung Slamet",
+    "altitude_mdpl": 3428,
+    "difficulty": null,
+    "duration": "Camp 2D1N",
+    "url": "https://gowithdme.com/id/e/atlantik-traveller-camp-gunung-slamet-januari-2027",
+    "url_en": "https://gowithdme.com/en/e/atlantik-traveller-camp-gunung-slamet-januari-2027"
+  }
+}
